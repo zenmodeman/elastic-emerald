@@ -1,11 +1,27 @@
 
 
-This is to serve as a gauge of what TMs I'm actually planning to ensure I don't exceed the limit of 84 TMs and HMs.
-See tools/learnset_helpers/off_types_moves.md for the core set of TMs after filtering out exceptions.
+This is to serve as a gauge of what TMs I'm  planning on. 
+I was using tools/learnset_helpers/off_types_moves.md and its associated python file to determine TM priority, but it'll be less relevant now that I'm planning to increase the TM bag size. 
 
-The following are added to that list:
-- Lucky Chant
-- Power Split
 
-The following are potential bring backs if I don't use the remaining lee-way space for something else:
-- Air Slash
+HMs: Cut, Flash, Rock Smash
+
+Normal TMs: Tera Blast, Body Slam (Norman), Helping Hand, Endeavor, Return, Hyper Voice, Secret Power, Pain Split, Recycle, Lucky Chant, Weather Ball, Terrain Pulse
+Fire TMs: Incinerate, Fire Punch, Temper Flare (Flannery), Burning Jealousy, Mystical Fire, Fire Blast, 
+Water TMs: Chilling Water, Dive, Waterfall (Juan), Hydro Pump
+Electric TMs: Thunder Wave, Electroweb, Parabolic Charge (Wattson), Thunder Punch, Wild Charge, Thunder
+Grass TMs: Grass Knot, Solar Beam, Seed Bomb, Power Whip
+Ice TMs: Icy Wind, Ice Punch, Avalanche, Ice Spinner, Blizzard
+Fighting TMs: Low Kick (Brawly), Low Sweep, Brick Break, Revenge, Aura Sphere, Focus Blast
+Poison TMs: Poison Jab, Venoshock, Gunk Shot
+Ground TMs: Bulldoze, Mud Shot, Stomping Tantrum, Scorching Sands 
+Flying TMs: Acrobatics (Winona), Air Slash, Hurricane
+Psychic TMs: Light Screen, Zen Headbutt, Reflect, Rest, Power Split, Ally Switch, Psychic Noise, Psyshock (Tate & Liza)
+Bug TMs: Pounce, X-Scissor, Megahorn, Struggle Bug, Skitter Smack, Lunge
+Rock TMs: Rock Tomb (Roxanne), Rock Slide, Power Gem, Stone Edge
+Ghost TMs: Shadow Claw, Shadow Ball, Hex, Poltergeist
+Dragon TMs: Breaking Swipe, Dragon Pulse, Dragon Claw
+Dark TMs: Payback, Thief, Snarl, Lash Out, Dark Pulse, Throat Chop
+Steel TMs: Iron Head, Steel Wing, Flash Cannon, Hard Press, Iron Tail
+Fairy TMs: Covet, Dazzling Gleam
+

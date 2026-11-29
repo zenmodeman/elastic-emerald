@@ -26,8 +26,8 @@ static void ApplyNewEncryptionKeyToAllEncryptedData(u32 encryptionKey);
 
 struct LoadedSaveData
 {
- /*0x0000*/ struct Bag bag;
- /*0x02E8*/ struct Mail mail[MAIL_COUNT];
+    struct Bag bag;
+    struct Mail mail[MAIL_COUNT];
 };
 
 // EWRAM DATA

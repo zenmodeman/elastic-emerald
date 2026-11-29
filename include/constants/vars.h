@@ -276,7 +276,14 @@
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
-#define VARS_END                                         0x40FF
+#if IS_FRLG
+#define VARS_END                                         VARS_END_FRLG
+#else
+// Persistent vars reserved for custom features.
+#define CUSTOM_VARS_START                                0x4100
+#define CUSTOM_VARS_END                                  (CUSTOM_VARS_START + 0x3F)
+#define VARS_END                                         CUSTOM_VARS_END
+#endif
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
 
 #define SPECIAL_VARS_START            0x8000

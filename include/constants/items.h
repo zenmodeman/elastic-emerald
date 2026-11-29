@@ -5,6 +5,16 @@
 #include "constants/tms_hms.h"
 #include "constants/berries.h"
 
+// TM101 and later use a separate item ID range to preserve existing IDs.
+#define FOREACH_EXTENDED_TM_NUMBER(F) \
+    F(101) F(102) F(103) F(104) F(105) F(106) F(107) F(108) \
+    F(109) F(110) F(111) F(112) F(113) F(114) F(115) F(116) \
+    F(117) F(118) F(119) F(120) F(121) F(122) F(123) F(124) \
+    F(125) F(126) F(127) F(128) F(129) F(130) F(131) F(132) \
+    F(133) F(134) F(135) F(136) F(137) F(138) F(139) F(140) \
+    F(141) F(142) F(143) F(144) F(145) F(146) F(147) F(148) \
+    F(149) F(150)
+
 enum __attribute__((packed)) Item
 {
     ITEM_NONE = 0,
@@ -822,16 +832,6 @@ enum __attribute__((packed)) Item
     ITEM_HM07 = 688,
     ITEM_HM08 = 689,
 
-
-    /* Expands to:
-     *   ITEM_TM_TERA_BLAST = ITEM_TM01,
-     *   ... */
-    #define ENUM_TM(n, id) CAT(ITEM_TM_, id) = CAT(ITEM_TM, n),
-    #define TO_TMHM_NUMS(a, ...) (__VA_ARGS__)
-    RECURSIVELY(R_ZIP(ENUM_TM, TO_TMHM_NUMS NUMBERS_256, (FOREACH_TM(APPEND_COMMA))))
-    #undef ENUM_TM
-    #undef TO_TMHM_NUMS
-
     // These released or planned HMs keep their established item IDs. The
     // only other supported former HM is Surf, using an ordinary TM item ID.
     ITEM_HM_CUT = ITEM_HM01,
@@ -1056,8 +1056,21 @@ enum __attribute__((packed)) Item
     // Elastic Emerald custom items
     ITEM_PLAIN_BOTTLE_CAP = 874,
 
+    #define ENUM_EXTENDED_TM(n) CAT(ITEM_TM, n),
+    FOREACH_EXTENDED_TM_NUMBER(ENUM_EXTENDED_TM)
+    #undef ENUM_EXTENDED_TM
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
+
+    /* Expands to:
+     *   ITEM_TM_TERA_BLAST = ITEM_TM01,
+     *   ... */
+    #define ENUM_TM(n, id) CAT(ITEM_TM_, id) = CAT(ITEM_TM, n),
+    #define TO_TMHM_NUMS(a, ...) (__VA_ARGS__)
+    RECURSIVELY(R_ZIP(ENUM_TM, TO_TMHM_NUMS NUMBERS_256, (FOREACH_TM(APPEND_COMMA))))
+    #undef ENUM_TM
+    #undef TO_TMHM_NUMS
 };
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations

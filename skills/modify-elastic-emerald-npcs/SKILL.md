@@ -71,6 +71,8 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 
 ## Rewards and flags
 
+- Each ordinary trainer ID reserves one defeat-flag bit in SaveBlock1. Emerald reserves 1,120 IDs through `MAX_TRAINERS_COUNT_EMERALD`. Increasing the reserve shifts system and daily flag IDs and the synthetic partner ID base. Version the save layout when changing it.
+
 - Do not allocate a permanent flag solely to remember a route-boss reward when the trainer-defeated flag already makes the battle and reward one-shot.
 - Give a one-shot reward immediately after the successful trainer battle. Use an extra reward flag only when the design explicitly requires later retry, independent collection, or a reward state that cannot be derived from existing progression.
 - Scripted `additem`/`giveItem` uses the project-wide Bag-then-PC fallback through `AddBagItemOrPC`. Important items and Battle Pyramid inventory must not be diverted into normal PC item storage.

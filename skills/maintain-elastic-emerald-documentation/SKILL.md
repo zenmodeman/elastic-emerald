@@ -25,6 +25,18 @@ Preserve current guidance on matchup commitment, adaptive Hidden Power, Unown IV
 
 The [source-backed documentation helpers](../../tools/elastic_emerald_helpers/README.md) and [learnset tools](../../tools/learnset_helpers/README.md) retain their usage documentation alongside the tools.
 
+## TM/HM catalog and save layout
+
+Append assignments to `FOREACH_TM` in `include/constants/tms_hms.h` to preserve existing TM numbers. The numbered IDs in `include/constants/items.h` cover 150 TMs, with TM101 onward in a separate range after the original items. An unused numbered ID becomes a move-specific alias when its move is listed. Update item metadata in `src/data/items.h` and teachable compatibility when assigning a move. The extended entries start with shared placeholder metadata.
+
+Each TM/HM pocket slot in `struct Bag` costs four bytes of SaveBlock1. Check the flash limit in `src/save.c` and the bag menu's stack count including Cancel when changing capacity. A layout change requires a new main save sector signature unless there is an explicit migration. Use `MAIN_SAVE_SECTOR_SIGNATURE` in `src/save.c` to version the current layout.
+
+Medicine and Mega Stones use ordinary encrypted item slots in `struct Bag`. Both use the shared PC item storage, which deposits eligible items by ID and withdraws them into their assigned bag pocket. Set the pocket in `src/data/items.h` when adding medicine or a Mega Stone. Medicine includes the recovery and training consumables listed in the [bag pocket reference](references/feature-reference.md#bag-pockets). Review the item menu display order and the catch tutorial's Medicine-to-Poké Balls transition when changing pocket order.
+
+## Persistent script state
+
+In Emerald, allocate new persistent flag and var names from the `CUSTOM_FLAGS_START` and `CUSTOM_VARS_START` ranges in `include/constants/flags.h` and `include/constants/vars.h`. They reserve 256 bits and 64 halfwords respectively. Assign names as needed using offsets within each range and verify that the offset is free. Keep miscellaneous flags after the daily range so the daily reset leaves them intact. Each group of eight flags costs one byte and each var costs two bytes in SaveBlock1.
+
 ## Verification
 
 Check changed links, source references, skill metadata, and diffs. Use static verification; ROM and test builds require an explicit request. The project test prefix is `Elastic-tests: `. State what remains unverified.

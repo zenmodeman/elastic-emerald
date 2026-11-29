@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "recorded_battle.h"
+#include "data.h"
 #include "main.h"
 #include "pokemon.h"
 #include "random.h"
@@ -258,6 +259,11 @@ static bool32 IsRecordedBattleSaveValid(struct RecordedBattleSave *save)
     if (save->battleFlags == 0)
         return FALSE;
     if (save->battleFlags & BATTLE_TYPE_RECORDED_INVALID)
+        return FALSE;
+    // Recorded battles use a separate sector and can retain a previous partner ID.
+    if ((save->battleFlags & BATTLE_TYPE_INGAME_PARTNER)
+     && save->partnerId >= TRAINERS_COUNT
+     && !IsPartnerTrainerId(save->partnerId))
         return FALSE;
     if (CalcByteArraySum((void *)(save), sizeof(*save) - 4) != save->checksum)
         return FALSE;

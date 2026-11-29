@@ -201,3 +201,99 @@ TEST("Items are correctly sorted and compacted in the bag")
     EXPECT_EQ(pocket->itemSlots[5].itemId, ITEM_NONE);
     EXPECT_EQ(pocket->itemSlots[6].itemId, ITEM_NONE);
 }
+
+static bool32 IsMedicineForBagTest(enum Item item)
+{
+    switch (gItemsInfo[item].sortType)
+    {
+    case ITEM_TYPE_STATUS_RECOVERY:
+        return item != ITEM_HONEY;
+    case ITEM_TYPE_HEALTH_RECOVERY:
+    case ITEM_TYPE_PP_RECOVERY:
+    case ITEM_TYPE_STAT_BOOST_DRINK:
+    case ITEM_TYPE_STAT_BOOST_FEATHER:
+    case ITEM_TYPE_STAT_BOOST_MOCHI:
+    case ITEM_TYPE_NATURE_MINT:
+    case ITEM_TYPE_LEVEL_UP_ITEM:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+TEST("Elastic-tests: Medicine uses its own bag capacity")
+{
+    u32 inserted = 0;
+    bool32 checkedOverflow = FALSE;
+
+    EXPECT_EQ((u32)gBagPockets[POCKET_MEDICINE].capacity, BAG_MEDICINE_COUNT);
+    EXPECT(AddBagItem(ITEM_HONEY, 1));
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT; item++)
+    {
+        if (!IsMedicineForBagTest(item))
+            continue;
+
+        EXPECT_EQ(GetItemPocket(item), POCKET_MEDICINE);
+        if (inserted < BAG_MEDICINE_COUNT)
+        {
+            EXPECT(AddBagItem(item, 1));
+            EXPECT_EQ(GetBagItemId(POCKET_MEDICINE, inserted), item);
+            inserted++;
+        }
+        else if (!checkedOverflow)
+        {
+            EXPECT(!AddBagItem(item, 1));
+            EXPECT(!CheckBagHasItem(item, 1));
+            EXPECT(AddPCItem(item, 1));
+            EXPECT(CheckPCHasItem(item, 1));
+            checkedOverflow = TRUE;
+        }
+    }
+    EXPECT_EQ(inserted, BAG_MEDICINE_COUNT);
+    EXPECT(checkedOverflow);
+    EXPECT_EQ(GetBagItemId(POCKET_ITEMS, 0), ITEM_HONEY);
+    EXPECT_EQ(GetBagItemId(POCKET_MEGA_STONES, 0), ITEM_NONE);
+}
+
+TEST("Elastic-tests: All configured Mega Stones fit in their own pocket")
+{
+    u32 inserted = 0;
+
+    EXPECT_EQ((u32)gBagPockets[POCKET_MEGA_STONES].capacity, BAG_MEGA_STONES_COUNT);
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT; item++)
+    {
+        if (gItemsInfo[item].sortType != ITEM_TYPE_MEGA_STONE)
+            continue;
+
+        EXPECT_EQ(GetItemPocket(item), POCKET_MEGA_STONES);
+        EXPECT(AddBagItem(item, 1));
+        EXPECT_EQ(GetBagItemId(POCKET_MEGA_STONES, inserted), item);
+        inserted++;
+    }
+    EXPECT_GT(inserted, 0);
+    EXPECT_EQ(GetBagItemId(POCKET_ITEMS, 0), ITEM_NONE);
+    EXPECT_EQ(GetBagItemId(POCKET_MEDICINE, 0), ITEM_NONE);
+}
+
+#define EXTENDED_TM_ITEM(n) CAT(ITEM_TM, n),
+static const enum Item sExtendedTMs[] =
+{
+    FOREACH_EXTENDED_TM_NUMBER(EXTENDED_TM_ITEM)
+};
+#undef EXTENDED_TM_ITEM
+
+TEST("Elastic-tests: Extended numbered TMs have item metadata and fit in the TM pocket")
+{
+    EXPECT_EQ((u32)gBagPockets[POCKET_TM_HM].capacity, BAG_TMHM_COUNT);
+    EXPECT_EQ((u32)gBagPockets[POCKET_KEY_ITEMS].capacity, BAG_KEYITEMS_COUNT);
+    for (u32 i = 0; i < ARRAY_COUNT(sExtendedTMs); i++)
+    {
+        enum Item item = sExtendedTMs[i];
+
+        EXPECT_EQ(GetItemPocket(item), POCKET_TM_HM);
+        EXPECT(AddBagItem(item, 1));
+        EXPECT_EQ(GetBagItemId(POCKET_TM_HM, i), item);
+        EXPECT_EQ(GetBagItemQuantity(POCKET_TM_HM, i), 1);
+    }
+    EXPECT_EQ(GetBagItemId(POCKET_ITEMS, 0), ITEM_NONE);
+}
