@@ -3,7 +3,6 @@
   "name": "OldaleTown",
   "layout": "LAYOUT_OLDALE_TOWN",
   "music": "MUS_OLDALE",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_OLDALE_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -263,83 +262,47 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 10,
+      "y": 7,
       "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromBelow"
+      "var": "VAR_OLDALE_RIVAL_STATE",
+      "var_value": "0",
+      "script": "OldaleTown_EventScript_TaxiTriggerU2"
     },
     {
       "type": "trigger",
       "x": 9,
-      "y": 10,
+      "y": 7,
       "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromLeft"
-    },
-    {
-      "type": "trigger",
-      "x": 8,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromFarLeft"
+      "var": "VAR_OLDALE_RIVAL_STATE",
+      "var_value": "0",
+      "script": "OldaleTown_EventScript_TaxiTriggerU2L"
     },
     {
       "type": "trigger",
       "x": 8,
       "y": 7,
       "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
+      "var": "VAR_OLDALE_RIVAL_STATE",
+      "var_value": "0",
       "script": "OldaleTown_EventScript_TaxiTriggerFromNorthLeft"
     },
     {
       "type": "trigger",
       "x": 11,
-      "y": 10,
+      "y": 7,
       "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromRight"
+      "var": "VAR_OLDALE_RIVAL_STATE",
+      "var_value": "0",
+      "script": "OldaleTown_EventScript_TaxiTriggerU2R"
     },
     {
       "type": "trigger",
       "x": 12,
       "y": 7,
       "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
+      "var": "VAR_OLDALE_RIVAL_STATE",
+      "var_value": "0",
       "script": "OldaleTown_EventScript_TaxiTriggerFromNorthRight"
-    },
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromSouth"
-    },
-    {
-      "type": "trigger",
-      "x": 9,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromSouthLeft"
-    },
-    {
-      "type": "trigger",
-      "x": 11,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_OLDALE_TOWN_STATE",
-      "var_value": "1",
-      "script": "OldaleTown_EventScript_TaxiTriggerFromSouthRight"
     }
   ],
   "bg_events": [
@@ -391,5 +354,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "OldaleTown_EventScript_RuinsSign"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

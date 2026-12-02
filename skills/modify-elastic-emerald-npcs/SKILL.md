@@ -22,6 +22,7 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 - Regenerate the map output with `tools/mapjson/mapjson map emerald <map.json> data/layouts/layouts.json <map-directory>` when needed. Generated map includes may be ignored by Git but still need regeneration for local verification.
 - Use a map-specific local-id name when persistent object manipulation requires one. Avoid generic global local-id symbols that can collide. Omit a named local ID when the script does not need to address the object.
 - Use `TRAINER_TYPE_NONE` for a route boss that must run prerequisite, mode, consent, or reward logic before starting its battle.
+- Gate coordinate triggers on the progression state that owns the intended milestone. Keep reward flags separate from map state used by unrelated path blockers.
 
 ## Poryscript source ownership
 
