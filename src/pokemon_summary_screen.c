@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dma3.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -844,7 +845,7 @@ static const u8 sText_TriumphPoints[] = _("Triumph Points");
 static const u8 sText_TeraType[] = _("Tera Type");
 static const u8 sText_TierPointsDescription[] = _("Cost towards the\n party's Tier Points limit.");
 static const u8 sText_MaxTierPointsDescription[] = _("Highest Tier Points among\n evolutions, megas, abilities.");
-static const u8 sText_TriumphDescription[] = _("Point for winning\nagainst comparable opponents.");
+static const u8 sText_TriumphDescription[] = _("Points for direct KOs in wins\nagainst comparable Trainers.");
 static const u8 sText_TeraTypeDescription[] = _("The type this Pokémon becomes\nwhen it Terastallizes.");
 static const u8 sText_RewardClaimed[] = _("CLAIMED");
 
@@ -2007,7 +2008,7 @@ static void Task_HandleInput_EvRedistribution(u8 taskId)
     {
         ChangeEvRedistributionValue(1);
     }
-    else if (JOY_NEW(A_BUTTON))
+    else if (JOY_NEW(A_BUTTON | START_BUTTON))
     {
         if (IsEvRedistributionValid())
         {
@@ -2019,7 +2020,7 @@ static void Task_HandleInput_EvRedistribution(u8 taskId)
             PlaySE(SE_FAILURE);
         }
     }
-    else if (JOY_NEW(B_BUTTON) || JOY_NEW(START_BUTTON))
+    else if (JOY_NEW(B_BUTTON))
     {
         EndEvRedistribution(taskId, FALSE);
         PlaySE(SE_SELECT);
@@ -2216,6 +2217,9 @@ static void StartEvRedistribution(u8 taskId)
 {
     u32 i;
 
+    // Base the edit on the party data, independently of the stats display.
+    CopyMonToSummaryStruct(&sMonSummaryScreen->currentMon);
+    ExtractMonSkillEvData(&sMonSummaryScreen->currentMon, &sMonSummaryScreen->summary);
     sMonSummaryScreen->evRedistActive = TRUE;
     sMonSummaryScreen->evRedistSelectedStat = 0;
     sMonSummaryScreen->evRedistOriginalTotal = GetEvRedistributionTotal();
@@ -2231,12 +2235,44 @@ static void EndEvRedistribution(u8 taskId, bool8 save)
 
     if (save)
         ApplyEvRedistribution();
-    else
-        ExtractMonSkillEvData(&sMonSummaryScreen->currentMon, &sMonSummaryScreen->summary);
+    ExtractMonSkillEvData(&sMonSummaryScreen->currentMon, &sMonSummaryScreen->summary);
 
     RefreshEvRedistributionStats();
     gTasks[taskId].func = Task_HandleInput;
 }
+
+#if TESTING
+void Test_RunSummaryEvInputs(struct Pokemon *mon, const u16 *keys, u32 count)
+{
+    u16 oldKeys = gMain.newKeys;
+    u8 taskId = CreateTask(Task_HandleInput, 0);
+
+    sMonSummaryScreen = AllocZeroed(sizeof(*sMonSummaryScreen));
+    sMonSummaryScreen->monList.mons = mon;
+    sMonSummaryScreen->currentMon = *mon;
+    sMonSummaryScreen->currPageIndex = PSS_PAGE_SKILLS;
+    sMonSummaryScreen->mode = SUMMARY_MODE_NORMAL;
+
+    InitBGs();
+    ResetWindows();
+    ShowMonSkillsInfo(taskId, SUMMARY_SKILLS_MODE_STATS);
+    for (u32 i = 0; i < count; i++)
+    {
+        gMain.newKeys = keys[i];
+        gTasks[taskId].func(taskId);
+        DoScheduledBgTilemapCopiesToVram();
+        ProcessDma3Requests();
+    }
+
+    gMain.newKeys = oldKeys;
+    DestroyTask(taskId);
+    ClearDma3Requests();
+    ClearScheduledBgCopiesToVram();
+    FreeAllWindowBuffers();
+    ResetBgsAndClearDma3BusyFlags(0);
+    FREE_AND_SET_NULL(sMonSummaryScreen);
+}
+#endif
 
 static void ChangeEvRedistributionSelection(s8 delta)
 {
@@ -2316,13 +2352,11 @@ static void ApplyEvRedistribution(void)
     for (i = 0; i < NUM_STATS; i++)
     {
         u8 ev = GetSummaryEvByStat(i);
-
         SetMonData(mon, MON_DATA_HP_EV + i, &ev);
-        SetMonData(&sMonSummaryScreen->currentMon, MON_DATA_HP_EV + i, &ev);
     }
 
     CalculateMonStats(mon);
-    CalculateMonStats(&sMonSummaryScreen->currentMon);
+    CopyMonToSummaryStruct(&sMonSummaryScreen->currentMon);
 }
 
 void ExtractMonSkillStatsData(struct Pokemon *mon, struct PokeSummary *sum)
@@ -5419,6 +5453,7 @@ static inline bool32 ShouldShowIvEvPrompt(void)
 static inline void ShowUtilityPrompt(s16 mode)
 {
     const u8* promptText = NULL;
+    bool32 showAIcon = TRUE;
     const u8* gText_SkillPageIvs = COMPOUND_STRING("IVs");
     const u8* gText_SkillPageEvs = COMPOUND_STRING("EVs");
     const u8* gText_SkillPageStats = COMPOUND_STRING("STATS");
@@ -5435,10 +5470,18 @@ static inline void ShowUtilityPrompt(s16 mode)
     {
         if (sMonSummaryScreen->evRedistActive)
         {
-            if (IsEvRedistributionValid())
-                promptText = gText_SkillPageSave;
+            u16 pending = GetEvRedistributionPending();
+            if (pending != 0)
+            {
+                u8 *end = StringCopy(gStringVar1, COMPOUND_STRING("SPEND "));
+                ConvertUIntToDecimalStringN(end, pending, STR_CONV_MODE_LEFT_ALIGN, 3);
+                promptText = gStringVar1;
+            }
             else
-                promptText = gText_SkillPageBack;
+            {
+                promptText = IsEvRedistributionValid() ? gText_SkillPageSave : COMPOUND_STRING("STAT CAP");
+            }
+            showAIcon = FALSE;
         }
         else if (ShouldShowIvEvPrompt())
         {
@@ -5458,7 +5501,15 @@ static inline void ShowUtilityPrompt(s16 mode)
             }
             else if (mode == SUMMARY_SKILLS_MODE_EVS)
             {
-                promptText = gText_SkillPageStats;
+                if (ShouldShowEvRedistribution())
+                {
+                    promptText = COMPOUND_STRING("{START_BUTTON} EDIT");
+                    showAIcon = FALSE;
+                }
+                else
+                {
+                    promptText = gText_SkillPageStats;
+                }
             }
         }
     }
@@ -5486,7 +5537,8 @@ static inline void ShowUtilityPrompt(s16 mode)
     if (iconXPos < 0)
         iconXPos = 0;
 
-    PrintAOrBButtonIcon(PSS_LABEL_WINDOW_PROMPT_UTILITY, FALSE, iconXPos);
+    if (showAIcon)
+        PrintAOrBButtonIcon(PSS_LABEL_WINDOW_PROMPT_UTILITY, FALSE, iconXPos);
     PrintTextOnWindow(PSS_LABEL_WINDOW_PROMPT_UTILITY, promptText, stringXPos, 1, 0, 0);
 }
 

@@ -39,7 +39,7 @@ These are recurring failure points, not a historical feature inventory. Check th
 | Monotype | Saved type decoding across the removed type slot, compatible split evolutions, and starting resist berries for exactly the selected type's weaknesses. |
 | Tier Points | Exclude eggs and empty slots; retain ability- and badge-dependent costs, safe defaults for missing candidates, and evolution/ability projections that do not mutate the party. |
 | Restricted item clause | Keep enforcement before trainer battles and return later duplicate held items to storage. |
-| EV and Resource modes | Retain local EV caps and mode gates. Keep consumable-item persistence ahead of upstream trainer-battle item-return rules. |
+| EV and Resource modes | Retain local EV caps and mode gates. Check Summary Screen input from entry through confirmation or cancellation against party data, in addition to validating spreads. Keep consumable-item persistence ahead of upstream trainer-battle item-return rules. |
 | Custom battle effects | Follow runtime dispatch and move-end hooks as well as data; check the matching AI model. Surviving descriptions alone do not establish working behavior. |
 | Party menus and services | Preserve relearner access, tutor costs, selected-Pokemon state, and return callbacks. |
 | Numeric namespaces | Check battle flags, trainer modes, save flags, and palettes for collisions introduced by FRLG integration. |

@@ -57,5 +57,8 @@ u8 GetMoveSlotToReplace(void);
 void SummaryScreen_SetAnimDelayTaskId(u8 taskId);
 bool32 CheckRelearnerStateFlag(enum MoveRelearnerStates state);
 bool32 IsValidEvRedistribution(const u8 evs[NUM_STATS], u16 originalTotal);
+#if TESTING
+void Test_RunSummaryEvInputs(struct Pokemon *mon, const u16 *keys, u32 count);
+#endif
 
 #endif // GUARD_POKEMON_SUMMARY_SCREEN_H

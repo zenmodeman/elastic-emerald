@@ -10,6 +10,7 @@ Use **Commit # pending** until the implementation commit ID is verified, then re
 
 | Change | Commit or status | Description |
 | --- | --- | --- |
+| Summary Screen EV redistribution | **Commit # pending** | Accepts A or Start to save a valid spread and B to cancel. Shows unspent EVs or a stat cap when saving is blocked and refreshes the displayed Pokémon from the committed party data. |
 | Oldale Ride Caller | **Commit # pending** | Changed the tile triggers for the ride caller so they're always above, and it now it happens while Oldale Var is still 0 (when navigating up to talk to the rival). |
 | Chansey evolution and Egg Bomb | **Commit # pending** | Awards a Lucky Punch on evolution into Chansey with an empty held-item slot, locks it until badge eight in Restricted Mode, and adds a Restricted friendship evolution level floor of 60. Egg Bomb gains one critical-hit stage and a 50% chance to lower Defense. |
 | Restricted Toxic Spikes | `9077a71ebd` | Consumes a layer on successful poison against an AI-controlled switch-in and announces the consumption. |
