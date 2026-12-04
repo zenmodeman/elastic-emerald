@@ -5020,11 +5020,11 @@ static const u16 sFennekinEggMoveLearnset[] = {
 static const u16 sFroakieEggMoveLearnset[] = {
     MOVE_BESTOW,
     MOVE_MIND_READER,
-    MOVE_TOXIC_SPIKES,
+    // MOVE_TOXIC_SPIKES,
     MOVE_MUD_SPORT,
     MOVE_CAMOUFLAGE,
     MOVE_WATER_SPORT,
-    MOVE_POWER_UP_PUNCH,
+    // MOVE_POWER_UP_PUNCH,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FROAKIE

@@ -13,9 +13,12 @@ Thunderbyrd25: [Menufly](https://github.com/Thunderbyrd25/pokeemerald/compare/ma
 
 psf and Jaizu: [No Whiteout After Player Loss](https://github.com/PokemonSanFran/pokeemerald/wiki/No-Whiteout-After-Player-Loss)
 
-BuffelSaft: Designated HM Users
+AsparagusEduardo: [Better Bag](https://github.com/AsparagusEduardo/pokeemerald/tree/BetterBag)
+
+BuffelSaft: Designated HM Users (based on Inclement Emerald Source Code)
 
 Rom Hacking Hideout: for [pokeemerald-expansion itself](https://github.com/rh-hideout/pokeemerald-expansion/)
+
 
 
 # About `pokeemerald-expansion`
