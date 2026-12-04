@@ -8,6 +8,8 @@
 
 static void SetUpTriumphBattle(u8 playerLevel, u8 opponentLevel)
 {
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, playerLevel, 0, OTID_STRUCT_PLAYER_ID);
     memset(gBattleMons, 0, sizeof(gBattleMons));
     memset(gBattlerPartyIndexes, 0, sizeof(gBattlerPartyIndexes));
     gBattleTypeFlags = BATTLE_TYPE_TRAINER;
@@ -37,15 +39,6 @@ static void SetUpTriumphAward(u32 triumph)
     TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
 }
 
-TEST("Elastic-tests: Triumph marks a sole eligible battler present for a trainer KO")
-{
-    SetUpTriumphBattle(20, 15);
-
-    TryMarkBattleTriumph(1, FALSE);
-
-    EXPECT_EQ(gBattleTriumphPartyMask, 1);
-}
-
 TEST("Elastic-tests: Triumph credits Huey KO to a level 23 singles battler")
 {
     SetUpTriumphBattle(23, 20);
@@ -54,9 +47,9 @@ TEST("Elastic-tests: Triumph credits Huey KO to a level 23 singles battler")
     gBattlersCount = MAX_BATTLERS_COUNT;
     gAbsentBattlerFlags = (1u << 2) | (1u << 3);
 
-    TryMarkBattleTriumph(1, TRUE);
+    TryMarkBattleTriumph(0, 1, gBattlerPartyIndexes[0]);
     gBattleMons[1].level = 21;
-    TryMarkBattleTriumph(1, TRUE);
+    TryMarkBattleTriumph(0, 1, gBattlerPartyIndexes[0]);
 
     EXPECT_EQ(gBattleTriumphPartyMask, 1);
 }
@@ -65,12 +58,12 @@ TEST("Elastic-tests: Triumph rejects opponents more than five levels lower")
 {
     SetUpTriumphBattle(21, 15);
 
-    TryMarkBattleTriumph(1, TRUE);
+    TryMarkBattleTriumph(0, 1, gBattlerPartyIndexes[0]);
 
     EXPECT_EQ(gBattleTriumphPartyMask, 0);
 }
 
-TEST("Elastic-tests: Triumph doubles credit requires and follows the direct attacker")
+TEST("Elastic-tests: Triumph doubles credit follows the direct attacker")
 {
     SetUpTriumphBattle(20, 20);
     gBattlersCount = 4;
@@ -79,11 +72,8 @@ TEST("Elastic-tests: Triumph doubles credit requires and follows the direct atta
     gBattleMons[2].level = 20;
     gBattlerPartyIndexes[2] = 1;
 
-    TryMarkBattleTriumph(1, FALSE);
-    EXPECT_EQ(gBattleTriumphPartyMask, 0);
-
-    gBattlerAttacker = 2;
-    TryMarkBattleTriumph(1, TRUE);
+    CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_WOBBUFFET, 20, 0, OTID_STRUCT_PLAYER_ID);
+    TryMarkBattleTriumph(2, 1, gBattlerPartyIndexes[2]);
     EXPECT_EQ(gBattleTriumphPartyMask, 1 << 1);
 }
 
@@ -95,9 +85,8 @@ TEST("Elastic-tests: Triumph direct attacker earns credit against a higher-level
     gBattleMons[2].species = SPECIES_WOBBUFFET;
     gBattleMons[2].level = 20;
     gBattlerPartyIndexes[2] = 1;
-    gBattlerAttacker = 0;
 
-    TryMarkBattleTriumph(1, TRUE);
+    TryMarkBattleTriumph(0, 1, gBattlerPartyIndexes[0]);
 
     EXPECT_EQ(gBattleTriumphPartyMask, 1);
 }
@@ -116,11 +105,10 @@ TEST("Elastic-tests: Triumph awards marked Pokemon after a first trainer victory
 TEST("Elastic-tests: Triumph persists after eligibility marking and victory award")
 {
     SetUpTriumphBattle(20, 20);
-    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 20, 0, OTID_STRUCT_PLAYER_ID);
     TRAINER_BATTLE_PARAM.opponentA = TRAINER_CALVIN_1;
     TRAINER_BATTLE_PARAM.opponentB = TRAINER_NONE;
 
-    TryMarkBattleTriumph(1, TRUE);
+    TryMarkBattleTriumph(0, 1, gBattlerPartyIndexes[0]);
     EXPECT_EQ(gBattleTriumphPartyMask, 1);
     AwardBattleTriumphs();
 
@@ -160,4 +148,46 @@ TEST("Elastic-tests: Triumph excludes facilities and caps ordinary counts at thi
     gBattleTypeFlags |= BATTLE_TYPE_FRONTIER;
     AwardBattleTriumphs();
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), 9);
+}
+
+TEST("Elastic-tests: Triumph catch-up requires both exclusive thresholds and awards once per victory")
+{
+    static const u8 thresholds[][2] = {TRIUMPH_CATCH_UP_THRESHOLDS};
+    for (u32 i = 0; i < ARRAY_COUNT(thresholds); i++)
+    {
+        u32 level = thresholds[i][0];
+        u32 triumph = thresholds[i][1];
+
+        PARAMETRIZE
+        {
+            SetUpTriumphBattle(level, level);
+            u32 before = triumph - 1;
+            SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH, &before);
+            TryMarkBattleTriumph(0, 1, 0);
+            AwardBattleTriumphs();
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), before + 1);
+        }
+
+        PARAMETRIZE
+        {
+            SetUpTriumphBattle(level, level + 1);
+            SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH, &triumph);
+            TryMarkBattleTriumph(0, 1, 0);
+            AwardBattleTriumphs();
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), triumph + 1);
+        }
+
+        PARAMETRIZE
+        {
+            SetUpTriumphBattle(level, level + 1);
+            u32 before = triumph - 1;
+            SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH, &before);
+            TryMarkBattleTriumph(0, 1, 0);
+            gBattleMons[1].level = level;
+            TryMarkBattleTriumph(0, 1, 0);
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), before);
+            AwardBattleTriumphs();
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), before + 2);
+        }
+    }
 }

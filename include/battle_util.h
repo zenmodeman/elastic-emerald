@@ -83,7 +83,7 @@ bool32 ShouldDefiantCompetitiveActivate(enum BattlerId battler, enum Ability abi
 u32 GetDefiantCompetitiveStatRaise(enum BattlerId battler, enum Ability ability);
 bool32 CanRestrictedModePlayerStatBoost(enum BattlerId battler, enum Stat stat);
 bool32 CanMirrorHerbCopyStatBoost(enum BattlerId battler, enum BattlerId boostedBattler);
-void TryMarkBattleTriumph(u32 opponentBattler, bool32 directMoveFaint);
+void TryMarkBattleTriumph(enum BattlerId attacker, enum BattlerId defender, u32 partyIndex);
 void PrepareStringBattle(enum StringID stringId, enum BattlerId battler);
 void ResetSentPokesToOpponentValue(void);
 void OpponentSwitchInResetSentPokesToOpponentValue(enum BattlerId battler);

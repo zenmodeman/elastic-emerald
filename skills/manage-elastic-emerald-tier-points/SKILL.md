@@ -46,6 +46,8 @@ Use static verification only unless a build is explicitly requested. Re-read cha
 
 ## Current implementation and maintenance notes
 
+For Triumph Points, trace direct KO attribution through `TryMoveDamageUpdate` in `src/battle_move_resolution.c` and the victory award through `AwardBattleTriumphs` in `src/battle_main.c`. `TRIUMPH_CATCH_UP_THRESHOLDS` in `include/constants/pokemon.h` supplies the exclusive threshold pairs. See the [feature reference](../maintain-elastic-emerald-documentation/references/feature-reference.md#maps-trainers-and-story) for the award rules.
+
 Treat `docs/gameplay/tier-points.md` as developer-owned and make individual editorial changes only when explicitly requested. Its regional lists, fully evolved/not fully evolved groupings, and varied wording reflect the developer’s design organization. Do not treat it as a schema for generated replacement prose.
 
 ## Implementation and intent

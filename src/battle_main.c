@@ -203,6 +203,7 @@ EWRAM_DATA u16 gBattleWeather = 0;
 EWRAM_DATA u16 gIntroSlideFlags = 0;
 EWRAM_DATA u8 gSentPokesToOpponent[2] = {0};
 ALIGNED(4) EWRAM_DATA u8 gBattleTriumphPartyMask = 0;
+static EWRAM_DATA u8 sBattleTriumphBonusPartyMask = 0;
 EWRAM_DATA bool8 gBattleTriumphEligible = FALSE;
 EWRAM_DATA struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA struct BattleScripting gBattleScripting = {0};
@@ -2818,6 +2819,7 @@ static void BattleStartClearSetData(void)
     gMultiHitCounter = 0;
     gBattleOutcome = 0;
     gBattleTriumphPartyMask = 0;
+    sBattleTriumphBonusPartyMask = 0;
     // Snapshot first-time eligibility before any battle-end flow can set the
     // trainer flags. AwardBattleTriumphs must not query mutable flag state.
     gBattleTriumphEligible = (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
@@ -5168,6 +5170,47 @@ static bool32 HasBattleTriumphTrainerBeenFought(void)
     return FALSE;
 }
 
+static const struct
+{
+    u8 levelThreshold;
+    u8 triumphThreshold;
+} sTriumphCatchUpThresholds[] =
+{
+    TRIUMPH_CATCH_UP_THRESHOLDS,
+};
+
+void TryMarkBattleTriumph(enum BattlerId attacker, enum BattlerId defender, u32 partyIndex)
+{
+    if (!gBattleTriumphEligible
+     || IsOnPlayerSide(defender)
+     || GetBattlerParty(attacker) != gParties[B_TRAINER_PLAYER]
+     || ((gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER) && GetBattlerPosition(attacker) != B_POSITION_PLAYER_LEFT)
+     || partyIndex >= PARTY_SIZE)
+        return;
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][partyIndex];
+    u32 opponentLevel = gBattleMons[defender].level;
+    u32 triumphVal = GetMonData(mon, MON_DATA_TRIUMPH);
+
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE
+     || opponentLevel + 5 < GetMonData(mon, MON_DATA_LEVEL)
+     || triumphVal >= MAX_TRIUMPH_COUNT)
+        return;
+
+    u32 partyBit = 1u << partyIndex;
+    gBattleTriumphPartyMask |= partyBit;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sTriumphCatchUpThresholds); i++)
+    {
+        if (opponentLevel > sTriumphCatchUpThresholds[i].levelThreshold
+         && triumphVal < sTriumphCatchUpThresholds[i].triumphThreshold)
+        {
+            sBattleTriumphBonusPartyMask |= partyBit;
+            break;
+        }
+    }
+}
+
 void AwardBattleTriumphs(void)
 {
     u32 i;
@@ -5181,6 +5224,7 @@ void AwardBattleTriumphs(void)
      || !gBattleTriumphEligible)
     {
         gBattleTriumphPartyMask = 0;
+        sBattleTriumphBonusPartyMask = 0;
         gBattleTriumphEligible = FALSE;
         return;
     }
@@ -5195,12 +5239,14 @@ void AwardBattleTriumphs(void)
         triumph = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_TRIUMPH);
         if (triumph < MAX_TRIUMPH_COUNT)
         {
-            triumph++;
+            u32 award = (sBattleTriumphBonusPartyMask & (1u << i)) ? 2 : 1;
+            triumph = min(triumph + award, MAX_TRIUMPH_COUNT);
             SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_TRIUMPH, &triumph);
         }
     }
 
     gBattleTriumphPartyMask = 0;
+    sBattleTriumphBonusPartyMask = 0;
     gBattleTriumphEligible = FALSE;
 }
 

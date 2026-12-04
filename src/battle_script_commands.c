@@ -366,7 +366,6 @@ static void Cmd_printfromtable(void);
 static void Cmd_setadditionaleffects(void);
 static void Cmd_seteffectprimary(void);
 static void Cmd_clearvolatile(void);
-static bool32 IsTriumphPlayerBattlerEligible(u32 playerBattler, u32 opponentBattler);
 static void Cmd_tryfaintmon(void);
 static void Cmd_dofaintanimation(void);
 static void Cmd_cleareffectsonfaint(void);
@@ -1913,12 +1912,6 @@ static void Cmd_tryfaintmon(void)
                 }
             }
 
-            // Use the resolved fainted battler rather than the script operand. Some
-            // move paths reach tryfaintmon through BS_EFFECT_BATTLER or BS_SCRIPTING,
-            // which otherwise loses direct-attacker credit in doubles.
-            TryMarkBattleTriumph(battler,
-                                 gCurrentMove != MOVE_NONE
-                              && (cmd->battler == BS_TARGET || battler == gBattlerTarget));
             SetValuesOnFaint(battler);
             BattleScriptPush(cmd->nextInstr);
             gBattlescriptCurrInstr = BattleScript_FaintBattler;
@@ -1928,63 +1921,6 @@ static void Cmd_tryfaintmon(void)
             gBattlescriptCurrInstr = cmd->nextInstr;
         }
     }
-}
-
-static bool32 IsTriumphPlayerBattlerEligible(u32 playerBattler, u32 opponentBattler)
-{
-    if (playerBattler >= gBattlersCount
-     || (gAbsentBattlerFlags & (1u << playerBattler))
-     || !IsOnPlayerSide(playerBattler)
-     || IsOnPlayerSide(opponentBattler)
-     || gBattleMons[playerBattler].species == SPECIES_NONE
-     || gBattlerPartyIndexes[playerBattler] >= PARTY_SIZE)
-        return FALSE;
-
-    if ((gBattleTypeFlags & (BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI))
-     && GetBattlerPosition(playerBattler) != B_POSITION_PLAYER_LEFT)
-        return FALSE;
-
-    return gBattleMons[opponentBattler].level + 5 >= gBattleMons[playerBattler].level;
-}
-
-void TryMarkBattleTriumph(u32 opponentBattler, bool32 directMoveFaint)
-{
-    u32 i;
-    u32 eligiblePlayerBattlers = 0;
-    u32 lastEligiblePlayerBattler = 0;
-
-    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || IsOnPlayerSide(opponentBattler))
-        return;
-
-    // Singles have no attribution ambiguity: credit the eligible player mon
-    // present for the opposing faint. Do not infer singles from the number of
-    // populated battler slots; current Expansion can retain additional slots.
-    if (!IsDoubleBattle())
-    {
-        for (i = 0; i < gBattlersCount; i++)
-        {
-            if (IsTriumphPlayerBattlerEligible(i, opponentBattler))
-                gBattleTriumphPartyMask |= 1u << gBattlerPartyIndexes[i];
-        }
-        return;
-    }
-
-    for (i = 0; i < gBattlersCount; i++)
-    {
-        if (IsTriumphPlayerBattlerEligible(i, opponentBattler))
-        {
-            eligiblePlayerBattlers++;
-            lastEligiblePlayerBattler = i;
-        }
-    }
-
-    if (eligiblePlayerBattlers == 1)
-        gBattleTriumphPartyMask |= 1u << gBattlerPartyIndexes[lastEligiblePlayerBattler];
-    else if (eligiblePlayerBattlers > 1
-          && directMoveFaint
-          && IsTriumphPlayerBattlerEligible(gBattlerAttacker, opponentBattler)
-          && !IsBattlerAlly(gBattlerAttacker, opponentBattler))
-        gBattleTriumphPartyMask |= 1u << gBattlerPartyIndexes[gBattlerAttacker];
 }
 
 static void Cmd_dofaintanimation(void)

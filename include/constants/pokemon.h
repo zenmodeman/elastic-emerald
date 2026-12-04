@@ -159,6 +159,15 @@ enum __attribute__((packed)) Stat
 #define MAX_LEVEL 100
 
 #define MAX_DYNAMAX_LEVEL 10
+// For pair {X, Y}, if beaten a mon above level X,
+//and current Triumph points is below Y, get 2 points instead of one.
+#define TRIUMPH_CATCH_UP_THRESHOLDS \
+    {35, 4}, \
+    {40, 8}, \
+    {45, 12}, \
+    {50, 16}, \
+    {55, 20}
+
 #define MAX_TRIUMPH_COUNT 30
 #define TRIUMPH_REWARD_CLAIMED 31
 

@@ -3071,6 +3071,14 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
             {
                 gBattleStruct->moveDamage[cv->battlerDef] = gBattleMons[cv->battlerDef].hp;
                 gBattleMons[cv->battlerDef].hp = 0;
+                if (hpBefore != 0)
+                {
+                    u32 sourceIndex = gBattlerPartyIndexes[cv->battlerAtk];
+                    // The original user of a delayed move may have switched out.
+                    if (cv->moveEffect == EFFECT_FUTURE_SIGHT)
+                        sourceIndex = gBattleStruct->futureSight[cv->battlerDef].partyIndex;
+                    TryMarkBattleTriumph(cv->battlerAtk, cv->battlerDef, sourceIndex);
+                }
             }
 
             hpLost = hpBefore - gBattleMons[cv->battlerDef].hp;
@@ -3834,11 +3842,6 @@ static enum MoveEndResult MoveEndFaintBlock(struct BattleCalcValues *cv)
             break;
         case FAINT_BLOCK_FAINT_TARGET:
             TryUpdateEvolutionTracker(IF_DEFEAT_X_WITH_ITEMS, 1, MOVE_NONE);
-            // Ordinary damaging-move KOs are resolved here on current
-            // Expansion. The legacy tryfaintmon command only sees alternate
-            // scripted faint paths, so mark Triumph participation before the
-            // battler's field state is cleared.
-            TryMarkBattleTriumph(cv->battlerDef, cv->move != MOVE_NONE);
             SetValuesOnFaint(cv->battlerDef);
             BattleScriptCall(BattleScript_FaintBattler);
             result = MOVEEND_RESULT_RUN_SCRIPT;
