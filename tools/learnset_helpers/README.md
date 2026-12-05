@@ -1,8 +1,12 @@
 # Learnset helpers
 
+Historical analyses skip the ROM hack's custom `elastic.json` dataset by
+default. Pass `--include-elastic` to include it. The option also applies to
+`make_standout_flourishes.py` when generating its learnset analysis.
+
 ## Unconvention first-stage level-1 moves
 
-`first_stage_level_one_moves.py` scans every bundled PoryMoves JSON file for level-1 moves on Pokémon that can evolve and have no pre-evolution. It uses the move’s usual learn level elsewhere as an explainable proxy for move calibre. Level-0 evolution moves are excluded, and the thresholds can be adjusted from the command line.
+`first_stage_level_one_moves.py` scans the selected PoryMoves datasets for level-1 moves on Pokémon that can evolve and have no pre-evolution. It uses the move’s usual learn level elsewhere as an explainable proxy for move calibre. Level-0 evolution moves are excluded, and the thresholds can be adjusted from the command line.
 
 ```sh
 python3 tools/learnset_helpers/first_stage_level_one_moves.py
@@ -12,7 +16,7 @@ python3 tools/learnset_helpers/first_stage_level_one_moves.py -o reports/early_m
 
 ## Single-Pokémon move analysis
 
-`mon_move_analysis.py` reads every `porymoves_files/*.json` game dataset and
+`mon_move_analysis.py` reads the selected `porymoves_files/*.json` game datasets and
 combines the level-up learnsets for one Pokémon. If a move appears in multiple
 datasets, the script reports the arithmetic mean plus the minimum and maximum
 observed levels. Level 0 evolution-move records count toward those ranges. It also reports
@@ -44,6 +48,25 @@ error instead.
 For a Pokémon that can still evolve, its entire connected evolution line is
 excluded from the fully evolved comparison cohorts.
 
+## Two-Pokémon learnset comparison
+
+`mon_move_comparison.py` compares two Pokémon across the bundled PoryMoves
+datasets. Each move uses its highest recorded class for each Pokémon, in order
+of Level-up, Egg, then TM / Tutor. Level-up includes level-0 evolution moves
+and moves learned through pre-evolution.
+The Markdown report lists shared moves for each class, moves each Pokémon
+learns in a higher class, and moves exclusive to each Pokémon's total
+learnset.
+
+```sh
+python3 tools/learnset_helpers/mon_move_comparison.py Machamp Conkeldurr
+python3 tools/learnset_helpers/mon_move_comparison.py Machamp Conkeldurr --include-elastic -o reports/machamp_vs_conkeldurr.md
+```
+
+The default output is `move_comparison_output_instance.md` in the current
+working directory. Use `--data-dir` to compare a different directory of
+PoryMoves JSON files.
+
 ## Type move reports
 
 `type_move_report.py` generates a Markdown report for every fully evolved Pokémon
@@ -58,7 +81,7 @@ python3 tools/learnset_helpers/type_move_report.py Fire
 python3 tools/learnset_helpers/type_move_report.py TYPE_WATER -o docs/water_move_report.md
 ```
 
-The report unions and deduplicates moves across all bundled game datasets. The
+The report unions and deduplicates moves across the selected game datasets. The
 total learnset includes level-up, pre-evolution, egg, TM/HM, and tutor moves.
 Each Pokémon section includes that complete unique historical move list before
 its standout comparisons.
@@ -68,8 +91,7 @@ its standout comparisons.
 `off_type_teachable_move_counts.py` ranks every move, including Normal and
 status moves, by the number of fully evolved Pokémon that do not share its type
 and learn it by TM or tutor, but never by level-up or as an egg move in any
-bundled PoryMoves dataset. Learnsets are unioned across all of the JSON
-datasets. The only move-level output filter omits moves with no qualifying
+selected PoryMoves dataset. Learnsets are unioned across those datasets. The only move-level output filter omits moves with no qualifying
 teachable learners. The report also shows the number of fully evolved off-type
 Pokémon learning each displayed move by level-up and the difference between
 its teachable and level-up counts. Moves are sorted by that difference in

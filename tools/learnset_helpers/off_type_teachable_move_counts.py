@@ -32,6 +32,7 @@ from type_move_report import (
     DEFAULT_SPECIES_DIR,
     display_constant,
     iter_initializer_blocks,
+    add_include_elastic_argument,
     load_game_data,
     load_species_info,
     normalize_constant,
@@ -552,6 +553,7 @@ def build_report(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    add_include_elastic_argument(parser)
     parser.add_argument(
         "-o",
         "--output",
@@ -568,7 +570,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     try:
-        games = load_game_data(args.data_dir)
+        games = load_game_data(args.data_dir, include_elastic=args.include_elastic)
         species_info = load_species_info(args.species_dir)
         moves = load_moves(args.moves_file)
         pools = collect_method_pools(games)

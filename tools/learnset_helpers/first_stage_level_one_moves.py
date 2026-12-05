@@ -8,14 +8,20 @@ as an explainable proxy for its calibre. Level-0 evolution moves are ignored.
 from __future__ import annotations
 
 import argparse
-import json
 import statistics
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from type_move_report import DEFAULT_SPECIES_DIR, display_constant, load_species_info, normalize_constant
+from type_move_report import (
+    DEFAULT_SPECIES_DIR,
+    add_include_elastic_argument,
+    display_constant,
+    load_learnsets,
+    load_species_info,
+    normalize_constant,
+)
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA_DIR = SCRIPT_DIR / "porymoves_files"
@@ -48,16 +54,13 @@ class Finding:
         return max(levels)
 
 
-def load_occurrences(data_dir: Path) -> tuple[dict[str, dict[str, list[Occurrence]]], list[Path]]:
-    paths = sorted(data_dir.glob("*.json"))
-    if not paths:
-        raise FileNotFoundError(f"no PoryMoves JSON files found in {data_dir}")
+def load_occurrences(
+    data_dir: Path, *, include_elastic: bool = False
+) -> tuple[dict[str, dict[str, list[Occurrence]]], list[Path]]:
+    games, paths = load_learnsets(data_dir, include_elastic=include_elastic)
     occurrences: dict[str, dict[str, list[Occurrence]]] = defaultdict(lambda: defaultdict(list))
     for path in paths:
-        with path.open(encoding="utf-8") as source:
-            data = json.load(source)
-        if not isinstance(data, dict):
-            raise ValueError(f"expected a species object in {path}")
+        data = games[path.stem]
         for raw_species, learnset in data.items():
             species = normalize_constant(raw_species)
             for entry in learnset.get("LevelMoves", []):
@@ -167,6 +170,7 @@ def render_report(findings, file_count, args):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_include_elastic_argument(parser)
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--species-dir", type=Path, default=DEFAULT_SPECIES_DIR)
     parser.add_argument("-o", "--output", type=Path, help="write Markdown here instead of stdout")
@@ -183,7 +187,7 @@ def main() -> int:
     args = parse_args()
     try:
         species_info = load_species_info(args.species_dir)
-        occurrences, paths = load_occurrences(args.data_dir)
+        occurrences, paths = load_occurrences(args.data_dir, include_elastic=args.include_elastic)
         findings = find_suspicious_moves(
             occurrences, species_info, args.min_typical_level,
             args.min_late_level, args.min_comparisons,

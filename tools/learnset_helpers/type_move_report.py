@@ -150,8 +150,20 @@ def evolution_line(species: str, species_info: dict[str, SpeciesInfo]) -> set[st
     return family
 
 
-def load_game_data(data_dir: Path) -> dict[str, dict]:
-    paths = sorted(data_dir.glob("*.json"))
+def add_include_elastic_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--include-elastic", action="store_true",
+        help="Include the Elastic Emerald learnsets from elastic.json",
+    )
+
+
+def load_learnsets(
+    data_dir: Path, *, include_elastic: bool = False
+) -> tuple[dict[str, dict], list[Path]]:
+    paths = sorted(
+        path for path in data_dir.glob("*.json")
+        if include_elastic or path.name != "elastic.json"
+    )
     if not paths:
         raise FileNotFoundError(f"no learnset JSON files found in {data_dir}")
     games = {}
@@ -161,6 +173,11 @@ def load_game_data(data_dir: Path) -> dict[str, dict]:
         if not isinstance(data, dict):
             raise ValueError(f"expected a species object in {path}")
         games[path.stem] = data
+    return games, paths
+
+
+def load_game_data(data_dir: Path, *, include_elastic: bool = False) -> dict[str, dict]:
+    games, _ = load_learnsets(data_dir, include_elastic=include_elastic)
     return games
 
 
@@ -357,6 +374,7 @@ def build_report(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    add_include_elastic_argument(parser)
     parser.add_argument("type", help="Pokemon type, such as Fire or TYPE_FIRE")
     parser.add_argument(
         "-o", "--output", type=Path,
@@ -376,7 +394,7 @@ def main() -> int:
         return 2
     try:
         species_info = load_species_info(args.species_dir)
-        games = load_game_data(args.data_dir)
+        games = load_game_data(args.data_dir, include_elastic=args.include_elastic)
         pools = collect_move_pools(games)
         known_types = {mon_type for species in species_info.values() for mon_type in species.types}
         if requested_type not in known_types:

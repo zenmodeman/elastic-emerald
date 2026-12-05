@@ -5,6 +5,7 @@ Examples:
     python tools/learnset_helpers/mon_move_analysis.py Bulbasaur
     python tools/learnset_helpers/mon_move_analysis.py "Mr. Mime" -o mr_mime.md
     python tools/learnset_helpers/mon_move_analysis.py Rotom_Wash
+    python tools/learnset_helpers/mon_move_analysis.py Machamp --include-elastic
 
 When a move occurs in more than one game, its reported level is the arithmetic
 mean of the levels in those games.  The source data lives in porymoves_files
@@ -28,9 +29,11 @@ try:
         MOVE_CLASSES,
         STANDOUT_THRESHOLDS,
         SpeciesInfo,
+        add_include_elastic_argument,
         collect_move_pools,
         display_constant,
         evolution_line,
+        load_learnsets,
         load_species_info,
         move_frequencies,
         qualified_name,
@@ -43,9 +46,11 @@ except ImportError:  # Direct script execution.
         MOVE_CLASSES,
         STANDOUT_THRESHOLDS,
         SpeciesInfo,
+        add_include_elastic_argument,
         collect_move_pools,
         display_constant,
         evolution_line,
+        load_learnsets,
         load_species_info,
         move_frequencies,
         qualified_name,
@@ -70,21 +75,6 @@ def display_name(constant: str, prefix: str = "") -> str:
     if prefix and constant.startswith(prefix):
         constant = constant[len(prefix) :]
     return constant.replace("_", " ").title()
-
-
-def load_learnsets(data_dir: Path) -> tuple[dict[str, dict], list[Path]]:
-    files = sorted(data_dir.glob("*.json"))
-    if not files:
-        raise FileNotFoundError(f"no learnset JSON files found in {data_dir}")
-
-    games: dict[str, dict] = {}
-    for path in files:
-        with path.open(encoding="utf-8") as source:
-            data = json.load(source)
-        if not isinstance(data, dict):
-            raise ValueError(f"expected a species object in {path}")
-        games[path.stem] = data
-    return games, files
 
 
 def resolve_species(query: str, games: dict[str, dict]) -> str:
@@ -468,6 +458,7 @@ def render_markdown(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    add_include_elastic_argument(parser)
     parser.add_argument("pokemon", help="Pokemon name, such as Bulbasaur or Mr. Mime")
     parser.add_argument(
         "-o", "--output", type=Path,
@@ -485,7 +476,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     try:
-        games, _ = load_learnsets(args.data_dir)
+        games, _ = load_learnsets(args.data_dir, include_elastic=args.include_elastic)
         source_species_name = resolve_species(args.pokemon, games)
         species_name = normalize_name(source_species_name)
         species_info = load_species_info(args.species_dir)

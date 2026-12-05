@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -13,6 +14,7 @@ from type_move_report import (
     collect_move_pools,
     display_constant,
     iter_initializer_blocks,
+    add_include_elastic_argument,
     load_game_data,
     load_species_info,
     normalize_constant,
@@ -415,8 +417,11 @@ def curve_level(power: int, tier: int, stab: bool) -> int:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_include_elastic_argument(parser)
+    args = parser.parse_args()
     info = load_species_info(DEFAULT_SPECIES_DIR)
-    games = load_game_data(DEFAULT_DATA_DIR)
+    games = load_game_data(DEFAULT_DATA_DIR, include_elastic=args.include_elastic)
     pools = collect_move_pools(games)
     mons = sorted((m for m in info.values() if m.fully_evolved and m.name in pools), key=lambda m: (m.name.split("_")[0], m.name))
     current, dex = current_learnsets()
@@ -469,7 +474,7 @@ def main() -> None:
         "",
         "## Modern teachable-heavy move audit",
         "",
-        "These counts use the full bundled historical corpus. `Teachable` means TM or tutor in at least one dataset; it does not mean the species currently has that access in Elastic Emerald. A tiny natural column beside a large teachable column is distribution debt, not an instruction to naturalize the move broadly.",
+        "These counts use the selected historical datasets. `Teachable` means TM or tutor in at least one dataset; it does not mean the species currently has that access in Elastic Emerald. A tiny natural column beside a large teachable column is distribution debt, not an instruction to naturalize the move broadly.",
         "",
         "| Move | Historical level-up learners | Historical teachable learners | Proposed natural identity owners |",
         "|---|---:|---:|---|",

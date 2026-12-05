@@ -23,7 +23,7 @@ Use the topic skills routed by `AGENTS.md`. Fold new task procedures and technic
 
 Preserve current guidance on matchup commitment, adaptive Hidden Power, Unown IV guarantees, and Expansion 1.17.1 integration when reorganizing files. Historical skill text is not authority for superseded behavior.
 
-The [source-backed documentation helpers](../../tools/elastic_emerald_helpers/README.md) and [learnset tools](../../tools/learnset_helpers/README.md) retain their usage documentation alongside the tools.
+The [source-backed documentation helpers](../../tools/elastic_emerald_helpers/README.md) and [learnset tools](../../tools/learnset_helpers/README.md) retain their usage documentation alongside the tools. The historical two-species comparison ranks pre-evolution moves as Level-up. Keep historical learnset analyses on the shared PoryMoves loader so they exclude `elastic.json` by default and support `--include-elastic` consistently.
 
 ## TM/HM catalog and save layout
 
