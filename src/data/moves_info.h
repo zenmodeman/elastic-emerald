@@ -18544,7 +18544,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_MINUS,
-            .speed = 1,
+            .speed = 2, //Buffed from -1 speed, due to Coalossal's speed tier
         }),
         .battleAnimScript = gBattleAnimMove_TarShot,
     },
