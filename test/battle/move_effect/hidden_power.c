@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Hidden Power has 60 base power regardless of 
     PARAMETRIZE { iv = 0; config = GEN_6; }
     PARAMETRIZE { iv = 31; config = GEN_6; }
     GIVEN {
-        WITH_CONFIG(CONFIG_B_HIDDEN_POWER_DMG, config);
+        WITH_CONFIG(B_HIDDEN_POWER_DMG, config);
         ASSUME(GetMovePower(MOVE_HIDDEN_POWER) == 60);
         PLAYER(SPECIES_UNOWN) {
             HPIV(iv); AttackIV(iv); DefenseIV(iv);
@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Hidden Power preserves the legacy Counter exc
     PARAMETRIZE { config = GEN_2; }
     PARAMETRIZE { config = GEN_3; }
     GIVEN {
-        WITH_CONFIG(CONFIG_B_HIDDEN_POWER_COUNTER, config);
+        WITH_CONFIG(B_HIDDEN_POWER_COUNTER, config);
         PLAYER(SPECIES_UNOWN) { HP(1000); MaxHP(1000); Attack(100); SpAttack(100); Speed(100); }
         OPPONENT(SPECIES_WOBBUFFET) { HP(1000); MaxHP(1000); SpDefense(100); Speed(1); }
     } WHEN {

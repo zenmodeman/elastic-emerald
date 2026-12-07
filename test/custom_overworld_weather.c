@@ -11,5 +11,5 @@ TEST("Elastic-tests: diagonal fog does not create Misty Terrain at battle start"
     gFieldTimers.terrain = B_TERRAIN_NONE;
 
     EXPECT(!TryFieldEffects(FIELD_EFFECT_OVERWORLD_TERRAIN));
-    EXPECT_EQ(gFieldTimers.terrain, B_TERRAIN_NONE);
+    EXPECT_EQ((enum BattleTerrain)gFieldTimers.terrain, B_TERRAIN_NONE);
 }

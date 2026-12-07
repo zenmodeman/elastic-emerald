@@ -154,30 +154,33 @@ SINGLE_BATTLE_TEST("Elastic-tests: Color Change uses Normalize's type before a d
     }
 }
 
-SINGLE_BATTLE_TEST("Color Change does not change the type to Normal when a Pokemon is hit by Struggle")
+SINGLE_BATTLE_TEST("Elastic-tests: Color Change does not change the type to Normal when a Pokemon is hit by Struggle")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_KECLEON) { Ability(ABILITY_COLOR_CHANGE); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SOAK); }
+        TURN { MOVE(player, MOVE_WATER_GUN); }
         TURN { MOVE(player, MOVE_STRUGGLE); }
-        TURN {}
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SOAK, player);
-        MESSAGE("The opposing Kecleon transformed into the Water type!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
+        ABILITY_POPUP(opponent, ABILITY_COLOR_CHANGE);
+        MESSAGE("The opposing Kecleon's type changed to Water!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, player);
+        HP_BAR(opponent);
+        HP_BAR(opponent);
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_COLOR_CHANGE);
             MESSAGE("The opposing Kecleon's type changed to Normal!");
         }
+    } THEN {
+        EXPECT(IS_BATTLER_OF_TYPE(B_BATTLER_1, TYPE_WATER));
     }
 }
 
 SINGLE_BATTLE_TEST("Elastic-tests: Proactive Color Change activates before a Sheer Force-boosted move resolves")
 {
     GIVEN {
-        WITH_CONFIG(B_SHEER_FORCE_AGAINST_ABILITIES, GEN_9);
+        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_9);
         PLAYER(SPECIES_KECLEON) { Ability(ABILITY_COLOR_CHANGE); }
         OPPONENT(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); }
     } WHEN {
@@ -210,6 +213,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Proactive Color Change grants immunity to Pra
         ASSUME(GetMoveType(MOVE_TAUNT) == TYPE_DARK);
         ASSUME(IsBattleMoveStatus(MOVE_TAUNT));
         ASSUME(GetSpeciesType(SPECIES_KECLEON, 0) != TYPE_DARK && GetSpeciesType(SPECIES_KECLEON, 1) != TYPE_DARK);
+        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_CHAMPIONS);
         PLAYER(SPECIES_KECLEON) { Ability(ABILITY_COLOR_CHANGE); }
         OPPONENT(SPECIES_VOLBEAT) { Ability(ABILITY_PRANKSTER); }
     } WHEN {

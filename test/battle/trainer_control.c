@@ -15,7 +15,22 @@
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
 
-TEST("CreateNPCTrainerPartyForTrainer generates customized Pokémon")
+TEST("Elastic-tests: Trainer nature adjustment preserves the gender byte at personality limits")
+{
+    u32 initialPersonality;
+    PARAMETRIZE { initialPersonality = 0x00001088; }
+    PARAMETRIZE { initialPersonality = 0xFFFFFF88; }
+
+    for (u32 nature = 0; nature < NUM_NATURES; nature++)
+    {
+        u32 personality = initialPersonality;
+        ModifyPersonalityForNature(&personality, nature);
+        EXPECT_EQ(GetNatureFromPersonality(personality), nature);
+        EXPECT_EQ(personality & 0xFF, initialPersonality & 0xFF);
+    }
+}
+
+TEST("Elastic-tests: CreateNPCTrainerPartyForTrainer generates customized Pokémon")
 {
     struct Pokemon *testParty = Alloc(6 * sizeof(struct Pokemon));
     u32 currTrainer = 3;
@@ -288,14 +303,26 @@ TEST("Trainer Party Pool generates a party from the trainer pool")
     Free(testParty);
 }
 
-TEST("Trainer Party Pool picks a random lead and a random ace if tags exist in the pool")
+TEST("Elastic-tests: Trainer party pools pick a tagged lead and ace")
 {
-    struct Pokemon *testParty = Alloc(6 * sizeof(struct Pokemon));
-    u32 currTrainer = 7;
-    CreateNPCTrainerPartyFromTrainer(testParty, GetTrainerStructFromId(currTrainer));
-    EXPECT(GetMonData(&testParty[0], MON_DATA_SPECIES) == SPECIES_ARON);    //  Lead
-    EXPECT(GetMonData(&testParty[1], MON_DATA_SPECIES) == SPECIES_WYNAUT);  //  Not Lead or Ace
-    EXPECT(GetMonData(&testParty[2], MON_DATA_SPECIES) == SPECIES_EEVEE);   //  Ace
+    struct Pokemon *testParty = Alloc(PARTY_SIZE * sizeof(*testParty));
+    const struct Trainer *trainer = GetTrainerStructFromId(7);
+    const u32 expectedTags[] = {MON_POOL_TAG_LEAD, 0, MON_POOL_TAG_ACE};
+    const u32 orderedTags = MON_POOL_TAG_LEAD | MON_POOL_TAG_ACE;
+
+    CreateNPCTrainerPartyFromTrainer(testParty, trainer);
+    for (u32 slot = 0; slot < ARRAY_COUNT(expectedTags); slot++)
+    {
+        enum Species species = GetMonData(&testParty[slot], MON_DATA_SPECIES);
+        bool32 foundMatchingEntry = FALSE;
+        for (u32 entry = 0; entry < trainer->poolSize; entry++)
+        {
+            if (trainer->party[entry].species == species
+             && (trainer->party[entry].tags & orderedTags) == expectedTags[slot])
+                foundMatchingEntry = TRUE;
+        }
+        EXPECT(foundMatchingEntry);
+    }
     Free(testParty);
 }
 

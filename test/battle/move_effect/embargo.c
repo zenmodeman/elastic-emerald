@@ -69,11 +69,12 @@ WILD_BATTLE_TEST("Embargo doesn't block held item effects that affect experience
     }
 }
 
-WILD_BATTLE_TEST("Embargo doesn't block held item effects that affect effort values")
+WILD_BATTLE_TEST("Elastic-tests: Embargo doesn't block held item effects that affect effort values")
 {
     u32 finalHPEVAmount;
 
     GIVEN {
+        FLAG_SET(FLAG_EV_MODE);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POWER_WEIGHT); }
         OPPONENT(SPECIES_CATERPIE) { HP(1); }
         ASSUME(gItemsInfo[ITEM_POWER_WEIGHT].holdEffect == HOLD_EFFECT_POWER_ITEM);

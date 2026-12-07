@@ -16,6 +16,7 @@
 *.smol
 *.fastSmol
 *.smolTM
+*.rlfast
 *.rl
 *.latfont
 *.hwjpnfont
@@ -55,6 +56,9 @@ src/data/trainers.h
 src/data/trainers_frlg.h
 src/data/debug_trainers.h
 src/data/tutor_moves.h
+src/data/mining_minigame/enums.h
+src/data/mining_minigame/objects.h
+src/data/mining_minigame/tile_data.h
 test/battle/trainer_control.h
 test/battle/partner_control.h
 tools/compresSmol/compresSmol
@@ -75,3 +79,4 @@ tools/learnset_helpers/move_analysis_output_instance.md
 tools/learnset_helpers/off_type_moves.md
 /tools/elastic_emerald_helpers/trainer_set_analysis.md
 tools/learnset_helpers/move_comparison_output_instance.md
+memory

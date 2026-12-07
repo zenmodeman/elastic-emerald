@@ -2,6 +2,8 @@
 
 ## Documentation status
 
+- **Commit # pending (Expansion 1.18.0):** the switch context uses upstream party-slot types alongside Elastic’s fast-KO escape checks. Switch-in clears commitment and contact-ability counters. The reserved heavy-switching flag has its own bit so it cannot enable upstream deep partner thinking. Eelevate is breakable, so runtime and switch-in simulation agree that Mold Breaker bypasses its Ground immunity unless Ability Shield protects it.
+
 - **Commit # pending (Egg Bomb):** the move table provides a +1 critical-hit stage and a 50% target Defense drop. AI damage and move scoring use the existing critical-hit and additional-effect paths, including the modeled Lucky Punch and Serene Grace effects.
 
 - **Committed follow-up (`9077a71ebd`, Restricted Toxic Spikes):** a successful poison application consumes one layer when the switch-in battler has an AI controller. The status uses the original layer count, and consumption precedes berry cures. Removing the final layer keeps the switch-in hazard cursor on the next queued hazard.

@@ -125,7 +125,8 @@ TEST("Item names fit on Bag Screen (list)")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     //DebugPrintf("Item %d: %S", GetStringWidth(fontId, gItemsInfo[item].name, 0), gItemsInfo[item].name);
     if (gItemsInfo[item].pocket == POCKET_TM_HM || gItemsInfo[item].pocket == POCKET_BERRIES)
@@ -143,7 +144,8 @@ TEST("Item plural names fit on Bag Screen (left box)")
     u8 pluralName[ITEM_NAME_PLURAL_LENGTH + 1];
     for (i = 1; i < ITEMS_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     CopyItemNameHandlePlural(item, pluralName, 2);
     EXPECT_LE(GetStringWidth(fontId, pluralName, 0), widthPx);
@@ -156,7 +158,8 @@ TEST("Item names fit on PC Storage (list)")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].name, 0), widthPx);
 }
@@ -170,7 +173,8 @@ TEST("Item plural names fit on PC storage (left box)")
     u8 pluralName[ITEM_NAME_PLURAL_LENGTH + 1];
     for (i = 1; i < ITEMS_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     CopyItemNameHandlePlural(item, pluralName, 2);
     EXPECT_LE(GetStringWidth(fontId, pluralName, 0), widthPx);
@@ -184,7 +188,8 @@ TEST("Item names fit on Pokemon Storage System")
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         if (gItemsInfo[i].importance) continue;
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     // All items explicitly listed here are too big to fit.
     switch (item)
@@ -211,7 +216,8 @@ TEST("Item names fit on Pokemon Summary Screen")
     for (i = 1; i < ITEMS_COUNT; i++)
     {
         if (gItemsInfo[i].importance) continue;
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     // All items explicitly listed here are too big to fit.
     switch (item)
@@ -232,19 +238,21 @@ TEST("Item names fit on Shop Screen")
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
+        if (gItemsInfo[i].name != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].name) { item = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].name, 0), widthPx);
 }
 
-TEST("Item descriptions fit on Bag and Shop Screen")
+TEST("Elastic-tests: Configured item descriptions fit on the Bag and Shop screens")
 {
     u32 i;
     const u32 fontId = FONT_NORMAL, widthPx = 102;
     enum Item item = ITEM_NONE;
     for (i = 1; i < ITEMS_COUNT; i++)
     {
-        PARAMETRIZE_LABEL("%S", gItemsInfo[i].description) { item = i; }
+        if (gItemsInfo[i].description != NULL)
+            PARAMETRIZE_LABEL("%S", gItemsInfo[i].description) { item = i; }
     }
     EXPECT_LE(GetStringWidth(fontId, gItemsInfo[item].description, 0), widthPx);
 }

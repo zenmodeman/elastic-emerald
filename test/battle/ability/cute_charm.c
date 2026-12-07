@@ -1,7 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 
-SINGLE_BATTLE_TEST("Cute Charm inflicts infatuation on contact")
+SINGLE_BATTLE_TEST("Elastic-tests: Cute Charm inflicts infatuation on contact")
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_SCRATCH; }
@@ -9,24 +9,24 @@ SINGLE_BATTLE_TEST("Cute Charm inflicts infatuation on contact")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
+        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_MALE); }
         OPPONENT(SPECIES_CLEFAIRY) { Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); }
     } WHEN {
-        TURN { MOVE(player, move); }
-        TURN { MOVE(player, move); }
+        TURN { MOVE(player, move, WITH_RNG(RNG_CUTE_CHARM, TRUE)); }
     } SCENE {
         if (MoveMakesContact(move)) {
             ABILITY_POPUP(opponent, ABILITY_CUTE_CHARM);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_INFATUATION, player);
             MESSAGE("Wobbuffet fell in love!");
-            MESSAGE("Wobbuffet is in love with the opposing Clefairy!");
         } else {
             NONE_OF {
                 ABILITY_POPUP(opponent, ABILITY_CUTE_CHARM);
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_INFATUATION, player);
                 MESSAGE("Wobbuffet fell in love!");
-                MESSAGE("Wobbuffet is in love with the opposing Clefairy!");
             }
         }
+    } THEN {
+        EXPECT_EQ(player->volatiles.infatuation != 0, MoveMakesContact(move));
     }
 }
 

@@ -255,7 +255,7 @@ ONE_VS_TWO_BATTLE_TEST("A spread move will do correct damage to the second mon i
     }
 }
 
-SINGLE_BATTLE_TEST("Punching Glove vs Muscle Band Damage calculation")
+SINGLE_BATTLE_TEST("Elastic-tests: Punching Glove vs Muscle Band Damage calculation")
 {
     s16 dmgPlayer, dmgOpponent;
     s16 expectedDamagePlayer, expectedDamageOpponent;
@@ -276,8 +276,8 @@ SINGLE_BATTLE_TEST("Punching Glove vs Muscle Band Damage calculation")
     PARAMETRIZE { expectedDamagePlayer = 174, expectedDamageOpponent = 172; }
     PARAMETRIZE { expectedDamagePlayer = 172, expectedDamageOpponent = 169; }
     GIVEN {
-        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_PUNCHING_GLOVE); }
-        OPPONENT(SPECIES_MAKUHITA) { Item(ITEM_MUSCLE_BAND); }
+        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_PUNCHING_GLOVE); Defense(65); }
+        OPPONENT(SPECIES_MAKUHITA) { Item(ITEM_MUSCLE_BAND); Defense(65); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_DRAIN_PUNCH, WITH_RNG(RNG_DAMAGE_MODIFIER, i));
@@ -296,7 +296,7 @@ SINGLE_BATTLE_TEST("Punching Glove vs Muscle Band Damage calculation")
     }
 }
 
-SINGLE_BATTLE_TEST("Gem boosted Damage calculation")
+SINGLE_BATTLE_TEST("Elastic-tests: Gem boosted Damage calculation")
 {
     s16 dmg;
     s16 expectedDamage;
@@ -337,7 +337,7 @@ SINGLE_BATTLE_TEST("Gem boosted Damage calculation")
 #endif
     GIVEN {
         PLAYER(SPECIES_MAKUHITA) { Item(ITEM_FIGHTING_GEM); }
-        OPPONENT(SPECIES_MAKUHITA) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MAKUHITA) { MaxHP(999); HP(999); Defense(67); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_DRAIN_PUNCH, WITH_RNG(RNG_DAMAGE_MODIFIER, i));

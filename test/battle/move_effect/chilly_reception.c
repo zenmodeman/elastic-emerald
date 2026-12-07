@@ -47,8 +47,8 @@ SINGLE_BATTLE_TEST("Chilly Reception switches the user out, even if the weather 
         TURN { MOVE(player, MOVE_CHILLY_RECEPTION); SEND_OUT(player, 1); }
     } SCENE {
         MESSAGE("Slowking is preparing to tell a chillingly bad joke!");
-        MESSAGE("There is no relief from this heavy rain!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CHILLY_RECEPTION, player);
+        MESSAGE("There is no relief from this heavy rain!");
         MESSAGE("Slowking went back to 1!");
         SEND_IN_MESSAGE("Slowpoke");
         MESSAGE("Rain continues to fall.");
@@ -105,9 +105,10 @@ SINGLE_BATTLE_TEST("Chilly Reception changes the weather, even if the user canno
     }
 }
 
-SINGLE_BATTLE_TEST("Chilly Reception switches the user out even if it can't change the weather")
+SINGLE_BATTLE_TEST("Elastic-tests: Chilly Reception switches the user out even if it can't change the weather")
 {
     GIVEN {
+        WITH_CONFIG(B_SNOW_WARNING, B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL ? GEN_8 : GEN_9);
         PLAYER(SPECIES_SLOWKING_GALAR);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_NINETALES_ALOLA) { Ability(ABILITY_SNOW_WARNING); }
@@ -122,9 +123,10 @@ SINGLE_BATTLE_TEST("Chilly Reception switches the user out even if it can't chan
     }
 }
 
-SINGLE_BATTLE_TEST("Chilly Reception fails if it can't switch the user out or change the weather")
+SINGLE_BATTLE_TEST("Elastic-tests: Chilly Reception fails if it can't switch the user out or change the weather")
 {
     GIVEN {
+        WITH_CONFIG(B_SNOW_WARNING, B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL ? GEN_8 : GEN_9);
         PLAYER(SPECIES_SLOWKING_GALAR);
         OPPONENT(SPECIES_NINETALES_ALOLA) { Ability(ABILITY_SNOW_WARNING); }
     } WHEN {

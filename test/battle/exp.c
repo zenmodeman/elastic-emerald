@@ -138,7 +138,7 @@ WILD_BATTLE_TEST("Large exp gains are supported", s32 exp) // #1455
     }
 }
 
-WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied species in Gen 3 and 4")
+WILD_BATTLE_TEST("Elastic-tests: Transformed Pokemon gives the experience points of the copied species in Gen 3 and 4")
 {
     u32 speciesExp = 0;
     u32 gen = 0;
@@ -159,6 +159,7 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_TRANSFORM_BATTLE_REWARDS, gen);
+        FLAG_SET(FLAG_EV_MODE);
         PLAYER(SPECIES_BLISSEY) { Level(1); Moves(MOVE_MEMENTO);}
         OPPONENT(SPECIES_DITTO) { Level(7); Ability(ABILITY_IMPOSTER); }
     } WHEN {
@@ -232,11 +233,11 @@ AI_TWO_VS_ONE_BATTLE_TEST("Partner Pokemon do not gain experience")
     }
 }
 
-AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle against two opponents")
+AI_ONE_VS_TWO_BATTLE_TEST("Elastic-tests: Both opponent's Pokemon give experience in battle against two opponents")
 {
     u32 expectedXp = 1; // level 1 xp
-    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7; // level (100) * scaling multipler (1 / 7)
-    expectedXp += gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7;
+    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7 / 2; // Two participants and no badges.
+    expectedXp += gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7 / 2;
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);

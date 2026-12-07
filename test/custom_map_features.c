@@ -136,18 +136,13 @@ static bool32 ScriptRangeContainsPointer(const u8 *start, const u8 *end, const u
     return FALSE;
 }
 
-TEST("Elastic-tests: Oldale ride caller retains every approach trigger")
+TEST("Elastic-tests: Oldale ride caller covers the northern approach before the rival encounter")
 {
-    static const s16 coords[][2] = {
-        {10, 10}, {9, 10}, {8, 10}, {8, 7}, {11, 10},
-        {12, 7}, {10, 11}, {9, 11}, {11, 11},
-    };
     const struct MapEvents *events = Overworld_GetMapHeaderByGroupAndId(
         MAP_GROUP(MAP_OLDALE_TOWN), MAP_NUM(MAP_OLDALE_TOWN))->events;
-    u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(coords); i++)
-        EXPECT(HasCoordTrigger(events, coords[i][0], coords[i][1], VAR_OLDALE_TOWN_STATE, 1));
+    for (s16 x = 8; x <= 12; x++)
+        EXPECT(HasCoordTrigger(events, x, 7, VAR_OLDALE_RIVAL_STATE, 0));
 }
 
 TEST("Elastic-tests: Oldale ride caller keeps its stable local id and interaction")

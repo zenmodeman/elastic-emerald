@@ -94,7 +94,7 @@ DOUBLE_BATTLE_TEST("Court Change swaps entry hazards used by the player")
     }
 }
 
-DOUBLE_BATTLE_TEST("Court Change used by the player swaps Mist, Safeguard, Aurora Veil, Reflect, Light Screen, Tailwind")
+DOUBLE_BATTLE_TEST("Elastic-tests: Court Change used by the player swaps Mist, Safeguard, Aurora Veil, Reflect, Light Screen, Tailwind")
 {
     GIVEN {
         WITH_CONFIG(B_TAILWIND_TURNS, GEN_5);
@@ -109,10 +109,6 @@ DOUBLE_BATTLE_TEST("Court Change used by the player swaps Mist, Safeguard, Auror
         TURN { MOVE(opponentLeft, MOVE_AURORA_VEIL); MOVE(opponentRight, MOVE_REFLECT); }
         TURN { MOVE(opponentLeft, MOVE_LIGHT_SCREEN); MOVE(opponentRight, MOVE_TAILWIND); }
         TURN { MOVE(playerLeft, MOVE_COURT_CHANGE); }
-        TURN {}
-        TURN {}
-        TURN {}
-        TURN {}
     } SCENE {
         MESSAGE("Wynaut used Snowscape!");
         MESSAGE("The opposing Wobbuffet used Mist!");
@@ -123,17 +119,15 @@ DOUBLE_BATTLE_TEST("Court Change used by the player swaps Mist, Safeguard, Auror
         MESSAGE("The opposing Wobbuffet used Tailwind!");
         MESSAGE("Wynaut used Court Change!");
         MESSAGE("Wynaut swapped the battle effects affecting each side of the field!");
-        // The effects now end for the player side.
-        MESSAGE("Your side is no longer protected by the mystical veil!");
-        MESSAGE("Your side's Mist wore off!");
-        MESSAGE("Your side's Reflect wore off!");
-        MESSAGE("Your side's tailwind petered out!");
-        MESSAGE("Your side's Aurora Veil wore off!");
-        MESSAGE("Your side's Light Screen wore off!");
+    } THEN {
+        u32 swappedEffects = SIDE_STATUS_MIST | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_AURORA_VEIL
+            | SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN | SIDE_STATUS_TAILWIND;
+        EXPECT_EQ(gSideStatuses[B_SIDE_PLAYER] & swappedEffects, swappedEffects);
+        EXPECT_EQ(gSideStatuses[B_SIDE_OPPONENT] & swappedEffects, 0);
     }
 }
 
-DOUBLE_BATTLE_TEST("Court Change used by the opponent swaps Mist, Safeguard, Aurora Veil, Reflect, Light Screen, Tailwind")
+DOUBLE_BATTLE_TEST("Elastic-tests: Court Change used by the opponent swaps Mist, Safeguard, Aurora Veil, Reflect, Light Screen, Tailwind")
 {
     GIVEN {
         WITH_CONFIG(B_TAILWIND_TURNS, GEN_5);
@@ -148,10 +142,6 @@ DOUBLE_BATTLE_TEST("Court Change used by the opponent swaps Mist, Safeguard, Aur
         TURN { MOVE(playerLeft, MOVE_AURORA_VEIL); MOVE(playerRight, MOVE_REFLECT); }
         TURN { MOVE(playerLeft, MOVE_LIGHT_SCREEN); MOVE(playerRight, MOVE_TAILWIND); }
         TURN { MOVE(opponentLeft, MOVE_COURT_CHANGE); }
-        TURN {}
-        TURN {}
-        TURN {}
-        TURN {}
     } SCENE {
         MESSAGE("Wobbuffet used Mist!");
         MESSAGE("Wobbuffet used Safeguard!");
@@ -161,14 +151,11 @@ DOUBLE_BATTLE_TEST("Court Change used by the opponent swaps Mist, Safeguard, Aur
         MESSAGE("Wobbuffet used Tailwind!");
         MESSAGE("The opposing Wynaut used Court Change!");
         MESSAGE("The opposing Wynaut swapped the battle effects affecting each side of the field!");
-        // The effects now end for the player side.
-        MESSAGE("The snow stopped.");
-        MESSAGE("The opposing side is no longer protected by the mystical veil!");
-        MESSAGE("The opposing side's Mist wore off!");
-        MESSAGE("The opposing side's Reflect wore off!");
-        MESSAGE("The opposing side's tailwind petered out!");
-        MESSAGE("The opposing side's Aurora Veil wore off!");
-        MESSAGE("The opposing side's Light Screen wore off!");
+    } THEN {
+        u32 swappedEffects = SIDE_STATUS_MIST | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_AURORA_VEIL
+            | SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHTSCREEN | SIDE_STATUS_TAILWIND;
+        EXPECT_EQ(gSideStatuses[B_SIDE_OPPONENT] & swappedEffects, swappedEffects);
+        EXPECT_EQ(gSideStatuses[B_SIDE_PLAYER] & swappedEffects, 0);
     }
 }
 

@@ -16,7 +16,7 @@
 
 static void SetTestPartySize(enum BattleTrainer trainer, u8 partySize)
 {
-    for (u32 i = 0; i < PARTY_SIZE; i++)
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
         ZeroMonData(&gParties[trainer][i]);
 
     for (u32 i = 0; i < partySize; i++)
@@ -100,7 +100,7 @@ TEST("Elastic-tests: Party relearner is unavailable outside the field menu")
     SetRelearnerTestParty(SPECIES_WOBBUFFET);
     gPartyMenu.menuType = PARTY_MENU_TYPE_IN_BATTLE;
     EXPECT(!Test_GetPartyMenuActions(0).hasRelearner);
-    gPartyMenu.menuType = PARTY_MENU_TYPE_CHOOSE_HALF;
+    gPartyMenu.menuType = PARTY_MENU_TYPE_CHOOSE_NUMBER;
     EXPECT(!Test_GetPartyMenuActions(0).hasRelearner);
 }
 

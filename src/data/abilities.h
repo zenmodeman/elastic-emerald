@@ -2539,10 +2539,23 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_PIERCING_DRILL] =
+    {
+        .name = _("Piercing Drill"),
+        .description = COMPOUND_STRING("Contact evades protection."),
+    },
+
+    [ABILITY_DRAGONIZE] =
+    {
+        .name = _("Dragonize"),
+        .description = COMPOUND_STRING("Normal moves turn Dragon."),
+    },
+
     [ABILITY_EELEVATE] =
     {
         .name = _("Eelevate"),
         .description = COMPOUND_STRING("Levitate and Beast Boost."),
+        .breakable = TRUE,
     },
 
     [ABILITY_314] =
@@ -2578,6 +2591,6 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_AURA_GUARD] =
     {
         .name = _("Aura Guard"),
-        .description = COMPOUND_STRING("Unimplemented."),
+        .description = COMPOUND_STRING("Halves damage from contact."),
     },
 };

@@ -1,15 +1,15 @@
 #include "global.h"
 #include "test/battle.h"
 
-SINGLE_BATTLE_TEST("Light Metal and Heavy Metal affect the power of Low Kick", s16 damage)
+SINGLE_BATTLE_TEST("Elastic-tests: Light Metal and Heavy Metal affect the power of Low Kick", s16 damage)
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_LIGHT_METAL; } //  10.0 - 24.9 kg  (40 power)
     PARAMETRIZE { ability = ABILITY_STALWART;    } //  25.0 - 49.9 kg  (60 power)
-    PARAMETRIZE { ability = ABILITY_HEAVY_METAL; } //  50.0 - 99.9 kg  (80 power)
+    PARAMETRIZE { ability = ABILITY_HEAVY_METAL; } // 200 kg minimum (120 power)
 
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_SOAK);
+        ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_OVERWRITE_TYPE);
         ASSUME(GetMoveArgType(MOVE_SOAK) == TYPE_WATER);
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
         PLAYER(SPECIES_WOBBUFFET);
@@ -21,9 +21,10 @@ SINGLE_BATTLE_TEST("Light Metal and Heavy Metal affect the power of Low Kick", s
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LOW_KICK, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } THEN {
-        // Calc 20 power increase, with the first iteration being 40 power
-        if (i != 0)
-            EXPECT_MUL_EQ(results[0].damage, Q_4_12((i * 0.5) + 1), results[i].damage);
+        if (ability == ABILITY_STALWART)
+            EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[i].damage);
+        if (ability == ABILITY_HEAVY_METAL)
+            EXPECT_MUL_EQ(results[0].damage, Q_4_12(3.0), results[i].damage);
     }
 }
 

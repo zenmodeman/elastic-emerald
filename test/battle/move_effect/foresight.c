@@ -140,6 +140,9 @@ SINGLE_BATTLE_TEST("Elastic-tests: Foresight and Odor Sleuth raise the user's Ac
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ACC], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_ACC], DEFAULT_STAT_STAGE);
+        EXPECT(opponent->volatiles.foresight);
+        EXPECT(!player->volatiles.foresight);
     }
 }
 

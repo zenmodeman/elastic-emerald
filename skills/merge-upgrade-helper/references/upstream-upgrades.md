@@ -111,3 +111,11 @@ Laser Focus intentionally refreshes its timer on repeated use and applies its Ac
 Doubles Speed-drop scoring needs both the partner's move and its selected target, including a simulated partner action. Respect `IsThinkingBeforePartner` rather than numeric battler order because upstream can reverse AI processing order. Trainer generation must also accept trainerproc's zero-valued unspecified gender; retain the trainer/battle-type default while keeping explicit and random genders separate.
 
 Validation: `make check -j4 TESTS="Elastic-tests"` passes all 480 tests after these repairs. Coverage includes both AI processing orders, EV Mode enabled/disabled, and trainer gender defaults. `git diff --check` is clean. The full Expansion suite was not run.
+
+## Expansion 1.18.0
+
+Move metadata no longer dispatches whole battle scripts. Register custom status effects in the shared set-effect table and honor its check-only pass before mutating battler state. Preserve the order of configured effects when migrating a move with both a volatile and a stat change. The shared held-item tracking distinguishes the original item, forced removal, and pending wild loot. Keep Resource Mode policy at final restoration and transfer gates.
+
+The 1.18.0 test configuration API expects bare config names in `WITH_CONFIG`. The macro resolves them to enum tags. Passing the expanded default values can silently change an unrelated setting.
+
+When reconciling species data, check Mega ability slots against the incoming release separately from local color and sprite edits. The 1.18.0 test for Fire Mane exposed Mega Pyroar still using its base form's ability slots after conflict resolution.

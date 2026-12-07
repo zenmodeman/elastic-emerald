@@ -244,23 +244,17 @@ SINGLE_BATTLE_TEST("Max Mushrooms raises battler's Sp. Attack stat", s16 damage)
     }
 }
 
-SINGLE_BATTLE_TEST("Max Mushrooms battler's Sp. Defense stat", s16 damage)
+SINGLE_BATTLE_TEST("Elastic-tests: Max Mushrooms raises the battler's Sp. Defense stat")
 {
-    bool32 useItem;
-    PARAMETRIZE { useItem = FALSE; }
-    PARAMETRIZE { useItem = TRUE; }
     GIVEN {
         ASSUME(gItemsInfo[ITEM_MAX_MUSHROOMS].battleUsage == EFFECT_ITEM_INCREASE_ALL_STATS);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        if (useItem) TURN { USE_ITEM(player, ITEM_MAX_MUSHROOMS); }
-        TURN { MOVE(opponent, MOVE_DISARMING_VOICE); }
-    } SCENE {
-        MESSAGE("The opposing Wobbuffet used Disarming Voice!");
-        HP_BAR(player, captureDamage: &results[i].damage);
-    } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.66), results[1].damage);
+        TURN { USE_ITEM(player, ITEM_MAX_MUSHROOMS); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
     }
 }
 

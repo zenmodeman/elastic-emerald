@@ -183,14 +183,14 @@ static void Task_BeginEvolutionScene(u8 taskId)
     case 1:
         if (!gPaletteFade.active)
         {
-            u16 postEvoSpecies;
-            bool8 canStopEvo;
-            u8 partyId;
+            enum Species postEvoSpecies;
+            bool32 canStopEvo;
+            enum PartySlot partyId;
 
             mon = &gParties[B_TRAINER_PLAYER][gTasks[taskId].tPartyId];
             postEvoSpecies = gTasks[taskId].tPostEvoSpecies;
             canStopEvo = gTasks[taskId].tCanStop;
-            partyId = gTasks[taskId].tPartyId;
+            partyId = (enum PartySlot)gTasks[taskId].tPartyId;
 
             DestroyTask(taskId);
             EvolutionScene(mon, postEvoSpecies, canStopEvo, partyId);
@@ -199,7 +199,7 @@ static void Task_BeginEvolutionScene(u8 taskId)
     }
 }
 
-void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, u8 partyId)
+void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, enum PartySlot partyId)
 {
     u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
     gTasks[taskId].tState = 0;
@@ -209,7 +209,7 @@ void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool3
     SetMainCallback2(CB2_BeginEvolutionScene);
 }
 
-void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, u8 partyId)
+void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, enum PartySlot partyId)
 {
     u8 name[POKEMON_NAME_BUFFER_SIZE];
     u16 currSpecies;
@@ -948,6 +948,7 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveNoState = (P_ASK_MOVE_CONFIRMATION) ? MVSTATE_ASK_CANCEL : MVSTATE_CANCEL;
                 gTasks[taskId].tLearnMoveState++;
             }
+            [[fallthrough]];
         case MVSTATE_PRINT_YES_NO:
             if (!IsTextPrinterActiveOnWindow(0) && !IsSEPlaying())
             {
@@ -1104,7 +1105,8 @@ static void Task_EvolutionScene(u8 taskId)
                 }
                 gTasks[taskId].tState = EVOSTATE_END;
             }
-        }      
+        }
+        break;
     case EVOSTATE_WAIT_TIERPOINTS_MSG:
         if (!IsTextPrinterActiveOnWindow(0) && JOY_NEW(A_BUTTON | B_BUTTON))
         {
@@ -1382,6 +1384,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnMoveNoState = (P_ASK_MOVE_CONFIRMATION) ? T_MVSTATE_ASK_CANCEL : T_MVSTATE_CANCEL;
                 gTasks[taskId].tLearnMoveState++;
             }
+            [[fallthrough]];
         case T_MVSTATE_PRINT_YES_NO:
             if (!IsTextPrinterActiveOnWindow(0) && !IsSEPlaying())
             {

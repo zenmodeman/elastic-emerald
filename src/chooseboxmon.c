@@ -143,6 +143,20 @@ void ChooseBoxMon(struct ScriptContext *ctx)
     }
 }
 
+void PickPartyMon(struct ScriptContext *ctx)
+{
+    sSelectionType = ScriptReadByte(ctx);
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        if (!sPcMonSelectionTypes[sSelectionType].isMonInvalid(&gParties[B_TRAINER_PLAYER][i].box))
+        {
+            gSpecialVar_0x8004 = i;
+            return;
+        }
+    }
+    gSpecialVar_0x8004 = PARTY_SLOT_CANCEL;
+}
+
 enum LearnMoveState
 {
     LEARN_MOVE_END,
@@ -313,6 +327,7 @@ s32 LearnMove(const struct MoveLearnUI *ui, u8 taskId)
         return LEARN_MOVE_END;
     default:
         errorf("Unknown LearnMove state %d\nEnding move learning ...", state);
+        [[fallthrough]];
     case LEARN_MOVE_END:
         if (IsFanfareTaskInactive())
             ui->endTask(taskId);

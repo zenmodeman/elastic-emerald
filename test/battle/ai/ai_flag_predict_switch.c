@@ -2,16 +2,16 @@
 #include "test/battle.h"
 #include "battle_ai_util.h"
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI will use Pursuit on predicted switches")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Pursuit is not favored based on a hypothetical player switch")
 {
-    PASSES_RANDOMLY(5, 10, RNG_AI_PREDICT_SWITCH);
+    PASSES_RANDOMLY(10, 10, RNG_AI_PREDICT_SWITCH);
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PREDICT_SWITCH | AI_FLAG_PREDICT_INCOMING_MON);
         PLAYER(SPECIES_GENGAR) { Moves(MOVE_PSYCHIC); }
         PLAYER(SPECIES_CONKELDURR) { Moves(MOVE_HAMMER_ARM); }
         OPPONENT(SPECIES_TYRANITAR) { Moves(MOVE_PURSUIT, MOVE_CRUNCH); }
     } WHEN {
-        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_PURSUIT); SEND_OUT(player, 1); }
+        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_CRUNCH); }
     }
 }
 
@@ -27,9 +27,9 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI would switch out in Pursuit sc
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI will use hit escape moves on predicted switches")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: U-turn is not favored based on a hypothetical player switch")
 {
-    PASSES_RANDOMLY(5, 10, RNG_AI_PREDICT_SWITCH);
+    PASSES_RANDOMLY(10, 10, RNG_AI_PREDICT_SWITCH);
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PREDICT_SWITCH);
         PLAYER(SPECIES_BRONZONG) { Moves(MOVE_PSYCHIC); }
@@ -37,7 +37,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI will use hit escape moves on p
         OPPONENT(SPECIES_TYRANITAR) { Moves(MOVE_U_TURN, MOVE_CRUNCH); }
         OPPONENT(SPECIES_TYRANITAR) { Moves(MOVE_U_TURN, MOVE_CRUNCH); }
     } WHEN {
-        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_U_TURN); }
+        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_CRUNCH); }
     }
 }
 
@@ -54,10 +54,9 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI would switch out in hit escape
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: Considers ShouldSwitch and GetMostSuitableMonToSwitchInto from player's perspective")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: The AI targets the active player Pokémon before any observed switches")
 {
-    // Switching in trapper is an advanced feature of ShouldSwitch that requires GetMostSuitableMonToSwitchInto to also return a specific mon; this passing means the AI can use both in prediction
-    PASSES_RANDOMLY(5, 10, RNG_AI_PREDICT_SWITCH);
+    PASSES_RANDOMLY(10, 10, RNG_AI_PREDICT_SWITCH);
     GIVEN {
         WITH_CONFIG(B_POWDER_GRASS, GEN_6);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PREDICT_SWITCH | AI_FLAG_PREDICT_INCOMING_MON);
@@ -66,8 +65,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: Considers ShouldSwitch and GetMos
         OPPONENT(SPECIES_BRELOOM) { Ability(ABILITY_EFFECT_SPORE); Moves(MOVE_HEADBUTT, MOVE_THUNDERPUNCH); }
         OPPONENT(SPECIES_BRELOOM);
     } WHEN {
-        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_HEADBUTT); }
-        TURN { MOVE(player, MOVE_ACROBATICS); EXPECT_MOVE(opponent, MOVE_HEADBUTT); EXPECT_SEND_OUT(opponent, 1); }
+        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_THUNDER_PUNCH); }
     }
 }
 
@@ -85,16 +83,16 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI would switch out in trapper-fr
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_PREDICT_SWITCH: AI can use Focus Punch on predicted switches")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Focus Punch is not favored based on a hypothetical player switch")
 {
-    PASSES_RANDOMLY(5, 10, RNG_AI_PREDICT_SWITCH);
+    PASSES_RANDOMLY(10, 10, RNG_AI_PREDICT_SWITCH);
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_PREDICT_SWITCH);
         PLAYER(SPECIES_BRONZONG) { Moves(MOVE_PSYCHIC); }
         PLAYER(SPECIES_CONKELDURR) { Moves(MOVE_HAMMER_ARM); }
         OPPONENT(SPECIES_TYRANITAR) { Moves(MOVE_FOCUS_PUNCH, MOVE_BRICK_BREAK); }
     } WHEN {
-        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_FOCUS_PUNCH); }
+        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_BRICK_BREAK); }
     }
 }
 

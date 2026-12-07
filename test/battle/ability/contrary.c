@@ -157,7 +157,7 @@ SINGLE_BATTLE_TEST("Contrary lowers a stat after using a move which would normal
     }
 }
 
-SINGLE_BATTLE_TEST("Contrary raises a stat after using a move which would normally lower it: Growl", s16 damage)
+SINGLE_BATTLE_TEST("Elastic-tests: Contrary raises a stat after using a move which would normally lower it: Growl")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_CONTRARY; }
@@ -181,14 +181,13 @@ SINGLE_BATTLE_TEST("Contrary raises a stat after using a move which would normal
         }
 
         MESSAGE("The opposing Spinda used Scratch!");
-        HP_BAR(player, captureDamage: &results[i].damage);
-    }
-    FINALLY {
-        EXPECT_MUL_EQ(results[1].damage, Q_4_12(2.125), results[0].damage);
+        HP_BAR(player);
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], ability == ABILITY_CONTRARY ? DEFAULT_STAT_STAGE + 1 : DEFAULT_STAT_STAGE - 1);
     }
 }
 
-SINGLE_BATTLE_TEST("Contrary lowers a stat after using a move which would normally raise it: Belly Drum", s16 damageBefore, s16 damageAfter)
+SINGLE_BATTLE_TEST("Elastic-tests: Contrary lowers a stat after using a move which would normally raise it: Belly Drum")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_CONTRARY; }
@@ -203,7 +202,7 @@ SINGLE_BATTLE_TEST("Contrary lowers a stat after using a move which would normal
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         MESSAGE("The opposing Spinda used Scratch!");
-        HP_BAR(player, captureDamage: &results[i].damageBefore);
+        HP_BAR(player);
 
         if (ability == ABILITY_CONTRARY) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
@@ -214,11 +213,9 @@ SINGLE_BATTLE_TEST("Contrary lowers a stat after using a move which would normal
             MESSAGE("The opposing Spinda cut its own HP and maximized its Attack!");
         }
 
-        HP_BAR(player, captureDamage: &results[i].damageAfter);
-    }
-    FINALLY {
-        EXPECT_MUL_EQ(results[0].damageBefore, UQ_4_12(0.25), results[0].damageAfter);
-        EXPECT_MUL_EQ(results[1].damageBefore, UQ_4_12(4.0), results[1].damageAfter);
+        HP_BAR(player);
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_ATK], ability == ABILITY_CONTRARY ? MIN_STAT_STAGE : MAX_STAT_STAGE);
     }
 }
 

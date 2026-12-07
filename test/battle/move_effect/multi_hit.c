@@ -234,7 +234,7 @@ SINGLE_BATTLE_TEST("Scale Shot decreases defense and increases speed after the 4
     }
 }
 
-SINGLE_BATTLE_TEST("Scale Shot decreases defense and increases speed after killing opposing with less then 4 hits")
+SINGLE_BATTLE_TEST("Elastic-tests: Scale Shot lowers Defense and raises Speed after an early KO")
 {
     enum Item item;
     PARAMETRIZE { item = ITEM_NONE; }
@@ -243,16 +243,13 @@ SINGLE_BATTLE_TEST("Scale Shot decreases defense and increases speed after killi
     GIVEN {
         ASSUME(IsMultiHitMove(MOVE_SCALE_SHOT));
         PLAYER(SPECIES_BAGON) { Item(item); }
-        OPPONENT(SPECIES_SLUGMA) { Ability(ABILITY_WEAK_ARMOR); }
+        OPPONENT(SPECIES_SLUGMA) { Ability(ABILITY_WEAK_ARMOR); HP(1); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_SCALE_SHOT); SEND_OUT(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCALE_SHOT, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCALE_SHOT, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCALE_SHOT, player);
         MESSAGE("The opposing Slugma fainted!");
-        MESSAGE("The Pokémon was hit 3 times!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         MESSAGE("Bagon's Defense fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);

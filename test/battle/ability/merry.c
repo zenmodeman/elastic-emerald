@@ -6,7 +6,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Merry activates after Delibird uses a gifting
     GIVEN {
         ASSUME(IsGiftingMove(MOVE_PRESENT));
         PLAYER(SPECIES_DELIBIRD) { Ability(ABILITY_MERRY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { HP(200); MaxHP(300); }
     } WHEN {
         TURN { MOVE(player, MOVE_PRESENT); }
     } SCENE {

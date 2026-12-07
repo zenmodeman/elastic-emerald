@@ -434,7 +434,7 @@ DOUBLE_BATTLE_TEST("Commander doesn't prevent Transform from working on a Comman
     }
 }
 
-DOUBLE_BATTLE_TEST("Commander doesn't prevent Imposter from working on a Commander Tatsugiri")
+DOUBLE_BATTLE_TEST("Elastic-tests: Commander doesn't prevent Imposter from working on a Commander Tatsugiri")
 {
     GIVEN {
         PLAYER(SPECIES_DONDOZO);
@@ -449,7 +449,7 @@ DOUBLE_BATTLE_TEST("Commander doesn't prevent Imposter from working on a Command
         ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
         MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
         ABILITY_POPUP(opponentLeft, ABILITY_IMPOSTER);
-        MESSAGE("The opposing Ditto transformed into Tatsugiri using Imposter!");
+        MESSAGE("The opposing Ditto transformed into Tatsugiri!");
     }
 }
 

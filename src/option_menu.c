@@ -247,6 +247,7 @@ void CB2_InitOptionMenu(void)
     case 8:
         PutWindowTilemap(WIN_OPTIONS);
         gMain.state++;
+        [[fallthrough]];
     case 9:
         DrawBgWindowFrames();
         gMain.state++;

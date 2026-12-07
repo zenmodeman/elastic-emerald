@@ -119,7 +119,9 @@ void Test_TryEvolveTrainerMonForLevelModifier(struct Pokemon *mon, u8 baseLevel,
 bool32 CanPlayerForfeitNormalTrainerBattle(void);
 bool32 DidPlayerForfeitNormalTrainerBattle(void);
 void BattleDebug_WonBattle(void);
+void BattleDebug_LostBattle(void);
 s32 Factorial(s32 n);
+void InitializeStartingStatus(void);
 
 extern struct MultiPartnerMenuPokemon *gMultiPartnerParty;
 

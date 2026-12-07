@@ -26,6 +26,7 @@
 #include "config/pokemon.h"
 #include "config/summary_screen.h"
 #include "config/wild_encounter.h"
+#include "config/bxpy.h"
 
 // Invalid Versions show as "----------" in Gen 4 and Gen 5's summary screen.
 // In Gens 6 and 7, invalid versions instead show "a distant land" in the summary screen.
@@ -76,6 +77,33 @@ enum Language
 
 // party sizes
 #define PARTY_SIZE 6
+
+enum __attribute__((packed)) PartySlot
+{
+    PARTY_SLOT_0,
+    PARTY_SLOT_1,
+    PARTY_SLOT_2,
+    PARTY_SLOT_3,
+    PARTY_SLOT_4,
+    PARTY_SLOT_5,
+    PARTY_SLOT_NONE = PARTY_SIZE,
+    PARTY_SLOT_CANCEL = PARTY_SIZE,
+};
+
+#define PC_MON_CHOSEN 0xFF
+
+// A position within the in-battle party order, not an identity; the Pokémon
+// occupying a given slot changes as the order is permuted. See gBattlePartyCurrentOrder.
+enum PartyBattleOrder
+{
+    PARTY_BATTLE_ORDER_0,
+    PARTY_BATTLE_ORDER_1,
+    PARTY_BATTLE_ORDER_2,
+    PARTY_BATTLE_ORDER_3,
+    PARTY_BATTLE_ORDER_4,
+    PARTY_BATTLE_ORDER_5,
+};
+
 #define MULTI_PARTY_SIZE (PARTY_SIZE / 2)
 #define FRONTIER_PARTY_SIZE         3
 #define FRONTIER_DOUBLES_PARTY_SIZE 4
@@ -93,13 +121,16 @@ enum Language
 #define SECRET_BASES_COUNT 20
 #define POKE_NEWS_COUNT 16
 #define PC_ITEMS_COUNT 50
-#define BAG_ITEMS_COUNT 250
-#define BAG_KEYITEMS_COUNT 60
-#define BAG_POKEBALLS_COUNT 30
-#define BAG_TMHM_COUNT 153 //150 TMs and 3 HMs at the moment
-#define BAG_BERRIES_COUNT 80
-#define BAG_MEDICINE_COUNT 50
-#define BAG_MEGA_STONES_COUNT 100
+enum BagCounts
+{
+    BAG_ITEMS_COUNT = 250,
+    BAG_KEYITEMS_COUNT = 60,
+    BAG_POKEBALLS_COUNT = 30,
+    BAG_TMHM_COUNT = 153,
+    BAG_BERRIES_COUNT = 80,
+    BAG_MEDICINE_COUNT = 50,
+    BAG_MEGA_STONES_COUNT = 100,
+};
 #define OBJECT_EVENT_TEMPLATES_COUNT 64
 #define DECOR_MAX_SECRET_BASE 16
 #define DECOR_MAX_PLAYERS_HOUSE 12
@@ -130,6 +161,19 @@ enum FrontierLevelMode
 
 #define TRAINER_ID_LENGTH 4
 #define MAX_MON_MOVES 4
+
+// Declares a plain enum, making it 4 bytes.
+// I confirmed that `gChosenMovePos` and `gCurrMovePos` are 4 bytes and `gMoveSelectionCursor` is 16 bytes.
+// It also changes byte-oriented structure offsets such as ContestAIInfo (line 235), so it must be packed
+// because packing preserves the desired cross-enum compiler diagnostics.
+enum __attribute__((packed)) MoveSlot
+{
+    MOVESLOT_0,
+    MOVESLOT_1,
+    MOVESLOT_2,
+    MOVESLOT_3,
+};
+
 #define ALL_MOVES_MASK ((1 << MAX_MON_MOVES) - 1)
 
 #define CONTESTANT_COUNT 4

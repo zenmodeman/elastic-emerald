@@ -393,6 +393,7 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
         case MOVE_PRESENT:       //  And Present...
         case MOVE_MAGNITUDE:     //  And Magnitude...
         case MOVE_ERUPTION:      //  And Eruption...
+        case MOVE_HIDDEN_POWER: // Only Unown can use Hidden Power.
         case MOVE_WATER_SPOUT:
         case MOVE_GYRO_BALL:
         case MOVE_SYNCHRONOISE:
@@ -424,6 +425,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_AIR_SLASH:
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:
+        case MOVE_BEFUDDLE:
         case MOVE_BITE:
         case MOVE_BLIZZARD:
         case MOVE_BODY_SLAM:
@@ -444,6 +446,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_DRAGON_BREATH:
         case MOVE_DYNAMIC_PUNCH:
         case MOVE_EARTH_POWER:
+        case MOVE_EGG_BOMB:
         case MOVE_EMBER:
         case MOVE_ESPER_WING:
         case MOVE_EXTRASENSORY:
@@ -473,11 +476,13 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
         case MOVE_LIQUIDATION:
         case MOVE_LOW_SWEEP:
         case MOVE_METAL_CLAW:
+        case MOVE_METAL_RUSH: // The test uses a heavyweight Steelix.
         case MOVE_MUD_BOMB:
         case MOVE_MUDDY_WATER:
         case MOVE_MUD_SHOT:
         case MOVE_MUD_SLAP:
         case MOVE_MYSTICAL_FIRE:
+        case MOVE_OVERWHELM_BEAM:
         case MOVE_PLAY_ROUGH:
         case MOVE_POISON_FANG:
         case MOVE_POISON_JAB:
@@ -637,7 +642,7 @@ static inline bool32 IsMoveSheerForceBoosted(enum Move move)
 }
 
 // Tests split by generation
-DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to boost (Gen1)")
+DOUBLE_BATTLE_TEST("Elastic-tests: Sheer Force only boosts the damage of moves it's supposed to boost (Gen1)")
 {
     s16 damage1, damage2;
     enum Move move = MOVE_NONE;
@@ -725,7 +730,7 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
     }
 }
 
-DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to boost (Gen2)")
+DOUBLE_BATTLE_TEST("Elastic-tests: Sheer Force only boosts the damage of moves it's supposed to boost (Gen2)")
 {
     s16 damage1, damage2;
     enum Move move = MOVE_NONE;
@@ -1342,7 +1347,7 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
 }
 
 // Last test should always go up to MOVES_COUNT to catch users moves
-DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to boost (Gen9)")
+DOUBLE_BATTLE_TEST("Elastic-tests: Sheer Force only boosts the damage of moves it's supposed to boost (Gen9)")
 {
     s16 damage1, damage2;
     enum Move move = MOVE_NONE;
