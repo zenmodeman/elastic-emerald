@@ -82,8 +82,9 @@ script InsideOfTruck_EventScript_SetIntroFlags{
         }
         elif (var(VAR_RESULT) ==2){
             msgbox(format("Resource Mode emphasizes finite supply to enforce more decision-making."))
-            msgbox(format("TMs, tutors, and move relearners have limited use."))
+            msgbox(format("TMs, tutors, and move relearners have limited use, apart from the always free Tech Tutor."))
             msgbox(format("Consumable items do not regenerate after battle, and berries cannot be planted."))
+            msgbox(format("Items such as mints, ability capsules, and bottle caps are in limited supply"))
             msgbox(format("Choosing to not play with Resource Mode grants much more flexibility."))
         }
     }while (var(VAR_RESULT) ==2)
@@ -98,6 +99,7 @@ script InsideOfTruck_EventScript_SetIntroFlags{
             msgbox(format("EV-Mode means effort values can be acquired, and trainers can also have them."))
             msgbox(format("To prevent requiring full EVs immediately, there are EV caps throughout."))
             msgbox(format("If not playing in EV-mode, the player cannot increase effort values, and trainers will not have them."))
+            msgbox(format("When EVs are enabled, the user can shuffle EVs from the party menu so long as EV caps are adhered to."))
         }
     }while (var(VAR_RESULT) ==2)
     
@@ -109,9 +111,10 @@ script InsideOfTruck_EventScript_SetIntroFlags{
         }
         elif (var(VAR_RESULT) ==2){
             msgbox(format("This mode prevents you from exceeding certain levels based on progression."))
-            msgbox(format("Most of the time, the level cap for experience gain is 1 higher than the cap for rare candies or exp. candies,"))
-            msgbox(format("so that experience management is possible for nuzlockers."))
-            msgbox(format("However, casual players can just not worry about it and play under the experience cap."))
+            msgbox(format("Level caps are frequent based on defeating certain manadatory trainers, including oridinary trainers."))
+            msgbox(format("Against the Elite Four and Champion, experience gain occurs even at the level cap, but otherwise,"))
+            msgbox(format("it is a hard level cap system."))
+            msgbox(format("The additional Pokemon Center staff member can inform level caps, labelled as recommended levels."))
         }
     }while (var(VAR_RESULT) ==2)
 
@@ -146,6 +149,7 @@ script InsideOfTruck_EventScript_SetIntroFlags{
             msgbox(format("Split Evolutions are constrained: a Wurmple in Mono Poison will always evolve into a Cascoon.")) 
             msgbox(format("Some battles also change depending on the monotype, for balancing."))
             msgbox(format("NPC gifts and dialogue can also differ between monotypes."))
+            msgbox(format("Tera types that would remove the chosen monotype are not permitted, though type changes through moves are fine."))
             msgbox(format("The monotype setting is mutually exclusive with the Tier Points setting."))   
         }
     }while (var(VAR_RESULT) ==2)
@@ -154,18 +158,20 @@ script InsideOfTruck_EventScript_SetIntroFlags{
 
     if (var(VAR_MONOTYPE) == 0){
         do{
-            msgbox("Will you choose to play with tier points?")
+            msgbox("Will you choose to play with Tier Points?")
             dynmultichoice(7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, "Yes", "No", "Info")
             if (var(VAR_RESULT) == 0){
                 setflag(FLAG_TIERED)
             }
             if (var(VAR_RESULT) ==2){
-                msgbox(format("The Tier Points system assigns points values to every Pokemon."))
-                msgbox(format("The average points value for a Pokemon is 3, and 6 is the maximum an individual Pokemon can have."))
-                msgbox(format("Your team is forbidden from exceeding a points cap of 20.")) 
-                msgbox(format("Some Pokemon, such as early fully evolved mons, reduce points with progression."))
+                msgbox(format("The Tier Points system assigns points values to every Pokemon, similar to in Draft Leagues."))
+                msgbox(format("The standard points value for a Pokemon is 3, with a min of 1 and a max of 6."))
+                msgbox(format("The game will enforce that a team does not exceed a points cap of 20 across various actions, often auto-boxing the Pokemon that leads to the points violation.")) 
+                msgbox(format("An individual evolutionary stage can decrease points with progression."))
                 msgbox(format("A Pokemon can increase points values when it evolves."))
-                msgbox(format("In the event that a Pokemon capture or evolution violates the Tier Points cap, that Pokemon is automatically boxed."))
+                msgbox(format("Pokemon can have different points values for different abilities."))
+                msgbox(format("Since megas are in-battle only, their points values do not affect teambuilding, but a mega is only valid if it wouldn't violate the Tier Points cap."))
+                msgbox(format("A Pokemon's current and maximum tier points value is displayed in the Pokemon summary. Max values factor all abilities, evolutions, and mega evolutions."))
             }
         }while (var(VAR_RESULT) ==2)
     }

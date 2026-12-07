@@ -137,87 +137,87 @@ InsideOfTruck_EventScript_SetIntroFlags_7:
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_18
 InsideOfTruck_EventScript_SetIntroFlags_6:
-# 89 "data/maps/InsideOfTruck/scripts.pory"
+# 90 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_7
 InsideOfTruck_EventScript_SetIntroFlags_15:
-# 92 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_14
 # 93 "data/maps/InsideOfTruck/scripts.pory"
-	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_15
 # 94 "data/maps/InsideOfTruck/scripts.pory"
+	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
+# 95 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_25
-# 97 "data/maps/InsideOfTruck/scripts.pory"
+# 98 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_26
 InsideOfTruck_EventScript_SetIntroFlags_14:
-# 102 "data/maps/InsideOfTruck/scripts.pory"
+# 104 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_15
 InsideOfTruck_EventScript_SetIntroFlags_23:
-# 105 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_18
-# 106 "data/maps/InsideOfTruck/scripts.pory"
-	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
 # 107 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_20
+# 108 "data/maps/InsideOfTruck/scripts.pory"
+	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
+# 109 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_33
-# 110 "data/maps/InsideOfTruck/scripts.pory"
+# 112 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_34
 InsideOfTruck_EventScript_SetIntroFlags_22:
-# 116 "data/maps/InsideOfTruck/scripts.pory"
+# 119 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_23
 InsideOfTruck_EventScript_SetIntroFlags_31:
-# 119 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_23
-# 120 "data/maps/InsideOfTruck/scripts.pory"
+# 122 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_26
+# 123 "data/maps/InsideOfTruck/scripts.pory"
 	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
-# 121 "data/maps/InsideOfTruck/scripts.pory"
+# 124 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_41
-# 124 "data/maps/InsideOfTruck/scripts.pory"
+# 127 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_42
 InsideOfTruck_EventScript_SetIntroFlags_30:
-# 130 "data/maps/InsideOfTruck/scripts.pory"
+# 133 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_31
 InsideOfTruck_EventScript_SetIntroFlags_39:
-# 134 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_28
-# 135 "data/maps/InsideOfTruck/scripts.pory"
+# 137 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_31
+# 138 "data/maps/InsideOfTruck/scripts.pory"
 	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
-# 136 "data/maps/InsideOfTruck/scripts.pory"
+# 139 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_48
-# 144 "data/maps/InsideOfTruck/scripts.pory"
+# 147 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_49
 InsideOfTruck_EventScript_SetIntroFlags_38:
-# 151 "data/maps/InsideOfTruck/scripts.pory"
+# 155 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_39
-# 153 "data/maps/InsideOfTruck/scripts.pory"
+# 157 "data/maps/InsideOfTruck/scripts.pory"
 	special InitializeMoveServicePoints
-# 155 "data/maps/InsideOfTruck/scripts.pory"
+# 159 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_MONOTYPE, 0
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_46
 InsideOfTruck_EventScript_SetIntroFlags_45:
-# 172 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_60
-# 173 "data/maps/InsideOfTruck/scripts.pory"
+# 178 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_66
+# 179 "data/maps/InsideOfTruck/scripts.pory"
 	checkplayergender
-# 174 "data/maps/InsideOfTruck/scripts.pory"
+# 180 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, MALE
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_53
-# 176 "data/maps/InsideOfTruck/scripts.pory"
+# 182 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, FEMALE
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_54
 InsideOfTruck_EventScript_SetIntroFlags_52:
-# 179 "data/maps/InsideOfTruck/scripts.pory"
+# 185 "data/maps/InsideOfTruck/scripts.pory"
 	releaseall
 	return
 
@@ -251,129 +251,141 @@ InsideOfTruck_EventScript_SetIntroFlags_18:
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_12
 # 87 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_13
+# 88 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_14
 	goto InsideOfTruck_EventScript_SetIntroFlags_6
 
 InsideOfTruck_EventScript_SetIntroFlags_25:
-# 95 "data/maps/InsideOfTruck/scripts.pory"
+# 96 "data/maps/InsideOfTruck/scripts.pory"
 	setflag FLAG_EV_MODE
 	goto InsideOfTruck_EventScript_SetIntroFlags_14
 
 InsideOfTruck_EventScript_SetIntroFlags_26:
-# 98 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_15
 # 99 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_16
 # 100 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_17
+# 101 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_18
+# 102 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_19
 	goto InsideOfTruck_EventScript_SetIntroFlags_14
 
 InsideOfTruck_EventScript_SetIntroFlags_33:
-# 108 "data/maps/InsideOfTruck/scripts.pory"
+# 110 "data/maps/InsideOfTruck/scripts.pory"
 	setflag FLAG_LEVEL_CAP
 	goto InsideOfTruck_EventScript_SetIntroFlags_22
 
 InsideOfTruck_EventScript_SetIntroFlags_34:
-# 111 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_19
-# 112 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_20
 # 113 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_21
 # 114 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_22
+# 115 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_23
+# 116 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_24
+# 117 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_25
 	goto InsideOfTruck_EventScript_SetIntroFlags_22
 
 InsideOfTruck_EventScript_SetIntroFlags_41:
-# 122 "data/maps/InsideOfTruck/scripts.pory"
+# 125 "data/maps/InsideOfTruck/scripts.pory"
 	setflag FLAG_CURATED_TERA
 	goto InsideOfTruck_EventScript_SetIntroFlags_30
 
 InsideOfTruck_EventScript_SetIntroFlags_42:
-# 125 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_24
-# 126 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_25
-# 127 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_26
 # 128 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_27
+# 129 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_28
+# 130 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_29
+# 131 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_30
 	goto InsideOfTruck_EventScript_SetIntroFlags_30
 
 InsideOfTruck_EventScript_SetIntroFlags_46:
 InsideOfTruck_EventScript_SetIntroFlags_58:
-# 157 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_53
-# 158 "data/maps/InsideOfTruck/scripts.pory"
+# 161 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_57
+# 162 "data/maps/InsideOfTruck/scripts.pory"
 	dynmultichoice 7, 100, TRUE, 3, 2, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_2, InsideOfTruck_EventScript_SetIntroFlags_Text_3, InsideOfTruck_EventScript_SetIntroFlags_Text_4
-# 159 "data/maps/InsideOfTruck/scripts.pory"
+# 163 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_61
 InsideOfTruck_EventScript_SetIntroFlags_60:
-# 162 "data/maps/InsideOfTruck/scripts.pory"
+# 166 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_63
 InsideOfTruck_EventScript_SetIntroFlags_57:
-# 170 "data/maps/InsideOfTruck/scripts.pory"
+# 176 "data/maps/InsideOfTruck/scripts.pory"
 	compare VAR_RESULT, 2
 	goto_if_eq InsideOfTruck_EventScript_SetIntroFlags_58
 	goto InsideOfTruck_EventScript_SetIntroFlags_45
 
 InsideOfTruck_EventScript_SetIntroFlags_48:
-# 137 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_29
-# 138 "data/maps/InsideOfTruck/scripts.pory"
-	dynmultichoice 5, 100, TRUE, 4, 0, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_30, InsideOfTruck_EventScript_SetIntroFlags_Text_31, InsideOfTruck_EventScript_SetIntroFlags_Text_32, InsideOfTruck_EventScript_SetIntroFlags_Text_33, InsideOfTruck_EventScript_SetIntroFlags_Text_34, InsideOfTruck_EventScript_SetIntroFlags_Text_35, InsideOfTruck_EventScript_SetIntroFlags_Text_36, InsideOfTruck_EventScript_SetIntroFlags_Text_37, InsideOfTruck_EventScript_SetIntroFlags_Text_38, InsideOfTruck_EventScript_SetIntroFlags_Text_39, InsideOfTruck_EventScript_SetIntroFlags_Text_40, InsideOfTruck_EventScript_SetIntroFlags_Text_41, InsideOfTruck_EventScript_SetIntroFlags_Text_42, InsideOfTruck_EventScript_SetIntroFlags_Text_43, InsideOfTruck_EventScript_SetIntroFlags_Text_44, InsideOfTruck_EventScript_SetIntroFlags_Text_45, InsideOfTruck_EventScript_SetIntroFlags_Text_46, InsideOfTruck_EventScript_SetIntroFlags_Text_47
-# 139 "data/maps/InsideOfTruck/scripts.pory"
-	copyvar VAR_MONOTYPE, VAR_RESULT
 # 140 "data/maps/InsideOfTruck/scripts.pory"
-	addvar VAR_MONOTYPE, 1
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_32
 # 141 "data/maps/InsideOfTruck/scripts.pory"
-	special PopulateMonotypeResistBerriesInPC
+	dynmultichoice 5, 100, TRUE, 4, 0, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_EventScript_SetIntroFlags_Text_33, InsideOfTruck_EventScript_SetIntroFlags_Text_34, InsideOfTruck_EventScript_SetIntroFlags_Text_35, InsideOfTruck_EventScript_SetIntroFlags_Text_36, InsideOfTruck_EventScript_SetIntroFlags_Text_37, InsideOfTruck_EventScript_SetIntroFlags_Text_38, InsideOfTruck_EventScript_SetIntroFlags_Text_39, InsideOfTruck_EventScript_SetIntroFlags_Text_40, InsideOfTruck_EventScript_SetIntroFlags_Text_41, InsideOfTruck_EventScript_SetIntroFlags_Text_42, InsideOfTruck_EventScript_SetIntroFlags_Text_43, InsideOfTruck_EventScript_SetIntroFlags_Text_44, InsideOfTruck_EventScript_SetIntroFlags_Text_45, InsideOfTruck_EventScript_SetIntroFlags_Text_46, InsideOfTruck_EventScript_SetIntroFlags_Text_47, InsideOfTruck_EventScript_SetIntroFlags_Text_48, InsideOfTruck_EventScript_SetIntroFlags_Text_49, InsideOfTruck_EventScript_SetIntroFlags_Text_50
 # 142 "data/maps/InsideOfTruck/scripts.pory"
+	copyvar VAR_MONOTYPE, VAR_RESULT
+# 143 "data/maps/InsideOfTruck/scripts.pory"
+	addvar VAR_MONOTYPE, 1
+# 144 "data/maps/InsideOfTruck/scripts.pory"
+	special PopulateMonotypeResistBerriesInPC
+# 145 "data/maps/InsideOfTruck/scripts.pory"
 	setvar VAR_RESULT, 0
 	goto InsideOfTruck_EventScript_SetIntroFlags_38
 
 InsideOfTruck_EventScript_SetIntroFlags_49:
-# 145 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_48
-# 146 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_49
-# 147 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_50
 # 148 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_51
 # 149 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_52
+# 150 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_53
+# 151 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_54
+# 152 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_55
+# 153 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_56
 	goto InsideOfTruck_EventScript_SetIntroFlags_38
 
 InsideOfTruck_EventScript_SetIntroFlags_53:
-# 175 "data/maps/InsideOfTruck/scripts.pory"
+# 181 "data/maps/InsideOfTruck/scripts.pory"
 	goto InsideOfTruck_EventScript_SetIntroFlagsMale
 	goto InsideOfTruck_EventScript_SetIntroFlags_52
 
 InsideOfTruck_EventScript_SetIntroFlags_54:
-# 177 "data/maps/InsideOfTruck/scripts.pory"
+# 183 "data/maps/InsideOfTruck/scripts.pory"
 	goto InsideOfTruck_EventScript_SetIntroFlagsFemale
 	goto InsideOfTruck_EventScript_SetIntroFlags_52
 
 InsideOfTruck_EventScript_SetIntroFlags_61:
-# 160 "data/maps/InsideOfTruck/scripts.pory"
+# 164 "data/maps/InsideOfTruck/scripts.pory"
 	setflag FLAG_TIERED
 	goto InsideOfTruck_EventScript_SetIntroFlags_60
 
 InsideOfTruck_EventScript_SetIntroFlags_63:
-# 163 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_54
-# 164 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_55
-# 165 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_56
-# 166 "data/maps/InsideOfTruck/scripts.pory"
-	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_57
 # 167 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_58
 # 168 "data/maps/InsideOfTruck/scripts.pory"
 	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_59
+# 169 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_60
+# 170 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_61
+# 171 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_62
+# 172 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_63
+# 173 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_64
+# 174 "data/maps/InsideOfTruck/scripts.pory"
+	msgbox InsideOfTruck_EventScript_SetIntroFlags_Text_65
 	goto InsideOfTruck_EventScript_SetIntroFlags_57
 
 
@@ -430,7 +442,8 @@ InsideOfTruck_EventScript_SetIntroFlags_Text_10:
 InsideOfTruck_EventScript_SetIntroFlags_Text_11:
 # 85 "data/maps/InsideOfTruck/scripts.pory"
 	.string "TMs, tutors, and move relearners have\n"
-	.string "limited use.$"
+	.string "limited use, apart from the always free\l"
+	.string "Tech Tutor.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_12:
 # 86 "data/maps/InsideOfTruck/scripts.pory"
@@ -440,225 +453,265 @@ InsideOfTruck_EventScript_SetIntroFlags_Text_12:
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_13:
 # 87 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Items such as mints, ability capsules,\n"
+	.string "and bottle caps are in limited supply$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_14:
+# 88 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Choosing to not play with Resource\n"
 	.string "Mode grants much more flexibility.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_14:
-# 92 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_15:
+# 93 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Will you play in EV-Mode?$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_15:
-# 98 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_16:
+# 99 "data/maps/InsideOfTruck/scripts.pory"
 	.string "EV-Mode means effort values can be\n"
 	.string "acquired, and trainers can also have\l"
 	.string "them.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_16:
-# 99 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_17:
+# 100 "data/maps/InsideOfTruck/scripts.pory"
 	.string "To prevent requiring full EVs\n"
 	.string "immediately, there are EV caps\l"
 	.string "throughout.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_17:
-# 100 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_18:
+# 101 "data/maps/InsideOfTruck/scripts.pory"
 	.string "If not playing in EV-mode, the player\n"
 	.string "cannot increase effort values, and\l"
 	.string "trainers will not have them.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_18:
-# 105 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Will you play with level caps?$"
-
 InsideOfTruck_EventScript_SetIntroFlags_Text_19:
-# 111 "data/maps/InsideOfTruck/scripts.pory"
-	.string "This mode prevents you from exceeding\n"
-	.string "certain levels based on progression.$"
+# 102 "data/maps/InsideOfTruck/scripts.pory"
+	.string "When EVs are enabled, the user can\n"
+	.string "shuffle EVs from the party menu so long\l"
+	.string "as EV caps are adhered to.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_20:
-# 112 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Most of the time, the level cap for\n"
-	.string "experience gain is 1 higher than the\l"
-	.string "cap for rare candies or exp. candies,$"
+# 107 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Will you play with level caps?$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_21:
 # 113 "data/maps/InsideOfTruck/scripts.pory"
-	.string "so that experience management is\n"
-	.string "possible for nuzlockers.$"
+	.string "This mode prevents you from exceeding\n"
+	.string "certain levels based on progression.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_22:
 # 114 "data/maps/InsideOfTruck/scripts.pory"
-	.string "However, casual players can just not\n"
-	.string "worry about it and play under the\l"
-	.string "experience cap.$"
+	.string "Level caps are frequent based on\n"
+	.string "defeating certain manadatory trainers,\l"
+	.string "including oridinary trainers.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_23:
-# 119 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Will you play with curated teras?$"
+# 115 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Against the Elite Four and Champion,\n"
+	.string "experience gain occurs even at the\l"
+	.string "level cap, but otherwise,$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_24:
-# 125 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Curated teras means most pokemon with\n"
-	.string "have a pre-determined tera type.$"
+# 116 "data/maps/InsideOfTruck/scripts.pory"
+	.string "it is a hard level cap system.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_25:
-# 126 "data/maps/InsideOfTruck/scripts.pory"
-	.string "This adds another layer to balancing\n"
-	.string "and niches for different Pokemon.$"
+# 117 "data/maps/InsideOfTruck/scripts.pory"
+	.string "The additional Pokemon Center staff\n"
+	.string "member can inform level caps, labelled\l"
+	.string "as recommended levels.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_26:
-# 127 "data/maps/InsideOfTruck/scripts.pory"
-	.string "If you do not choose curated teras, a\n"
-	.string "Pokemon's tera type will be random.$"
+# 122 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Will you play with curated teras?$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_27:
 # 128 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Curated teras means most pokemon with\n"
+	.string "have a pre-determined tera type.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_28:
+# 129 "data/maps/InsideOfTruck/scripts.pory"
+	.string "This adds another layer to balancing\n"
+	.string "and niches for different Pokemon.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_29:
+# 130 "data/maps/InsideOfTruck/scripts.pory"
+	.string "If you do not choose curated teras, a\n"
+	.string "Pokemon's tera type will be random.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_30:
+# 131 "data/maps/InsideOfTruck/scripts.pory"
 	.string "If restricted mode in enabled, several\n"
 	.string "stronger Pokemon will be unable to Tera.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_28:
-# 134 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_31:
+# 137 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Will you do a monotype run?$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_29:
-# 137 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_32:
+# 140 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Please choose the monotype.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_30:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_33:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Normal$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_31:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_34:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Fighting$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_32:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_35:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Flying$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_33:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_36:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Poison$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_34:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_37:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Ground$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_35:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_38:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Rock$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_36:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_39:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Bug$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_37:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_40:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Ghost$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_38:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_41:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Steel$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_39:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_42:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Fire$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_40:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_43:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Water$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_41:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_44:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Grass$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_42:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_45:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Electric$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_43:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_46:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Psychic$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_44:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_47:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Ice$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_45:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_48:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Dragon$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_46:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_49:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Dark$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_47:
-# 138 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_50:
+# 141 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Fairy$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_48:
-# 145 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_51:
+# 148 "data/maps/InsideOfTruck/scripts.pory"
 	.string "For monotype runs, each monotype has\n"
 	.string "custom wild encounters and gifts.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_49:
-# 146 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_52:
+# 149 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Split Evolutions are constrained: a\n"
 	.string "Wurmple in Mono Poison will always\l"
 	.string "evolve into a Cascoon.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_50:
-# 147 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_53:
+# 150 "data/maps/InsideOfTruck/scripts.pory"
 	.string "Some battles also change depending on\n"
 	.string "the monotype, for balancing.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_51:
-# 148 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_54:
+# 151 "data/maps/InsideOfTruck/scripts.pory"
 	.string "NPC gifts and dialogue can also differ\n"
 	.string "between monotypes.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_52:
-# 149 "data/maps/InsideOfTruck/scripts.pory"
+InsideOfTruck_EventScript_SetIntroFlags_Text_55:
+# 152 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Tera types that would remove the\n"
+	.string "chosen monotype are not permitted,\l"
+	.string "though type changes through moves are\l"
+	.string "fine.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_56:
+# 153 "data/maps/InsideOfTruck/scripts.pory"
 	.string "The monotype setting is mutually\n"
 	.string "exclusive with the Tier Points setting.$"
 
-InsideOfTruck_EventScript_SetIntroFlags_Text_53:
-# 157 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Will you choose to play with tier points?$"
-
-InsideOfTruck_EventScript_SetIntroFlags_Text_54:
-# 163 "data/maps/InsideOfTruck/scripts.pory"
-	.string "The Tier Points system assigns points\n"
-	.string "values to every Pokemon.$"
-
-InsideOfTruck_EventScript_SetIntroFlags_Text_55:
-# 164 "data/maps/InsideOfTruck/scripts.pory"
-	.string "The average points value for a Pokemon\n"
-	.string "is 3, and 6 is the maximum an individual\l"
-	.string "Pokemon can have.$"
-
-InsideOfTruck_EventScript_SetIntroFlags_Text_56:
-# 165 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Your team is forbidden from exceeding a\n"
-	.string "points cap of 20.$"
-
 InsideOfTruck_EventScript_SetIntroFlags_Text_57:
-# 166 "data/maps/InsideOfTruck/scripts.pory"
-	.string "Some Pokemon, such as early fully\n"
-	.string "evolved mons, reduce points with\l"
-	.string "progression.$"
+# 161 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Will you choose to play with Tier Points?$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_58:
 # 167 "data/maps/InsideOfTruck/scripts.pory"
-	.string "A Pokemon can increase points values\n"
-	.string "when it evolves.$"
+	.string "The Tier Points system assigns points\n"
+	.string "values to every Pokemon, similar to in\l"
+	.string "Draft Leagues.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_59:
 # 168 "data/maps/InsideOfTruck/scripts.pory"
-	.string "In the event that a Pokemon capture or\n"
-	.string "evolution violates the Tier Points cap,\l"
-	.string "that Pokemon is automatically boxed.$"
+	.string "The standard points value for a\n"
+	.string "Pokemon is 3, with a min of 1 and a max\l"
+	.string "of 6.$"
 
 InsideOfTruck_EventScript_SetIntroFlags_Text_60:
+# 169 "data/maps/InsideOfTruck/scripts.pory"
+	.string "The game will enforce that a team does\n"
+	.string "not exceed a points cap of 20 across\l"
+	.string "various actions, often auto-boxing the\l"
+	.string "Pokemon that leads to the points\l"
+	.string "violation.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_61:
+# 170 "data/maps/InsideOfTruck/scripts.pory"
+	.string "An individual evolutionary stage can\n"
+	.string "decrease points with progression.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_62:
+# 171 "data/maps/InsideOfTruck/scripts.pory"
+	.string "A Pokemon can increase points values\n"
+	.string "when it evolves.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_63:
 # 172 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Pokemon can have different points\n"
+	.string "values for different abilities.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_64:
+# 173 "data/maps/InsideOfTruck/scripts.pory"
+	.string "Since megas are in-battle only, their\n"
+	.string "points values do not affect\l"
+	.string "teambuilding, but a mega is only valid if\l"
+	.string "it wouldn't violate the Tier Points cap.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_65:
+# 174 "data/maps/InsideOfTruck/scripts.pory"
+	.string "A Pokemon's current and maximum tier\n"
+	.string "points value is displayed in the\l"
+	.string "Pokemon summary. Max values factor all\l"
+	.string "abilities, evolutions, and mega\l"
+	.string "evolutions.$"
+
+InsideOfTruck_EventScript_SetIntroFlags_Text_66:
+# 178 "data/maps/InsideOfTruck/scripts.pory"
 	.string "All your settings have been set. Enjoy\n"
 	.string "the game!$"

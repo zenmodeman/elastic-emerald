@@ -1,1 +1,2 @@
 - There may be an edge case with the Lucky Punch Chansey item locking in the case where another item is swapped onto it AND Chansey is also swapped to the PC with a caught wild mon. This is a bit lower priority since the swap feature isn't present in Tier Points mode to begin with.
+- Try to set a more solidified three 31 IVs setting logic for an explicit type of gift mon reward.
