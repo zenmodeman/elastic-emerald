@@ -16,6 +16,10 @@ SPECIES_CONSTANTS = REPO_ROOT / "include/constants/species.h"
 START_RE = re.compile(r"<!-- trainer-party:start ids?=(TRAINER_[A-Z0-9_]+(?:,TRAINER_[A-Z0-9_]+)*) -->")
 END_MARKER = "<!-- trainer-party:end -->"
 STAT_NAMES = ("HP", "Atk", "Def", "SpA", "SpD", "Spe")
+CONDITIONAL_MOVES = {
+    "TRAINER_TIANA": {"SPECIES_TANGELA": {"Rage", "Rest"}},
+    "TRAINER_DARREN": {"SPECIES_SEEL": {"Skull Bash"}},
+}
 
 
 def _trainer_blocks(source: str) -> dict[str, str]:
@@ -269,6 +273,7 @@ def _render_ivs(value: str) -> str:
 def _render_party(
     block: str,
     ratios: dict[str, str],
+    conditional_moves: dict[str, set[str]],
     use_shared_default: bool = False,
 ) -> str:
     rendered = []
@@ -315,9 +320,11 @@ def _render_party(
         output.extend(f"- **{label}:** {value}" for label, value in attributes)
         if moves:
             output.append("- **Moves:**")
+            marked_moves = conditional_moves.get(_species_constant(_pokemon_species(heading)), set())
             for index, move in enumerate(moves):
                 annotation = " (**PP Maxed**)" if pp_ups[index] == 3 else (f" (**{pp_ups[index]} PP Ups**)" if pp_ups[index] else "")
-                output.append(f"  - {move}{annotation}")
+                marker = r"\*" if move in marked_moves else ""
+                output.append(f"  - {move}{marker}{annotation}")
         rendered.append("\n".join(output))
     return "\n\n".join(rendered)
 
@@ -356,7 +363,14 @@ def sync_document(
             rendered_healing.append(
                 _render_healing(trainer_id, trainer_classes, full_heal_classes, status_heals, route_bosses)
             )
-            rendered_parties.append(_render_party(sources[trainer_id], species_gender_ratios, len(trainer_ids) > 1))
+            rendered_parties.append(
+                _render_party(
+                    sources[trainer_id],
+                    species_gender_ratios,
+                    CONDITIONAL_MOVES.get(trainer_id, {}),
+                    len(trainer_ids) > 1,
+                )
+            )
         for label, values in (
             ("items", rendered_items),
             ("battle type", rendered_battle_types),

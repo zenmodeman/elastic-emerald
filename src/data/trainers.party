@@ -2860,7 +2860,7 @@ Ability: Thick Fat
 Level: 13  
 EVs: 36 HP / 24 SpD  
 Calm Nature  
-IVs: 2 Atk / 11 SpA / 14 Spe  
+IVs: 2 Atk / 3 SpA / 14 Spe  
 - Stockpile  
 - Swallow  
 - Skull Bash  
@@ -11870,6 +11870,7 @@ Ability: Regenerator
 Level: 8  
 EVs: 20 HP / 20 Def / 20 Spe  
 Adamant Nature  
+Tera Type: TYPE_DRAGON /*To avoid being too easy for Torchic*/
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe  
 - Rage  
 - Rest 

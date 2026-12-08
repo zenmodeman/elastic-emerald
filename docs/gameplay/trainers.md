@@ -226,13 +226,16 @@ the sync fails if they diverge:
 - **Nature:** Adamant
 - **IVs:** 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe
 - **Moves:**
-  - Rage
-  - Rest
+  - Rage\*
+  - Rest\*
   - Synthesis
   - Amnesia
 <!-- trainer-party:end -->
 
 **AI notes:**  
+- **Monotype Move Changes**:
+  - Rage is replaced with Absorb in Mono Ghost (so that Tangela can touch Ghost types)
+  - Rest is replaced with Leech Seed in Mono Ghost, Rock, and Steel
 - **Camouflage** context:
   - Tiana is guaranteed to be fought on a grass patch so Camouflage considers whether it's worthwhile to turn **Grass**.  
   - Camouflage will **not** be incentivized if the AI mon can 2KO the target, the Camouflaged type is weak to the target's STABs, or the current AI type resists all of the target's STABs.  
@@ -751,9 +754,13 @@ the sync fails if they diverge:
 - **Moves:**
   - Stockpile
   - Swallow
-  - Skull Bash
+  - Skull Bash\*
   - Double Team
 <!-- trainer-party:end -->
+
+
+**Monotype Move changes**
+- In Mono Ghost and Steel, Skull Bash is replaced with Chilling Water.
 
 **Mechanics Notes:**  
 - Swallow heals by **1/3 × number of stockpiles**, and it doesn't use up more stockpiles than necessary to heal to full (e.g. if only healing 60% HP and having 3 stockpiles up, only 2 are used).

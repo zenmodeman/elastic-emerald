@@ -2694,27 +2694,72 @@ static void ApplyTrainerLevelModifier(struct Pokemon *party, u16 trainerNum)
     }
 }
 
+static void ApplyMonotypeTrainerMoves(struct Pokemon *party, u16 trainerNum)
+{
+    static const struct
+    {
+        u16 trainerId;
+        enum Species species;
+        enum Move originalMove;
+        enum Move replacementMove;
+        u32 monotypeMask;
+    } replacements[] = {
+        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_REST, MOVE_LEECH_SEED, (1u << TYPE_STEEL) | (1u << TYPE_ROCK) | (1u << TYPE_GHOST)},
+        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_RAGE, MOVE_ABSORB, 1u << TYPE_GHOST},
+        {TRAINER_DARREN, SPECIES_SEEL, MOVE_SKULL_BASH, MOVE_CHILLING_WATER, (1u << TYPE_GHOST) | (1u << TYPE_STEEL)},
+    };
+    u32 monotypeMask = 1u << GetMonoType();
+
+    for (u32 i = 0; i < ARRAY_COUNT(replacements); i++)
+    {
+        if (replacements[i].trainerId != trainerNum || !(replacements[i].monotypeMask & monotypeMask))
+            continue;
+
+        for (u32 j = 0; j < PARTY_SIZE; j++)
+        {
+            struct Pokemon *mon = &party[j];
+            if (GetMonData(mon, MON_DATA_SPECIES) != replacements[i].species)
+                continue;
+
+            for (enum MoveSlot slot = 0; slot < MAX_MON_MOVES; slot++)
+            {
+                if (GetMonData(mon, MON_DATA_MOVE1 + slot) != replacements[i].originalMove)
+                    continue;
+
+                SetMonMoveSlot(mon, replacements[i].replacementMove, slot);
+                u8 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+                u8 pp = CalculatePPWithBonus(replacements[i].replacementMove, ppBonuses, slot);
+                SetMonData(mon, MON_DATA_PP1 + slot, &pp);
+            }
+        }
+    }
+}
+
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
-    if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
-    {
-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
-        ApplyTrainerLevelModifier(party, trainerNum);
-        return;
-    }
-
+    const struct Trainer *trainer = GetTrainerStructFromId(trainerNum);
     struct Trainer tempTrainer;
-    memcpy(&tempTrainer, GetTrainerStructFromId(trainerNum), sizeof(struct Trainer));
-    const struct Trainer *origTrainer = GetTrainerStructFromId(tempTrainer.overrideTrainer);
-
-    tempTrainer.party = origTrainer->party;
-
-    tempTrainer.poolSize = origTrainer->poolSize;
-    if (tempTrainer.partySize == 0)
-        tempTrainer.partySize = origTrainer->partySize;
-    CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    if (trainer->overrideTrainer)
+    {
+        tempTrainer = *trainer;
+        const struct Trainer *origTrainer = GetTrainerStructFromId(tempTrainer.overrideTrainer);
+        tempTrainer.party = origTrainer->party;
+        tempTrainer.poolSize = origTrainer->poolSize;
+        if (tempTrainer.partySize == 0)
+            tempTrainer.partySize = origTrainer->partySize;
+        trainer = &tempTrainer;
+    }
+    CreateNPCTrainerPartyFromTrainer(party, trainer);
+    ApplyMonotypeTrainerMoves(party, trainerNum);
     ApplyTrainerLevelModifier(party, trainerNum);
 }
+
+#if TESTING
+void Test_CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+{
+    CreateNPCTrainerParty(party, trainerNum);
+}
+#endif
 
 void CreateTrainerPartyForPlayer(void)
 {

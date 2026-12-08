@@ -348,3 +348,37 @@ Battle Type: Singles
 Party Size: 1
 
 Wynaut
+
+=== TRAINER_TIANA ===
+Name: TestTiana
+Class: Lass
+Pic: Lass
+Gender: Female
+Battle Type: Singles
+
+Tangela
+PP Ups: 1 / 2 / 0 / 0
+- Rage
+- Rest
+- Synthesis
+- Amnesia
+
+Seel
+- Rest
+- Skull Bash
+
+=== TRAINER_DARREN ===
+Name: TestDarren
+Class: Collector
+Pic: Collector
+Gender: Male
+Battle Type: Singles
+
+Tangela
+- Rest
+- Rage
+
+Seel
+PP Ups: 2 / 0 / 0 / 0
+- Skull Bash
+- Stockpile

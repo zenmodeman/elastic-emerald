@@ -70,6 +70,11 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 - Make cumulative progression explicit. Independent achieved flags should contribute independently when later milestones add to earlier bonuses.
 - Record the exact trigger and cumulative modifier in this skill or its supporting references. Directly edit authored prose in `docs/gameplay/trainers.md` only when explicitly instructed; source-driven generated sections may be synchronized as part of relevant trainer changes.
 
+## Monotype move swaps
+
+- Configure opponent-only swaps in `ApplyMonotypeTrainerMoves` in `src/battle_setup.c`. Match the trainer ID, Pokémon species, original move, and active types from `GetMonoType()`. Swaps fill the original slot with the replacement at full PP using that slot's PP bonuses.
+- List affected base moves by trainer and species in `CONDITIONAL_MOVES` in `sync_trainer_docs.py`. The generator adds a literal asterisk. The developer authors matchup details in the fight's manual notes.
+
 ## Rewards and flags
 
 - Each ordinary trainer ID reserves one defeat-flag bit in SaveBlock1. Emerald reserves 1,120 IDs through `MAX_TRAINERS_COUNT_EMERALD`. Increasing the reserve shifts system and daily flag IDs and the synthetic partner ID base. Version the save layout when changing it.

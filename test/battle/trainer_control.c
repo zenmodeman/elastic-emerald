@@ -15,6 +15,69 @@
 #include "constants/battle.h"
 #include "constants/battle_ai.h"
 
+void Test_CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+
+TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer moveset")
+{
+    u16 trainerId = TRAINER_TIANA;
+    enum Type type = TYPE_NONE;
+    for (u32 monotype = TYPE_NONE; monotype < NUMBER_OF_MON_TYPES; monotype++)
+    {
+        if (monotype == TYPE_MYSTERY)
+            continue;
+        PARAMETRIZE { trainerId = TRAINER_TIANA; type = monotype; }
+        PARAMETRIZE { trainerId = TRAINER_DARREN; type = monotype; }
+    }
+
+    struct Pokemon *baseParty = Alloc(sizeof(*baseParty) * PARTY_SIZE);
+    struct Pokemon *opponentParty = Alloc(sizeof(*opponentParty) * PARTY_SIZE);
+    u32 monotypeSetting = type > TYPE_MYSTERY ? type - 1 : type;
+    VarSet(VAR_MONOTYPE, monotypeSetting);
+    CreateNPCTrainerPartyFromTrainer(baseParty, GetTrainerStructFromId(trainerId));
+    Test_CreateNPCTrainerParty(opponentParty, trainerId);
+
+    bool32 replaceRest = trainerId == TRAINER_TIANA && (type == TYPE_STEEL || type == TYPE_ROCK || type == TYPE_GHOST);
+    bool32 replaceRage = trainerId == TRAINER_TIANA && type == TYPE_GHOST;
+    bool32 replaceSkullBash = trainerId == TRAINER_DARREN && (type == TYPE_STEEL || type == TYPE_GHOST);
+    u32 replacementCount = 0;
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *baseMon = &baseParty[i];
+        struct Pokemon *opponentMon = &opponentParty[i];
+        enum Species species = GetMonData(baseMon, MON_DATA_SPECIES);
+        EXPECT_EQ(GetMonData(opponentMon, MON_DATA_SPECIES), species);
+        if (species == SPECIES_NONE)
+            continue;
+
+        u8 ppBonuses = GetMonData(baseMon, MON_DATA_PP_BONUSES);
+        EXPECT_EQ(GetMonData(opponentMon, MON_DATA_PP_BONUSES), ppBonuses);
+        for (enum MoveSlot slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move original = GetMonData(baseMon, MON_DATA_MOVE1 + slot);
+            enum Move expected = original;
+            if (species == SPECIES_TANGELA && original == MOVE_REST && replaceRest)
+                expected = MOVE_LEECH_SEED;
+            else if (species == SPECIES_TANGELA && original == MOVE_RAGE && replaceRage)
+                expected = MOVE_ABSORB;
+            else if (species == SPECIES_SEEL && original == MOVE_SKULL_BASH && replaceSkullBash)
+                expected = MOVE_CHILLING_WATER;
+
+            u8 expectedPP = GetMonData(baseMon, MON_DATA_PP1 + slot);
+            if (expected != original)
+            {
+                replacementCount++;
+                expectedPP = CalculatePPWithBonus(expected, ppBonuses, slot);
+            }
+            EXPECT_EQ(GetMonData(opponentMon, MON_DATA_MOVE1 + slot), expected);
+            EXPECT_EQ(GetMonData(opponentMon, MON_DATA_PP1 + slot), expectedPP);
+        }
+    }
+    EXPECT_EQ(replacementCount, replaceRest + replaceRage + replaceSkullBash);
+
+    Free(opponentParty);
+    Free(baseParty);
+}
+
 TEST("Elastic-tests: Trainer nature adjustment preserves the gender byte at personality limits")
 {
     u32 initialPersonality;
