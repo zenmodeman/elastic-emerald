@@ -1909,7 +1909,7 @@ static const struct LevelUpMove sMachopLevelUpLearnset[] = {
     LEVEL_UP_MOVE(52, MOVE_DETECT),
     LEVEL_UP_MOVE(55, MOVE_POWER_UP_PUNCH),
     LEVEL_UP_MOVE(58, MOVE_CLOSE_COMBAT),
-    //Full Learnset Pass
+    //Modified Full Learnset
 
     LEVEL_UP_END};
 
@@ -1943,7 +1943,7 @@ static const struct LevelUpMove sMachokeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(54, MOVE_DETECT),
     LEVEL_UP_MOVE(58, MOVE_POWER_UP_PUNCH),
     LEVEL_UP_MOVE(62, MOVE_CLOSE_COMBAT),
-    //Full Learnset Pass
+    //Modified Full Learnset
 
     LEVEL_UP_END};
 
@@ -1988,7 +1988,7 @@ static const struct LevelUpMove sMachampLevelUpLearnset[] = {
     LEVEL_UP_MOVE(64, MOVE_WIDE_GUARD), //Relearner cost save
     LEVEL_UP_MOVE(68, MOVE_CLOSE_COMBAT),
 
-    //Full Learnset Pass
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_MACHOP
 
@@ -6518,7 +6518,7 @@ static const struct LevelUpMove sMagcargoLevelUpLearnset[] = {
     // and going with Overheat for the earlier Magcargo move
 
     LEVEL_UP_MOVE(71, MOVE_SHELL_SMASH),
-    //Full Learnset Pass
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_SLUGMA
 
@@ -6727,23 +6727,37 @@ static const struct LevelUpMove sMantineLevelUpLearnset[] = {
 
 #if P_FAMILY_SKARMORY
 static const struct LevelUpMove sSkarmoryLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_PECK),
-    LEVEL_UP_MOVE(4, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE(8, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE(12, MOVE_METAL_CLAW),
-    LEVEL_UP_MOVE(16, MOVE_AGILITY),
-    LEVEL_UP_MOVE(20, MOVE_WING_ATTACK),
-    LEVEL_UP_MOVE(24, MOVE_SLASH),
-    LEVEL_UP_MOVE(28, MOVE_STEEL_WING),
-    LEVEL_UP_MOVE(32, MOVE_PAYBACK),
-    LEVEL_UP_MOVE(36, MOVE_DRILL_PECK),
-    LEVEL_UP_MOVE(40, MOVE_METAL_SOUND),
-    LEVEL_UP_MOVE(44, MOVE_SPIKES),
-    LEVEL_UP_MOVE(48, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE(52, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(3, MOVE_FURY_ATTACK),
+    LEVEL_UP_MOVE(6, MOVE_AIR_CUTTER),
+    LEVEL_UP_MOVE(6, MOVE_SWIFT),
+    LEVEL_UP_MOVE(9, MOVE_AGILITY),
+    LEVEL_UP_MOVE(12, MOVE_FEINT),
+    LEVEL_UP_MOVE(15, MOVE_SAND_TOMB),
+    LEVEL_UP_MOVE(18, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE(24, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(28, MOVE_SLASH), //The initial Skarmory encounter in Flannery split is intended to be below this level, to include Feint and Sand Tomb
+    LEVEL_UP_MOVE(28, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(31, MOVE_PAYBACK), 
+    LEVEL_UP_MOVE(34, MOVE_STEEL_WING),
+    LEVEL_UP_MOVE(38, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(38, MOVE_DRILL_RUN),
+    LEVEL_UP_MOVE(41, MOVE_METAL_SOUND),
+    LEVEL_UP_MOVE(44, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE(48, MOVE_HARD_PRESS), //New to learnset
+    LEVEL_UP_MOVE(51, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(54, MOVE_COUNTER), //Level-up addition
+    LEVEL_UP_MOVE(57, MOVE_AUTOTOMIZE), 
+    LEVEL_UP_MOVE(61, MOVE_SPIKES),
+
+    //Modified Full Learnset
+
     LEVEL_UP_END};
 #endif // P_FAMILY_SKARMORY
+
+
 
 #if P_FAMILY_HOUNDOUR
 static const struct LevelUpMove sHoundourLevelUpLearnset[] = {
@@ -15373,7 +15387,7 @@ static const struct LevelUpMove sFroakieLevelUpLearnset[] = {
     LEVEL_UP_MOVE(43, MOVE_WATER_PLEDGE),
     LEVEL_UP_MOVE(47, MOVE_HYDRO_PUMP),
 
-    //Full Learnset Pass
+    //Modified Full Learnset
 
     LEVEL_UP_END};
 
@@ -15397,7 +15411,7 @@ static const struct LevelUpMove sFrogadierLevelUpLearnset[] = {
     LEVEL_UP_MOVE(46, MOVE_WATER_PLEDGE),
     LEVEL_UP_MOVE(50, MOVE_HYDRO_PUMP),
 
-    //Full Learnset Pass
+    //Modified Full Learnset
 
     LEVEL_UP_END};
 
@@ -15427,7 +15441,7 @@ static const struct LevelUpMove sGreninjaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(58, MOVE_WATER_PLEDGE), //Level-up Addition
     LEVEL_UP_MOVE(62, MOVE_HYDRO_PUMP),
 
-    //Full Learnset Pass
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_FROAKIE
 
@@ -18803,60 +18817,93 @@ static const struct LevelUpMove sGreedentLevelUpLearnset[] = {
 #if P_FAMILY_ROOKIDEE
 static const struct LevelUpMove sRookideeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_LEER),
-    LEVEL_UP_MOVE(1, MOVE_PECK),
-    LEVEL_UP_MOVE(4, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE(8, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE(12, MOVE_PLUCK),
-    LEVEL_UP_MOVE(16, MOVE_SWAGGER),
-    LEVEL_UP_MOVE(20, MOVE_TAUNT),
-    LEVEL_UP_MOVE(24, MOVE_REVENGE), // Level-up Addition
+    LEVEL_UP_MOVE(3, MOVE_PECK),
+    LEVEL_UP_MOVE(8, MOVE_FURY_ATTACK),
+    LEVEL_UP_MOVE(11, MOVE_SWAGGER),
+    LEVEL_UP_MOVE(15, MOVE_POWER_TRIP),
+    LEVEL_UP_MOVE(20, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(23, MOVE_TAUNT),
+    LEVEL_UP_MOVE(26, MOVE_SCARY_FACE),
+    LEVEL_UP_MOVE(28, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(31, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(34, MOVE_PLUCK),
+    LEVEL_UP_MOVE(37, MOVE_SLASH), 
+    LEVEL_UP_MOVE(40, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(43, MOVE_DUAL_WINGBEAT),
+    LEVEL_UP_MOVE(46, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT), //Relearn for move flexibility
+    LEVEL_UP_MOVE(49, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(52, MOVE_POWER_TRIP), //Relearn to avoid using up the relearner
 
-    // WIP 2
-
-    LEVEL_UP_MOVE(28, MOVE_DRILL_PECK),
-    LEVEL_UP_MOVE(32, MOVE_SWAGGER),
-    LEVEL_UP_MOVE(36, MOVE_BRAVE_BIRD),
-    // Power Trip and Hone Claws Filler Slots for now
-    LEVEL_UP_MOVE(40, MOVE_POWER_TRIP),
-    LEVEL_UP_MOVE(44, MOVE_HONE_CLAWS),
+    LEVEL_UP_MOVE(70, MOVE_HONE_CLAWS), //Delaying this long gives access to Hone Claws, but means entering the league with Corvisquire.
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SPITE),
-    LEVEL_UP_MOVE(1, MOVE_LEER),
-    LEVEL_UP_MOVE(1, MOVE_PECK),
-    LEVEL_UP_MOVE(4, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE(8, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE(12, MOVE_PLUCK),
-    LEVEL_UP_MOVE(16, MOVE_SWAGGER),
-    LEVEL_UP_MOVE(21, MOVE_DEFOG),
-    LEVEL_UP_MOVE(24, MOVE_TAUNT),
-    LEVEL_UP_MOVE(28, MOVE_REVENGE),
 
-    // WIP 2
-    LEVEL_UP_MOVE(30, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE(34, MOVE_DRILL_PECK),
-    LEVEL_UP_MOVE(40, MOVE_SWAGGER),
-    LEVEL_UP_MOVE(46, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(0, MOVE_NASTY_PLOT), //Level-up addition; funny application and technically has power trip synergy
+    LEVEL_UP_MOVE(0, MOVE_GUST), //New evo move, to pair with Nasty Plot
+
+    LEVEL_UP_MOVE(1, MOVE_LEER),
+    LEVEL_UP_MOVE(3, MOVE_PECK),
+    LEVEL_UP_MOVE(8, MOVE_FURY_ATTACK),
+    LEVEL_UP_MOVE(11, MOVE_SWAGGER),
+    LEVEL_UP_MOVE(15, MOVE_POWER_TRIP),
+    LEVEL_UP_MOVE(21, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(24, MOVE_TAUNT),
+    LEVEL_UP_MOVE(27, MOVE_SCARY_FACE),
+    LEVEL_UP_MOVE(30, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(33, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(36, MOVE_PLUCK),
+    LEVEL_UP_MOVE(39, MOVE_SLASH), 
+    LEVEL_UP_MOVE(42, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(45, MOVE_DUAL_WINGBEAT),
+    LEVEL_UP_MOVE(49, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(49, MOVE_NASTY_PLOT), //Relearn for move flexibility
+    LEVEL_UP_MOVE(53, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(57, MOVE_POWER_TRIP), //Relearn to avoid using up the relearner
+
+    
+    LEVEL_UP_MOVE(71, MOVE_HONE_CLAWS),
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCorviknightLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STEEL_WING),
-    LEVEL_UP_MOVE(1, MOVE_LEER),
-    LEVEL_UP_MOVE(1, MOVE_PECK),
-    LEVEL_UP_MOVE(1, MOVE_SCREECH),
-    LEVEL_UP_MOVE(1, MOVE_METAL_SOUND),
+    LEVEL_UP_MOVE(0, MOVE_STEEL_WING), //Unchanged Evo move
     LEVEL_UP_MOVE(1, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE(1, MOVE_HONE_CLAWS),
-    LEVEL_UP_MOVE(1, MOVE_POWER_TRIP),
-    LEVEL_UP_MOVE(12, MOVE_FURY_ATTACK),
-    LEVEL_UP_MOVE(16, MOVE_PLUCK),
-    LEVEL_UP_MOVE(22, MOVE_TAUNT),
-    LEVEL_UP_MOVE(28, MOVE_SCARY_FACE),
-    LEVEL_UP_MOVE(34, MOVE_DRILL_PECK),
-    LEVEL_UP_MOVE(42, MOVE_SWAGGER),
-    LEVEL_UP_MOVE(50, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(1, MOVE_METAL_SOUND),
+    LEVEL_UP_MOVE(1, MOVE_SCREECH),
+    LEVEL_UP_MOVE(1, MOVE_AIR_SLASH), //Corviknight relearner for moveslot coverage
+
+    LEVEL_UP_MOVE(1, MOVE_NASTY_PLOT), //Corvisquire evo move
+    LEVEL_UP_MOVE(1, MOVE_GUST), //Corvisquire evo move
+    //Rookidee moves start here
+    LEVEL_UP_MOVE(1, MOVE_LEER),
+    LEVEL_UP_MOVE(3, MOVE_PECK),
+    LEVEL_UP_MOVE(8, MOVE_FURY_ATTACK),
+    LEVEL_UP_MOVE(11, MOVE_SWAGGER),
+    LEVEL_UP_MOVE(15, MOVE_POWER_TRIP),
+    LEVEL_UP_MOVE(21, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(24, MOVE_TAUNT),
+    LEVEL_UP_MOVE(27, MOVE_SCARY_FACE),
+    LEVEL_UP_MOVE(30, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(33, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(36, MOVE_PLUCK),
+    LEVEL_UP_MOVE(41, MOVE_SLASH), //In the future, if needed, can combine Slash and Drill Peck to one slot
+    LEVEL_UP_MOVE(44, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(47, MOVE_HEAVY_SLAM), 
+    LEVEL_UP_MOVE(51, MOVE_DUAL_WINGBEAT),
+    LEVEL_UP_MOVE(54, MOVE_NASTY_PLOT), //Relearn for move flexibility
+    LEVEL_UP_MOVE(54, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(57, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(60, MOVE_IRON_DEFENSE), //Bonus to avoid using up the relearner
+    LEVEL_UP_MOVE(63, MOVE_POWER_TRIP), //Relearn to avoid using up the relearner
+
+    LEVEL_UP_MOVE(72, MOVE_HONE_CLAWS), //Post-game move
+
+    //Modified full learnset
     LEVEL_UP_END};
+
+
+
 #endif // P_FAMILY_ROOKIDEE
 
 #if P_FAMILY_BLIPBUG
@@ -19143,7 +19190,7 @@ static const struct LevelUpMove sCoalossalLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(60, MOVE_EXPLOSION), //Level-up addition
 
-    //Full Learnset Pass
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 

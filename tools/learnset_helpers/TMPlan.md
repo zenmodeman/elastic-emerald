@@ -6,13 +6,13 @@ I was using tools/learnset_helpers/off_types_moves.md and its associated python 
 
 HMs: Cut, Flash, Rock Smash
 
-Normal TMs: Tera Blast, Body Slam (Norman), Helping Hand, Endeavor, Return, Hyper Voice, Secret Power, Pain Split, Recycle, Lucky Chant, Weather Ball, Terrain Pulse
+Normal TMs: Tera Blast, Body Slam (Norman), Helping Hand, Endeavor, Return, Hyper Voice, Secret Power, Pain Split, Recycle, Lucky Chant, Weather Ball, Terrain Pulse, Screech
 Fire TMs: Incinerate, Fire Punch, Temper Flare (Flannery), Burning Jealousy, Mystical Fire, Fire Blast, 
 Water TMs: Chilling Water, Dive, Waterfall (Juan), Hydro Pump
 Electric TMs: Thunder Wave, Electroweb, Parabolic Charge (Wattson), Thunder Punch, Wild Charge, Thunder
 Grass TMs: Grass Knot, Solar Beam, Seed Bomb, Power Whip
 Ice TMs: Icy Wind, Ice Punch, Avalanche, Ice Spinner, Blizzard
-Fighting TMs: Low Kick (Brawly), Low Sweep, Brick Break, Revenge, Aura Sphere, Focus Blast
+Fighting TMs: Low Kick (Brawly), Low Sweep, Brick Break, Revenge, Aura Sphere, Focus Blast, Body Press
 Poison TMs: Poison Jab, Venoshock, Gunk Shot
 Ground TMs: Bulldoze, Mud Shot, Stomping Tantrum, Scorching Sands 
 Flying TMs: Acrobatics (Winona), Air Slash, Hurricane
@@ -21,7 +21,7 @@ Bug TMs: Pounce, X-Scissor, Megahorn, Struggle Bug, Skitter Smack, Lunge
 Rock TMs: Rock Tomb (Roxanne), Rock Slide, Power Gem, Stone Edge
 Ghost TMs: Shadow Claw, Shadow Ball, Hex, Poltergeist
 Dragon TMs: Breaking Swipe, Dragon Pulse, Dragon Claw
-Dark TMs: Payback, Thief, Snarl, Lash Out, Dark Pulse, Throat Chop
-Steel TMs: Iron Head, Steel Wing, Flash Cannon, Hard Press, Iron Tail
+Dark TMs: Payback, Thief, Snarl, Lash Out, Dark Pulse, Throat Chop, Fake Tears
+Steel TMs: Iron Head, Steel Wing, Flash Cannon, Hard Press, Iron Tail, Metal Sound
 Fairy TMs: Covet, Dazzling Gleam
 
