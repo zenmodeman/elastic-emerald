@@ -4683,6 +4683,7 @@ static const u16 sTutorAbilitySpeciesAllAbilities[] =
     SPECIES_DUSTOX,
     SPECIES_BEAUTIFLY,
     SPECIES_ARIADOS,
+    SPECIES_HEATMOR,
     SPECIES_NONE,
 };
 

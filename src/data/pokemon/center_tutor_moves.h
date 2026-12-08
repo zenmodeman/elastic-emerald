@@ -425,6 +425,8 @@ const u16 gTechTutor6Badge[] = {
     MOVE_FIRE_PLEDGE,
     MOVE_WATER_PLEDGE,
     MOVE_GRASS_PLEDGE,
+    MOVE_INFERNO,
+    MOVE_ZAP_CANNON,
     MOVE_UPROAR,
 };
 

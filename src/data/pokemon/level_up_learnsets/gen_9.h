@@ -14804,23 +14804,53 @@ static const struct LevelUpMove sMandibuzzLevelUpLearnset[] = {
 
 #if P_FAMILY_HEATMOR
 static const struct LevelUpMove sHeatmorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(1, MOVE_LICK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
-    LEVEL_UP_MOVE(5, MOVE_FURY_SWIPES),
-    LEVEL_UP_MOVE(10, MOVE_INCINERATE),
+    LEVEL_UP_MOVE(1, MOVE_LICK),
+    LEVEL_UP_MOVE(6, MOVE_FURY_SWIPES),
+    LEVEL_UP_MOVE(9, MOVE_BIND),
+    LEVEL_UP_MOVE(12, MOVE_INCINERATE),
     LEVEL_UP_MOVE(15, MOVE_BUG_BITE),
-    LEVEL_UP_MOVE(20, MOVE_STOCKPILE),
-    LEVEL_UP_MOVE(20, MOVE_SWALLOW),
-    LEVEL_UP_MOVE(20, MOVE_SPIT_UP),
-    LEVEL_UP_MOVE(25, MOVE_SLASH),
-    LEVEL_UP_MOVE(30, MOVE_BIND),
+    LEVEL_UP_MOVE(18, MOVE_SWALLOW),
+    LEVEL_UP_MOVE(18, MOVE_SPIT_UP),
+    LEVEL_UP_MOVE(18, MOVE_STOCKPILE),
+    LEVEL_UP_MOVE(21, MOVE_SLASH),
+    LEVEL_UP_MOVE(24, MOVE_FIRE_SPIN),
+    LEVEL_UP_MOVE(27, MOVE_SNATCH),
+    LEVEL_UP_MOVE(31, MOVE_SUCKER_PUNCH), //The initial Heatmor encounter is expected to be below this level to get the prior 4 moves
+    LEVEL_UP_MOVE(31, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(35, MOVE_FIRE_LASH),
-    LEVEL_UP_MOVE(40, MOVE_HONE_CLAWS),
-    LEVEL_UP_MOVE(45, MOVE_AMNESIA),
-    LEVEL_UP_MOVE(50, MOVE_FIRE_SPIN),
-    LEVEL_UP_MOVE(55, MOVE_INFERNO),
-    LEVEL_UP_MOVE(60, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(38, MOVE_GIGA_DRAIN), //Level-up addition
+    LEVEL_UP_MOVE(41, MOVE_OVERHEAT),
+    LEVEL_UP_MOVE(45, MOVE_HONE_CLAWS),
+    LEVEL_UP_MOVE(45, MOVE_LEECH_LIFE), //Level-up addition
+    LEVEL_UP_MOVE(48, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(51, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(54, MOVE_INFERNO), //Mostly move padding, since the tech tutor exists
+    LEVEL_UP_MOVE(57, MOVE_CURSE), //Level-up addition
     LEVEL_UP_END};
+
+    /*
+    | 1 | 1 | 1 | Lick | 7 |
+| 1 | 1 | 1 | Tackle | 5 |
+| 2.29 | 1 | 10 | Incinerate | 7 |
+| 8.8 | 1 | 40 | Hone Claws | 5 |
+| 48.11 | 1 | 66 | Inferno | 9 |
+| 18.71 | 5 | 21 | Fury Swipes | 7 |
+| 6 | 6 | 6 | Odor Sleuth | 6 |
+| 13.71 | 11 | 30 | Bind | 7 |
+| 33 | 15 | 36 | Bug Bite | 7 |
+| 20.86 | 16 | 50 | Fire Spin | 7 |
+| 49.14 | 20 | 56 | Spit Up | 7 |
+| 49.14 | 20 | 56 | Stockpile | 7 |
+| 49.14 | 20 | 56 | Swallow | 7 |
+| 38.71 | 25 | 41 | Slash | 7 |
+| 26 | 26 | 26 | Snatch | 6 |
+| 31 | 31 | 31 | Flame Burst | 6 |
+| 41 | 35 | 44 | Fire Lash | 3 |
+| 45.57 | 44 | 47 | Amnesia | 7 |
+| 49.33 | 47 | 51 | Flamethrower | 6 |
+| 60.67 | 60 | 61 | Flare Blitz | 3 |
+    */
 #endif // P_FAMILY_HEATMOR
 
 #if P_FAMILY_DURANT
@@ -18832,7 +18862,7 @@ static const struct LevelUpMove sRookideeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(43, MOVE_DUAL_WINGBEAT),
     LEVEL_UP_MOVE(46, MOVE_AIR_SLASH),
     LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT), //Relearn for move flexibility
-    LEVEL_UP_MOVE(49, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(49, MOVE_BRAVE_BIRD), //Means you can have a Brave Bird Corviknight for Tate & Liza with delaying Rookidee this long.
     LEVEL_UP_MOVE(52, MOVE_POWER_TRIP), //Relearn to avoid using up the relearner
 
     LEVEL_UP_MOVE(70, MOVE_HONE_CLAWS), //Delaying this long gives access to Hone Claws, but means entering the league with Corvisquire.
@@ -18871,7 +18901,6 @@ static const struct LevelUpMove sCorviknightLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(1, MOVE_METAL_SOUND),
     LEVEL_UP_MOVE(1, MOVE_SCREECH),
-    LEVEL_UP_MOVE(1, MOVE_AIR_SLASH), //Corviknight relearner for moveslot coverage
 
     LEVEL_UP_MOVE(1, MOVE_NASTY_PLOT), //Corvisquire evo move
     LEVEL_UP_MOVE(1, MOVE_GUST), //Corvisquire evo move
@@ -18897,7 +18926,7 @@ static const struct LevelUpMove sCorviknightLevelUpLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_IRON_DEFENSE), //Bonus to avoid using up the relearner
     LEVEL_UP_MOVE(63, MOVE_POWER_TRIP), //Relearn to avoid using up the relearner
 
-    LEVEL_UP_MOVE(72, MOVE_HONE_CLAWS), //Post-game move
+    LEVEL_UP_MOVE(72, MOVE_HONE_CLAWS), //Obtainable by levelling up twice during the League
 
     //Modified full learnset
     LEVEL_UP_END};

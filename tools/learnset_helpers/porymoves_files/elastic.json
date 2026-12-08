@@ -4456,7 +4456,7 @@
   "HEATMOR": {
     "LevelMoves": [],
     "PreEvoMoves": [],
-    "TMMoves": [],
+    "TMMoves": ["MOVE_IRON_TAIL", "MOVE_IRON_HEAD"],
     "EggMoves": [],
     "TutorMoves": []
   },

@@ -4944,6 +4944,7 @@ static const u16 sHeatmorEggMoveLearnset[] = {
     MOVE_TICKLE,
     MOVE_SLEEP_TALK,
     MOVE_BELCH,
+    MOVE_WILL_O_WISP, //Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_HEATMOR
