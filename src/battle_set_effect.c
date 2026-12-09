@@ -2363,7 +2363,7 @@ static void HandleSetEffectAttract(struct BattleCalcValues *cv, struct SetEffect
         SetEffectFail(BattleScript_AromaVeilProtectsRet);
         gBattlerAbility = aromaVeilBattler;
     }
-    else if (gBattleMons[se->effectBattler].volatiles.infatuation || !AreBattlersOfOppositeGender(cv->battlerAtk, se->effectBattler))
+    else if (gBattleMons[se->effectBattler].volatiles.infatuation || !CanUseOppositeGenderEffects(cv->battlerAtk, se->effectBattler, cv->holdEffects[cv->battlerAtk]))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
     }

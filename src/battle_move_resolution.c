@@ -1550,7 +1550,7 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             }
             break;
         case EFFECT_CAPTIVATE:
-            if (!AreBattlersOfOppositeGender(cv->battlerAtk, battlerDef))
+            if (!CanUseOppositeGenderEffects(cv->battlerAtk, battlerDef, cv->holdEffects[cv->battlerAtk]))
             {
                 battleScript = BattleScript_ButItFailed;
             }

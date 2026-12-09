@@ -133,4 +133,6 @@ The Summary Screen includes IV/EV information and a Details page for Tier Points
 
 Species stats, abilities, evolution levels, learnsets, tutor compatibility, machines, items, prices, encounters, and trainer parties receive custom balance changes. Examples include revised early-game bulk profiles, Wind Rider Beautifly, Corrosion Dustox, and Beautifly's Mud-Slap compatibility.
 
+Heart Scale has a species-specific effect with Luvdisc make all its move and ability effects that are gender-dependent apply regardless of gender.
+
 Detailed values and acquisition rules belong in the [gameplay reference](../../../docs/gameplay/README.md), [item notes](../../manage-elastic-emerald-item-acquisition/SKILL.md), and [learnset tools](../../../tools/learnset_helpers/README.md).

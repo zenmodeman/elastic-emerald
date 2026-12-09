@@ -11526,7 +11526,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .baseDefense   = 65, //+10
         .baseSpeed     = 107, //+10
         .baseSpAttack  = 40,
-        .baseSpDefense = 75, //+10
+        .baseSpDefense = 95, //+30
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 225,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 116 : 110,
@@ -11537,7 +11537,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_2),
-        .abilities = { ABILITY_SWIFT_SWIM, ABILITY_DEDICATED, ABILITY_HYDRATION },
+        .abilities = { ABILITY_CUTE_CHARM, ABILITY_DEDICATED, ABILITY_HYDRATION },
+        //Future note: add a Luvdisc form with Swift Swim as the ability, for those who want to use it.
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Luvdisc"),
         .cryId = CRY_LUVDISC,

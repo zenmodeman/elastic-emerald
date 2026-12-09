@@ -2,6 +2,8 @@
 
 ## Documentation status
 
+- **Commit # pending (Heart Scale):** Attract and Captivate use the same gender eligibility predicate in runtime and AI scoring. The AI passes the move user's modeled effective hold effect. The target's item has no bearing on gender eligibility.
+
 - **Commit # pending (Expansion 1.18.0):** the switch context uses upstream party-slot types alongside Elastic’s fast-KO escape checks. Switch-in clears commitment and contact-ability counters. The reserved heavy-switching flag has its own bit so it cannot enable upstream deep partner thinking. Eelevate is breakable, so runtime and switch-in simulation agree that Mold Breaker bypasses its Ground immunity unless Ability Shield protects it.
 
 - **Commit # pending (Egg Bomb):** the move table provides a +1 critical-hit stage and a 50% target Defense drop. AI damage and move scoring use the existing critical-hit and additional-effect paths, including the modeled Lucky Punch and Serene Grace effects.

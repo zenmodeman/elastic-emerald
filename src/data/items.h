@@ -2949,12 +2949,13 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Heart Scale"),
         .price = 100,
+        .holdEffect = HOLD_EFFECT_HEART_SCALE,
         .description = COMPOUND_STRING(
-            "A lovely scale.\n"
-            "It is coveted by\n"
-            "collectors."),
+            "Attracting effects\n"
+            "from Luvdisc\n"
+            "ignore gender."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_SELLABLE,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,

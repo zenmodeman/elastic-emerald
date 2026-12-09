@@ -800,7 +800,7 @@ void AdjustStatStage(struct BattleCalcValues *cv, struct StatChange *st)
     if (st->stage < 0
      && cv->abilities[cv->battlerAtk] == ABILITY_CUTE_CHARM
      && cv->abilities[cv->battlerDef] != ABILITY_OBLIVIOUS
-     && AreBattlersOfOppositeGender(cv->battlerAtk, cv->battlerDef)
+     && CanUseOppositeGenderEffects(cv->battlerAtk, cv->battlerDef, cv->holdEffects[cv->battlerAtk])
      && IsEnticingMove(cv->move))
         st->stage--;
 

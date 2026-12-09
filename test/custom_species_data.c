@@ -96,7 +96,7 @@ TEST("Elastic-tests: Early Astral Charge batch species retain their custom stat 
     EXPECT_EQ(GetSpeciesBaseHP(SPECIES_LUVDISC), 53);
     EXPECT_EQ(GetSpeciesBaseDefense(SPECIES_LUVDISC), 65);
     EXPECT_EQ(GetSpeciesBaseSpeed(SPECIES_LUVDISC), 107);
-    EXPECT_EQ(GetSpeciesBaseSpDefense(SPECIES_LUVDISC), 75);
+    EXPECT_EQ(GetSpeciesBaseSpDefense(SPECIES_LUVDISC), 95);
     EXPECT_EQ(GetSpeciesBaseHP(SPECIES_CRANIDOS), 72);
     EXPECT_EQ(GetSpeciesBaseHP(SPECIES_SHIELDON), 35);
     EXPECT_EQ(GetSpeciesBaseDefense(SPECIES_BOUNSWEET), 48);
