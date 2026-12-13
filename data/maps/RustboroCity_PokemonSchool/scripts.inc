@@ -963,14 +963,17 @@ TrainerSchool_Breeder::
 	compare VAR_MONOTYPE, TYPE_PSYCHIC - 1
 	goto_if_eq TrainerSchool_Breeder_5
 # 490 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_ROCK
+	goto_if_eq TrainerSchool_Breeder_5
+# 490 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_FLYING
 	goto_if_eq TrainerSchool_Breeder_5
-# 507 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 509 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_Breeder_Text_1
-# 508 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 510 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_Breeder_Text_13
 TrainerSchool_Breeder_1:
-# 511 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 513 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	release
 	end
 
@@ -990,26 +993,26 @@ TrainerSchool_Breeder_5:
 	dynmultichoice 0, 100, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, TrainerSchool_Breeder_Text_4, TrainerSchool_Breeder_Text_5, TrainerSchool_Breeder_Text_6, TrainerSchool_Breeder_Text_7, TrainerSchool_Breeder_Text_8
 # 495 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_RESULT, 0
-	goto_if_eq TrainerSchool_Breeder_22
+	goto_if_eq TrainerSchool_Breeder_24
 # 495 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_RESULT, 2
-	goto_if_eq TrainerSchool_Breeder_22
+	goto_if_eq TrainerSchool_Breeder_24
 # 497 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_RESULT, 1
-	goto_if_eq TrainerSchool_Breeder_23
+	goto_if_eq TrainerSchool_Breeder_25
 # 497 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_RESULT, 3
-	goto_if_eq TrainerSchool_Breeder_23
-# 504 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	goto_if_eq TrainerSchool_Breeder_25
+# 506 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_Breeder_Text_12
 	goto TrainerSchool_Breeder_1
 
-TrainerSchool_Breeder_22:
+TrainerSchool_Breeder_24:
 # 496 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_Breeder_Text_9
 	goto TrainerSchool_Breeder_1
 
-TrainerSchool_Breeder_23:
+TrainerSchool_Breeder_25:
 # 498 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_Breeder_Text_10
 # 499 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
@@ -1017,241 +1020,247 @@ TrainerSchool_Breeder_23:
 # 500 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	call TrainerSchool_GiveEgg
 # 501 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	goto_if_set FLAG_RECEIVED_TRAINER_SCHOOL_EGG, TrainerSchool_Breeder_33
+	goto TrainerSchool_Breeder_1
+
+TrainerSchool_Breeder_33:
+# 502 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_Breeder_Text_0
 	goto TrainerSchool_Breeder_1
 
 
 TrainerSchool_GiveEgg::
-# 516 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 518 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_NONE
-	goto_if_eq TrainerSchool_GiveEgg_1
-# 529 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	goto_if_eq TrainerSchool_GiveEgg_2
+# 530 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_NORMAL
-	goto_if_eq TrainerSchool_GiveEgg_2
-# 529 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	goto_if_eq TrainerSchool_GiveEgg_3
+# 530 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_FAIRY - 1
-	goto_if_eq TrainerSchool_GiveEgg_2
+	goto_if_eq TrainerSchool_GiveEgg_3
 # 532 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_ELECTRIC - 1
-	goto_if_eq TrainerSchool_GiveEgg_3
+	goto_if_eq TrainerSchool_GiveEgg_4
 # 532 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_POISON
-	goto_if_eq TrainerSchool_GiveEgg_3
-# 535 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	goto_if_eq TrainerSchool_GiveEgg_4
+# 534 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_ICE - 1
-	goto_if_eq TrainerSchool_GiveEgg_4
-# 535 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	compare VAR_MONOTYPE, TYPE_PSYCHIC - 1
-	goto_if_eq TrainerSchool_GiveEgg_4
-# 538 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	compare VAR_MONOTYPE, TYPE_FLYING
 	goto_if_eq TrainerSchool_GiveEgg_5
+# 534 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_PSYCHIC - 1
+	goto_if_eq TrainerSchool_GiveEgg_5
+# 536 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_ROCK
+	goto_if_eq TrainerSchool_GiveEgg_6
+# 539 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_FLYING
+	goto_if_eq TrainerSchool_GiveEgg_7
 	return
 
 TrainerSchool_GiveEgg_1:
-# 517 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	random 3
-# 518 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	compare VAR_RESULT, 0
-	goto_if_eq TrainerSchool_GiveEgg_17
-# 521 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	compare VAR_RESULT, 1
-	goto_if_eq TrainerSchool_GiveEgg_18
-# 524 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	compare VAR_RESULT, 2
-	goto_if_eq TrainerSchool_GiveEgg_19
+# 544 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	call TrainerSchool_ProcessEgg
 	return
 
 TrainerSchool_GiveEgg_2:
-# 530 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	giveegg SPECIES_IGGLYBUFF
-# 531 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+# 519 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	random 4
+# 520 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq TrainerSchool_GiveEgg_21
+# 522 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_RESULT, 1
+	goto_if_eq TrainerSchool_GiveEgg_22
+# 524 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_RESULT, 2
+	goto_if_eq TrainerSchool_GiveEgg_23
+# 526 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	compare VAR_RESULT, 3
+	goto_if_eq TrainerSchool_GiveEgg_24
+	goto TrainerSchool_GiveEgg_1
 
 TrainerSchool_GiveEgg_3:
-# 533 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	giveegg SPECIES_TOXEL
-# 534 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+# 531 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	giveegg SPECIES_IGGLYBUFF
+	goto TrainerSchool_GiveEgg_1
 
 TrainerSchool_GiveEgg_4:
-# 536 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	giveegg SPECIES_SMOOCHUM
-# 537 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+# 533 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	giveegg SPECIES_TOXEL
+	goto TrainerSchool_GiveEgg_1
 
 TrainerSchool_GiveEgg_5:
-# 539 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	giveegg SPECIES_GLIGAR
+# 535 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	giveegg SPECIES_SMOOCHUM
+	goto TrainerSchool_GiveEgg_1
+
+TrainerSchool_GiveEgg_6:
+# 537 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	giveegg SPECIES_BONSLY
+	goto TrainerSchool_GiveEgg_1
+
+TrainerSchool_GiveEgg_7:
 # 540 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+	giveegg SPECIES_GLIGAR
+	goto TrainerSchool_GiveEgg_1
 
-TrainerSchool_GiveEgg_17:
-# 519 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+TrainerSchool_GiveEgg_21:
+# 521 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	giveegg SPECIES_IGGLYBUFF
-# 520 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+	goto TrainerSchool_GiveEgg_1
 
-TrainerSchool_GiveEgg_18:
-# 522 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	giveegg SPECIES_TOXEL
+TrainerSchool_GiveEgg_22:
 # 523 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+	giveegg SPECIES_TOXEL
+	goto TrainerSchool_GiveEgg_1
 
-TrainerSchool_GiveEgg_19:
+TrainerSchool_GiveEgg_23:
 # 525 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	giveegg SPECIES_SMOOCHUM
-# 526 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_ProcessEgg
-	return
+	goto TrainerSchool_GiveEgg_1
+
+TrainerSchool_GiveEgg_24:
+# 527 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	giveegg SPECIES_BONSLY
+	goto TrainerSchool_GiveEgg_1
 
 
 TrainerSchool_ProcessEgg::
-# 545 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 548 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_RESULT, MON_GIVEN_TO_PARTY
 	goto_if_eq TrainerSchool_ProcessEgg_1
-# 549 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 552 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	compare VAR_RESULT, MON_GIVEN_TO_PC
 	goto_if_eq TrainerSchool_ProcessEgg_2
-# 554 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 557 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_ProcessEgg_Text_2
 	return
 
 TrainerSchool_ProcessEgg_1:
-# 546 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 549 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 547 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 550 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_ProcessEgg_Text_0
-# 548 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 551 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	setflag FLAG_RECEIVED_TRAINER_SCHOOL_EGG
 	return
 
 TrainerSchool_ProcessEgg_2:
-# 550 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 553 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 551 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 554 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	msgbox TrainerSchool_ProcessEgg_Text_1
-# 552 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 555 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	setflag FLAG_RECEIVED_TRAINER_SCHOOL_EGG
 	return
 
 
-# 559 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-RivalLecture_MoveTowardsRoxanne:
-# 560 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_left
-# 561 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
 # 562 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
+RivalLecture_MoveTowardsRoxanne:
 # 563 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_left
 # 564 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_left
+	walk_up
 # 565 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_left
+	walk_up
 # 566 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_left
 # 567 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_down
+	walk_left
 # 568 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_left
+	walk_left
 # 569 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	step_end
-
+	walk_left
+# 570 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_down
 # 571 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-RoxanneLecture_MoveTowardsClass:
+	face_left
 # 572 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
-# 573 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_down
+	step_end
+
 # 574 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_down
+RoxanneLecture_MoveTowardsClass:
 # 575 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_left
+	walk_right
 # 576 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_down
+	walk_down
 # 577 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	step_end
-
+	walk_down
+# 578 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_left
+# 579 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_down
 # 580 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-TeacherLecture_Right_And_Face_Down:
-# 581 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
-# 582 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_down
+	step_end
+
 # 583 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	step_end
-
+TeacherLecture_Right_And_Face_Down:
+# 584 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 585 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_down
 # 586 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-TeacherLecture_Left_And_Face_Down:
-# 587 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_left
-# 588 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_down
+	step_end
+
 # 589 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	step_end
-
+TeacherLecture_Left_And_Face_Down:
+# 590 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_left
+# 591 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_down
 # 592 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-TeacherLecture_MovesTowardsClass:
-# 593 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_left
-# 594 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_down
-# 595 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_down
-# 596 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
-# 597 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_down
-# 598 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	step_end
 
-# 601 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-TeacherLecture_MovesAwayFromClass:
-# 602 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 595 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+TeacherLecture_MovesTowardsClass:
+# 596 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_left
-# 603 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
-# 604 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
-# 605 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 597 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_down
+# 598 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_down
+# 599 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_right
-# 606 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 600 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	face_down
+# 601 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	step_end
+
+# 604 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+TeacherLecture_MovesAwayFromClass:
+# 605 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_left
+# 606 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_up
 # 607 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_up
+# 608 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 609 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_down
+# 610 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	step_end
 
 TrainerSchool_TriggerLeft::
-# 613 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	lockall
-# 614 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	msgbox ClassStartsMessage
-# 615 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, LeftTriggerMovement
 # 616 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	waitmovement OBJ_EVENT_ID_PLAYER
+	lockall
 # 617 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_Lecture
+	msgbox ClassStartsMessage
 # 618 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	applymovement OBJ_EVENT_ID_PLAYER, LeftTriggerMovement
+# 619 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	waitmovement OBJ_EVENT_ID_PLAYER
+# 620 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	call TrainerSchool_Lecture
+# 621 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	releaseall
 	end
 
 
-# 623 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-LeftTriggerMovement:
-# 624 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
-# 625 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
 # 626 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
+LeftTriggerMovement:
 # 627 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 628 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
@@ -1263,42 +1272,42 @@ LeftTriggerMovement:
 # 631 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 632 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 633 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 634 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 635 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_right
 # 636 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_up
+	walk_right
 # 637 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 638 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 639 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_up
+# 640 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	step_end
 
 TrainerSchool_TriggerUp::
-# 641 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	lockall
-# 642 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	msgbox ClassStartsMessage
-# 643 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, UpTriggerMovement
 # 644 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	waitmovement OBJ_EVENT_ID_PLAYER
+	lockall
 # 645 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_Lecture
+	msgbox ClassStartsMessage
 # 646 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	applymovement OBJ_EVENT_ID_PLAYER, UpTriggerMovement
+# 647 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	waitmovement OBJ_EVENT_ID_PLAYER
+# 648 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	call TrainerSchool_Lecture
+# 649 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	releaseall
 	end
 
 
-# 650 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-UpTriggerMovement:
-# 651 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
-# 652 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
 # 653 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
+UpTriggerMovement:
 # 654 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 655 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
@@ -1308,40 +1317,40 @@ UpTriggerMovement:
 # 657 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 658 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 659 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 660 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 661 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_up
+	walk_right
 # 662 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 663 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 664 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_up
+# 665 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	step_end
 
 TrainerSchool_TriggerUpRight::
-# 666 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	lockall
-# 667 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	msgbox ClassStartsMessage
-# 668 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, UpRightTriggerMovement
 # 669 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	waitmovement OBJ_EVENT_ID_PLAYER
+	lockall
 # 670 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_Lecture
+	msgbox ClassStartsMessage
 # 671 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	applymovement OBJ_EVENT_ID_PLAYER, UpRightTriggerMovement
+# 672 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	waitmovement OBJ_EVENT_ID_PLAYER
+# 673 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	call TrainerSchool_Lecture
+# 674 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	releaseall
 	end
 
 
-# 675 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-UpRightTriggerMovement:
-# 676 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
-# 677 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
 # 678 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
+UpRightTriggerMovement:
 # 679 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 680 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
@@ -1351,40 +1360,40 @@ UpRightTriggerMovement:
 # 682 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 683 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 684 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 685 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_up
+	walk_up
 # 686 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 687 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 688 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_up
+# 689 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	step_end
 
 TrainerSchool_TriggerRight::
-# 691 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	lockall
-# 692 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_up
-# 693 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	msgbox ClassStartsMessage
 # 694 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	applymovement OBJ_EVENT_ID_PLAYER, RightTriggerMovement
+	lockall
 # 695 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	waitmovement OBJ_EVENT_ID_PLAYER
+	face_up
 # 696 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	call TrainerSchool_Lecture
+	msgbox ClassStartsMessage
 # 697 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	applymovement OBJ_EVENT_ID_PLAYER, RightTriggerMovement
+# 698 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	waitmovement OBJ_EVENT_ID_PLAYER
+# 699 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	call TrainerSchool_Lecture
+# 700 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	releaseall
 	end
 
 
-# 701 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-RightTriggerMovement:
-# 702 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
-# 703 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
 # 704 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_up
+RightTriggerMovement:
 # 705 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 706 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
@@ -1396,10 +1405,16 @@ RightTriggerMovement:
 # 709 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	walk_up
 # 710 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	walk_right
+	walk_up
 # 711 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
-	face_up
+	walk_up
 # 712 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_up
+# 713 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	walk_right
+# 714 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+	face_up
+# 715 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	step_end
 
 TrainerSchool_TeacherIntro_Text_0:
@@ -1719,28 +1734,28 @@ TrainerSchool_Breeder_Text_11:
 	.string "As thanks, here, have one of my eggs.$"
 
 TrainerSchool_Breeder_Text_12:
-# 504 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 506 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	.string "Oh, too bad you weren't able to help...$"
 
 TrainerSchool_Breeder_Text_13:
-# 508 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 510 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	.string "If only there was a way to help hatch\n"
 	.string "them faster.$"
 
 TrainerSchool_ProcessEgg_Text_0:
-# 547 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 550 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	.string "The egg was added to your party!$"
 
 TrainerSchool_ProcessEgg_Text_1:
-# 551 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 554 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	.string "The egg was added to your PC!$"
 
 TrainerSchool_ProcessEgg_Text_2:
-# 554 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 557 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	.string "Sorry, you didn't have space for the\n"
 	.string "egg.$"
 
 ClassStartsMessage::
-# 609 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
+# 612 "data/maps/RustboroCity_PokemonSchool/scripts.pory"
 	.string "Get seated everybody. Class is in\n"
 	.string "session.$"

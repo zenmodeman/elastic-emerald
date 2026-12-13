@@ -58,55 +58,89 @@ DewfordTown_House2_Text_BrawlySoCool:
 
 `
 
-script DewfordTown_OldManGifter{
+const DEWFORD_GIFT_CHOICE = VAR_0x8004
+const DEWFORD_GIFT_DELIBIRD = 0
+const DEWFORD_GIFT_CHERUBI = 1
+const DEWFORD_GIFT_PACHIRISU = 2
+const DEWFORD_GIFT_AUDINO = 3
+
+script DewfordTown_OldManGifter {
     lock
     faceplayer
-    if (flag(FLAG_DEWFORD_GIFT_MAN)){
-        msgbox(format("I've got a good feeling. You and DELIBIRD will make folks around you smile."))
+    if (flag(FLAG_DEWFORD_GIFT_MAN)) {
+        msgbox(format("I've got a good feeling. You and your Pokemon will make folks around you smile!"))
         release
         end
     }
+
     msgbox(format("I travelled the world when I was young, and received a lot of help."))
     msgbox(format("Looking back, it was the little gifts and moments that stayed with me."))
 
-    if (var(VAR_MONOTYPE) == TYPE_NONE || var(VAR_MONOTYPE) == TYPE_FLYING || var(VAR_MONOTYPE) == TYPE_ICE - 1){
-		msgbox(format("A DELIBIRD once helped me cross some snowy mountains."))
-		msgbox(format("We've been good friends ever since..."))
-		msgbox(format("But maybe it'd be happier seeing more of the world."))
-		msgbox(format("You're travelling all across HOENN, right?"))
-		msgbox(format("I think DELIBIRD would do great with you."))
-		msgbox(format("Would you like to take care of it?"), MSGBOX_YESNO)
-        if (var(VAR_RESULT) == YES){
-            givemon(SPECIES_DELIBIRD, 15, ITEM_CHERISH_BALL, ITEM_CHERISH_BALL, NATURE_HASTY, 0, 1,
-            0, 0, 0, 0, 0, 0, 20, 22, 30, 26, 24, 20, MOVE_PRESENT, MOVE_ICE_SHARD, MOVE_REVERSAL, MOVE_AIR_CUTTER)
-			playfanfare(MUS_OBTAIN_ITEM)
-			if (var(VAR_RESULT) == MON_GIVEN_TO_PC){
-				msgbox(format("Delibird was sent to the PC!"))
-			}elif (var(VAR_RESULT) == MON_GIVEN_TO_PARTY){
-				msgbox("Received Delibird!")
-			}else{
-				msgbox(format("It seems like that can't take Delibird right now. That's a shame."))
-				release 
-				end
-			}
-            setflag(FLAG_DEWFORD_GIFT_MAN)
-            msgbox(format("I look forward to hearing your travels with DELIBIRD!"))
-        }
-        else{
-            msgbox(format("That's a shame. I bet Delibird would love to travel with you."))
-        }
-    }else{
+    if (var(VAR_MONOTYPE) == TYPE_NONE) {
+        random(4)
+        copyvar(DEWFORD_GIFT_CHOICE, VAR_RESULT)
+    } elif (var(VAR_MONOTYPE) == TYPE_FLYING || var(VAR_MONOTYPE) == TYPE_ICE - 1) {
+        setvar(DEWFORD_GIFT_CHOICE, DEWFORD_GIFT_DELIBIRD)
+    } elif (var(VAR_MONOTYPE) == TYPE_GRASS - 1) {
+        setvar(DEWFORD_GIFT_CHOICE, DEWFORD_GIFT_CHERUBI)
+    } elif (var(VAR_MONOTYPE) == TYPE_ELECTRIC - 1) {
+        setvar(DEWFORD_GIFT_CHOICE, DEWFORD_GIFT_PACHIRISU)
+    } elif (var(VAR_MONOTYPE) == TYPE_NORMAL) {
+        setvar(DEWFORD_GIFT_CHOICE, DEWFORD_GIFT_AUDINO)
+    } else {
         msgbox(format("Here, have a token of the wonderful memories I made."))
         giveitem(ITEM_CHERISH_BALL)
-		if (var(VAR_RESULT) == FALSE){
-    		call(Common_EventScript_ShowBagIsFull)
-    	}else{
-			setflag(FLAG_DEWFORD_GIFT_MAN)
-		}
-        
-        msgbox("Good luck on your journey!")
+        if (var(VAR_RESULT) == FALSE) {
+            call(Common_EventScript_ShowBagIsFull)
+        } else {
+            setflag(FLAG_DEWFORD_GIFT_MAN)
+            msgbox("Good luck on your journey!")
+        }
+        release
+        end
     }
+
+    msgbox(format("I loved partnering with Pokemon that loved to spread cheer to others. But now that I can't travel as much, they've not had opportunities to interact with others."))
+    msgbox(format("Would you take a POKéMON along with you?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) != YES) {
+        msgbox(format("That's all right. Come see me if you change your mind. It's never too late to spread cheer in the world!"))
+        release
+        end
+    }
+
+    switch (var(DEWFORD_GIFT_CHOICE)) {
+        case DEWFORD_GIFT_DELIBIRD:
+            givemon(SPECIES_DELIBIRD, 15, ITEM_CHERISH_BALL, ITEM_CHERISH_BALL, NATURE_HASTY, 0, 1,
+                move1=MOVE_PRESENT, move2=MOVE_ICE_SHARD, move3=MOVE_REVERSAL, move4=MOVE_AIR_CUTTER)
+            bufferspeciesname(STR_VAR_1, SPECIES_DELIBIRD)
+        case DEWFORD_GIFT_CHERUBI:
+            givemon(SPECIES_CHERUBI, 15, ITEM_NONE, ITEM_CHERISH_BALL, NATURE_RANDOM, 0, MON_GENDER_RANDOM,
+                move1=MOVE_LEAFAGE, move2=MOVE_GROWTH, move3=MOVE_HELPING_HAND, move4=MOVE_HEAL_PULSE)
+            bufferspeciesname(STR_VAR_1, SPECIES_CHERUBI)
+        case DEWFORD_GIFT_PACHIRISU:
+            givemon(SPECIES_PACHIRISU, 15, ITEM_ORAN_BERRY, ITEM_CHERISH_BALL, NATURE_RANDOM, 1, MON_GENDER_RANDOM,
+                move1=MOVE_SPARK, move2=MOVE_QUICK_ATTACK, move3=MOVE_CHARM, move4=MOVE_BESTOW)
+            bufferspeciesname(STR_VAR_1, SPECIES_PACHIRISU)
+        case DEWFORD_GIFT_AUDINO:
+            givemon(SPECIES_AUDINO, 15, ITEM_NONE, ITEM_CHERISH_BALL, NATURE_RANDOM, 0, MON_GENDER_RANDOM,
+                move1=MOVE_POUND, move2=MOVE_BABY_DOLL_EYES, move3=MOVE_HELPING_HAND, move4=MOVE_HEAL_PULSE)
+            bufferspeciesname(STR_VAR_1, SPECIES_AUDINO)
+    }
+
+    if (var(VAR_RESULT) == MON_GIVEN_TO_PC) {
+        playfanfare(MUS_OBTAIN_ITEM)
+        msgbox(format("{STR_VAR_1} was sent to the PC!"))
+    } elif (var(VAR_RESULT) == MON_GIVEN_TO_PARTY) {
+        playfanfare(MUS_OBTAIN_ITEM)
+        msgbox(format("Received {STR_VAR_1}!"))
+    } else {
+        msgbox(format("You haven't got room right now. Come back when you've made some space."))
+        release
+        end
+    }
+
+    setflag(FLAG_DEWFORD_GIFT_MAN)
+    msgbox(format("I hope you'll find someone to help along the way, too."))
     release
     end
 }
-

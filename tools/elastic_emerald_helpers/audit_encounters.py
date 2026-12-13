@@ -6,10 +6,10 @@ import argparse
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Iterator
 
 if __package__:
     from .source_data import REPO_ROOT
@@ -58,6 +58,40 @@ METHOD_LABELS = {
 MINIMUM_ENCOUNTER_UNITS = 1.0
 ENCOUNTER_UNIT_CHANCE = 0.25
 NONE_SPECIES = "SPECIES_NONE"
+
+# These are first-access groups for the split notes. Keep the progression
+# choices separate from the source-derived slot counts.
+GYM_2_MAPS = frozenset({
+    "MAP_PETALBURG_GROVE", "MAP_DEWFORD_TOWN", "MAP_ROUTE106", "MAP_ROUTE107",
+    "MAP_DEWFORD_GARDEN", "MAP_GRANITE_CAVE_1F", "MAP_GRANITE_CAVE_B1F",
+    "MAP_GRANITE_CAVE_B2F",
+})
+GYM_3_MAPS = frozenset({"MAP_GRANITE_CAVE_STEVENS_ROOM", "MAP_ROUTE109"})
+CAVE_MAPS = frozenset({
+    "MAP_OLDALE_RUINS_1F", "MAP_RUSTURF_TUNNEL", "MAP_GRANITE_CAVE_1F",
+    "MAP_GRANITE_CAVE_B1F", "MAP_GRANITE_CAVE_B2F", "MAP_GRANITE_CAVE_STEVENS_ROOM",
+})
+MONOTYPE_AREA_GIFTS = {
+    "Rustboro City": {
+        "NORMAL": "IGGLYBUFF", "FAIRY": "IGGLYBUFF", "ELECTRIC": "TOXEL", "POISON": "TOXEL",
+        "ICE": "SMOOCHUM", "PSYCHIC": "SMOOCHUM", "ROCK": "BONSLY", "FLYING": "GLIGAR",
+    },
+    "Dewford Town": {
+        "FLYING": "DELIBIRD", "ICE": "DELIBIRD", "GRASS": "CHERUBI",
+        "ELECTRIC": "PACHIRISU", "NORMAL": "AUDINO",
+    },
+}
+GYM_GIFT_LEVELS = {"Rustboro City": 1, "Dewford Town": 15}
+
+# Record confirmed first-access splits as progression is audited. A missing
+# entry does not establish availability. Stone access after Gym 2 is uncharted.
+EVOLUTION_METHOD_FIRST_SPLIT = {"EVO_LEVEL": 1}
+EVOLUTION_ITEM_FIRST_SPLIT: dict[str, int] = {}
+EVOLUTION_ITEM_BLOCKED_THROUGH = dict.fromkeys((
+    "ITEM_FIRE_STONE", "ITEM_WATER_STONE", "ITEM_THUNDER_STONE", "ITEM_THUNDERSTONE",
+    "ITEM_LEAF_STONE", "ITEM_ICE_STONE", "ITEM_SUN_STONE", "ITEM_MOON_STONE",
+    "ITEM_SHINY_STONE", "ITEM_DUSK_STONE", "ITEM_DAWN_STONE", "ITEM_OVAL_STONE",
+), 2)
 
 
 @dataclass(frozen=True)
@@ -170,13 +204,280 @@ def _display_species(species: str) -> str:
     return species.removeprefix("SPECIES_").replace("_", " ").title()
 
 
+def split_encounter_pools(
+    source: EncounterSource, *, monotype: bool = False
+) -> Iterator[tuple[int, Location, str, list[dict[str, object]]]]:
+    """Yield the first-access split, encounter area, method, and slots."""
+    for location in AVAILABLE_LOCATIONS:
+        for map_name in location.maps:
+            split = 1
+            if map_name in GYM_2_MAPS:
+                split = 2
+            elif map_name in GYM_3_MAPS:
+                split = 3
+            encounter = source.encounters_by_map[map_name]
+            for method in AVAILABLE_METHODS:
+                if method in location.excluded_methods:
+                    continue
+                field = "fishing_mons" if method in FISHING_METHODS else method
+                if field not in encounter:
+                    continue
+                entries = encounter[field]["mons"]
+                if method in FISHING_METHODS:
+                    rod_split = max(split, 2) if method == "good_rod" else split
+                    yield rod_split, location, METHOD_LABELS[method], [
+                        entries[index] for index in source.fishing_groups[method]
+                    ]
+                elif method == "land_mons":
+                    label = "cave" if map_name in CAVE_MAPS else "grass/sand"
+                    yield split, location, label, entries if monotype else entries[:source.regular_land_slots]
+                else:
+                    yield split, location, "tree", entries
+
+
+def _print_split_slots(source: EncounterSource) -> None:
+    counts = defaultdict(Counter)
+    for split, _, label, entries in split_encounter_pools(source):
+        counts[split, label].update(
+            entry["species"] for entry in entries if entry["species"] != NONE_SPECIES
+        )
+    for (split, label), species_counts in sorted(counts.items()):
+        print(f"Gym {split} {label} ({species_counts.total()} slots):")
+        print(", ".join(f"{_display_species(species)} ({count})" for species, count in sorted(species_counts.items())))
+
+
+def maximum_area_encounters(area_families: dict[str, set[str]]) -> int:
+    """Match each area to one distinct family, reassigning earlier choices as needed."""
+    area_by_family = {}
+
+    def assign(area: str, seen: set[str]) -> bool:
+        for family in sorted(area_families[area]):
+            if family in seen:
+                continue
+            seen.add(family)
+            previous = area_by_family.get(family)
+            if previous is None or assign(previous, seen):
+                area_by_family[family] = area
+                return True
+        return False
+
+    return sum(assign(area, set()) for area in area_families)
+
+
+def _family_ids(species_info) -> dict[str, str]:
+    neighbors = defaultdict(set)
+    first_by_dex = {}
+    for species, info in species_info.items():
+        related = set(info.evolutions)
+        if info.national_dex:
+            related.add(first_by_dex.setdefault(info.national_dex, species))
+        for other in related:
+            neighbors[species].add(other)
+            neighbors[other].add(species)
+
+    family_ids = {}
+    for species in sorted(species_info):
+        pending = [species]
+        while pending:
+            member = pending.pop()
+            if member not in family_ids:
+                family_ids[member] = species
+                pending.extend(neighbors[member])
+    return family_ids
+
+
+@dataclass(frozen=True)
+class EarlyEvolution:
+    target: str
+    method: str
+    parameter: int | str
+    conditions: tuple[tuple[str, tuple[str, ...]], ...]
+
+
+def _early_evolutions(segments: Iterable[tuple[str, str]]) -> dict[str, list[EarlyEvolution]]:
+    rules = defaultdict(list)
+    header = re.compile(r"\{\s*(EVO_[A-Z0-9_]+)\s*,\s*([^,]+),\s*(SPECIES_[A-Z0-9_]+)\b")
+    for species, segment in segments:
+        table = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)(?:\n\s*\.[A-Za-z]|\n\s*\})", segment, re.DOTALL)
+        if not table:
+            continue
+        text = table[1]
+        entries = list(header.finditer(text))
+        for index, entry in enumerate(entries):
+            method, parameter, target = entry.groups()
+            end = entries[index + 1].start() if index + 1 < len(entries) else len(text)
+            conditions = tuple(
+                (condition, tuple(part.strip() for part in args.split(",")))
+                for condition, args in re.findall(r"\{\s*(IF_\w+)\s*,([^{}]+)\}", text[entry.end():end])
+            )
+            parameter = parameter.strip()
+            rules[species].append(EarlyEvolution(
+                target, method, int(parameter) if parameter.isdecimal() else parameter, conditions
+            ))
+
+    # Pattern-specific data is emitted through token-pasting macros.
+    vivillon = (REPO_ROOT / "src/data/pokemon/species_info/gen_6_families.h").read_text()
+    for base, target in (("SCATTERBUG", "SPEWPA"), ("SPEWPA", "VIVILLON")):
+        level = int(re.search(rf"EVO_LEVEL, (\d+), SPECIES_{target}_##evolution", vivillon)[1])
+        rules[f"SPECIES_{base}"] = [EarlyEvolution(f"SPECIES_{target}", "EVO_LEVEL", level, ())]
+    return rules
+
+
+def _restricted_gym_caps() -> dict[int, int]:
+    source = (REPO_ROOT / "src/caps.c").read_text()
+    return {split: int(re.search(rf"\{{\s*FLAG_BADGE{split:02d}_GET,\s*(\d+)\s*\}}", source)[1]) for split in (1, 2)}
+
+
+def _evolution_item_available(item: str, split: int, confirmed: bool) -> bool:
+    if split <= EVOLUTION_ITEM_BLOCKED_THROUGH.get(item, 0):
+        return False
+    first_split = EVOLUTION_ITEM_FIRST_SPLIT.get(item)
+    return confirmed or (first_split is not None and first_split <= split)
+
+
+def _early_evolution_level(
+    rule: EarlyEvolution, level: int, cap: int, monotype: str, split: int, confirmed: bool
+) -> int | None:
+    if rule.method == "EVO_NONE":
+        return None
+    if rule.method == "EVO_ITEM":
+        if not _evolution_item_available(str(rule.parameter), split, confirmed):
+            return None
+    else:
+        first_split = EVOLUTION_METHOD_FIRST_SPLIT.get(rule.method)
+        if not confirmed and (first_split is None or first_split > split):
+            return None
+    if rule.method in {"EVO_LEVEL", "EVO_LEVEL_BATTLE_ONLY"}:
+        if not isinstance(rule.parameter, int):
+            return None
+        level = max(level + 1, rule.parameter)
+    for condition, args in rule.conditions:
+        if condition == "IF_MIN_RESTRICTED_LEVEL":
+            level = max(level, int(args[0]))
+        elif condition in {"IF_MONOTYPE_MATCHES_ONE_OF_TWO_TYPES", "IF_MONOTYPE_STRICTLY_MATCHES_ONE_OF_TWO_TYPES"}:
+            if monotype not in args:
+                return None
+        elif condition in {"IF_REGION", "IF_NOT_REGION"}:
+            if (args[0] == "REGION_HOENN") != (condition == "IF_REGION"):
+                return None
+        elif condition in {"IF_HOLD_ITEM", "IF_BAG_ITEM_COUNT"}:
+            if not _evolution_item_available(args[0], split, confirmed):
+                return None
+            if condition == "IF_BAG_ITEM_COUNT" and args[1] != "1" and not confirmed:
+                return None
+        elif condition not in {"IF_GENDER", "IF_MIN_FRIENDSHIP", "IF_MIN_OVERWORLD_STEPS"} and not confirmed:
+            return None
+    return level if level <= cap else None
+
+
+def _print_nuzlocke_maxima(source: EncounterSource, evolution_overrides: dict[tuple[str, str], int]) -> None:
+    # Reuse the Monotype type and evolution data used for encounter rows.
+    from tools.elastic_emerald_helpers.update_encounters_spreadsheet import (
+        TYPE_ORDER, _eligible_types, _load_species_info, _species_segments,
+    )
+
+    lab = REPO_ROOT / "data/maps/LittlerootTown_ProfessorBirchsLab/scripts.pory"
+    starters = {
+        type_name.upper(): species
+        for type_name, species in re.findall(
+            r"script Starter(\w+)Script\s*\{[^}]*?givemon\((SPECIES_\w+),", lab.read_text()
+        )
+        if type_name != "General"
+    }
+    if set(starters) != {type_name.removeprefix("TYPE_") for type_name in TYPE_ORDER}:
+        raise ValueError("could not resolve the Birch lab starter for every Monotype")
+    split_pools = [
+        (split, area.name, entries)
+        for split, area, _, entries in split_encounter_pools(source, monotype=True)
+        if split <= 2
+    ]
+    required_species = set().union(*[_species(entries) for _, _, entries in split_pools], starters.values())
+    required_species.update(f"SPECIES_{gift}" for gifts in MONOTYPE_AREA_GIFTS.values() for gift in gifts.values())
+    species_info = _load_species_info(required_species)
+    family_ids = _family_ids(species_info)
+    rules = _early_evolutions(_species_segments())
+    for species, target in evolution_overrides:
+        if not any(rule.target == target for rule in rules[species]):
+            raise ValueError(f"no evolution in source from {species} to {target}")
+    caps = _restricted_gym_caps()
+    memo = {}
+
+    def is_active(species: str, level: int, monotype: str, cutoff: int, seen: frozenset[str] = frozenset()) -> bool:
+        if species in seen or species not in species_info:
+            return False
+        if monotype in species_info[species].types:
+            return True
+        if monotype not in _eligible_types(species, species_info, memo):
+            return False
+        for rule in rules[species]:
+            confirmed = evolution_overrides.get((species, rule.target), 3) <= cutoff
+            evolved_level = _early_evolution_level(rule, level, caps[cutoff], monotype, cutoff, confirmed)
+            if evolved_level is not None and is_active(rule.target, evolved_level, monotype, cutoff, seen | {species}):
+                return True
+        return False
+
+    print("| Monotype | Through Gym 1 | Through Gym 2 |")
+    print("| --- | ---: | ---: |")
+    for type_name, starter in sorted(starters.items()):
+        monotype = f"TYPE_{type_name}"
+        maxima = []
+        for cutoff in (1, 2):
+            areas = defaultdict(dict)
+            for split, area, entries in split_pools:
+                if split <= cutoff:
+                    pool = areas[area]
+                    for entry in entries:
+                        species = entry["species"]
+                        if species != NONE_SPECIES:
+                            level = entry["min_level"]
+                            pool[species] = min(level, pool.get(species, level))
+            areas["Littleroot Town"] = {starter: 5}
+            for area, gifts in MONOTYPE_AREA_GIFTS.items():
+                if area in areas and type_name in gifts:
+                    areas[area][f"SPECIES_{gifts[type_name]}"] = GYM_GIFT_LEVELS[area]
+            active = maximum_area_encounters({
+                area: {family_ids[mon] for mon, level in species.items() if is_active(mon, level, monotype, cutoff)}
+                for area, species in areas.items()
+            })
+            total = maximum_area_encounters({
+                area: {
+                    family_ids[mon] for mon in species
+                    if monotype in _eligible_types(mon, species_info, memo)
+                }
+                for area, species in areas.items()
+            })
+            maxima.append((active, total))
+        print(f"| {type_name.title()} | {maxima[0]} | {maxima[1]} |")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--by-location", action="store_true", help="also list standard encounters for each location")
+    parser.add_argument("--split-slots", action="store_true", help="count non-Monotype slots by first-access split and method")
+    parser.add_argument("--nuzlocke", action="store_true", help="show the maximum Monotype encounters through each early split")
+    parser.add_argument(
+        "--evolution-at", action="append", default=[], metavar="SOURCE:TARGET:SPLIT",
+        help="confirm a special evolution's earliest Restricted split for --nuzlocke (1 or 2)",
+    )
     args = parser.parse_args()
+    if args.evolution_at and not args.nuzlocke:
+        parser.error("--evolution-at requires --nuzlocke")
+    evolution_overrides = {}
+    for value in args.evolution_at:
+        if not re.fullmatch(r"[A-Z0-9_]+:[A-Z0-9_]+:[12]", value):
+            parser.error("--evolution-at expects SOURCE:TARGET:SPLIT with uppercase species constants")
+        species, target, split = value.split(":")
+        key = (species, target)
+        evolution_overrides[key] = min(evolution_overrides.get(key, 3), int(split))
 
     source = load_encounter_source()
     _validate_locations(source)
+    if args.nuzlocke:
+        _print_nuzlocke_maxima(source, evolution_overrides)
+        return
+    if args.split_slots:
+        _print_split_slots(source)
+        return
     totals: defaultdict[str, float] = defaultdict(float)
     all_candidates: set[str] = set()
     availability_by_location = []

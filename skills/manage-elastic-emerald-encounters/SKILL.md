@@ -93,6 +93,18 @@ Map/NPC changes have additional context in the [NPC notes](../modify-elastic-eme
 
 The runtime uses the first matching encounter header for a map. Rates and fishing slot groups come from the JSON, while the normal land-slot boundary comes from `MAX_REGULAR_LAND_SLOTS`. Later land slots are Monotype candidates, with evolution-based type eligibility in the renderer. Alternate floors can form one logical location without counting that availability more than once.
 
+Use `python -m tools.elastic_emerald_helpers.audit_encounters --split-slots` for the non-Monotype totals in the [split notes](../../docs/gameplay/split-partition.md). This report counts raw slots by their first accessible split, including repeated species and separate cave floors. The Good Rod adds its slot group at Dewford, including when the player returns to earlier waters.
+
+Steven’s Room and Route 109 belong to Gym 3. Ryuji blocks the room entrance until after Brawly, and delivering Steven’s letter unlocks Briney’s trip to Slateport. The other audited Granite Cave floors belong to Gym 2.
+
+Use `python -m tools.elastic_emerald_helpers.audit_encounters --nuzlocke` for the cumulative Monotype maximums in the split notes. Match each encounter area to at most one distinct evolutionary family across the available pools. Combine floors and methods under the same area, and treat regional forms as the same family for dupes. The Birch starter uses Littleroot Town’s encounter. The Trainer School egg and Dewford gift share the encounter allowance of their respective towns. Each cutoff is optimized independently, so reaching the second cutoff’s maximum may depend on saving an area for a later method. Update `MONOTYPE_AREA_GIFTS` when either gift’s type mapping changes.
+
+Report each cutoff as `(active, total)`. For the active maximum, match Pokémon that have the selected type at acquisition or can gain it within the split under Restricted Mode with level caps enabled. Read the pre-badge caps from `src/caps.c` and apply Restricted minimums and Monotype or region requirements along the evolution chain. For the total maximum, also allow dormant Pokémon whose evolutions gain the type. Run the matching separately because the best choices can differ.
+
+Record the first confirmed accessible split for general methods in `EVOLUTION_METHOD_FIRST_SPLIT` and for used, held, or carried items in `EVOLUTION_ITEM_FIRST_SPLIT`. Record known exclusions in `EVOLUTION_ITEM_BLOCKED_THROUGH`. Evolution stones are blocked through Gym 2, with their later unlocks still to be audited. Keep unverified methods and items dormant. Use `--evolution-at SOURCE:TARGET:SPLIT` for a confirmed species-specific requirement. Level caps, Monotype and region gates, and documented item exclusions still apply.
+
+When replacing Monotype padding, reuse the established [padding targets](../../docs/gameplay/split-partition.md#padding-targets). A species can be used as padding only if it is a designated target for every Monotype where it qualifies, including evolution-based eligibility. Keep starters out of padding pools. If an area already has a target for the affected Monotype, leave the removed slot unused instead of adding another target or another copy. Check guaranteed wild pools, affected Monotype slot weights, and the Nuzlocke maximums.
+
 ## Spreadsheet rows
 
 The normalized `(Encounter Location, Encounter Type)` pair in Columns A and B identifies a row. `LOCATION_MAPS` handles accepted location names and aliases; `AUTOMATED_ROWS` identifies the pairs included in automation.

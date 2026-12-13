@@ -113,7 +113,13 @@ Route 109's Cassia requires defeating the beach and Seashore House trainers, hea
 
 In singles and doubles, a Pokémon earns Triumph Points after a first-time trainer victory if it directly KOs an opponent no more than five levels below it. Each qualifying Pokémon earns one point per victory, or two if any qualifying KO exceeds the opponent level threshold while the Pokémon's current Triumph total is below the corresponding threshold. The level and Triumph pairs are (35, 4), (40, 8), (45, 12), (50, 16), and (55, 20). The cap is 30 and thus reaching it from zero takes at least 20 qualifying victories. Rematches and special battle formats remain ineligible.
 
-The Trainer School includes an AI-versus-AI demonstration and a one-time, Monotype-aware egg gift. Petalburg Grove's Birch scene is limited to the first-badge period. Flannery's diagonal fog is visual and does not introduce Misty Terrain.
+The Trainer School includes an AI-versus-AI demonstration and a one-time, Monotype-aware egg gift. The standard egg pool rolls Igglybuff, Toxel, Smoochum, or Bonsly with equal odds. Mono Rock receives Bonsly, and Mono Flying receives Gligar. 
+
+Petalburg Grove's Birch scene is limited to the period until beating Brawly. 
+
+Flannery's diagonal fog is visual and does not introduce Misty Terrain.
+
+The Dewford Old Man gift has been altered to now give one of four Pokemon instead of just Delibird (Delibird, Cherubi, Audino, Pachirisu.) They no longer use the custom IVs approach and have 3 random perfect IVs as is standard for gifts.
 
 See [NPC and trainer notes](../../modify-elastic-emerald-npcs/SKILL.md) and [trainer rules](../../../docs/gameplay/trainers.md).
 

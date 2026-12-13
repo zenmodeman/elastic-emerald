@@ -124,11 +124,14 @@ class SpeciesInfo:
     name: str
     types: frozenset[str]
     evolutions: tuple[str, ...]
+    national_dex: str | None = None
 
 
 MACRO_DEFINED_SPECIES = {
     "SPECIES_FLABEBE": SpeciesInfo("Flabébé", frozenset({"TYPE_FAIRY"}), ()),
     "SPECIES_SCATTERBUG": SpeciesInfo("Scatterbug", frozenset({"TYPE_BUG"}), ("SPECIES_SPEWPA",)),
+    "SPECIES_SPEWPA": SpeciesInfo("Spewpa", frozenset({"TYPE_BUG"}), ("SPECIES_VIVILLON",)),
+    "SPECIES_VIVILLON": SpeciesInfo("Vivillon", frozenset({"TYPE_BUG", "TYPE_FLYING"}), ()),
     "SPECIES_UNOWN": SpeciesInfo("Unown", frozenset({"TYPE_PSYCHIC"}), ()),
 }
 
@@ -175,26 +178,40 @@ def _display_species(species: str, source_name: str | None = None) -> str:
 def _load_species_info(required_species: set[str]) -> dict[str, SpeciesInfo]:
     result: dict[str, SpeciesInfo] = dict(MACRO_DEFINED_SPECIES)
     type_macros: dict[str, tuple[str, ...]] = {}
+    updated_types: dict[str, str] = {}
     for path in sorted((REPO_ROOT / "src/data/pokemon/species_info").glob("*_families.h")):
         content = path.read_text(encoding="utf-8")
         for name, values in re.findall(r"#define\s+([A-Z0-9_]+_TYPES)\s+\{([^}]+)\}", content):
             type_macros.setdefault(name, tuple(dict.fromkeys(re.findall(r"\bTYPE_[A-Z_]+\b", values))))
+        # Elastic Emerald uses GEN_LATEST for P_UPDATED_TYPES.
+        updated_types.update(re.findall(
+            r"#define[ \t]+([A-Z0-9_]+)[ \t]+\(P_UPDATED_TYPES >= GEN_\d+ \? (TYPE_[A-Z_]+) : TYPE_[A-Z_]+\)",
+            content,
+        ))
     for species, segment in _species_segments():
         type_match = re.search(r"\.types\s*=\s*MON_TYPES\((.*?)\)", segment, re.DOTALL)
         macro_match = re.search(r"\.types\s*=\s*([A-Z0-9_]+_TYPES)\b", segment)
         if type_match:
-            types = tuple(dict.fromkeys(re.findall(r"\bTYPE_[A-Z_]+\b", type_match.group(1))))
+            type_args = (arg.strip() for arg in type_match.group(1).split(","))
+            types = tuple(
+                updated_types.get(arg, arg) for arg in type_args
+                if arg.startswith("TYPE_") or arg in updated_types
+            )
         elif macro_match and macro_match.group(1) in type_macros:
             types = type_macros[macro_match.group(1)]
         else:
             continue
         name_match = re.search(r'\.speciesName\s*=\s*_\("([^"]+)"\)', segment)
         evo_match = re.search(r"\.evolutions\s*=\s*EVOLUTION\((.*?)(?:\n\s*\.[A-Za-z]|\n\s*\})", segment, re.DOTALL)
-        evolutions = tuple(dict.fromkeys(re.findall(r"\bSPECIES_[A-Z0-9_]+\b", evo_match.group(1)))) if evo_match else ()
+        evolutions = tuple(dict.fromkeys(re.findall(
+            r"\{\s*EVO_[A-Z0-9_]+\s*,[^,]+,\s*(SPECIES_[A-Z0-9_]+)\b", evo_match.group(1)
+        ))) if evo_match else ()
+        dex_match = re.search(r"\.natDexNum\s*=\s*(NATIONAL_DEX_[A-Z0-9_]+)", segment)
         result[species] = SpeciesInfo(
             _display_species(species, name_match.group(1) if name_match else None),
             frozenset(types),
             evolutions,
+            dex_match.group(1) if dex_match else None,
         )
     constants = (REPO_ROOT / "include/constants/species.h").read_text(encoding="utf-8")
     aliases = dict(re.findall(r"^\s*(SPECIES_[A-Z0-9_]+)\s*=\s*(SPECIES_[A-Z0-9_]+)\s*,", constants, re.MULTILINE))
@@ -206,6 +223,7 @@ def _load_species_info(required_species: set[str]) -> dict[str, SpeciesInfo]:
                 _display_species(species, target_info.name),
                 target_info.types,
                 target_info.evolutions,
+                target_info.national_dex,
             )
     missing = sorted(required_species.difference(result))
     if missing:

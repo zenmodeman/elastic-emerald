@@ -114,181 +114,237 @@ DewfordTown_House2_Text_BrawlySoCool:
 	.string "Everyone idolizes him.$"
 
 DewfordTown_OldManGifter::
-# 62 "data/maps/DewfordTown_House2/scripts.pory"
+# 68 "data/maps/DewfordTown_House2/scripts.pory"
 	lock
-# 63 "data/maps/DewfordTown_House2/scripts.pory"
-	faceplayer
-# 64 "data/maps/DewfordTown_House2/scripts.pory"
-	goto_if_set FLAG_DEWFORD_GIFT_MAN, DewfordTown_OldManGifter_2
 # 69 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_1
+	faceplayer
 # 70 "data/maps/DewfordTown_House2/scripts.pory"
+	goto_if_set FLAG_DEWFORD_GIFT_MAN, DewfordTown_OldManGifter_2
+# 76 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_1
+# 77 "data/maps/DewfordTown_House2/scripts.pory"
 	msgbox DewfordTown_OldManGifter_Text_2
-# 72 "data/maps/DewfordTown_House2/scripts.pory"
+# 79 "data/maps/DewfordTown_House2/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_NONE
 	goto_if_eq DewfordTown_OldManGifter_5
-# 72 "data/maps/DewfordTown_House2/scripts.pory"
+# 82 "data/maps/DewfordTown_House2/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_FLYING
-	goto_if_eq DewfordTown_OldManGifter_5
-# 72 "data/maps/DewfordTown_House2/scripts.pory"
+	goto_if_eq DewfordTown_OldManGifter_6
+# 82 "data/maps/DewfordTown_House2/scripts.pory"
 	compare VAR_MONOTYPE, TYPE_ICE - 1
-	goto_if_eq DewfordTown_OldManGifter_5
-# 99 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_14
-# 100 "data/maps/DewfordTown_House2/scripts.pory"
+	goto_if_eq DewfordTown_OldManGifter_6
+# 84 "data/maps/DewfordTown_House2/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_GRASS - 1
+	goto_if_eq DewfordTown_OldManGifter_7
+# 86 "data/maps/DewfordTown_House2/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_ELECTRIC - 1
+	goto_if_eq DewfordTown_OldManGifter_8
+# 88 "data/maps/DewfordTown_House2/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_NORMAL
+	goto_if_eq DewfordTown_OldManGifter_9
+# 91 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_3
+# 92 "data/maps/DewfordTown_House2/scripts.pory"
 	giveitem ITEM_CHERISH_BALL
-# 101 "data/maps/DewfordTown_House2/scripts.pory"
+# 93 "data/maps/DewfordTown_House2/scripts.pory"
 	compare VAR_RESULT, FALSE
-	goto_if_eq DewfordTown_OldManGifter_16
-# 104 "data/maps/DewfordTown_House2/scripts.pory"
+	goto_if_eq DewfordTown_OldManGifter_22
+# 96 "data/maps/DewfordTown_House2/scripts.pory"
 	setflag FLAG_DEWFORD_GIFT_MAN
-DewfordTown_OldManGifter_15:
-# 107 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_15
-DewfordTown_OldManGifter_4:
-# 109 "data/maps/DewfordTown_House2/scripts.pory"
+# 97 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_4
+DewfordTown_OldManGifter_21:
+# 99 "data/maps/DewfordTown_House2/scripts.pory"
 	release
 	end
 
 DewfordTown_OldManGifter_2:
-# 65 "data/maps/DewfordTown_House2/scripts.pory"
+# 71 "data/maps/DewfordTown_House2/scripts.pory"
 	msgbox DewfordTown_OldManGifter_Text_0
-# 66 "data/maps/DewfordTown_House2/scripts.pory"
+# 72 "data/maps/DewfordTown_House2/scripts.pory"
+	release
+	end
+
+DewfordTown_OldManGifter_4:
+# 103 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_5
+# 104 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_6, MSGBOX_YESNO
+# 105 "data/maps/DewfordTown_House2/scripts.pory"
+	compare VAR_RESULT, YES
+	goto_if_ne DewfordTown_OldManGifter_19
+# 111 "data/maps/DewfordTown_House2/scripts.pory"
+	switch VAR_0x8004
+# 112 "data/maps/DewfordTown_House2/scripts.pory"
+	case 0, DewfordTown_OldManGifter_27
+# 116 "data/maps/DewfordTown_House2/scripts.pory"
+	case 1, DewfordTown_OldManGifter_28
+# 120 "data/maps/DewfordTown_House2/scripts.pory"
+	case 2, DewfordTown_OldManGifter_29
+# 124 "data/maps/DewfordTown_House2/scripts.pory"
+	case 3, DewfordTown_OldManGifter_30
+DewfordTown_OldManGifter_25:
+# 130 "data/maps/DewfordTown_House2/scripts.pory"
+	compare VAR_RESULT, MON_GIVEN_TO_PC
+	goto_if_eq DewfordTown_OldManGifter_32
+# 133 "data/maps/DewfordTown_House2/scripts.pory"
+	compare VAR_RESULT, MON_GIVEN_TO_PARTY
+	goto_if_eq DewfordTown_OldManGifter_33
+# 137 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_10
+# 138 "data/maps/DewfordTown_House2/scripts.pory"
 	release
 	end
 
 DewfordTown_OldManGifter_5:
-# 73 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_3
-# 74 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_4
-# 75 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_5
-# 76 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_6
-# 77 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_7
-# 78 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_8, MSGBOX_YESNO
-# 79 "data/maps/DewfordTown_House2/scripts.pory"
-	compare VAR_RESULT, YES
-	goto_if_eq DewfordTown_OldManGifter_12
-# 96 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_13
+# 80 "data/maps/DewfordTown_House2/scripts.pory"
+	random 4
+# 81 "data/maps/DewfordTown_House2/scripts.pory"
+	copyvar VAR_0x8004, VAR_RESULT
 	goto DewfordTown_OldManGifter_4
 
-DewfordTown_OldManGifter_12:
-# 80 "data/maps/DewfordTown_House2/scripts.pory"
-	givemon SPECIES_DELIBIRD, 15, ITEM_CHERISH_BALL, ITEM_CHERISH_BALL, NATURE_HASTY, 0, 1, 0, 0, 0, 0, 0, 0, 20, 22, 30, 26, 24, 20, MOVE_PRESENT, MOVE_ICE_SHARD, MOVE_REVERSAL, MOVE_AIR_CUTTER
-# 82 "data/maps/DewfordTown_House2/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
+DewfordTown_OldManGifter_6:
 # 83 "data/maps/DewfordTown_House2/scripts.pory"
-	compare VAR_RESULT, MON_GIVEN_TO_PC
-	goto_if_eq DewfordTown_OldManGifter_20
+	setvar VAR_0x8004, 0
+	goto DewfordTown_OldManGifter_4
+
+DewfordTown_OldManGifter_7:
 # 85 "data/maps/DewfordTown_House2/scripts.pory"
-	compare VAR_RESULT, MON_GIVEN_TO_PARTY
-	goto_if_eq DewfordTown_OldManGifter_21
-# 88 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_11
+	setvar VAR_0x8004, 1
+	goto DewfordTown_OldManGifter_4
+
+DewfordTown_OldManGifter_8:
+# 87 "data/maps/DewfordTown_House2/scripts.pory"
+	setvar VAR_0x8004, 2
+	goto DewfordTown_OldManGifter_4
+
+DewfordTown_OldManGifter_9:
 # 89 "data/maps/DewfordTown_House2/scripts.pory"
+	setvar VAR_0x8004, 3
+	goto DewfordTown_OldManGifter_4
+
+DewfordTown_OldManGifter_19:
+# 106 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_7
+# 107 "data/maps/DewfordTown_House2/scripts.pory"
 	release
 	end
 
-DewfordTown_OldManGifter_16:
-# 102 "data/maps/DewfordTown_House2/scripts.pory"
+DewfordTown_OldManGifter_22:
+# 94 "data/maps/DewfordTown_House2/scripts.pory"
 	call Common_EventScript_ShowBagIsFull
-	goto DewfordTown_OldManGifter_15
+	goto DewfordTown_OldManGifter_21
 
-DewfordTown_OldManGifter_19:
-# 92 "data/maps/DewfordTown_House2/scripts.pory"
+DewfordTown_OldManGifter_27:
+# 113 "data/maps/DewfordTown_House2/scripts.pory"
+	givemon SPECIES_DELIBIRD, 15, ITEM_CHERISH_BALL, ITEM_CHERISH_BALL, NATURE_HASTY, 0, 1, move1 = MOVE_PRESENT, move2 = MOVE_ICE_SHARD, move3 = MOVE_REVERSAL, move4 = MOVE_AIR_CUTTER
+# 115 "data/maps/DewfordTown_House2/scripts.pory"
+	bufferspeciesname STR_VAR_1, SPECIES_DELIBIRD
+	goto DewfordTown_OldManGifter_25
+
+DewfordTown_OldManGifter_28:
+# 117 "data/maps/DewfordTown_House2/scripts.pory"
+	givemon SPECIES_CHERUBI, 15, ITEM_NONE, ITEM_CHERISH_BALL, NATURE_RANDOM, 0, MON_GENDER_RANDOM, move1 = MOVE_LEAFAGE, move2 = MOVE_GROWTH, move3 = MOVE_HELPING_HAND, move4 = MOVE_HEAL_PULSE
+# 119 "data/maps/DewfordTown_House2/scripts.pory"
+	bufferspeciesname STR_VAR_1, SPECIES_CHERUBI
+	goto DewfordTown_OldManGifter_25
+
+DewfordTown_OldManGifter_29:
+# 121 "data/maps/DewfordTown_House2/scripts.pory"
+	givemon SPECIES_PACHIRISU, 15, ITEM_ORAN_BERRY, ITEM_CHERISH_BALL, NATURE_RANDOM, 1, MON_GENDER_RANDOM, move1 = MOVE_SPARK, move2 = MOVE_QUICK_ATTACK, move3 = MOVE_CHARM, move4 = MOVE_BESTOW
+# 123 "data/maps/DewfordTown_House2/scripts.pory"
+	bufferspeciesname STR_VAR_1, SPECIES_PACHIRISU
+	goto DewfordTown_OldManGifter_25
+
+DewfordTown_OldManGifter_30:
+# 125 "data/maps/DewfordTown_House2/scripts.pory"
+	givemon SPECIES_AUDINO, 15, ITEM_NONE, ITEM_CHERISH_BALL, NATURE_RANDOM, 0, MON_GENDER_RANDOM, move1 = MOVE_POUND, move2 = MOVE_BABY_DOLL_EYES, move3 = MOVE_HELPING_HAND, move4 = MOVE_HEAL_PULSE
+# 127 "data/maps/DewfordTown_House2/scripts.pory"
+	bufferspeciesname STR_VAR_1, SPECIES_AUDINO
+	goto DewfordTown_OldManGifter_25
+
+DewfordTown_OldManGifter_31:
+# 142 "data/maps/DewfordTown_House2/scripts.pory"
 	setflag FLAG_DEWFORD_GIFT_MAN
-# 93 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_12
-	goto DewfordTown_OldManGifter_4
+# 143 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_11
+# 144 "data/maps/DewfordTown_House2/scripts.pory"
+	release
+	end
 
-DewfordTown_OldManGifter_20:
-# 84 "data/maps/DewfordTown_House2/scripts.pory"
+DewfordTown_OldManGifter_32:
+# 131 "data/maps/DewfordTown_House2/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 132 "data/maps/DewfordTown_House2/scripts.pory"
+	msgbox DewfordTown_OldManGifter_Text_8
+	goto DewfordTown_OldManGifter_31
+
+DewfordTown_OldManGifter_33:
+# 134 "data/maps/DewfordTown_House2/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 135 "data/maps/DewfordTown_House2/scripts.pory"
 	msgbox DewfordTown_OldManGifter_Text_9
-	goto DewfordTown_OldManGifter_19
-
-DewfordTown_OldManGifter_21:
-# 86 "data/maps/DewfordTown_House2/scripts.pory"
-	msgbox DewfordTown_OldManGifter_Text_10
-	goto DewfordTown_OldManGifter_19
+	goto DewfordTown_OldManGifter_31
 
 
 DewfordTown_OldManGifter_Text_0:
-# 65 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "I've got a good feeling. You and\n"
-	.string "DELIBIRD will make folks around you\l"
-	.string "smile.$"
+# 71 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "I've got a good feeling. You and your\n"
+	.string "Pokemon will make folks around you\l"
+	.string "smile!$"
 
 DewfordTown_OldManGifter_Text_1:
-# 69 "data/maps/DewfordTown_House2/scripts.pory"
+# 76 "data/maps/DewfordTown_House2/scripts.pory"
 	.string "I travelled the world when I was young,\n"
 	.string "and received a lot of help.$"
 
 DewfordTown_OldManGifter_Text_2:
-# 70 "data/maps/DewfordTown_House2/scripts.pory"
+# 77 "data/maps/DewfordTown_House2/scripts.pory"
 	.string "Looking back, it was the little gifts\n"
 	.string "and moments that stayed with me.$"
 
 DewfordTown_OldManGifter_Text_3:
-# 73 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "A DELIBIRD once helped me cross some\n"
-	.string "snowy mountains.$"
-
-DewfordTown_OldManGifter_Text_4:
-# 74 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "We've been good friends ever since...$"
-
-DewfordTown_OldManGifter_Text_5:
-# 75 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "But maybe it'd be happier seeing more of\n"
-	.string "the world.$"
-
-DewfordTown_OldManGifter_Text_6:
-# 76 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "You're travelling all across HOENN,\n"
-	.string "right?$"
-
-DewfordTown_OldManGifter_Text_7:
-# 77 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "I think DELIBIRD would do great with\n"
-	.string "you.$"
-
-DewfordTown_OldManGifter_Text_8:
-# 78 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "Would you like to take care of it?$"
-
-DewfordTown_OldManGifter_Text_9:
-# 84 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "Delibird was sent to the PC!$"
-
-DewfordTown_OldManGifter_Text_10:
-# 86 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "Received Delibird!$"
-
-DewfordTown_OldManGifter_Text_11:
-# 88 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "It seems like that can't take Delibird\n"
-	.string "right now. That's a shame.$"
-
-DewfordTown_OldManGifter_Text_12:
-# 93 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "I look forward to hearing your travels\n"
-	.string "with DELIBIRD!$"
-
-DewfordTown_OldManGifter_Text_13:
-# 96 "data/maps/DewfordTown_House2/scripts.pory"
-	.string "That's a shame. I bet Delibird would love\n"
-	.string "to travel with you.$"
-
-DewfordTown_OldManGifter_Text_14:
-# 99 "data/maps/DewfordTown_House2/scripts.pory"
+# 91 "data/maps/DewfordTown_House2/scripts.pory"
 	.string "Here, have a token of the wonderful\n"
 	.string "memories I made.$"
 
-DewfordTown_OldManGifter_Text_15:
-# 107 "data/maps/DewfordTown_House2/scripts.pory"
+DewfordTown_OldManGifter_Text_4:
+# 97 "data/maps/DewfordTown_House2/scripts.pory"
 	.string "Good luck on your journey!$"
+
+DewfordTown_OldManGifter_Text_5:
+# 103 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "I loved partnering with Pokemon that\n"
+	.string "loved to spread cheer to others. But\l"
+	.string "now that I can't travel as much, they've\l"
+	.string "not had opportunities to interact with\l"
+	.string "others.$"
+
+DewfordTown_OldManGifter_Text_6:
+# 104 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "Would you take a POKéMON along with\n"
+	.string "you?$"
+
+DewfordTown_OldManGifter_Text_7:
+# 106 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "That's all right. Come see me if you\n"
+	.string "change your mind. It's never too late to\l"
+	.string "spread cheer in the world!$"
+
+DewfordTown_OldManGifter_Text_8:
+# 132 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "{STR_VAR_1} was sent to the PC!$"
+
+DewfordTown_OldManGifter_Text_9:
+# 135 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "Received {STR_VAR_1}!$"
+
+DewfordTown_OldManGifter_Text_10:
+# 137 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "You haven't got room right now. Come\n"
+	.string "back when you've made some space.$"
+
+DewfordTown_OldManGifter_Text_11:
+# 143 "data/maps/DewfordTown_House2/scripts.pory"
+	.string "I hope you'll find someone to help along\n"
+	.string "the way, too.$"

@@ -487,7 +487,7 @@ script TrainerSchool_Breeder{
 		msgbox(format("Please take good care of the egg!"))
 	}else{
 		if (var(VAR_MONOTYPE) == TYPE_NONE || var(VAR_MONOTYPE) == TYPE_NORMAL || var(VAR_MONOTYPE) == TYPE_FAIRY - 1 || var(VAR_MONOTYPE) == TYPE_ELECTRIC - 1
-		|| var(VAR_MONOTYPE) == TYPE_POISON || var(VAR_MONOTYPE) == TYPE_ICE - 1 || var(VAR_MONOTYPE) == TYPE_PSYCHIC - 1 || var(VAR_MONOTYPE) == TYPE_FLYING){
+		|| var(VAR_MONOTYPE) == TYPE_POISON || var(VAR_MONOTYPE) == TYPE_ICE - 1 || var(VAR_MONOTYPE) == TYPE_PSYCHIC - 1 || var(VAR_MONOTYPE) == TYPE_ROCK || var(VAR_MONOTYPE) == TYPE_FLYING){
 			msgbox(format("I love breeding Pokemon, but hatching eggs can be so time-consuming."))
 			msgbox(format("I wonder if there are any ways to help hatch them faster."))
 			msgbox(format("Do you have any ideas?"))
@@ -498,7 +498,9 @@ script TrainerSchool_Breeder{
 				msgbox(format("Oh, I think I've vaguely heard of that somewhere before. It might be right!"))
 				msgbox(format("As thanks, here, have one of my eggs."))
 				call(TrainerSchool_GiveEgg)
-				msgbox(format("Please take good care of the egg!"))
+				if (flag(FLAG_RECEIVED_TRAINER_SCHOOL_EGG)){
+					msgbox(format("Please take good care of the egg!"))
+				}
 
 			}else{
 				msgbox(format("Oh, too bad you weren't able to help..."))
@@ -514,31 +516,32 @@ script TrainerSchool_Breeder{
 
 script TrainerSchool_GiveEgg{
 	if(var(VAR_MONOTYPE) == TYPE_NONE){
-		random(3)
+		random(4)
 		if(var(VAR_RESULT) == 0){
 			giveegg(SPECIES_IGGLYBUFF)
-			call(TrainerSchool_ProcessEgg)
 		}elif(var(VAR_RESULT) == 1){
 			giveegg(SPECIES_TOXEL)
-			call(TrainerSchool_ProcessEgg)
 		}elif(var(VAR_RESULT) == 2){
 			giveegg(SPECIES_SMOOCHUM)
-			call(TrainerSchool_ProcessEgg)
+		}elif(var(VAR_RESULT) == 3){
+			giveegg(SPECIES_BONSLY)
 		}
 	//Special types need a -1 because of TYPE_MYSTERY getting in the way
 	}elif(var(VAR_MONOTYPE) == TYPE_NORMAL || var(VAR_MONOTYPE) == TYPE_FAIRY - 1){
 		giveegg(SPECIES_IGGLYBUFF)
-		call(TrainerSchool_ProcessEgg)
 	}elif(var(VAR_MONOTYPE) == TYPE_ELECTRIC - 1 || var(VAR_MONOTYPE) == TYPE_POISON){
 		giveegg(SPECIES_TOXEL)
-		call(TrainerSchool_ProcessEgg)
 	}elif(var(VAR_MONOTYPE) == TYPE_ICE - 1 || var(VAR_MONOTYPE) == TYPE_PSYCHIC - 1){
 		giveegg(SPECIES_SMOOCHUM)
-		call(TrainerSchool_ProcessEgg)
+	}elif(var(VAR_MONOTYPE) == TYPE_ROCK){
+		giveegg(SPECIES_BONSLY)
+	//Special Mono Flying exception
 	}elif (var(VAR_MONOTYPE) == TYPE_FLYING){
 		giveegg(SPECIES_GLIGAR)
-		call(TrainerSchool_ProcessEgg)
+	}else{
+		return
 	}
+	call(TrainerSchool_ProcessEgg)
 }
 
 script TrainerSchool_ProcessEgg{

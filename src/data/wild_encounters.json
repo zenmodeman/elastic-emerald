@@ -2873,17 +2873,17 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_ROCKRUFF"
+                "species": "SPECIES_FRIGIBAX"
               },
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_GEODUDE"
+                "species": "SPECIES_ROLYCOLY"
               },
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_GEODUDE_ALOLA"
+                "species": "SPECIES_YAMPER"
               },
               {
                 "min_level": 6,
@@ -2898,12 +2898,12 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_FRIGIBAX"
+                "species": "SPECIES_NONE"
               },
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_MAREEP"
+                "species": "SPECIES_NONE"
               },
               {
                 "min_level": 5,
@@ -3774,7 +3774,7 @@
               {
                 "min_level": 5,
                 "max_level": 7,
-                "species": "SPECIES_IGGLYBUFF"
+                "species": "SPECIES_ZIGZAGOON"
               },
               {
                 "min_level": 5,
@@ -3823,8 +3823,8 @@
               },
               {
                 "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_NONE"
+                "max_level": 7,
+                "species": "SPECIES_RALTS"
               },
               {
                 "min_level": 5,
@@ -3983,7 +3983,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_TOXEL"
+                "species": "SPECIES_YAMPER"
               },
               {
                 "min_level": 7,
@@ -25099,7 +25099,7 @@
               {
                 "min_level": 2,
                 "max_level": 4,
-                "species": "SPECIES_VULLABY"
+                "species": "SPECIES_POOCHYENA"
               },
               {
                 "min_level": 2,
@@ -25139,7 +25139,7 @@
               {
                 "min_level": 2,
                 "max_level": 4,
-                "species": "SPECIES_IGGLYBUFF"
+                "species": "SPECIES_ZIGZAGOON"
               },
               {
                 "min_level": 2,
@@ -25172,9 +25172,9 @@
                 "species": "SPECIES_AXEW"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_NONE"
+                "min_level": 2,
+                "max_level": 4,
+                "species": "SPECIES_RALTS"
               },
               {
                 "min_level": 5,
@@ -25820,7 +25820,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_SMOOCHUM"
+                "species": "SPECIES_NONE"
               },
               {
                 "min_level": 7,
@@ -25835,7 +25835,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_NONE"
+                "species": "SPECIES_RALTS"
               },
               {
                 "min_level": 7,
@@ -26038,7 +26038,7 @@
               {
                 "min_level": 10,
                 "max_level": 13,
-                "species": "SPECIES_BONSLY"
+                "species": "SPECIES_LECHONK"
               },
               {
                 "min_level": 10,
@@ -26108,7 +26108,7 @@
               {
                 "min_level": 10,
                 "max_level": 13,
-                "species": "SPECIES_IGGLYBUFF"
+                "species": "SPECIES_ZIGZAGOON"
               },
               {
                 "min_level": 10,
@@ -26123,7 +26123,7 @@
               {
                 "min_level": 10,
                 "max_level": 13,
-                "species": "SPECIES_BONSLY"
+                "species": "SPECIES_DWEBBLE"
               },
               {
                 "min_level": 10,
@@ -26133,7 +26133,7 @@
               {
                 "min_level": 10,
                 "max_level": 13,
-                "species": "SPECIES_LECHONK"
+                "species": "SPECIES_RALTS"
               },
               {
                 "min_level": 10,
