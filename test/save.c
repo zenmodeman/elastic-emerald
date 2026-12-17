@@ -8,7 +8,7 @@
 #include "test/test.h"
 
 // Pin the sizes for the current main save signature to catch unintended layout changes.
-#define T_SAVEBLOCK1_SIZE 15764
+#define T_SAVEBLOCK1_SIZE 15844
 #define T_SAVEBLOCK2_SIZE 3628
 #define T_SAVEBLOCK3_SIZE 16
 #define T_POKEMONSTORAGE_SIZE 34144

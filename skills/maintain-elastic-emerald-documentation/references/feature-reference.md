@@ -35,7 +35,7 @@ Happiny's evolution into Chansey awards a held Lucky Punch when the held-item sl
 
 ## Bag pockets
 
-The TM/HM pocket holds 153 distinct machine stacks. The item catalog supports TM01 through TM150 and the three HMs Cut, Flash, and Rock Smash. The Items pocket holds 250 stacks and the Key Items pocket holds 60 stacks. The Medicine pocket holds 50 stacks. It stores recovery items, vitamins, PP Up and PP Max, EV feathers and mochi, nature mints, and level-up candies. The Mega Stones pocket holds 100 stacks.
+The TM/HM pocket holds 173 distinct machine stacks. The item catalog supports TM01 through TM170 and the three HMs Cut, Flash, and Rock Smash. The Items pocket holds 250 stacks and the Key Items pocket holds 60 stacks. The Medicine pocket holds 50 stacks. It stores recovery items, vitamins, PP Up and PP Max, EV feathers and mochi, nature mints, and level-up candies. The Mega Stones pocket holds 100 stacks.
 
 ## Resource Mode
 Resource Mode makes TMs, consumable held items, and move-service points finite. Normal held-item activations spend the item; Knock Off, Fling, and theft cause temporary removal. Consumable held items cannot be transferred from wild Pokemon to the player, while immediate berry consumption and non-consumable transfers remain available.

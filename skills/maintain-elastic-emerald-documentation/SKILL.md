@@ -27,7 +27,7 @@ The [source-backed documentation helpers](../../tools/elastic_emerald_helpers/RE
 
 ## TM/HM catalog and save layout
 
-Append assignments to `FOREACH_TM` in `include/constants/tms_hms.h` to preserve existing TM numbers. The numbered IDs in `include/constants/items.h` cover 150 TMs, with TM101 onward in a separate range after the original items. An unused numbered ID becomes a move-specific alias when its move is listed. Update item metadata in `src/data/items.h` and teachable compatibility when assigning a move. The extended entries start with shared placeholder metadata.
+Append assignments to `FOREACH_TM` in `include/constants/tms_hms.h` to preserve existing TM numbers. The numbered IDs in `include/constants/items.h` cover 170 TMs, with TM101 onward in a separate range after the original items. An unused numbered ID becomes a move-specific alias when its move is listed. Update item metadata in `src/data/items.h` and teachable compatibility when assigning a move. The extended entries start with shared placeholder metadata.
 
 Each TM/HM pocket slot in `struct Bag` costs four bytes of SaveBlock1. Check the flash limit in `src/save.c` and the bag menu's stack count including Cancel when changing capacity. A layout change requires a new main save sector signature unless there is an explicit migration. Use `MAIN_SAVE_SECTOR_SIGNATURE` in `src/save.c` to version the current layout.
 

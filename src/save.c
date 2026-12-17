@@ -23,8 +23,8 @@ static u8 HandleReplaceSector(u16, const struct SaveSectorLocation *);
 static void CopyToSaveBlock3(u32, struct SaveSector *);
 static void CopyFromSaveBlock3(u32, struct SaveSector *);
 
-// Version the main save slots for the 60-slot Key Items pocket layout.
-#define MAIN_SAVE_SECTOR_SIGNATURE 0x801202D
+// Version the main save slots for the 173-slot TM/HM pocket layout.
+#define MAIN_SAVE_SECTOR_SIGNATURE 0x801202E
 
 // Divide save blocks into individual chunks to be written to flash sectors
 

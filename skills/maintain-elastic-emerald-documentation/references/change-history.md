@@ -8,6 +8,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Added TM151 through TM170 and expanded the TM/HM pocket to 173 stacks. The new save layout invalidates previous saves.
+
 | Change | Commit or status | Description |
 | --- | --- | --- |
 | Trainer School Bonsly egg | **Commit # pending** | Adds Bonsly to the standard egg roll and allows Mono Rock to receive it through the same one-time delivery handling as the other eggs. |
