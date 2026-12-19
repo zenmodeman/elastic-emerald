@@ -1641,6 +1641,7 @@
 
 // Persistent flags reserved for custom features.
 #define CUSTOM_FLAGS_START (DAILY_FLAGS_END + 1)
+#define FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT        (CUSTOM_FLAGS_START + 0x00)
 #define CUSTOM_FLAGS_END   (CUSTOM_FLAGS_START + 0xFF)
 #define FLAGS_COUNT        (CUSTOM_FLAGS_END + 1)
 

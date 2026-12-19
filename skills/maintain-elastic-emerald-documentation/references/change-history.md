@@ -10,6 +10,8 @@ Use **Commit # pending** until the implementation commit ID is verified, then re
 
 - **Commit # pending** Unseen berry trees refresh changed assignments and invalid yields on map load. New games and refreshes use the same item-to-berry mapping.
 
+- **Commit # pending** Added TM77 Torment to Oldale Ruins 1F, with six copies in Resource Mode.
+
 - **Commit # pending** Added TM151 through TM170 and expanded the TM/HM pocket to 173 stacks. The new save layout invalidates previous saves.
 
 | Change | Commit or status | Description |

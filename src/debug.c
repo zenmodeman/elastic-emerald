@@ -312,6 +312,7 @@ static void DebugAction_PCBag_ClearBag(u8 taskId);
 static void DebugAction_PCBag_ClearBoxes(u8 taskId);
 
 static void DebugAction_Party_HealParty(u8 taskId);
+static void DebugAction_Party_ResetMoves(u8 taskId);
 static void DebugAction_Party_ClearPokerus(u8 taskId);
 static void DebugAction_Party_ClearParty(u8 taskId);
 static void DebugAction_Party_SetFieldMovesParty(u8 taskId);
@@ -655,6 +656,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Party[] =
     { COMPOUND_STRING("Give Pokerus"),            DebugAction_ExecuteScript, Debug_EventScript_GivePokerus },
     { COMPOUND_STRING("Clear Pokerus"),           DebugAction_Party_ClearPokerus},
     { COMPOUND_STRING("Clear Party"),             DebugAction_Party_ClearParty },
+    { COMPOUND_STRING("Reset Level-Up Moves"),   DebugAction_Party_ResetMoves },
     { COMPOUND_STRING("Set Field Moves Party"),   DebugAction_Party_SetFieldMovesParty },
     { COMPOUND_STRING("Set Party"),               DebugAction_Party_SetParty },
     { COMPOUND_STRING("Start Debug Battle"),      DebugAction_Party_BattleSingle },
@@ -4888,6 +4890,23 @@ static void DebugAction_Party_ClearPokerus(u8 taskId)
             continue;
         u32 data = 0;
         SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_POKERUS, &data);
+    }
+    ScriptContext_Enable();
+    Debug_DestroyMenu_Full(taskId);
+}
+
+static void DebugAction_Party_ResetMoves(u8 taskId)
+{
+    u8 ppBonuses = 0;
+
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (!IsMonValidForBattle(mon))
+            continue;
+
+        SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
+        GiveMonInitialMoveset(mon);
     }
     ScriptContext_Enable();
     Debug_DestroyMenu_Full(taskId);

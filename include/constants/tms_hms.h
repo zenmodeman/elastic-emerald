@@ -1,7 +1,7 @@
 #ifndef GUARD_CONSTANTS_TMS_HMS_H
 #define GUARD_CONSTANTS_TMS_HMS_H
 
-// Priority candidates in off_type_moves.md, plus Power Split and Lucky Chant.
+// Priority candidates in off_type_moves.md, plus Power Split, Lucky Chant, and Torment.
 // Keep retained TM numbers fixed; fill retired slots before appending additions.
 #define FOREACH_TM(F) \
     F(TERA_BLAST) \
@@ -79,7 +79,8 @@
     F(REVENGE) \
     F(TEMPER_FLARE) \
     F(POWER_GEM) \
-    F(LUCKY_CHANT)
+    F(LUCKY_CHANT) \
+    F(TORMENT)
 
 #define FOREACH_HM(F) \
     F(CUT) \

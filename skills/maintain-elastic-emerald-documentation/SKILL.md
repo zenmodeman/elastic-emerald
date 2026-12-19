@@ -25,6 +25,8 @@ Preserve current guidance on matchup commitment, adaptive Hidden Power, Unown IV
 
 The [source-backed documentation helpers](../../tools/elastic_emerald_helpers/README.md) and [learnset tools](../../tools/learnset_helpers/README.md) retain their usage documentation alongside the tools. The historical two-species comparison ranks pre-evolution moves as Level-up. Keep historical learnset analyses on the shared PoryMoves loader so they exclude `elastic.json` by default and support `--include-elastic` consistently.
 
+For learnset testing, Debug → Party → Reset Level-Up Moves applies `GiveMonInitialMoveset` to each non-Egg party member. The debug action clears PP bonuses separately because the helper only replaces moves and their current PP.
+
 ## TM/HM catalog and save layout
 
 Append assignments to `FOREACH_TM` in `include/constants/tms_hms.h` to preserve existing TM numbers. The numbered IDs in `include/constants/items.h` cover 170 TMs, with TM101 onward in a separate range after the original items. An unused numbered ID becomes a move-specific alias when its move is listed. Update item metadata in `src/data/items.h` and teachable compatibility when assigning a move. The extended entries start with shared placeholder metadata.

@@ -141,13 +141,14 @@ python3 tools/elastic_emerald_helpers/sync_trainer_docs.py --check
 
 ### TM quantities and mode-dependent display
 
+- For common item balls, set the Resource Mode quantity in `movement_range_x`. `GetItemBallAmountFromTemplate` awards one TM outside Resource Mode.
 - Give the intended Resource Mode TM quantity in every mode. A request such as “six in Resource Mode” means `giveItem(ITEM_TM_LUCKY_CHANT, 6)` unconditionally, unless the user explicitly requests different stored quantities.
 - Do not branch on `FLAG_RESOURCE_MODE` just to change a TM reward's quantity. Outside Resource Mode, TMs are reusable, their Bag quantities are hidden, and the shared obtain-item display presents a single TM. Resource Mode displays the actual quantity.
 - Rely on shared obtain-item messaging for the displayed quantity. Keep custom reward dialogue quantity-neutral unless a mode-specific quantity is necessary to the dialogue.
 - The shared implementation is in `src/item.c`: `GetItemImportance` determines mode-dependent TM importance, and `GetItemDisplayQuantity` / `NormalizeObtainedItemQuantityForDisplay` normalize obtain-item display. These rules apply to TMs; do not infer the same quantity policy for other consumable rewards or HMs.
 
 
-The active machine set is 76 TMs and three HMs: the 77 priority entries in `tools/learnset_helpers/off_type_moves.md`, plus Power Split and Lucky Chant. Cut, Flash, and Rock Smash occur only as HMs; Surf is a TM. Retired machine rewards, shops, and item balls use `ITEM_TM_TERA_BLAST` as a temporary placeholder. Edit `include/constants/tms_hms.h` and matching `src/data/items.h` entries together. Preserve every retained TM's existing number and item ID. Fill retired TM slots with additions before appending the remaining additions; never compact the retained entries. Retained HMs also preserve their established numeric item IDs. Compatibility remains owned by `all_learnables.json`. Placeholder rewards do not establish final placements or final NPC dialogue.
+The active machine set is 77 TMs and three HMs: the 77 priority entries in `tools/learnset_helpers/off_type_moves.md`, plus Power Split, Lucky Chant, and Torment. Cut, Flash, and Rock Smash occur only as HMs; Surf is a TM. Retired machine rewards, shops, and item balls use `ITEM_TM_TERA_BLAST` as a temporary placeholder. Edit `include/constants/tms_hms.h` and matching `src/data/items.h` entries together. Preserve every retained TM's existing number and item ID. Fill retired TM slots with additions before appending the remaining additions; never compact the retained entries. Retained HMs also preserve their established numeric item IDs. Compatibility remains owned by `all_learnables.json`. Placeholder rewards do not establish final placements or final NPC dialogue.
 
 ## Secondary attacking IV service
 

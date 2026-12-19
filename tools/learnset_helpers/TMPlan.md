@@ -16,12 +16,12 @@ Fighting TMs: Low Kick (Brawly), Low Sweep, Brick Break, Revenge, Aura Sphere, F
 Poison TMs: Poison Jab, Venoshock, Gunk Shot
 Ground TMs: Bulldoze, Mud Shot, Stomping Tantrum, Scorching Sands 
 Flying TMs: Acrobatics (Winona), Air Slash, Hurricane
-Psychic TMs: Light Screen, Zen Headbutt, Reflect, Rest, Power Split, Ally Switch, Psychic Noise, Psyshock (Tate & Liza)
+Psychic TMs: Light Screen, Zen Headbutt, Reflect, Rest, Power Split, Ally Switch, Psychic Noise, Psyshock (Tate & Liza), Gravity
 Bug TMs: Pounce, X-Scissor, Megahorn, Struggle Bug, Skitter Smack, Lunge
 Rock TMs: Rock Tomb (Roxanne), Rock Slide, Power Gem, Stone Edge
 Ghost TMs: Shadow Claw, Shadow Ball, Hex, Poltergeist
 Dragon TMs: Breaking Swipe, Dragon Pulse, Dragon Claw
-Dark TMs: Payback, Thief, Snarl, Lash Out, Dark Pulse, Throat Chop, Fake Tears
+Dark TMs: Payback, Thief, Snarl, Lash Out, Dark Pulse, Throat Chop, Fake Tears, Torment
 Steel TMs: Iron Head, Steel Wing, Flash Cannon, Hard Press, Iron Tail, Metal Sound
 Fairy TMs: Covet, Dazzling Gleam
 
