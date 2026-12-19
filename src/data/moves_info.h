@@ -16492,7 +16492,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_PLUS,
-            .spDef = 1,
+            .spDef = 2,
         }),
         .battleAnimScript = gBattleAnimMove_AromaticMist,
     },

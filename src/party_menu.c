@@ -5705,7 +5705,7 @@ void ItemUseCB_TMHM(u8 taskId, TaskFunc task)
 
 static void Task_ShowTMReimbursement(u8 taskId)
 {
-    static const u8 sText_TMReimbursed[] = _("The Underdog Meister's system has\nreimbursed the TM usage for an\lunderdog Pokémon!");
+    static const u8 sText_TMReimbursed[] = _("The Underdog Meister's system has\nreimbursed the TM use for an\lunderdog Pokémon!");
 
     if (IsFanfareTaskInactive() && JOY_NEW(A_BUTTON | B_BUTTON))
     {
