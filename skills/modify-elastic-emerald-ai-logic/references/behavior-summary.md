@@ -2,7 +2,7 @@
 
 ## Documentation status
 
-- **Commit # pending (Heart Scale):** Attract and Captivate use the same gender eligibility predicate in runtime and AI scoring. The AI passes the move user's modeled effective hold effect. The target's item has no bearing on gender eligibility.
+- **Committed in `5ea06f1594` (Heart Scale):** Attract and Captivate use the same gender eligibility predicate in runtime and AI scoring. The AI passes the move user's modeled effective hold effect. The target's item has no bearing on gender eligibility.
 
 - **Commit # pending (Expansion 1.18.0):** the switch context uses upstream party-slot types alongside Elastic’s fast-KO escape checks. Switch-in clears commitment and contact-ability counters. The reserved heavy-switching flag has its own bit so it cannot enable upstream deep partner thinking. Eelevate is breakable, so runtime and switch-in simulation agree that Mold Breaker bypasses its Ground immunity unless Ability Shield protects it.
 
@@ -262,9 +262,11 @@ Commit # pending (AI-007 follow-up): the existing three-entry last-moves-used ri
 
 ### Stat-lowering decisions
 
-Dedicated `ShouldLower*` helpers evaluate each stat separately. They consider target immunity or punishment abilities, current stages, whether the target uses the corresponding offensive split, raw-stat estimates when moves are unknown, speed-order changes, and whether the AI should simply take an available KO.
+Commit # pending. After the shared stage, residual damage, ability and immediate KO checks, each usable attack from `GetDamageMoves` is simulated at the current and lowered stage. Eligible Hidden STAB contributes damage without revealing moves. With no usable modeled attack and incomplete knowledge, only the higher raw offensive stat earns +1.
 
-The same predicates are reused by pure status moves, damaging moves with guaranteed drops, and pivot moves such as Parting Shot.
+Status moves and guaranteed offensive drops on damaging moves gain +1 when the strongest median damage against the user falls. If the user acts first by effective Speed order and the drop prevents a projected one- or two-hit KO, the chance of +2 is 80% for status moves (`STAT_CHANGE_BONUS_CHANCE`) and 95% for damaging moves (`DAMAGING_STAT_CHANGE_BONUS_CHANCE`). Speed ties do not qualify and move priority is excluded. Attack and Special Attack share one bonus and one roll per target. Status moves do not add this bonus to other positive stat-drop scores. Damaging moves can independently earn the best-damage point. Ability valuation retains +2 for a modeled reduction. Parting Shot uses separate pivot logic.
+
+Commit # pending. Defense and Special Defense drops compare the best median damage before and after a temporary drop, including the initial unboosted hit for damaging moves. Cached incoming damage (including Hidden STAB) and effective Speed estimate available actions. Pure setup needs a reachable KO if incoming damage is known. The drop should make up its damage cost within two follow-ups unless a trapped target or known recovery justifies a longer line that saves a turn. Party counts require party knowledge. Usable self-healing status moves come from ordinary move knowledge. Crossing half of maximum HP per hit against recovery, shortening a sustained matchup, or turning a losing KO race into a win can earn the second point. Ordinary benefits give +1. All four damage-related stats share one roll at the rates above. A slower active doubles partner can justify +1 when the user cannot exploit the drop. No bench damage simulation or switch prediction is involved.
 
 Key commits: `8e63c039d1`, `93531a3cea`, `6e5f7576f7`.
 
@@ -302,6 +304,10 @@ Trainer-item healing uses similar logic: heal when the item changes survival or 
 Key commits: `6e5f7576f7`, `08b7585ba5`, `7ee8501957`.
 
 ### Setup and progress checks
+
+Commit # pending. Attack and Special Attack self-boosts use the same paired median damage previews as defensive drops. The AI compares attacking immediately with spending an action boosting, counting any initial hit before the boost. It uses the setup-specific incoming damage roll, effective Speed order, known priority and Speed-drop threats, and applicable HP costs to estimate follow-up opportunities. Hidden STAB supplies damage only. An opposing switch leaves the boost intact, so no trapping check or two-follow-up repayment limit applies.
+
+Matching the direct KO time earns +1. Shortening it or exceeding half of the target's maximum HP per hit against known recovery can earn +2 at the shared 80% status or 95% damaging rate. A failed roll gives +1. A pure boost needs a reachable KO when incoming damage is modeled. Attack and Special Attack share one incentive, with stages adjusted once for Simple or Contrary and capped at the stage limits. Other stats retain their own scoring. Trainer items and ally-targeted boosts retain separate heuristics.
 
 Setup is discouraged when residual damage will KO the user, the opponent can immediately erase or exploit boosts, or the AI already has a clean KO. First-turn forced setup received a stronger explicit score, while ordinary setup remains conditional on expected survival and payoff.
 

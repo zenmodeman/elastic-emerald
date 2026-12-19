@@ -499,7 +499,7 @@ bool32 AI_CanBattlerEscape(enum BattlerId battler)
     return FALSE;
 }
 
-bool32 IsBattlerTrapped(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+static bool32 IsBattlerTrappedInternal(enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 checkParty)
 {
     if (AI_CanBattlerEscape(battlerDef))
         return FALSE;
@@ -524,10 +524,12 @@ bool32 IsBattlerTrapped(enum BattlerId battlerAtk, enum BattlerId battlerDef)
         && IS_BATTLER_OF_TYPE(battlerDef, TYPE_STEEL))
         return TRUE;
 
-    if (IsTrainerBattle() && CountUsablePartyMons(battlerDef) == 0)
-        return TRUE;
+    return checkParty && IsTrainerBattle() && CountUsablePartyMons(battlerDef) == 0;
+}
 
-    return FALSE;
+bool32 IsBattlerTrapped(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+{
+    return IsBattlerTrappedInternal(battlerAtk, battlerDef, TRUE);
 }
 
 u32 GetTotalBaseStat(enum Species species)
@@ -832,7 +834,7 @@ uq4_12_t AI_CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     return effectiveness;
 }
 
-static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct SimulatedDamage *simDamage)
+static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct SimulatedDamage *simDamage, bool32 preview)
 {
     enum BattleMoveEffects effect = GetMoveEffect(ctx->move);
 
@@ -907,14 +909,16 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
             median /= 2;
             minimum *= 4;
             maximum *= 5;
-            random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 4, 5);
+            if (!preview)
+                random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 4, 5);
         }
         else
         {
             median *= 3;
             minimum *= 2;
             maximum *= 5;
-            random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 2, 5);
+            if (!preview)
+                random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 2, 5);
         }
     }
     else if (ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
@@ -968,12 +972,12 @@ static inline bool32 ShouldCalcCritDamage(struct DamageContext *ctx)
     return FALSE;
 }
 
-static s32 HandleKOThroughBerryReduction(struct DamageContext *ctx, s32 dmg)
+static s32 HandleKOThroughBerryReduction(struct DamageContext *ctx, s32 dmg, bool32 preview)
 {
     if (ctx->aiCheckBerryModifier) // Only set if AI running calcs
     {
         // Only indicate move is ignoring berry resist if it doesn't already OHKO even if resisted
-        if (dmg < gBattleMons[ctx->battlerDef].hp)
+        if (!preview && dmg < gBattleMons[ctx->battlerDef].hp)
             gAiLogicData->resistBerryAffected[ctx->battlerAtk][ctx->battlerDef][GetMoveIndex(ctx->battlerAtk, ctx->move)] = TRUE;
 
         // Ignore resist berry if appropriate
@@ -1001,7 +1005,7 @@ static s32 HandleKOThroughBerryReduction(struct DamageContext *ctx, s32 dmg)
     simDamage->random = uq4_12_multiply_by_int_half_down(modifier, simDamage->random); \
 } while (0)
 
-static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct SimulatedDamage *simDamage)
+static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct SimulatedDamage *simDamage, bool32 preview)
 {
     // Precalculate modifiers to apply to all 4 considered AI rolls at once
     if (GetActiveGimmick(ctx->battlerAtk) == GIMMICK_TERA)
@@ -1023,25 +1027,25 @@ static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct Simu
     AI_DAMAGE_APPLY_MODIFIER(protectionModifier);
     AI_DAMAGE_APPLY_MODIFIER(otherModifier);
 
-    simDamage->maximum = HandleKOThroughBerryReduction(ctx, simDamage->maximum);
-    simDamage->median = HandleKOThroughBerryReduction(ctx, simDamage->median);
-    simDamage->minimum = HandleKOThroughBerryReduction(ctx, simDamage->minimum);
-    simDamage->random = HandleKOThroughBerryReduction(ctx, simDamage->random);
+    simDamage->maximum = HandleKOThroughBerryReduction(ctx, simDamage->maximum, preview);
+    simDamage->median = HandleKOThroughBerryReduction(ctx, simDamage->median, preview);
+    simDamage->minimum = HandleKOThroughBerryReduction(ctx, simDamage->minimum, preview);
+    simDamage->random = HandleKOThroughBerryReduction(ctx, simDamage->random, preview);
 }
 
-static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 critMode);
+static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 critMode, bool32 preview);
 
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, 0);
+    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, 0, FALSE);
 }
 
 struct SimulatedDamage AI_CalcDamageForDisplay(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 critical)
 {
-    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, critical ? 2 : 1);
+    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, critical ? 2 : 1, FALSE);
 }
 
-static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 critMode)
+static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 critMode, bool32 preview)
 {
     struct SimulatedDamage simDamage = {0};
     enum Move move = aiCalc->move;
@@ -1150,9 +1154,9 @@ static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc
                 simDamage.minimum = GetDamageByRollType(oneTripleKickHit, DMG_ROLL_LOWEST);
                 simDamage.median = GetDamageByRollType(oneTripleKickHit, DMG_ROLL_MEDIAN);
                 simDamage.maximum = GetDamageByRollType(oneTripleKickHit, DMG_ROLL_HIGHEST);
-                simDamage.random = GetDamageByRollType(oneTripleKickHit, DMG_ROLL_RANDOM);
+                simDamage.random = preview ? simDamage.median : GetDamageByRollType(oneTripleKickHit, DMG_ROLL_RANDOM);
 
-                AI_ApplyModifiersAfterDmgRoll(&ctx, &simDamage);
+                AI_ApplyModifiersAfterDmgRoll(&ctx, &simDamage, preview);
             }
         }
         else
@@ -1162,13 +1166,13 @@ static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc
             simDamage.minimum = GetDamageByRollType(damage, DMG_ROLL_LOWEST);
             simDamage.median = GetDamageByRollType(damage, DMG_ROLL_MEDIAN);
             simDamage.maximum = GetDamageByRollType(damage, DMG_ROLL_HIGHEST);
-            simDamage.random = GetDamageByRollType(damage, DMG_ROLL_RANDOM);
+            simDamage.random = preview ? simDamage.median : GetDamageByRollType(damage, DMG_ROLL_RANDOM);
 
-            AI_ApplyModifiersAfterDmgRoll(&ctx, &simDamage);
+            AI_ApplyModifiersAfterDmgRoll(&ctx, &simDamage, preview);
         }
 
         if (GetActiveGimmick(battlerAtk) != GIMMICK_Z_MOVE)
-            CalcDynamicMoveDamage(&ctx, &simDamage);
+            CalcDynamicMoveDamage(&ctx, &simDamage, preview);
 
         AI_RestoreBattlerTypes(battlerAtk, types);
     }
@@ -2599,7 +2603,260 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
     return TRUE;
 }
 
-enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat)
+struct StatChangeDamage
+{
+    u32 before;
+    u32 after;
+    u32 initial;
+    bool32 hasAttack;
+};
+
+// Compare the same usable attacks in both states. Preview rolls must neither
+// consume the random damage roll nor mark a berry in the live damage cache.
+static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
+                                         enum Stat stat, s32 stages, enum Move initialMove)
+{
+    enum Move moves[MAX_MON_MOVES];
+    GetDamageMoves(attacker, moves); // Revealed or authorized damage-only inference.
+    u32 limitations = gAiLogicData->moveLimitations[attacker];
+    struct StatChangeDamage damage = {0};
+    u16 savedPower = gBattleMovePower;
+    s32 original = gBattleMons[target].statStages[stat];
+    struct AI_SavedBattleMon savedAttacker = gAiThinkingStruct->saved[attacker];
+    struct AI_SavedBattleMon savedDefender = gAiThinkingStruct->saved[defender];
+    bool32 calculating = gAiLogicData->aiCalcInProgress;
+    enum Type type = gBattleStruct->dynamicMoveType;
+    u32 category = gBattleStruct->dynamicMoveCategory;
+    bool32 ate = gBattleStruct->battlerState[attacker].ateBoost;
+    bool32 gem = gSpecialStatuses[attacker].gemBoost;
+    u8 magnitude = gBattleStruct->magnitudeBasePower;
+    u8 present = gBattleStruct->presentBasePower;
+    u8 hits = gMultiHitCounter;
+    u8 beatUpSlot = gBattleStruct->beatUpSlot;
+    u32 darts = gAiLogicData->dragonDartsHitsBothTarget;
+    struct AiCalcValues calc = {
+        .weather = AI_GetWeather(),
+        .terrain = gFieldTimers.terrain,
+        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[attacker],
+        .gimmickDef = GIMMICK_NONE,
+    };
+
+    SaveBattlerData(attacker);
+    SaveBattlerData(defender);
+    if (!savedAttacker.saved)
+        SetBattlerData(attacker);
+    if (!savedDefender.saved)
+        SetBattlerData(defender);
+    gBattleStruct->dynamicMoveType = TYPE_NONE;
+    gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
+    gBattleStruct->battlerState[attacker].ateBoost = FALSE;
+    gSpecialStatuses[attacker].gemBoost = FALSE;
+    for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
+    {
+        calc.move = moves[slot];
+        if (IsMoveUnusable(slot, calc.move, limitations) || IsBattleMoveStatus(calc.move))
+            continue;
+
+        damage.hasAttack = TRUE;
+        u32 current = CalcDamageWithCritMode(&calc, attacker, defender, 0, TRUE).median;
+        gBattleMons[target].statStages[stat] = min(MAX_STAT_STAGE, max(MIN_STAT_STAGE, original + stages));
+        u32 changed = CalcDamageWithCritMode(&calc, attacker, defender, 0, TRUE).median;
+        gBattleMons[target].statStages[stat] = original;
+        if (calc.move == initialMove)
+            damage.initial = current;
+        damage.before = max(damage.before, current);
+        damage.after = max(damage.after, changed);
+    }
+    if (!savedAttacker.saved)
+        RestoreBattlerData(attacker);
+    if (!savedDefender.saved)
+        RestoreBattlerData(defender);
+    gAiThinkingStruct->saved[attacker] = savedAttacker;
+    gAiThinkingStruct->saved[defender] = savedDefender;
+    gBattleStruct->dynamicMoveType = type;
+    gBattleStruct->dynamicMoveCategory = category;
+    gBattleStruct->battlerState[attacker].ateBoost = ate;
+    gSpecialStatuses[attacker].gemBoost = gem;
+    gBattleStruct->magnitudeBasePower = magnitude;
+    gBattleStruct->presentBasePower = present;
+    gMultiHitCounter = hits;
+    gBattleStruct->beatUpSlot = beatUpSlot;
+    gAiLogicData->dragonDartsHitsBothTarget = darts;
+    gAiLogicData->aiCalcInProgress = calculating;
+    gBattleMovePower = savedPower;
+    return damage;
+}
+
+static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, bool32 forAbility)
+{
+    struct StatChangeDamage damage = PreviewStatChange(foe, user, foe, stat, -drop, MOVE_NONE);
+    u32 before = damage.before;
+    u32 after = damage.after;
+    // An unaffected alternative (including fixed damage) can erase the benefit.
+    if (damage.hasAttack)
+    {
+        if (after >= before)
+            return NO_INCREASE;
+        if (forAbility)
+            return DECENT_EFFECT;
+
+        u32 hp = gBattleMons[user].hp;
+        bool32 avoidsOHKO = before >= hp && after < hp;
+        bool32 avoidsTwoHitKO = before < hp && 2 * before >= hp && 2 * after < hp;
+        // Hidden STAB gives no priority knowledge. Query from the foe's side
+        // because AI_IsFaster awards a Speed tie to its first argument.
+        bool32 actsFirst = !AI_IsFaster(foe, user, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY);
+        return actsFirst && (avoidsOHKO || avoidsTwoHitKO) ? DECENT_EFFECT : WEAK_EFFECT;
+    }
+
+    bool32 complete = IsAiBattlerAware(foe) || IsAiBattlerAware(GetPartnerBattler(foe))
+                   || IsAiFlagPresent(AI_FLAG_MOVE_OMNISCIENCE) || HasAllKnownMoves(foe);
+    if (complete)
+        return NO_INCREASE;
+
+    u32 attack = gBattleMons[foe].attack;
+    u32 spAttack = gBattleMons[foe].spAttack;
+    bool32 favored = stat == STAT_ATK ? attack > spAttack : spAttack > attack;
+    return favored ? WEAK_EFFECT : NO_INCREASE;
+}
+
+// Recovery evidence comes from move knowledge, never damage-only inference.
+static bool32 HasKnownRecovery(enum BattlerId foe)
+{
+    enum Move *moves = GetMovesArray(foe);
+    for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move move = moves[slot];
+        if (IsMoveUnusable(slot, move, gAiLogicData->moveLimitations[foe]))
+            continue;
+        if (IsHealingMove(move) && IsBattleMoveStatus(move) && GetMoveTarget(move) == TARGET_USER)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 HasMoveThatChangesKOThreshold(enum BattlerId battlerId, u32 noOfHitsToFaint);
+
+static bool32 CanAbsorbSetupHit(enum BattlerId user, enum BattlerId foe)
+{
+    if (IsMoldBreakerTypeAbility(foe, gAiLogicData->abilities[foe], MOVE_NONE))
+        return FALSE;
+
+    bool32 iceFace = gAiLogicData->abilities[user] == ABILITY_ICE_FACE
+                  && gBattleMons[user].species == SPECIES_EISCUE_ICE
+                  && HasPhysicalBestMove(foe, user, AI_DEFENDING);
+    bool32 disguise = gAiLogicData->abilities[user] == ABILITY_DISGUISE && IsMimikyuDisguised(user);
+    return iceFace || disguise;
+}
+
+// Positive stages boost the user. Negative stages lower the target's defenses.
+static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, enum Move move, enum Stat stat, s32 stages)
+{
+    // Reuse the incoming cache (including Hidden STAB). Only count actions
+    // before a projected KO, treating Speed ties conservatively.
+    bool32 selfBoost = stages > 0;
+    u32 incoming = GetBestDmgFromBattler(foe, user, selfBoost ? AI_SHOULD_SETUP_DEFENDING : AI_DEFENDING);
+    bool32 first = !AI_IsFaster(foe, user, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY);
+    u32 availableHP = gBattleMons[user].hp;
+    bool32 absorbsFirstHit = FALSE;
+    if (selfBoost)
+    {
+        if (gBattleMons[user].statStages[stat] >= MAX_STAT_STAGE - 2)
+            return NO_INCREASE;
+        if (incoming == 0 && GetHealthPercentage(user) < 70)
+            return NO_INCREASE;
+
+        u32 cost = 0;
+        enum BattleMoveEffects effect = GetMoveEffect(move);
+        if (effect == EFFECT_BELLY_DRUM || effect == EFFECT_STAT_CHANGE_HALF_HP)
+            cost = max(1, GetNonDynamaxMaxHP(user) / 2);
+        else if (effect == EFFECT_CLANGOROUS_SOUL)
+            cost = max(1, GetNonDynamaxMaxHP(user) / 3);
+        if (cost >= availableHP)
+            return NO_INCREASE;
+        availableHP -= cost;
+        absorbsFirstHit = cost && incoming && CanAbsorbSetupHit(user, foe);
+        if (first && incoming && HasMoveThatChangesKOThreshold(foe, GetNoOfHitsToKO(incoming, availableHP)))
+            return NO_INCREASE;
+    }
+    u32 actions = incoming ? (availableHP - 1) / incoming + first + absorbsFirstHit : 0;
+    bool32 canFollowUp = incoming == 0 || actions >= 2;
+    if (!canFollowUp || GetBattlerSecondaryDamage(user) >= availableHP)
+        return NO_INCREASE;
+
+    struct StatChangeDamage damage = PreviewStatChange(user, foe, selfBoost ? user : foe, stat, stages, move);
+    u32 hp = gBattleMons[foe].hp;
+    if (damage.after <= damage.before || damage.before == 0 || damage.before >= hp)
+        return NO_INCREASE;
+
+    // The stat change applies after the first hit. A pure setup move spends that
+    // action dealing zero damage. Compare both lines against the same HP.
+    u32 directTurns = GetNoOfHitsToKO(damage.before, hp);
+    u32 setupTurns = 1 + GetNoOfHitsToKO(damage.after, hp - damage.initial);
+    bool32 savesTurn = setupTurns < directTurns;
+    bool32 recovery = HasKnownRecovery(foe);
+    bool32 breaksRecovery = recovery && 2 * damage.before <= gBattleMons[foe].maxHP
+                         && 2 * damage.after > gBattleMons[foe].maxHP;
+    bool32 reachesKO = incoming == 0 || setupTurns <= actions;
+    if (!reachesKO && damage.initial == 0)
+        return NO_INCREASE;
+
+    // A boost survives opposing switches. Even a tied KO timeline can leave
+    // the user stronger for the next matchup, without assuming a switch.
+    if (selfBoost)
+    {
+        if (reachesKO && (savesTurn || breaksRecovery))
+            return DECENT_EFFECT;
+        if (setupTurns == directTurns || (damage.initial > 0 && savesTurn))
+            return WEAK_EFFECT;
+        return NO_INCREASE;
+    }
+
+    bool32 bulky = directTurns > AI_DEFENSIVE_KO_THRESHOLD;
+    bool32 winsRace = incoming != 0 && setupTurns <= actions && directTurns > actions;
+    // Discount benefits that need several turns against a possible switch.
+    // Only consult remaining party counts with explicit party knowledge.
+    bool32 knowsParty = gAiThinkingStruct->aiFlags[user] & AI_FLAG_KNOW_OPPONENT_PARTY;
+    bool32 pinned = IsBattlerTrappedInternal(user, foe, knowsParty);
+    u32 followUps = incoming ? min(actions - 1, 2) : 2;
+    bool32 repaysCost = followUps * (damage.after - damage.before) >= damage.before - damage.initial;
+    bool32 sustainedAdvantage = reachesKO && savesTurn && (pinned || recovery);
+    if (!repaysCost && !sustainedAdvantage)
+        return NO_INCREASE;
+    if (winsRace || sustainedAdvantage || (reachesKO && breaksRecovery))
+        return DECENT_EFFECT;
+    if (savesTurn || recovery || (bulky && setupTurns == directTurns) || damage.initial > 0)
+        return WEAK_EFFECT;
+    return NO_INCREASE;
+}
+
+enum AIScore ScoreDamagingMoveBoost(enum BattlerId user, enum BattlerId foe, enum Move move, enum Stat stat, s32 stages)
+{
+    if (!ShouldRaiseAnyStat(user, foe))
+        return NO_INCREASE;
+    return ScoreDamageSetup(user, foe, move, stat, stages);
+}
+
+static enum AIScore ScoreDefensiveDrop(enum BattlerId user, enum BattlerId foe, enum Move move, enum Stat stat, s32 drop)
+{
+    enum AIScore benefit = ScoreDamageSetup(user, foe, move, stat, -drop);
+    if (benefit != NO_INCREASE || !IsDoubleBattle())
+        return benefit;
+
+    // Only check a slower active ally as a fallback. No bench simulations.
+    enum BattlerId partner = GetPartnerBattler(user);
+    if (!IsBattlerAlive(partner) || AI_IsFaster(partner, user, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY))
+        return NO_INCREASE;
+    if (AI_IsFaster(foe, user, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY)
+     && GetBestDmgFromBattler(foe, user, AI_DEFENDING) >= gBattleMons[user].hp)
+        return NO_INCREASE;
+
+    struct StatChangeDamage ally = PreviewStatChange(partner, foe, foe, stat, -drop, MOVE_NONE);
+    bool32 improvesAllyHit = ally.after > ally.before && ally.before < gBattleMons[foe].hp;
+    return improvesAllyHit ? WEAK_EFFECT : NO_INCREASE;
+}
+
+enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum Stat stat, s32 drop)
 {
     enum AIScore tempScore = NO_INCREASE;
     enum BattlerId partnerAtk = GetPartnerBattler(battlerAtk);
@@ -2619,21 +2876,14 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
     if (GetNoOfHitsToKOBattlerDmg(GetBestDmgFromBattler(battlerAtk, battlerDef, AI_ATTACKING), battlerDef) == 1)
         return NO_INCREASE;
 
-    // TODO: Avoid decreasing stat if
-    // player can kill ai in 2 hits with decreased attack / sp atk stages
-    // ai can kill target in 2 hits without decreasing defense / sp def stages
-
     switch (stat)
     {
     case STAT_ATK:
-        if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
-            tempScore += DECENT_EFFECT;
-        break;
+    case STAT_SPATK:
+        return ScoreOffensiveDrop(battlerAtk, battlerDef, stat, drop, move == MOVE_NONE);
     case STAT_DEF:
-        if (HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL)
-         || (IsBattlerAlive(partnerAtk) && HasMoveWithCategory(partnerAtk, DAMAGE_CATEGORY_PHYSICAL)))
-            tempScore += DECENT_EFFECT;
-        break;
+    case STAT_SPDEF:
+        return ScoreDefensiveDrop(battlerAtk, battlerDef, move, stat, drop);
     case STAT_SPEED:
     {
         enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
@@ -2642,15 +2892,6 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
             tempScore += DECENT_EFFECT;
         break;
     }
-    case STAT_SPATK:
-        if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL))
-            tempScore += DECENT_EFFECT;
-        break;
-    case STAT_SPDEF:
-        if (HasMoveWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL)
-         || (IsBattlerAlive(partnerAtk) && HasMoveWithCategory(partnerAtk, DAMAGE_CATEGORY_SPECIAL)))
-            tempScore += DECENT_EFFECT;
-        break;
     case STAT_ACC:
         tempScore += WEAK_EFFECT;
         if (IsBattlerTrapped(battlerAtk, battlerDef))
@@ -2675,6 +2916,16 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
     }
 
     return (tempScore > BEST_EFFECT) ? BEST_EFFECT : tempScore; // don't inflate score so only max +4
+}
+
+// Roll once for the strongest damage benefit across the move's stat changes.
+enum AIScore RollStatChangeBonus(enum Move move, enum AIScore benefit)
+{
+    if (benefit != DECENT_EFFECT)
+        return benefit;
+
+    u32 chance = IsBattleMoveStatus(move) ? STAT_CHANGE_BONUS_CHANCE : DAMAGING_STAT_CHANGE_BONUS_CHANCE;
+    return RandomPercentage(RNG_AI_STAT_CHANGE, chance) ? DECENT_EFFECT : WEAK_EFFECT;
 }
 
 bool32 BattlerStatCanRise(enum BattlerId battler, enum Ability battlerAbility, enum Stat stat)
@@ -5118,23 +5369,10 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
 
 bool32 HasHPForDamagingSetup(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 hpThreshold)
 {
-    bool32 bestMoveIsPhysical = HasPhysicalBestMove(battlerDef, battlerAtk, AI_DEFENDING);
-
     if (GetBestDmgFromBattler(battlerDef, battlerAtk, AI_DEFENDING) < ((hpThreshold * gBattleMons[battlerAtk].maxHP) / 100))
         return TRUE;
 
-    if (bestMoveIsPhysical
-     && gAiLogicData->abilities[battlerAtk] == ABILITY_ICE_FACE
-     && gBattleMons[battlerAtk].species == SPECIES_EISCUE_ICE
-     && !IsMoldBreakerTypeAbility(battlerDef, gAiLogicData->abilities[battlerDef], MOVE_NONE)) // ice face will absorb the hit, safe to use setup
-        return TRUE;
-
-    if (gAiLogicData->abilities[battlerAtk] == ABILITY_DISGUISE
-     && IsMimikyuDisguised(battlerAtk)
-     && !IsMoldBreakerTypeAbility(battlerDef, gAiLogicData->abilities[battlerDef], MOVE_NONE)) // disguise will absorb the hit, safe to use setup
-        return TRUE;
-
-    return FALSE;
+    return CanAbsorbSetupHit(battlerAtk, battlerDef);
 }
 
 enum AIScore IncreaseStatUpScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat, s32 stage)
@@ -6355,15 +6593,15 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
                 }
                 else
                 {
-                    enum AIScore score1 = IncreaseStatDownScore(battler, GetBattlerLeftFoe(battler), STAT_ATK);
-                    enum AIScore score2 = IncreaseStatDownScore(battler, GetBattlerRightFoe(battler), STAT_ATK);
+                    enum AIScore score1 = IncreaseStatDownScore(battler, GetBattlerLeftFoe(battler), MOVE_NONE, STAT_ATK, 1);
+                    enum AIScore score2 = IncreaseStatDownScore(battler, GetBattlerRightFoe(battler), MOVE_NONE, STAT_ATK, 1);
                     if (score1 > score2)
                         return score1;
                     else
                         return score2;
                 }
             }
-            return IncreaseStatDownScore(battler, GetBattlerLeftFoe(battler), STAT_ATK);
+            return IncreaseStatDownScore(battler, GetBattlerLeftFoe(battler), MOVE_NONE, STAT_ATK, 1);
         }
     }
     case ABILITY_NO_GUARD:
@@ -6628,9 +6866,9 @@ s32 GetStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
 s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 tempScore = 0;
+    enum AIScore setupBenefit = NO_INCREASE;
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
 
-    // This is technically already included in IncreaseStatUpScore
     if (!ShouldRaiseAnyStat(battlerAtk, battlerDef))
         return NO_INCREASE;
 
@@ -6656,9 +6894,15 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
             if (stage > 0)
             {
-                // The function handles Simple which it does not need in this case, but it is harmless
-                // Also a lot of recalculating happening in there, can be optimized later (should be split in 2 parts)
-                tempScore += IncreaseStatUpScoreContrary(battlerAtk, battlerDef, stat, stage);
+                if (stat == STAT_ATK || stat == STAT_SPATK)
+                {
+                    enum AIScore benefit = ScoreDamageSetup(battlerAtk, battlerDef, move, stat, stage);
+                    setupBenefit = max(setupBenefit, benefit);
+                }
+                else
+                {
+                    tempScore += IncreaseStatUpScoreContrary(battlerAtk, battlerDef, stat, stage);
+                }
             }
             else if (stage < 0)
             {
@@ -6682,12 +6926,20 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
     }
 
+    // A mixed boost gets one offensive incentive. Keep existing penalties
+    // and avoid adding guaranteed points on top of a useful secondary boost.
+    if (setupBenefit != NO_INCREASE && tempScore < DECENT_EFFECT)
+    {
+        enum AIScore bonus = RollStatChangeBonus(move, setupBenefit);
+        tempScore = min(tempScore, 0) + bonus;
+    }
     return (tempScore > BEST_EFFECT) ? BEST_EFFECT : tempScore;
 }
 
 s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 score = 0;
+    enum AIScore damageChangeScore = NO_INCREASE;
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
 
     for (u32 effectIndex = 0; effectIndex < numAdditionalEffects; effectIndex++)
@@ -6716,10 +6968,18 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
             {
                 if (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_WHITE_HERB)
                     return -10; // White Herb resotres stats
-                score += IncreaseStatDownScore(battlerAtk, battlerDef, stat);
+                enum AIScore benefit = IncreaseStatDownScore(battlerAtk, battlerDef, move, stat, -stage);
+                if (stat == STAT_ATK || stat == STAT_SPATK || stat == STAT_DEF || stat == STAT_SPDEF)
+                    damageChangeScore = max(damageChangeScore, benefit);
+                else
+                    score += benefit;
             }
         }
     }
+
+    // Do not stack the damage bonus with other stat drops.
+    if (damageChangeScore != NO_INCREASE && score < DECENT_EFFECT)
+        score = RollStatChangeBonus(move, damageChangeScore);
 
     return (score > BEST_EFFECT) ? BEST_EFFECT : score;
 }

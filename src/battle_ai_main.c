@@ -4707,6 +4707,13 @@ static s32 AI_CalcHoldEffectMoveScore(enum BattlerId battlerAtk, enum BattlerId 
     return score;
 }
 
+static void AddStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
+{
+    // Score tracing also reads the argument. Roll the setup bonus only once.
+    s32 benefit = GetStatChangeScore(battlerAtk, battlerDef, move);
+    ADJUST_SCORE_PTR(benefit);
+}
+
 static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData)
 {
     // move data
@@ -4820,7 +4827,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_PERPLEX_DANCE:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         if (CanBeConfused(battlerAtk, battlerAtk))
             ADJUST_SCORE(-3);
         break;
@@ -4836,11 +4843,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_STAT_CHANGE_HALF_HP: // CheckBadMove check for failure
     case EFFECT_BELLY_DRUM:
         if (HasHPForDamagingSetup(battlerAtk, battlerDef, 50))
-            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+            AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_CLANGOROUS_SOUL:
         if (HasHPForDamagingSetup(battlerAtk, battlerDef, 33))
-            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+            AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_STUFF_CHEEKS:
     case EFFECT_STAT_CHANGE_MAGNETIC:
@@ -4848,17 +4855,17 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_GROWTH:
     case EFFECT_AUTOTOMIZE:
     case EFFECT_STAT_CHANGE:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_STOCKPILE:
         if (HasMoveWithEffect(battlerAtk, EFFECT_SWALLOW) || HasMoveWithEffect(battlerAtk, EFFECT_SPIT_UP))
             ADJUST_SCORE(DECENT_EFFECT);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_CHARGE:
         if (HasDamagingMoveOfType(battlerAtk, TYPE_ELECTRIC))
             ADJUST_SCORE(DECENT_EFFECT);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_ROTOTILLER:
     case EFFECT_FLOWER_SHIELD:
@@ -4881,30 +4888,30 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         break;
     }
     case EFFECT_EXTREME_EVOBOOST:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_DEFENSE_CURL:
         if (HasMoveWithEffect(battlerAtk, EFFECT_ROLLOUT)
          && !gBattleMons[battlerAtk].volatiles.defenseCurl
          && !CanTargetFaintAiWithMod(battlerDef, battlerAtk, 0, 2))
             ADJUST_SCORE(DECENT_EFFECT);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_NO_RETREAT:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_TIDY_UP:
         IncreaseTidyUpScore(battlerAtk, battlerDef, move, &score);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_TOXIC_THREAD:
         IncreasePoisonScore(battlerAtk, battlerDef, move, &score);
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_GEOMANCY:
         if (aiData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
             break; // Don't incrase stats if no Power Herb
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_CURSE:
         if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
@@ -4916,15 +4923,15 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         else
         {
-            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+            AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         }
         break;
     case EFFECT_STAT_CHANGE_ON_STATUS:
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_TAR_SHOT:
         // do score increase for volatile
-        ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        AddStatChangeScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_SWAGGER:
         if (HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_FOUL_PLAY)
@@ -5477,7 +5484,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                     && AI_IsSlower(battlerAtk, GetPartnerBattler(battlerAtk), move, predictedMove, CONSIDER_PRIORITY)) // Partner going first
                     break; // Don't use Defog if partner is going to set up hazards
             }
-            ADJUST_SCORE(IncreaseStatDownScore(battlerAtk, battlerDef, STAT_EVASION));
+            ADJUST_SCORE(IncreaseStatDownScore(battlerAtk, battlerDef, move, STAT_EVASION, 1));
         }
         break;
     case EFFECT_TORMENT:
@@ -6228,6 +6235,7 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
 {
     // move data
     s32 score = 0;
+    enum AIScore damageChangeScore = NO_INCREASE;
 
     enum Move incomingMove = GetIncomingMove(battlerAtk, battlerDef, aiData);
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
@@ -6274,7 +6282,15 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                     if (stage < 0)
                         continue;
 
-                    ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, stat, stage));
+                    if ((stat == STAT_ATK || stat == STAT_SPATK) && !IsBattleMoveStatus(move))
+                    {
+                        enum AIScore benefit = ScoreDamagingMoveBoost(battlerAtk, battlerDef, move, stat, stage);
+                        damageChangeScore = max(damageChangeScore, benefit);
+                    }
+                    else
+                    {
+                        ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, stat, stage));
+                    }
                 }
                 break;
             case MOVE_EFFECT_CRIT_PLUS:
@@ -6349,8 +6365,7 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                     if (stage == 0)
                         continue;
 
-                    if (aiData->abilities[battlerDef] == ABILITY_CONTRARY)
-                        stage = -1 * stage;
+                    stage = AI_GetAdjustedStatStage(battlerDef, move, stage);
 
                     if (stage > 0)
                         continue;
@@ -6358,7 +6373,11 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                     if (stat == STAT_SPEED && PartnerSpeedDropAlreadyHandlesTarget(battlerAtk, battlerDef, aiData))
                         continue;
 
-                    ADJUST_SCORE(IncreaseStatDownScore(battlerAtk, battlerDef, stat));
+                    enum AIScore benefit = IncreaseStatDownScore(battlerAtk, battlerDef, move, stat, -stage);
+                    if (stat == STAT_ATK || stat == STAT_SPATK || stat == STAT_DEF || stat == STAT_SPDEF)
+                        damageChangeScore = max(damageChangeScore, benefit);
+                    else
+                        ADJUST_SCORE(benefit);
                 }
                 break;
             case MOVE_EFFECT_FLINCH:
@@ -6536,6 +6555,11 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
             }
         }
     }
+    if (damageChangeScore != NO_INCREASE)
+    {
+        enum AIScore bonus = RollStatChangeBonus(move, damageChangeScore);
+        ADJUST_SCORE(bonus);
+    }
     return score;
 }
 
@@ -6566,8 +6590,11 @@ static s32 AI_CheckViability(enum BattlerId battlerAtk, enum BattlerId battlerDe
      && gBattleMons[battlerAtk].volatiles.battlerWithSureHit == battlerDef + 1)
         ADJUST_SCORE(WEAK_EFFECT);
 
-    ADJUST_SCORE(AI_CalcMoveEffectScore(battlerAtk, battlerDef, move, aiData));
-    ADJUST_SCORE(AI_CalcAdditionalEffectScore(battlerAtk, battlerDef, move, aiData));
+    // ADJUST_SCORE evaluates its argument twice when tracing scores in tests.
+    s32 effectScore = AI_CalcMoveEffectScore(battlerAtk, battlerDef, move, aiData);
+    ADJUST_SCORE(effectScore);
+    s32 additionalScore = AI_CalcAdditionalEffectScore(battlerAtk, battlerDef, move, aiData);
+    ADJUST_SCORE(additionalScore);
     ADJUST_SCORE(AI_CalcHoldEffectMoveScore(battlerAtk, battlerDef, move, aiData));
 
     return score;

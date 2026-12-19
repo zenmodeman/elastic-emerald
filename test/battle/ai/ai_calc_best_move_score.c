@@ -2,7 +2,7 @@
 #include "test/battle.h"
 #include "battle_ai_util.h"
 
-AI_SINGLE_BATTLE_TEST("AI will not further increase Attack / Sp. Atk stat if it knows it faints to target: AI faster")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI will not further increase Attack / Sp. Atk stat if it knows it faints to target: AI faster")
 {
     enum Move move;
 
@@ -17,12 +17,12 @@ AI_SINGLE_BATTLE_TEST("AI will not further increase Attack / Sp. Atk stat if it 
         PLAYER(SPECIES_COMBUSKEN) { Speed(15); Moves(MOVE_SKY_UPPERCUT, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_KANGASKHAN) { Speed(20); Moves(MOVE_CHIP_AWAY, MOVE_SWIFT, move); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SKY_UPPERCUT); EXPECT_MOVE(opponent, move); }
+        TURN { MOVE(player, MOVE_SKY_UPPERCUT); MOVE(opponent, move); }
         TURN { EXPECT_MOVE(opponent, MOVE_CHIP_AWAY); MOVE(player, MOVE_SKY_UPPERCUT); }
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI will not further increase Attack / Sp. Atk stat if it knows it faints to target: AI slower")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI will not further increase Attack / Sp. Atk stat if it knows it faints to target: AI slower")
 {
     enum Move move;
 
@@ -37,7 +37,7 @@ AI_SINGLE_BATTLE_TEST("AI will not further increase Attack / Sp. Atk stat if it 
         PLAYER(SPECIES_COMBUSKEN) { Speed(20); Moves(MOVE_DOUBLE_KICK, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_KANGASKHAN) { Speed(15); Moves(MOVE_CHIP_AWAY, MOVE_SWIFT, move); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DOUBLE_KICK); EXPECT_MOVE(opponent, move); }
+        TURN { MOVE(player, MOVE_DOUBLE_KICK); MOVE(opponent, move); }
         TURN { EXPECT_MOVE(opponent, MOVE_CHIP_AWAY); MOVE(player, MOVE_DOUBLE_KICK); }
     }
 }
@@ -54,7 +54,7 @@ AI_SINGLE_BATTLE_TEST("AI will increase speed if it is slower")
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI will not waste a turn setting up if it knows target can faint it")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI will not waste a turn setting up if it knows target can faint it")
 {
     enum Move move;
 
@@ -69,7 +69,7 @@ AI_SINGLE_BATTLE_TEST("AI will not waste a turn setting up if it knows target ca
         PLAYER(SPECIES_COMBUSKEN) { Speed(15); Moves(MOVE_SKY_UPPERCUT, MOVE_DOUBLE_KICK, MOVE_FLAME_WHEEL, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_KANGASKHAN) { Speed(20); Moves(MOVE_CHIP_AWAY, MOVE_SWIFT, move); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DOUBLE_KICK); EXPECT_MOVE(opponent, move); }
+        TURN { MOVE(player, MOVE_DOUBLE_KICK); MOVE(opponent, move); }
         TURN { EXPECT_MOVE(opponent, MOVE_CHIP_AWAY); MOVE(player, MOVE_SKY_UPPERCUT); }
     }
 }
@@ -193,7 +193,7 @@ AI_SINGLE_BATTLE_TEST("Clangorous Soul - unaware prevents score boost")
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Belly Drum - physical move >50 pct damage gets blocked by ice face, allowing setup")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Ice Face allows Belly Drum to earn setup points against a physical hit")
 {
     ASSUME(GetMovePower(MOVE_FLAME_WHEEL) == 60);
     ASSUME(GetMovePower(MOVE_ICICLE_CRASH) == 85);
@@ -203,7 +203,7 @@ AI_SINGLE_BATTLE_TEST("Belly Drum - physical move >50 pct damage gets blocked by
         PLAYER(SPECIES_EMBOAR){ Level(44); Nature(NATURE_BRAVE); Ability(ABILITY_BLAZE); Item(ITEM_IRON_BALL); HP(164); MaxHP(164); Speed(33); Moves(MOVE_FLAME_WHEEL); }
         OPPONENT(SPECIES_EISCUE){ Level(42); Nature(NATURE_JOLLY); Ability(ABILITY_ICE_FACE); Item(ITEM_SALAC_BERRY); HP(128); MaxHP(128); Speed(66); Moves(MOVE_BELLY_DRUM, MOVE_ICICLE_CRASH, MOVE_LIQUIDATION); }
     } WHEN {
-        TURN { MOVE(player, MOVE_FLAME_WHEEL); EXPECT_MOVE(opponent, MOVE_BELLY_DRUM); }
+        TURN { MOVE(player, MOVE_FLAME_WHEEL); SCORE_GT_VAL(opponent, MOVE_BELLY_DRUM, AI_SCORE_DEFAULT); }
     }
 }
 
@@ -235,7 +235,7 @@ AI_SINGLE_BATTLE_TEST("Belly Drum - physical move >50pct damage vs ice face alre
     }
 }
 
-AI_SINGLE_BATTLE_TEST("HasMoveThatChangesKOThreshold - AI should not see self-targeted speed drops as preventing setup moves in 2hko cases")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A known opposing Speed drop prevents setup in a two-hit race but a self-drop does not")
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_EARTHQUAKE; }
@@ -249,10 +249,13 @@ AI_SINGLE_BATTLE_TEST("HasMoveThatChangesKOThreshold - AI should not see self-ta
         ASSUME(GetMovePower(MOVE_BULLDOZE) == 60);
         ASSUME(GetMovePower(MOVE_AURA_SPHERE) == 80);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_RHYDON) { Level(100); Nature(NATURE_ADAMANT); Item(ITEM_EVIOLITE); Speed(1); Ability(ABILITY_LIGHTNING_ROD); Moves(MOVE_HAMMER_ARM, move); }
-        OPPONENT(SPECIES_GRIMMSNARL) { Level(100); Nature(NATURE_JOLLY); Ability(ABILITY_INFILTRATOR); Speed(2); HP(300); Moves(MOVE_NASTY_PLOT, MOVE_AURA_SPHERE); }
+        PLAYER(SPECIES_RHYDON) { Level(100); Nature(NATURE_ADAMANT); Item(ITEM_EVIOLITE); Speed(1); Attack(100); SpDefense(100); MaxHP(200); HP(200); Ability(ABILITY_LIGHTNING_ROD); Moves(MOVE_HAMMER_ARM, move); }
+        OPPONENT(SPECIES_GRIMMSNARL) { Level(100); Nature(NATURE_JOLLY); Ability(ABILITY_INFILTRATOR); Speed(2); Defense(100); SpAttack(150); HP(150); Moves(MOVE_NASTY_PLOT, MOVE_AURA_SPHERE); }
     } WHEN {
-        TURN { MOVE(player, MOVE_HAMMER_ARM); EXPECT_MOVE(opponent, move == MOVE_EARTHQUAKE ? MOVE_NASTY_PLOT : MOVE_AURA_SPHERE); }
+        TURN {
+            MOVE(player, MOVE_HAMMER_ARM);
+            SCORE_EQ_VAL(opponent, MOVE_NASTY_PLOT, AI_SCORE_DEFAULT + (move == MOVE_EARTHQUAKE ? WEAK_EFFECT : NO_INCREASE));
+        }
     }
 }
 
@@ -269,7 +272,7 @@ AI_SINGLE_BATTLE_TEST("AI_IsMoveEffectInPlus - AI should not see secondary effec
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Fillet Away AI handling")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fillet Away needs enough HP after its cost to use the boost")
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_SCALD; }
@@ -279,10 +282,16 @@ AI_SINGLE_BATTLE_TEST("Fillet Away AI handling")
 
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_SLOWBRO){ Level(100); Nature(NATURE_BOLD); Ability(ABILITY_REGENERATOR); Speed(96); Moves(move); }
-        OPPONENT(SPECIES_VELUZA){ Level(100); Nature(NATURE_ADAMANT); Ability(ABILITY_SHARPNESS); Speed(176); Moves(MOVE_FILLET_AWAY, MOVE_AQUA_CUTTER); }
+        PLAYER(SPECIES_SLOWBRO){ Level(100); Nature(NATURE_BOLD); Ability(ABILITY_REGENERATOR); Speed(96); MaxHP(100); HP(100); Defense(200); SpAttack(200); Moves(move); }
+        OPPONENT(SPECIES_VELUZA){ Level(100); Nature(NATURE_ADAMANT); Ability(ABILITY_SHARPNESS); Speed(176); MaxHP(200); HP(200); Attack(200); SpDefense(200); Moves(MOVE_FILLET_AWAY, MOVE_AQUA_CUTTER); }
     } WHEN {
-        TURN { MOVE(player, move); EXPECT_MOVE(opponent, move == MOVE_SCALD ? MOVE_FILLET_AWAY : MOVE_AQUA_CUTTER); }
+        TURN {
+            MOVE(player, move);
+            if (move == MOVE_SCALD)
+                SCORE_EQ_VAL(opponent, MOVE_FILLET_AWAY, AI_SCORE_DEFAULT + WEAK_EFFECT);
+            else
+                EXPECT_MOVE(opponent, MOVE_AQUA_CUTTER);
+        }
     }
 }
 

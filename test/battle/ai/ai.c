@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_ai_main.h"
 #include "battle_ai_switch.h"
 #include "battle_ai_util.h"
 
@@ -524,6 +525,265 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: AI does not prioritize Rock Tomb when the 
     } WHEN {
         //At most Rock tomb can get the +1
         TURN { SCORE_LT_VAL(opponent, MOVE_ROCK_TOMB, AI_SCORE_DEFAULT + 3); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Self boosts can earn a second point for a faster KO even when the opponent can switch")
+{
+    enum Move boost, attack;
+    u32 chance, bonus;
+    PARAMETRIZE { boost = MOVE_SWORDS_DANCE; attack = MOVE_BITE; chance = STAT_CHANGE_BONUS_CHANCE; bonus = DECENT_EFFECT; }
+    PARAMETRIZE { boost = MOVE_SWORDS_DANCE; attack = MOVE_BITE; chance = 100 - STAT_CHANGE_BONUS_CHANCE; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { boost = MOVE_NASTY_PLOT; attack = MOVE_SWIFT; chance = STAT_CHANGE_BONUS_CHANCE; bonus = DECENT_EFFECT; }
+    // Howl's gain needs more than two follow-ups to pay off, but remains after a switch.
+    PARAMETRIZE { boost = MOVE_HOWL; attack = MOVE_BITE; chance = STAT_CHANGE_BONUS_CHANCE; bonus = DECENT_EFFECT; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_KNOW_OPPONENT_PARTY);
+        PLAYER(SPECIES_CHANSEY) { MaxHP(150); HP(150); Defense(100); SpDefense(100); Moves(MOVE_SPLASH); }
+        PLAYER(SPECIES_RATTATA);
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Attack(92); SpAttack(92); Moves(boost, attack); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, boost, AI_SCORE_DEFAULT + bonus);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Setup values tied KO timing once and ignores ineffective or slower boosts")
+{
+    enum Move boost, attack;
+    u32 hp, bonus;
+    PARAMETRIZE { boost = MOVE_SWORDS_DANCE; attack = MOVE_BITE; hp = 44; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { boost = MOVE_SWORDS_DANCE; attack = MOVE_BITE; hp = 52; bonus = NO_INCREASE; }
+    PARAMETRIZE { boost = MOVE_SWORDS_DANCE; attack = MOVE_SEISMIC_TOSS; hp = 120; bonus = NO_INCREASE; }
+    PARAMETRIZE { boost = MOVE_WORK_UP; attack = MOVE_BITE; hp = 70; bonus = WEAK_EFFECT; }
+
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY);
+        PLAYER(SPECIES_CHANSEY) { MaxHP(hp); HP(hp); Defense(100); SpDefense(100); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Attack(100); SpAttack(100); Moves(boost, attack, MOVE_SWIFT); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, boost, AI_SCORE_DEFAULT + bonus);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Faster hidden STAB prevents setup when the user cannot follow up")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_RATTATA) { Level(50); Speed(100); Attack(120); Defense(100); MaxHP(96); HP(96); Moves(MOVE_TACKLE, MOVE_SPLASH); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); Defense(100); HP(52); Attack(100); Moves(MOVE_SWORDS_DANCE, MOVE_BITE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, MOVE_SWORDS_DANCE, AI_SCORE_DEFAULT);
+            EXPECT_MOVE(opponent, MOVE_BITE);
+        }
+    } THEN {
+        enum BattlerId user = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        EXPECT_EQ(gBattleMons[user].statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(GetMovesArray(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT))[0], MOVE_NONE);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Power-Up Punch counts its first hit before the Attack boost")
+{
+    PASSES_RANDOMLY(DAMAGING_STAT_CHANGE_BONUS_CHANCE, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY);
+        PLAYER(SPECIES_TORCHIC) { MaxHP(62); HP(62); Defense(100); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Attack(100); Moves(MOVE_POWER_UP_PUNCH, MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_POWER_UP_PUNCH, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE + DECENT_EFFECT); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears earns no bonus when faster hidden Ember gives Shinx only one action")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_TORCHIC) {
+            Level(7); Gender(MON_MALE); Speed(12); SpAttack(15); SpDefense(13);
+            Moves(MOVE_EMBER, MOVE_GROWL);
+        }
+        OPPONENT(SPECIES_SHINX) {
+            Level(4); Gender(MON_MALE); Ability(ABILITY_RIVALRY);
+            Speed(9); SpAttack(7); SpDefense(8); MaxHP(18); HP(18);
+            Moves(MOVE_THUNDER_SHOCK, MOVE_FAKE_TEARS, MOVE_MUD_SLAP, MOVE_QUICK_ATTACK);
+        }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_GROWL);
+            SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT);
+        }
+    } THEN {
+        EXPECT_EQ(GetMovesArray(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT))[0], MOVE_NONE);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Defensive drops need a profitable follow-up and do not infer hidden recovery")
+{
+    enum Move drop, attack;
+    u32 hp, bonus;
+    PARAMETRIZE { drop = MOVE_FAKE_TEARS; attack = MOVE_SWIFT; hp = 96; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { drop = MOVE_FAKE_TEARS; attack = MOVE_SWIFT; hp = 44; bonus = NO_INCREASE; }
+    PARAMETRIZE { drop = MOVE_SCREECH; attack = MOVE_SWIFT; hp = 96; bonus = NO_INCREASE; }
+    PARAMETRIZE { drop = MOVE_SCREECH; attack = MOVE_BITE; hp = 96; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { drop = MOVE_SCREECH; attack = MOVE_SEISMIC_TOSS; hp = 96; bonus = NO_INCREASE; }
+
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_CHANSEY) { MaxHP(hp); HP(hp); Defense(100); SpDefense(100); Moves(MOVE_RECOVER, MOVE_SPLASH); }
+        PLAYER(SPECIES_RATTATA);
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Attack(100); SpAttack(100); Moves(drop, attack); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, drop, AI_SCORE_DEFAULT + bonus);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Tail Whip needs a trapped target to justify a slow payoff")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_TELEPATHY; }
+    PARAMETRIZE { ability = ABILITY_SHADOW_TAG; }
+
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY);
+        PLAYER(SPECIES_CHANSEY) { MaxHP(150); HP(150); Defense(100); Moves(MOVE_SPLASH); }
+        PLAYER(SPECIES_RATTATA);
+        // Bite goes from 24 to 35 median damage. Two follow-ups gain only 22.
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ability); Level(50); Attack(92); Moves(MOVE_TAIL_WHIP, MOVE_BITE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            if (ability == ABILITY_SHADOW_TAG)
+                SCORE_GT_VAL(opponent, MOVE_TAIL_WHIP, AI_SCORE_DEFAULT);
+            else
+                SCORE_EQ_VAL(opponent, MOVE_TAIL_WHIP, AI_SCORE_DEFAULT);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Known recovery favors Fake Tears and Acid Spray at their respective bonus rates")
+{
+    enum Move move;
+    u32 chance, hp, damageScore;
+    PARAMETRIZE { move = MOVE_FAKE_TEARS; chance = STAT_CHANGE_BONUS_CHANCE; hp = 96; damageScore = 0; }
+    PARAMETRIZE { move = MOVE_ACID_SPRAY; chance = DAMAGING_STAT_CHANGE_BONUS_CHANCE; hp = 62; damageScore = BEST_DAMAGE_MOVE; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_CHANSEY) { MaxHP(hp); HP(hp); SpDefense(100); Moves(MOVE_RECOVER, MOVE_SPLASH); }
+        PLAYER(SPECIES_RATTATA);
+        OPPONENT(SPECIES_PIKACHU) { Level(50); SpAttack(100); Moves(move, move == MOVE_FAKE_TEARS ? MOVE_SWIFT : MOVE_CELEBRATE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, move, AI_SCORE_DEFAULT + damageScore + DECENT_EFFECT);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Offensive drops follow the strongest hidden STAB attack and restore stages")
+{
+    enum Move physical, special, preferred;
+    PARAMETRIZE { physical = MOVE_TACKLE; special = MOVE_BOOMBURST; preferred = MOVE_CONFIDE; }
+    PARAMETRIZE { physical = MOVE_BODY_SLAM; special = MOVE_SWIFT; preferred = MOVE_GROWL; }
+
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_RATTATA) { Speed(200); Attack(120); SpAttack(100); Moves(physical, special, MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_GROWL, MOVE_CONFIDE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, MOVE_GROWL, AI_SCORE_DEFAULT + (preferred == MOVE_GROWL ? WEAK_EFFECT : 0));
+            SCORE_EQ_VAL(opponent, MOVE_CONFIDE, AI_SCORE_DEFAULT + (preferred == MOVE_CONFIDE ? WEAK_EFFECT : 0));
+            EXPECT_MOVE(opponent, preferred);
+        }
+    } THEN {
+        enum BattlerId foe = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        EXPECT_EQ(GetMovesArray(foe)[0], MOVE_NONE);
+        EXPECT_EQ(GetMovesArray(foe)[1], MOVE_NONE);
+        EXPECT_EQ(gBattleMons[foe].statStages[STAT_ATK], DEFAULT_STAT_STAGE - (preferred == MOVE_GROWL));
+        EXPECT_EQ(gBattleMons[foe].statStages[STAT_SPATK], DEFAULT_STAT_STAGE - (preferred == MOVE_CONFIDE));
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A faster offensive drop can earn a second point when it prevents a two-hit KO")
+{
+    enum Move move;
+    u32 chance, bonus, damageScore;
+    PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; chance = STAT_CHANGE_BONUS_CHANCE; bonus = DECENT_EFFECT; }
+    PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; chance = 100 - STAT_CHANGE_BONUS_CHANCE; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; chance = DAMAGING_STAT_CHANGE_BONUS_CHANCE; bonus = DECENT_EFFECT; }
+    PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; chance = 100 - DAMAGING_STAT_CHANGE_BONUS_CHANCE; bonus = WEAK_EFFECT; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        ASSUME(GetMovePower(MOVE_TACKLE) == 40);
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_RATTATA) { Level(50); Speed(50); Attack(120); Moves(MOVE_TACKLE, MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Defense(100); HP(52); Moves(move, MOVE_CONFIDE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, move, AI_SCORE_DEFAULT + damageScore + bonus);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: The offensive drop bonus stays at one point on a Speed tie or outside a KO threshold")
+{
+    enum Move move;
+    u32 speed, hp, damageScore;
+    PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; speed = 50; hp = 52; }
+    PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; speed = 100; hp = 100; }
+    PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; speed = 50; hp = 52; }
+    PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; speed = 100; hp = 100; }
+    GIVEN {
+        ASSUME(GetMovePower(MOVE_TACKLE) == 40);
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_RATTATA) { Level(50); Speed(50); Attack(120); Moves(MOVE_TACKLE, MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); Defense(100); HP(hp); Moves(move, MOVE_CONFIDE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, move, AI_SCORE_DEFAULT + damageScore + WEAK_EFFECT);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Growl gets no benefit against known fixed physical damage")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_MACHOP) { Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_GROWL, MOVE_CONFIDE); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_GROWL, AI_SCORE_DEFAULT); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Without modeled attacks only the higher offensive stat earns a weak drop bonus")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
+        PLAYER(SPECIES_MACHOP) { Attack(120); SpAttack(60); Moves(MOVE_SWIFT, MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_GROWL, MOVE_CONFIDE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, MOVE_GROWL, AI_SCORE_DEFAULT + WEAK_EFFECT);
+            SCORE_EQ_VAL(opponent, MOVE_CONFIDE, AI_SCORE_DEFAULT);
+        }
     }
 }
 
@@ -1212,7 +1472,7 @@ AI_SINGLE_BATTLE_TEST("AI will not prioritize a regular OHKO over a berry-reduce
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI won't increase its stats if it's about to fall asleep due to Yawn")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI avoids a second setup turn while drowsy")
 {
     enum Move aiMove;
     PARAMETRIZE { aiMove = MOVE_CELEBRATE; }
@@ -1225,7 +1485,7 @@ AI_SINGLE_BATTLE_TEST("AI won't increase its stats if it's about to fall asleep 
         if (aiMove == MOVE_CELEBRATE)
             TURN { MOVE(player, MOVE_YAWN); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
         else
-            TURN { MOVE(player, MOVE_YAWN); EXPECT_MOVE(opponent, MOVE_SWORDS_DANCE); }
+            TURN { MOVE(player, MOVE_YAWN); MOVE(opponent, MOVE_SWORDS_DANCE); }
         TURN { MOVE(player, MOVE_SCRATCH); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
     }
 }

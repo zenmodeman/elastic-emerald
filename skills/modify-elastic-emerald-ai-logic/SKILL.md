@@ -20,6 +20,10 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 
 Before restoring older AI logic during an upgrade, check whether a newer commit deliberately removed or superseded it. Preserve the current design decision rather than reviving an abandoned heuristic merely because its old symbols still appear in history or tests. In particular, generalized clean-state/fast-KO switching is historical in this project; both generalized clean-state switching and weather-setter preservation have been superseded by matchup commitment. Read the current battle-AI notes and behavior summary before restoring any heuristic.
 
+## Status move scoring
+
+Keep ordinary status choices stochastic. The usual best damaging move gains +1, so a guaranteed +1 can already compete through tie-breaking. Check the combined score across effects and flags. Multiple guaranteed +1 bonuses can force the same choice as a guaranteed +2. Usually gate the second point behind a probability roll, with higher odds for a clear tactical advantage. Reserve deterministic preferences for explicit exceptions such as a trainer deliberately promoting a mechanic. Test the score distribution separately from the probability of selecting the move.
+
 ## Condition readability
 
 Prefer named local booleans for distinct decision criteria, then combine those names with `||` or `&&` to form the operating boolean. The developer prefers seeing what each criterion means over having several inline expressions inside one condition, even when a criterion is used only once. Name criteria precisely for the information actually checked; for example, move-use history is not necessarily elapsed-turn history. Add a short comment when the gameplay reason or evidence boundary needs explanation.

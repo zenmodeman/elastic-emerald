@@ -68,6 +68,8 @@
 
 // AI move scoring
 #define STATUS_MOVE_FOCUS_PUNCH_CHANCE                          50 // Chance the AI will use a status move if the player's best move is Focus Punch
+#define DAMAGING_STAT_CHANGE_BONUS_CHANCE                       95 // Extra point for a high-value stat change on a damaging move
+#define STAT_CHANGE_BONUS_CHANCE                                80 // Extra point for a high-value stat change on a status move
 #define BOOST_INTO_HAZE_CHANCE                                  0 // Chance the AI will use a stat boosting move if the player has used Haze
 #define SHOULD_RECOVER_CHANCE                                   50 // Chance the AI will give recovery moves score increase if less than ENABLE_RECOVERY_THRESHOLD and in no immediate danger
 #define ENABLE_RECOVERY_THRESHOLD                               60 // HP percentage beneath which SHOULD_RECOVER_CHANCE is active

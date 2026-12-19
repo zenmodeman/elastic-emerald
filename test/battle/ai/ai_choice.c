@@ -60,7 +60,7 @@ AI_SINGLE_BATTLE_TEST("Choiced Pokémon only consider their own status moves whe
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Choiced Pokémon won't use stat boosting moves")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Klutz allows Swords Dance to earn setup points through a Choice item")
 {
     // Moves defined by TARGET_USER (with exceptions?)
     u32 j;
@@ -82,12 +82,12 @@ AI_SINGLE_BATTLE_TEST("Choiced Pokémon won't use stat boosting moves")
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_SWORDS_DANCE) == TARGET_USER);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_RHYDON)
-        OPPONENT(SPECIES_LOPUNNY) { Moves(MOVE_SWORDS_DANCE, MOVE_SCRATCH); Item(heldItem); Ability(ability); }
+        PLAYER(SPECIES_RHYDON) { MaxHP(150); HP(150); Defense(100); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_LOPUNNY) { Level(50); Attack(100); Moves(MOVE_SWORDS_DANCE, MOVE_SCRATCH); Item(heldItem); Ability(ability); }
         OPPONENT(SPECIES_SWAMPERT) { Moves(MOVE_WATERFALL); }
     } WHEN {
         if (ability == ABILITY_KLUTZ) { // Klutz ignores item
-            TURN { EXPECT_MOVE(opponent, MOVE_SWORDS_DANCE); }
+            TURN { SCORE_GT_VAL(opponent, MOVE_SWORDS_DANCE, AI_SCORE_DEFAULT); }
         }
         else {
             TURN { EXPECT_MOVE(opponent, MOVE_SCRATCH); }

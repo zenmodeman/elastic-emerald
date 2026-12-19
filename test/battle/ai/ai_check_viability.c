@@ -3,6 +3,7 @@
 #include "global.h"
 #include "test/battle.h"
 #include "battle_ai_util.h"
+#include "battle_ai_main.h"
 #include "test/test.h"
 
 ASSUMPTIONS
@@ -531,21 +532,22 @@ AI_SINGLE_BATTLE_TEST("AI uses Wide Guard against Earthquake when opponent would
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI sees Shield Dust immunity to additional effects")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Shield Dust blocks the Chilling Water bonus even when Brine wins best damage")
 {
     enum Ability ability;
     PARAMETRIZE { ability = ABILITY_SHIELD_DUST; }
     PARAMETRIZE { ability = ABILITY_TINTED_LENS; }
 
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_VENOMOTH) { Ability(ability); Moves(MOVE_CELEBRATE, MOVE_POUND); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CHILLING_WATER, MOVE_BRINE); }
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_VENOMOTH) { Ability(ability); Speed(100); MaxHP(100); HP(100); SpDefense(100); Moves(MOVE_CELEBRATE, MOVE_POUND); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(50); Speed(50); SpAttack(100); Moves(MOVE_CHILLING_WATER, MOVE_BRINE); }
     } WHEN {
-    if (ability == ABILITY_SHIELD_DUST)
-        TURN { EXPECT_MOVE(opponent, MOVE_BRINE); }
-    else
-        TURN { EXPECT_MOVE(opponent, MOVE_CHILLING_WATER); }
+        TURN {
+            MOVE(player, MOVE_CELEBRATE);
+            SCORE_EQ_VAL(opponent, MOVE_BRINE, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE);
+            SCORE_EQ_VAL(opponent, MOVE_CHILLING_WATER, AI_SCORE_DEFAULT + (ability == ABILITY_SHIELD_DUST ? 0 : WEAK_EFFECT));
+        }
     }
 }
 
