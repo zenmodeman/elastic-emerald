@@ -3053,6 +3053,8 @@ void SwitchInClearSetData(enum BattlerId battlerLeavingField, struct Volatiles *
     gBattleStruct->battlerState[battlerLeavingField].fainted = FALSE;
     gBattleStruct->battlerState[battlerLeavingField].fastKoCommitted = FALSE;
     gBattleStruct->battlerState[battlerLeavingField].fastKoCommitPending = FALSE;
+    gBattleStruct->battlerState[battlerLeavingField].usedLastChance = FALSE;
+    gAiLogicData->lastChanceMove[battlerLeavingField] = MOVE_NONE;
     gBattleStruct->battlerState[battlerLeavingField].defensiveContactAbilityAttempts = 0;
     gBattleStruct->battlerState[battlerLeavingField].defensiveContactAbilityHits = 0;
     gBattleMons[battlerLeavingField].volatiles.truantSwitchInHack = volatilesCopy->truantSwitchInHack;

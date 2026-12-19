@@ -610,12 +610,13 @@ static bool32 FunctionTest_CheckProgress(void *data)
     return madeProgress;
 }
 
+// RNG_NONE marks unused rigging slots. Untagged calls must use the default result.
 static u32 FunctionTest_RandomUniform(enum RandomTag tag, u32 lo, u32 hi, bool32 (*reject)(u32), void *caller)
 {
     //rigged
     for (u32 i = 0; i < RIGGED_RNG_COUNT; i++)
     {
-        if (gFunctionTestRunnerState->rngList[i].tag == tag)
+        if (tag != RNG_NONE && gFunctionTestRunnerState->rngList[i].tag == tag)
         {
             if (reject && reject(gFunctionTestRunnerState->rngList[i].value))
                 Test_ExitWithResult(TEST_RESULT_INVALID, SourceLine(0), "WITH_RNG specified a rejected value (%d)", gFunctionTestRunnerState->rngList[i].value);
@@ -637,7 +638,7 @@ static u32 FunctionTest_RandomWeightedArray(enum RandomTag tag, u32 sum, u32 n, 
     //rigged
     for (u32 i = 0; i < RIGGED_RNG_COUNT; i++)
     {
-        if (gFunctionTestRunnerState->rngList[i].tag == tag)
+        if (tag != RNG_NONE && gFunctionTestRunnerState->rngList[i].tag == tag)
             return gFunctionTestRunnerState->rngList[i].value;
     }
 
@@ -656,7 +657,7 @@ static const void* FunctionTest_RandomElementArray(enum RandomTag tag, const voi
     //rigged
     for (u32 i = 0; i < RIGGED_RNG_COUNT; i++)
     {
-        if (gFunctionTestRunnerState->rngList[i].tag == tag)
+        if (tag != RNG_NONE && gFunctionTestRunnerState->rngList[i].tag == tag)
         {
             u32 element = 0;
             for (u32 index = 0; index < count; index++)

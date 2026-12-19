@@ -20,7 +20,7 @@ TEST("Elastic-tests: Unseen trees pick up changed berries and out-of-range yield
     u32 id = 0;
     for (u32 i = 0; i < ARRAY_COUNT(sBerryTreeItems); i++)
         if (sBerryTreeItems[i] != ITEM_NONE)
-            PARAMETRIZE { id = i; }
+            PARAMETRIZE_LABEL("plot %d", i) { id = i; }
 
     ClearBerryTrees();
     InitDefaultBerryTrees();
@@ -30,7 +30,8 @@ TEST("Elastic-tests: Unseen trees pick up changed berries and out-of-range yield
     EXPECT_EQ((u32)tree->berry, berry);
     EXPECT_EQ((u32)tree->stage, BERRY_STAGE_BERRIES);
     EXPECT(tree->stopGrowth);
-    EXPECT(tree->berryYield >= info->minYield && tree->berryYield <= info->maxYield);
+    EXPECT_GE((u32)tree->berryYield, (u32)info->minYield);
+    EXPECT_LE((u32)tree->berryYield, (u32)info->maxYield);
 
     tree->berry = berry == BERRY_ID_CHERI ? BERRY_ID_ORAN : BERRY_ID_CHERI;
     tree->berryYield = info->minYield;
@@ -45,7 +46,8 @@ TEST("Elastic-tests: Unseen trees pick up changed berries and out-of-range yield
         tree->minutesUntilNextStage = 1;
         struct BerryTree before = *tree;
         RefreshTestPlot(id);
-        EXPECT(tree->berryYield >= info->minYield && tree->berryYield <= info->maxYield);
+        EXPECT_GE((u32)tree->berryYield, (u32)info->minYield);
+        EXPECT_LE((u32)tree->berryYield, (u32)info->maxYield);
         if (yield >= info->minYield && yield <= info->maxYield)
             EXPECT_EQ(memcmp(tree, &before, sizeof(before)), 0);
     }

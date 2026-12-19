@@ -10,15 +10,16 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: AI will not further increase Attack / Sp. 
     PARAMETRIZE { move = MOVE_CALM_MIND; }
 
     GIVEN {
+        TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_SINGLES, SCORE_TIE_HI, 0);
         ASSUME(GetMovePower(MOVE_SKY_UPPERCUT) == 85);
         ASSUME_STAT_CHANGE(MOVE_HOWL, attack: +1);
         ASSUME_STAT_CHANGE(MOVE_CALM_MIND, spAtk: +1, spDef: +1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_COMBUSKEN) { Speed(15); Moves(MOVE_SKY_UPPERCUT, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_KANGASKHAN) { Speed(20); Moves(MOVE_CHIP_AWAY, MOVE_SWIFT, move); }
+        PLAYER(SPECIES_COMBUSKEN) { Level(50); MaxHP(100); HP(100); Defense(100); SpDefense(100); Attack(100); Speed(15); Moves(MOVE_SKY_UPPERCUT, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_KANGASKHAN) { Level(50); MaxHP(140); HP(140); Attack(100); SpAttack(117); Defense(100); Speed(20); Moves(move == MOVE_HOWL ? MOVE_CHIP_AWAY : MOVE_SWIFT, move); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SKY_UPPERCUT); MOVE(opponent, move); }
-        TURN { EXPECT_MOVE(opponent, MOVE_CHIP_AWAY); MOVE(player, MOVE_SKY_UPPERCUT); }
+        TURN { MOVE(player, MOVE_SKY_UPPERCUT); EXPECT_MOVE(opponent, move); }
+        TURN { EXPECT_MOVE(opponent, move == MOVE_HOWL ? MOVE_CHIP_AWAY : MOVE_SWIFT); MOVE(player, MOVE_SKY_UPPERCUT); }
     }
 }
 
@@ -30,15 +31,16 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: AI will not further increase Attack / Sp. 
     PARAMETRIZE { move = MOVE_CALM_MIND; }
 
     GIVEN {
+        TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_SINGLES, SCORE_TIE_HI, 0);
         ASSUME(GetMovePower(MOVE_SKY_UPPERCUT) == 85);
         ASSUME_STAT_CHANGE(MOVE_HOWL, attack: +1);
         ASSUME_STAT_CHANGE(MOVE_CALM_MIND, spAtk: +1, spDef: +1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_COMBUSKEN) { Speed(20); Moves(MOVE_DOUBLE_KICK, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_KANGASKHAN) { Speed(15); Moves(MOVE_CHIP_AWAY, MOVE_SWIFT, move); }
+        PLAYER(SPECIES_COMBUSKEN) { Level(50); MaxHP(100); HP(100); Defense(100); SpDefense(100); Attack(100); Speed(20); Moves(MOVE_DOUBLE_KICK, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_KANGASKHAN) { Level(50); MaxHP(140); HP(140); Attack(100); SpAttack(117); Defense(100); Speed(15); Moves(move == MOVE_HOWL ? MOVE_CHIP_AWAY : MOVE_SWIFT, move); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DOUBLE_KICK); MOVE(opponent, move); }
-        TURN { EXPECT_MOVE(opponent, MOVE_CHIP_AWAY); MOVE(player, MOVE_DOUBLE_KICK); }
+        TURN { MOVE(player, MOVE_DOUBLE_KICK); EXPECT_MOVE(opponent, move); }
+        TURN { EXPECT_MOVE(opponent, move == MOVE_HOWL ? MOVE_CHIP_AWAY : MOVE_SWIFT); MOVE(player, MOVE_DOUBLE_KICK); }
     }
 }
 
@@ -62,15 +64,16 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: AI will not waste a turn setting up if it 
     PARAMETRIZE { move = MOVE_CALM_MIND; }
 
     GIVEN {
+        TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_SINGLES, SCORE_TIE_HI, 0);
         ASSUME(GetMovePower(MOVE_SKY_UPPERCUT) == 85);
         ASSUME_STAT_CHANGE(MOVE_HOWL, attack: +1);
         ASSUME_STAT_CHANGE(MOVE_CALM_MIND, spAtk: +1, spDef: +1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_COMBUSKEN) { Speed(15); Moves(MOVE_SKY_UPPERCUT, MOVE_DOUBLE_KICK, MOVE_FLAME_WHEEL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_KANGASKHAN) { Speed(20); Moves(MOVE_CHIP_AWAY, MOVE_SWIFT, move); }
+        PLAYER(SPECIES_COMBUSKEN) { Level(50); MaxHP(60); HP(60); Defense(100); SpDefense(100); Attack(100); Speed(15); Moves(MOVE_SKY_UPPERCUT, MOVE_DOUBLE_KICK, MOVE_FLAME_WHEEL, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_KANGASKHAN) { Level(50); MaxHP(140); HP(140); Attack(100); SpAttack(117); Defense(100); Speed(20); Moves(move == MOVE_HOWL ? MOVE_CHIP_AWAY : MOVE_SWIFT, move); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DOUBLE_KICK); MOVE(opponent, move); }
-        TURN { EXPECT_MOVE(opponent, MOVE_CHIP_AWAY); MOVE(player, MOVE_SKY_UPPERCUT); }
+        TURN { MOVE(player, MOVE_DOUBLE_KICK); EXPECT_MOVE(opponent, move); }
+        TURN { EXPECT_MOVE(opponent, move == MOVE_HOWL ? MOVE_CHIP_AWAY : MOVE_SWIFT); MOVE(player, MOVE_SKY_UPPERCUT); }
     }
 }
 

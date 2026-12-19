@@ -8,6 +8,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Fixed untagged RNG calls matching empty function-test slots and isolated Pokédex tilemap cleanup between tests. Shortened TM77 Torment's description to fit the Bag and Shop.
+
 - **Commit # pending** Medicine and Mega Stone gifts now play the item fanfare and return to the caller, so the Oldale clerk records the Potion as claimed.
 
 - **Commit # b83d453e53** Unseen berry trees refresh changed assignments and invalid yields on map load. New games and refreshes use the same item-to-berry mapping.

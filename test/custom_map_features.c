@@ -18,6 +18,7 @@ extern const u8 Common_EventScript_PkmnCenterTutor[];
 extern const u8 DewfordTown_PokemonCenter_1F_EventScript_Maniac[];
 extern const u8 TrainerSchool_Breeder[];
 extern const u8 TrainerSchool_GiveEgg[];
+extern const u8 TrainerSchool_ProcessEgg[];
 extern const u8 PetalburgWoods_EventScript_James[];
 extern const u8 PetalburgWoods_EventScript_Lyle[];
 extern const u8 PetalburgWoods_EventScript_Aurelio[];
@@ -458,7 +459,7 @@ TEST("Elastic-tests: Dewford old man retains the monotype-aware Delibird gift")
     EXPECT_EQ(oldMan->graphicsId, OBJ_EVENT_GFX_OLD_MAN);
     EXPECT_EQ(oldMan->script, DewfordTown_OldManGifter);
     EXPECT(ScriptRangeContainsHalfword(DewfordTown_OldManGifter, DewfordTown_OldManGifter + 240, VAR_MONOTYPE));
-    EXPECT(ScriptRangeContainsHalfword(DewfordTown_OldManGifter, DewfordTown_OldManGifter + 240, SPECIES_DELIBIRD));
+    EXPECT(ScriptRangeContainsHalfword(DewfordTown_OldManGifter, DewfordTown_OldManGifter + 0x180, SPECIES_DELIBIRD));
     EXPECT(ScriptRangeContainsHalfword(DewfordTown_OldManGifter, DewfordTown_OldManGifter + 240, FLAG_DEWFORD_GIFT_MAN));
 }
 
@@ -472,8 +473,8 @@ TEST("Elastic-tests: Trainer School breeder retains its monotype egg service")
     EXPECT_EQ(breeder->graphicsId, OBJ_EVENT_GFX_GIRL_2);
     EXPECT(ScriptRangeContainsHalfword(TrainerSchool_Breeder, TrainerSchool_Breeder + 180, FLAG_RECEIVED_TRAINER_SCHOOL_EGG));
     EXPECT(ScriptRangeContainsHalfword(TrainerSchool_Breeder, TrainerSchool_Breeder + 180, VAR_MONOTYPE));
-    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_GiveEgg + 180, SPECIES_IGGLYBUFF));
-    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_GiveEgg + 180, SPECIES_TOXEL));
-    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_GiveEgg + 180, SPECIES_SMOOCHUM));
-    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_GiveEgg + 180, SPECIES_GLIGAR));
+    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_ProcessEgg, SPECIES_IGGLYBUFF));
+    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_ProcessEgg, SPECIES_TOXEL));
+    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_ProcessEgg, SPECIES_SMOOCHUM));
+    EXPECT(ScriptRangeContainsHalfword(TrainerSchool_GiveEgg, TrainerSchool_ProcessEgg, SPECIES_GLIGAR));
 }

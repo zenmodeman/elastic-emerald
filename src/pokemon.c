@@ -79,6 +79,10 @@
 #include "constants/union_room.h"
 #include "constants/weather.h"
 #include "data/pokemon/center_tutor_moves.h"
+#if TESTING
+const u32 gTechTutorAlwaysCount = ARRAY_COUNT(gTechTutorAlways);
+const u32 gTechTutor1BadgeCount = ARRAY_COUNT(gTechTutor1Badge);
+#endif
 extern enum Item gSpecialVar_ItemId;
 
 #define FRIENDSHIP_EVO_THRESHOLD ((P_FRIENDSHIP_EVO_THRESHOLD >= GEN_8) ? 160 : 220)

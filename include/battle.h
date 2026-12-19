@@ -277,7 +277,10 @@ struct AiLogicData
     u32 reverseBattlerLogicOrder:1;
     u32 dragonDartsHitsBothTarget:4;
     u32 battlerMovesScored:4; // Bitmask of battlers that have completed move scoring this turn, so a battler can check whether its ally has already committed to a chosen move regardless of AI processing order
-    u32 padding2:9;
+    u32 lastChanceRolled:4;
+    u32 lastChanceAllowed:4;
+    u32 padding2:1;
+    enum Move lastChanceMove[MAX_BATTLERS_COUNT]; // Final AI choices, cleared with the turn cache.
 };
 
 struct AiThinkingStruct
@@ -289,6 +292,7 @@ struct AiThinkingStruct
     u64 aiFlags[MAX_BATTLERS_COUNT];
     u8 aiAction;
     u8 aiLogicId;
+    u8 lastChanceSlots; // Candidates in this target assessment only.
     struct AI_SavedBattleMon saved[MAX_BATTLERS_COUNT];
 };
 
@@ -565,7 +569,8 @@ struct BattlerState
     u16 fastKoCommitPending:1;
     u16 toxicChainActivates:1;
     u16 substituteBlocked:1;
-    u16 padding:3;
+    u16 usedLastChance:1;
+    u16 padding:2;
     // End of Word
 };
 

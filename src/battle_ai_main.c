@@ -45,6 +45,7 @@ struct ChosenAction
 {
     enum MoveSlot moveIndex;
     enum BattlerId target;
+    bool8 lastChance;
 };
 
 static struct ChosenAction ChooseMoveOrAction(enum BattlerId battler);
@@ -618,6 +619,8 @@ enum MoveSlot BattleAI_ChooseMoveIndex(enum BattlerId battler)
 
     struct ChosenAction chosen = ChooseMoveOrAction(battler);
     gAiBattleData->chosenTarget[battler] = chosen.target;
+    if (!gAiLogicData->aiPredictionInProgress)
+        gAiLogicData->lastChanceMove[battler] = chosen.lastChance ? gBattleMons[battler].moves[chosen.moveIndex] : MOVE_NONE;
 
     if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
         ReconsiderGimmick(battler, chosen.target, gBattleMons[battler].moves[chosen.moveIndex]);
@@ -1152,6 +1155,7 @@ scoreMoves:
         .target = opposingBattler,
     };
 
+    chosen.lastChance = (gAiThinkingStruct->lastChanceSlots & (1u << chosen.moveIndex)) != 0;
     return chosen;
 }
 
@@ -1221,6 +1225,7 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
     s32 bestMovePointsForTarget[MAX_BATTLERS_COUNT];
     u8 mostViableTargetsArray[MAX_BATTLERS_COUNT];
     u8 actionOrMoveIndex[MAX_BATTLERS_COUNT];
+    bool8 lastChance[MAX_BATTLERS_COUNT] = {0};
     s32 mostViableMovesScores[MAX_MON_MOVES];
     enum MoveSlot mostViableMovesIndices[MAX_MON_MOVES];
     u32 mostViableTargetsNo;
@@ -1269,6 +1274,7 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
 
             actionOrMoveIndex[battlerDef] = mostViableMovesIndices[RandomUniform(RNG_AI_SCORE_TIE_DOUBLES_MOVE, 0, mostViableMovesNo - 1)];
             bestMovePointsForTarget[battlerDef] = mostViableMovesScores[0];
+            lastChance[battlerDef] = (gAiThinkingStruct->lastChanceSlots & (1u << actionOrMoveIndex[battlerDef])) != 0;
 
             // Don't use a move against ally if it has less than 100 points.
             if (battlerDef == GetPartnerBattler(battlerAtk) && bestMovePointsForTarget[battlerDef] < AI_SCORE_DEFAULT)
@@ -1309,6 +1315,7 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
     struct ChosenAction chosen = {0};
     chosen.target = mostViableTargetsArray[RandomUniform(RNG_AI_SCORE_TIE_DOUBLES_TARGET, 0, mostViableTargetsNo - 1)];
     chosen.moveIndex = actionOrMoveIndex[chosen.target];
+    chosen.lastChance = lastChance[chosen.target];
 
     return chosen;
 }
@@ -1318,6 +1325,7 @@ static struct ChosenAction ChooseMoveOrAction_DoublesDeep(enum BattlerId battler
     enum Move mostViableMove = MOVE_NONE;
     enum BattlerId mostViableTarget = B_BATTLER_0;
     s32 comboBestScore = 0;
+    bool32 lastChance = FALSE;
     enum Move partnerBestMoves[MAX_MON_MOVES * MAX_BATTLERS_COUNT + 1] = {MOVE_NONE};
     enum BattlerId partnerBestTargets[MAX_MON_MOVES * MAX_BATTLERS_COUNT + 1] = {B_BATTLER_0};
     enum BattlerId battlerPartner = GetPartnerBattler(battlerAtk);
@@ -1343,6 +1351,7 @@ static struct ChosenAction ChooseMoveOrAction_DoublesDeep(enum BattlerId battler
             comboBestScore = gAiThinkingStruct->score[interimAction.moveIndex];
             mostViableMove = gBattleMons[battlerAtk].moves[interimAction.moveIndex];
             mostViableTarget = interimAction.target;
+            lastChance = interimAction.lastChance;
 
             // Store scores found when testing best move
             memcpy(tempFinalScore, gAiBattleData->finalScore[battlerAtk], sizeof(gAiBattleData->finalScore[battlerAtk]));
@@ -1360,6 +1369,7 @@ static struct ChosenAction ChooseMoveOrAction_DoublesDeep(enum BattlerId battler
     struct ChosenAction chosen = {0};
     chosen.target = mostViableTarget;
     chosen.moveIndex = GetMoveIndex(battlerAtk, mostViableMove);
+    chosen.lastChance = lastChance;
     return chosen;
 }
 
@@ -3350,6 +3360,23 @@ static s32 AI_GetWhichBattlerFasterOrTies(enum BattlerId battlerAtk, enum Battle
     return GetWhichBattlerFasterOrTies(&calcValues, ignoreChosenMoves);
 }
 
+// A second priority slot, a second target or another scoring pass must not
+// give the same battler a second chance to win the repeat roll this turn.
+static bool32 ShouldRewardLastChance(enum BattlerId battler)
+{
+    if (!gBattleStruct->battlerState[battler].usedLastChance)
+        return TRUE;
+
+    u32 bit = 1u << battler;
+    if (!(gAiLogicData->lastChanceRolled & bit))
+    {
+        gAiLogicData->lastChanceRolled |= bit;
+        if (RandomPercentage(RNG_AI_REPEAT_LAST_CHANCE, REPEAT_LAST_CHANCE_CHANCE))
+            gAiLogicData->lastChanceAllowed |= bit;
+    }
+    return (gAiLogicData->lastChanceAllowed & bit) != 0;
+}
+
 static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
 {
     enum MoveSlot movesetIndex = gAiThinkingStruct->movesetIndex;
@@ -3372,10 +3399,15 @@ static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
     }
     else if (CanTargetFaintAi(battlerDef, battlerAtk)
             && AI_GetWhichBattlerFasterOrTies(battlerAtk, battlerDef, TRUE) != AI_IS_FASTER
-            && GetBattleMovePriority(battlerAtk, gAiLogicData->abilities[battlerAtk], move) > 0)
+            && GetBattleMovePriority(battlerAtk, gAiLogicData->abilities[battlerAtk], move) > 0
+            && AI_GetDamage(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING, gAiLogicData) > 0
+            && ShouldRewardLastChance(battlerAtk))
     {
-        if (RandomPercentage(RNG_AI_PRIORITIZE_LAST_CHANCE, PRIORITIZE_LAST_CHANCE_CHANCE) && !IsDoubleBattle()) // Last Chance behaviour is too easily abused in doubles
+        gAiThinkingStruct->lastChanceSlots |= 1u << movesetIndex;
+        if (!IsDoubleBattle() && RandomPercentage(RNG_AI_PRIORITIZE_LAST_CHANCE, PRIORITIZE_LAST_CHANCE_CHANCE))
             ADJUST_SCORE(SLOW_KILL + 2); // Don't outscore Fast Kill (which gets a bonus point in AI_CompareDamagingMoves), but do outscore Slow Kill getting the same
+        else if (!IsDoubleBattle() && !gBattleStruct->battlerState[battlerAtk].usedLastChance)
+            ADJUST_SCORE(GOOD_EFFECT); // Beat ordinary +2 alternatives such as Mud-Slap on the first attempt.
         else
             ADJUST_SCORE(LAST_CHANCE);
     }

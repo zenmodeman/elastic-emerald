@@ -1086,6 +1086,11 @@ static enum CancelerResult CancelerPPDeduction(struct BattleCalcValues *cv)
     else
         gBattleMons[cv->battlerAtk].pp[movePosition] = 0;
 
+    // Spend the first last-chance bonus only on the selected attack's real
+    // attempt. Scoring, switching, and failing to act do not count.
+    if (gAiLogicData->lastChanceMove[cv->battlerAtk] == cv->move && gChosenMove == cv->move)
+        gBattleStruct->battlerState[cv->battlerAtk].usedLastChance = TRUE;
+
     gLastMoves[cv->battlerAtk] = gChosenMove;
 
     if (MOVE_IS_PERMANENT(cv->battlerAtk, movePosition))

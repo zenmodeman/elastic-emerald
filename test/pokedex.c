@@ -23,6 +23,9 @@ TEST("Elastic-tests: Closing the Pokedex skips sprite callbacks on the field ret
     MainCallback nextCallback;
 
     ResetBgs();
+    // ResetBgs leaves tilemap pointers from earlier tests in place.
+    for (u32 bg = 0; bg < NUM_BACKGROUNDS; bg++)
+        UnsetBgTilemapBuffer(bg);
     InitWindows(emptyWindows);
     ResetPaletteFade();
     ResetSpriteData();

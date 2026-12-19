@@ -731,7 +731,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: A faster offensive drop can earn a second 
         ASSUME(GetMovePower(MOVE_TACKLE) == 40);
         AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_ASSUME_STAB);
         PLAYER(SPECIES_RATTATA) { Level(50); Speed(50); Attack(120); Moves(MOVE_TACKLE, MOVE_SPLASH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Defense(100); HP(52); Moves(move, MOVE_CONFIDE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Defense(100); HP(72); Moves(move, MOVE_CONFIDE); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_SPLASH);
@@ -744,9 +744,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: The offensive drop bonus stays at one poin
 {
     enum Move move;
     u32 speed, hp, damageScore;
-    PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; speed = 50; hp = 52; }
+    PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; speed = 50; hp = 72; }
     PARAMETRIZE { move = MOVE_GROWL; damageScore = 0; speed = 100; hp = 100; }
-    PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; speed = 50; hp = 52; }
+    PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; speed = 50; hp = 72; }
     PARAMETRIZE { move = MOVE_CHILLING_WATER; damageScore = BEST_DAMAGE_MOVE; speed = 100; hp = 100; }
     GIVEN {
         ASSUME(GetMovePower(MOVE_TACKLE) == 40);
@@ -1479,13 +1479,14 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: AI avoids a second setup turn while drowsy
     PARAMETRIZE { aiMove = MOVE_SWORDS_DANCE; }
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_ZIGZAGOON) { Moves(MOVE_YAWN, MOVE_SCRATCH); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(aiMove, MOVE_SCRATCH); }
+        TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_SINGLES, SCORE_TIE_LO, 0);
+        PLAYER(SPECIES_ZIGZAGOON) { Level(50); MaxHP(44); HP(44); Defense(100); Attack(10); Moves(MOVE_YAWN, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Attack(100); Moves(aiMove, MOVE_SCRATCH); }
     } WHEN {
         if (aiMove == MOVE_CELEBRATE)
             TURN { MOVE(player, MOVE_YAWN); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
         else
-            TURN { MOVE(player, MOVE_YAWN); MOVE(opponent, MOVE_SWORDS_DANCE); }
+            TURN { MOVE(player, MOVE_YAWN); EXPECT_MOVE(opponent, MOVE_SWORDS_DANCE); }
         TURN { MOVE(player, MOVE_SCRATCH); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
     }
 }

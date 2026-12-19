@@ -4,21 +4,21 @@
 ASSUMPTIONS
 {
     ASSUME(GetMoveEffect(MOVE_WONDER_ROOM) == EFFECT_WONDER_ROOM);
-    ASSUME(GetMoveCategory(MOVE_COVET) == DAMAGE_CATEGORY_PHYSICAL);
-    ASSUME(GetMoveCategory(MOVE_SWIFT) == DAMAGE_CATEGORY_SPECIAL);
-    ASSUME(GetMovePower(MOVE_COVET) == GetMovePower(MOVE_SWIFT));
-    ASSUME(GetMoveType(MOVE_COVET) == GetMoveType(MOVE_SWIFT));
+    ASSUME(GetMoveCategory(MOVE_STRENGTH) == DAMAGE_CATEGORY_PHYSICAL);
+    ASSUME(GetMoveCategory(MOVE_TRI_ATTACK) == DAMAGE_CATEGORY_SPECIAL);
+    ASSUME(GetMovePower(MOVE_STRENGTH) == GetMovePower(MOVE_TRI_ATTACK));
+    ASSUME(GetMoveType(MOVE_STRENGTH) == GetMoveType(MOVE_TRI_ATTACK));
 }
 
-SINGLE_BATTLE_TEST("Wonder Room swaps Defense and Sp. Def for physical and special damage", s16 damage)
+SINGLE_BATTLE_TEST("Elastic-tests: Wonder Room swaps Defense and Sp. Def for physical and special damage", s16 damage)
 {
     bool32 useWonderRoom;
     enum Move move;
 
-    PARAMETRIZE { useWonderRoom = FALSE; move = MOVE_COVET; }
-    PARAMETRIZE { useWonderRoom = TRUE;  move = MOVE_COVET; }
-    PARAMETRIZE { useWonderRoom = FALSE; move = MOVE_SWIFT; }
-    PARAMETRIZE { useWonderRoom = TRUE;  move = MOVE_SWIFT; }
+    PARAMETRIZE { useWonderRoom = FALSE; move = MOVE_STRENGTH; }
+    PARAMETRIZE { useWonderRoom = TRUE;  move = MOVE_STRENGTH; }
+    PARAMETRIZE { useWonderRoom = FALSE; move = MOVE_TRI_ATTACK; }
+    PARAMETRIZE { useWonderRoom = TRUE;  move = MOVE_TRI_ATTACK; }
 
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Attack(100); SpAttack(100); Speed(100); }
