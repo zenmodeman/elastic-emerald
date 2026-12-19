@@ -1,0 +1,99 @@
+mapscripts OldaleTown_PokemonCenter_1F_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: OldaleTown_PokemonCenter_1F_OnTransition
+    MAP_SCRIPT_ON_RESUME: CableClub_OnResume
+}
+
+script(local) OldaleTown_PokemonCenter_1F_OnTransition {
+    setrespawn(HEAL_LOCATION_OLDALE_TOWN)
+    call(Common_EventScript_UpdateBrineyLocation)
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_Nurse {
+    setvar(VAR_0x800B, LOCALID_OLDALE_NURSE)
+    call(Common_EventScript_PkmnCenterNurse)
+    waitmessage
+    waitbuttonpress
+    release
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_Tutor {
+    call(Common_EventScript_PkmnCenterTutor)
+    waitmessage
+    waitbuttonpress
+    release
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_Gentleman {
+    msgbox(OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC)
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_Boy {
+    msgbox(OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat, MSGBOX_NPC)
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_Girl {
+    lock
+    faceplayer
+    goto_if_set(FLAG_SYS_POKEDEX_GET, OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable)
+    msgbox(OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable, MSGBOX_DEFAULT)
+    release
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable {
+    msgbox(OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub, MSGBOX_DEFAULT)
+    release
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_1F_EventScript_FatMan {
+    lock
+    faceplayer
+    specialvar(VAR_RESULT, IsDebugModeEnabled)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(format("Ah, you're a special debug game player!"))
+        msgbox(format("During a fight, you can press SELECT to open the battle debug menu."))
+        msgbox(format("You can get hidden information like even what the opponent will do."))
+        msgbox(format("Careful, though! You can actually change a POKéMON's stats in there!"))
+        msgbox(format("If you want to play more honest, turn debug mode off, and you still get some more limited info from the battle menu, so long as you have a Pokedex."))
+    } else {
+        msgbox(format("Calculating damage by yourself is too difficult."))
+        msgbox(format("Luckily, if you have a Pokedex, you can press SELECT during a battle to check battle info."))
+        msgbox(format("It tells you opponent information and even possible damage they could do."))
+        msgbox(format("Just remember the maximum range damage includes critical hits."))
+    }
+    release
+    end
+}
+
+text(local) OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC {
+    "That PC in the corner there is\n"
+    "for any POKéMON TRAINER to use.\p"
+    "Naturally, that means you're welcome\n"
+    "to use it, too."
+}
+
+text(local) OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat {
+    "POKéMON CENTERS are great!\p"
+    "You can use their services as much\n"
+    "as you like, and it's all for free.\l"
+    "You never have to worry!"
+}
+
+text(local) OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable {
+    "The POKéMON WIRELESS CLUB on\n"
+    "the second floor was built recently.\p"
+    "But they say they're still making\n"
+    "adjustments."
+}
+
+text(local) OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub {
+    "The POKéMON WIRELESS CLUB on\n"
+    "the second floor was built recently.\p"
+    "I traded POKéMON right away."
+}

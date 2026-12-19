@@ -4969,7 +4969,7 @@ void CheckEWRAMCounters(struct ScriptContext *ctx)
     ConvertIntToDecimalStringN(gStringVar2, gChainFishingDexNavStreak, STR_CONV_MODE_LEFT_ALIGN, 5);
 }
 
-bool8 IsDebugModeEnabled(void)
+bool16 IsDebugModeEnabled(void)
 {
     return gSaveBlock2Ptr != NULL && gSaveBlock2Ptr->optionsDebugMode;
 }

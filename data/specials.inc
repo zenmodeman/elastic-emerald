@@ -659,3 +659,4 @@ gSpecials::
 	def_special Script_BufferChosenMonTriumph
 	def_special GetWeakSplitMaxStat
 	def_special ChoosePartyMonForWeakSplitMax, waitstate=1
+	def_special IsDebugModeEnabled

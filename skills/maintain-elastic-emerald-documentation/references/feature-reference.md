@@ -18,7 +18,7 @@ See [encounter notes](../../manage-elastic-emerald-encounters/SKILL.md) and the 
 
 ## Tier Points
 
-Tiered Mode assigns species- and ability-dependent costs and limits the party's total. Captures, gifts, hatches, evolutions, PC transfers, and ability changes respect that budget; excess Pokemon are boxed or the change is blocked as appropriate. The Summary Screen displays Tier Points.
+Tiered Mode assigns species- and ability-dependent costs and limits the party's total. Captures, gifts, hatches, evolutions, PC transfers, and ability changes respect that budget; excess Pokemon are boxed or the change is blocked as appropriate. The Summary Screen displays Tier Points. Select on the Pokédex Stats screen shows ordinary Tier Points by ability slot and badge count for the displayed form, highlighting the current badge count.
 
 See [Tier Points](../../../docs/gameplay/tier-points.md) for costs and eligibility rules.
 
@@ -124,6 +124,8 @@ The Dewford Old Man gift has been altered to now give one of four Pokemon instea
 See [NPC and trainer notes](../../modify-elastic-emerald-npcs/SKILL.md) and [trainer rules](../../../docs/gameplay/trainers.md).
 
 ## Overworld and quality of life
+
+At the battle command menu, SELECT opens read-only battle information after the player obtains the Pokédex. Debug Mode makes the full battle debug menu available even before obtaining the Pokédex.
 
 MenuFly, designated HM users, HM deletion, party nicknaming, Box Link, and Pokedex Plus extend navigation and menus. Oldale's Corviknight caller grants MenuFly. Early Fly travel from Route 109 preserves access to Briney's boat.
 
