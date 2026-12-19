@@ -12,6 +12,11 @@ Use **Commit # pending** until the implementation commit ID is verified, then re
 
 | Change | Commit or status | Description |
 | --- | --- | --- |
+| Torchic Tier Points | **Commit # pending** | Blaze starts at 3 points and reaches 1 at four badges. Speed Boost starts at 5 and reaches 1 at seven badges. |
+| Exp. Candy prices | **Commit # pending** | Base prices give 1 through 5 EXP per Pokédollar from XS through XL. |
+| Pokédex exit | **Commit # pending** | Skips the final sprite update after the close task frees the Pokédex view. |
+| Littleroot Twin | **Commit # pending** | Talking to the Twin directs players to Birch’s lab without opening Route 101 before starter selection. |
+| Pokédex Tier Points | **Commit # pending** | Select on Stats shows each ability’s cost from zero to eight badges. |
 | Trainer School Bonsly egg | **Commit # pending** | Adds Bonsly to the standard egg roll and allows Mono Rock to receive it through the same one-time delivery handling as the other eggs. |
 | Expansion 1.18.0 merge | **Commit # pending** | Migrates custom move effects and battle state to the shared resolver and retains Elastic held-item, party menu, and matchup commitment rules. Restores incoming Mega ability assignments and fixes Red Card permitting Z-Move reuse. |
 | Summary Screen EV redistribution | **Commit # pending** | Accepts A or Start to save a valid spread and B to cancel. Shows unspent EVs or a stat cap when saving is blocked and refreshes the displayed Pokémon from the committed party data. |

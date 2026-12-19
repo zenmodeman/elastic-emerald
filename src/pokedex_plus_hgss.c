@@ -58,8 +58,8 @@
 static const u8 sText_TenDashes[] = _("----------");
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 
-static const u8 sText_Stats_Buttons[] = _("{A_BUTTON}TOGGLE   {DPAD_UPDOWN}MOVES");
-static const u8 sText_Stats_Buttons_Decapped[] = _("{A_BUTTON}Toggle   {DPAD_UPDOWN}Moves");
+static const u8 sText_Stats_Buttons[] = _("{A_BUTTON}FLIP {DPAD_UPDOWN} {SELECT_BUTTON}TIER");
+static const u8 sText_Stats_Buttons_Decapped[] = _("{A_BUTTON}Flip {DPAD_UPDOWN} {SELECT_BUTTON}Tier");
 static const u8 sText_Stats_HP[] = _("HP");
 static const u8 sText_Stats_Attack[] = _("ATK");
 static const u8 sText_Stats_Defense[] = _("DEF");
@@ -1873,7 +1873,7 @@ static const u8 sStatsPageNavigationTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_
 
 static void StatsPage_PrintNavigationButtons(void)
 {
-    u8 x = 9;
+    u8 x = 3;
     u8 y = 0;
     if (!HGSS_DECAPPED)
         AddTextPrinterParameterized3(WIN_STATS_NAVIGATION_BUTTONS, 0, x, y, sStatsPageNavigationTextColor, 0, sText_Stats_Buttons);
@@ -2075,8 +2075,105 @@ static void Task_LoadStatsScreen(u8 taskId)
     }
 }
 
+static void PrintTierNumber(u8 window, u8 y, u32 column, u32 value, u32 current)
+{
+    static const u8 normal[] = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_LIGHT_GRAY};
+    static const u8 highlighted[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_6};
+    u8 number[3];
+    u8 x = 9 + column * 15;
+
+    ConvertIntToDecimalStringN(number, value, STR_CONV_MODE_LEFT_ALIGN, 2);
+    if (column == current)
+        FillWindowPixelRect(window, PIXEL_FILL(TEXT_DYNAMIC_COLOR_6), x - 4, y, 14, 16);
+    AddTextPrinterParameterized3(window, FONT_SMALL, x, y, column == current ? highlighted : normal, TEXT_SKIP_DRAW, number);
+}
+
+static void PrintTierPoints(void)
+{
+    enum Species species = NationalPokedexNumToSpeciesForm(sPokedexListItem->dexNum);
+    u32 current = 0;
+    u32 row = 0;
+
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        current += FlagGet(gBadgeFlags[i]);
+
+    FillWindowPixelBuffer(WIN_STATS_MOVES_TOP, PIXEL_FILL(TEXT_DYNAMIC_COLOR_6));
+    PrintStatsScreenTextSmallWhite(WIN_STATS_MOVES_TOP, COMPOUND_STRING("Tier Points"), 5, 0);
+    PrintStatsScreenTextSmallWhite(WIN_STATS_MOVES_TOP, COMPOUND_STRING("Badges"), 5, 16);
+    ConvertIntToDecimalStringN(gStringVar1, current, STR_CONV_MODE_LEFT_ALIGN, 1);
+    PrintStatsScreenTextSmallWhite(WIN_STATS_MOVES_TOP, COMPOUND_STRING("Now"), 96, 16);
+    PrintStatsScreenTextSmallWhite(WIN_STATS_MOVES_TOP, gStringVar1, 124, 16);
+
+    for (u32 i = WIN_STATS_MOVES_DESCRIPTION; i <= WIN_STATS_ABILITIES; i++)
+        FillWindowPixelBuffer(i, PIXEL_FILL(TEXT_COLOR_WHITE));
+    for (u32 badge = 0; badge <= NUM_BADGES; badge++)
+        PrintTierNumber(WIN_STATS_MOVES_DESCRIPTION, 0, badge, badge, current);
+
+    // The first row spans the move description and power windows.
+    // The other two rows fit together in the ability window.
+    for (u32 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+    {
+        enum Ability ability = GetSpeciesAbility(species, slot);
+        u8 nameWindow = row == 0 ? WIN_STATS_MOVES_DESCRIPTION : WIN_STATS_ABILITIES;
+        u8 costWindow = row == 0 ? WIN_STATS_MOVES_BOTTOM : WIN_STATS_ABILITIES;
+        u8 nameY = row == 0 ? 16 : (row - 1) * 32;
+        u8 costY = row == 0 ? 0 : nameY + 16;
+
+        if (ability == ABILITY_NONE)
+            continue;
+
+        FillWindowPixelRect(nameWindow, PIXEL_FILL(TEXT_COLOR_LIGHT_GRAY), 0, nameY, 144, 16);
+        if (slot >= NUM_NORMAL_ABILITY_SLOTS)
+            StringCopy(gStringVar1, COMPOUND_STRING("Hidden"));
+        else
+            ConvertIntToDecimalStringN(gStringVar1, slot + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        PrintStatsScreenTextSmall(nameWindow, gStringVar1, 5, nameY);
+        PrintStatsScreenTextSmallNarrower(nameWindow, gAbilitiesInfo[ability].name, 44, nameY);
+        for (u32 badge = 0; badge <= NUM_BADGES; badge++)
+            PrintTierNumber(costWindow, costY, badge, GetTierPointsAtBadgeCount(species, ability, badge), current);
+        row++;
+    }
+
+    for (u32 i = WIN_STATS_MOVES_DESCRIPTION; i <= WIN_STATS_ABILITIES; i++)
+        CopyWindowToVram(i, COPYWIN_GFX);
+}
+
+static void Task_HandleTierPointsInput(u8 taskId)
+{
+    if (!JOY_NEW(B_BUTTON | SELECT_BUTTON))
+        return;
+
+    PlaySE(SE_DEX_PAGE);
+    for (u32 i = WIN_STATS_MOVES_TOP; i <= WIN_STATS_ABILITIES; i++)
+        FillWindowPixelBuffer(i, PIXEL_FILL(0));
+    FillWindowPixelBuffer(WIN_STATS_NAVIGATION_BUTTONS, PIXEL_FILL(0));
+    StatsPage_PrintNavigationButtons();
+    if (gTasks[taskId].data[3] < MAX_SPRITES)
+        PrintStatsScreen_DestroyMoveItemIcon(taskId);
+    PrintStatsScreen_Moves_Top(taskId);
+    PrintStatsScreen_Moves_Description(taskId);
+    PrintStatsScreen_Moves_BottomText(taskId);
+    PrintStatsScreen_Moves_Bottom(taskId);
+    PrintStatsScreen_Abilities(taskId);
+    gTasks[taskId].func = Task_HandleStatsScreenInput;
+}
+
 static void Task_HandleStatsScreenInput(u8 taskId)
 {
+    if (JOY_NEW(SELECT_BUTTON))
+    {
+        PlaySE(SE_DEX_PAGE);
+        SetSpriteInvisibility(0, TRUE);
+        SetSpriteInvisibility(1, TRUE);
+        DestroyCategoryIcon();
+        if (gTasks[taskId].data[3] < MAX_SPRITES)
+            gSprites[gTasks[taskId].data[3]].invisible = TRUE;
+        FillWindowPixelBuffer(WIN_STATS_NAVIGATION_BUTTONS, PIXEL_FILL(0));
+        AddTextPrinterParameterized3(WIN_STATS_NAVIGATION_BUTTONS, FONT_SMALL, 9, 0, sStatsPageNavigationTextColor, 0, COMPOUND_STRING("{B_BUTTON} Back"));
+        PrintTierPoints();
+        gTasks[taskId].func = Task_HandleTierPointsInput;
+        return;
+    }
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_DEX_PAGE);

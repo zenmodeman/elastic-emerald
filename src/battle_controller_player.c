@@ -16,6 +16,7 @@
 #include "bg.h"
 #include "data.h"
 #include "debug.h"
+#include "event_data.h"
 #include "item.h"
 #include "item_menu.h"
 #include "link.h"
@@ -414,9 +415,9 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         SwapHpBarsWithHpText();
     }
-    else if (JOY_NEW(SELECT_BUTTON))
+    else if (JOY_NEW(SELECT_BUTTON) && (IsDebugModeEnabled() || FlagGet(FLAG_SYS_POKEDEX_GET)))
     {
-        // The menu selects read-only battle info when Debug Mode is disabled.
+        // The Pokédex unlocks the read-only version of the debug menu.
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
         BtlController_Complete(battler);
     }

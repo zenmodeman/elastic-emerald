@@ -109,7 +109,22 @@ u8 GetMonTierPoints(struct Pokemon *mon){
     return GetSpeciesAbilityTierPoints(species, GetAbilityBySpecies(species, abilityNum));
 }
 
+// Gameplay checks individual flags even when badges were obtained out of order.
+#define TIER_BADGES_CURRENT (NUM_BADGES + 1)
+
+static bool32 HasTierBadge(u32 badgeCount, u16 flag)
+{
+    if (badgeCount == TIER_BADGES_CURRENT)
+        return FlagGet(flag);
+    return badgeCount >= flag - FLAG_BADGE01_GET + 1u;
+}
+
 static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
+{
+    return GetTierPointsAtBadgeCount(species, ability, TIER_BADGES_CURRENT);
+}
+
+u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
 {
     //Start with default point value
     u8 defaultPointValue = 3;
@@ -151,6 +166,25 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
 
 
     switch(species){
+        case SPECIES_TORCHIC:
+            if (ability == ABILITY_SPEED_BOOST)
+            {
+                if (HasTierBadge(badgeCount, FLAG_BADGE07_GET))
+                    return 1;
+                if (HasTierBadge(badgeCount, FLAG_BADGE04_GET))
+                    return 2;
+                if (HasTierBadge(badgeCount, FLAG_BADGE03_GET))
+                    return 3;
+                if (HasTierBadge(badgeCount, FLAG_BADGE02_GET))
+                    return 4;
+                return 5;
+            }
+            if (HasTierBadge(badgeCount, FLAG_BADGE04_GET))
+                return 1;
+            if (HasTierBadge(badgeCount, FLAG_BADGE03_GET))
+                return 2;
+            return 3;
+
         //Special Ability Logic: Drizzle
         case SPECIES_POLITOED:
             if (ability == ABILITY_DRIZZLE){
@@ -162,7 +196,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
             if (ability == ABILITY_DRIZZLE){
                 return 6;
             }else{
-                if (FlagGet(FLAG_BADGE05_GET)){
+                if (HasTierBadge(badgeCount, FLAG_BADGE05_GET)){
                 return 2;
                 }else{
                 return 3;
@@ -172,16 +206,16 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         //Special Ability Logic: Drought
         case SPECIES_VULPIX:
             if (ability == ABILITY_DROUGHT){
-                if (FlagGet(FLAG_BADGE08_GET)){
+                if (HasTierBadge(badgeCount, FLAG_BADGE08_GET)){
                     return 5;
                 }else{
                     return 6;
                 }
 
             }else{
-                if (FlagGet(FLAG_BADGE04_GET)){
+                if (HasTierBadge(badgeCount, FLAG_BADGE04_GET)){
                     return 1;
-                }else if (FlagGet(FLAG_BADGE03_GET)){
+                }else if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
                     return 2;
                 }else{
                     return 3;
@@ -201,9 +235,9 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_GLIMMET:
             if (ability == ABILITY_TOXIC_DEBRIS)
                 return 5;
-            if (FlagGet(FLAG_BADGE06_GET))
+            if (HasTierBadge(badgeCount, FLAG_BADGE06_GET))
                 return 1;
-            if (FlagGet(FLAG_BADGE03_GET))
+            if (HasTierBadge(badgeCount, FLAG_BADGE03_GET))
                 return 2;
             return 3;
 
@@ -488,7 +522,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_YANMEGA: case SPECIES_CRUSTLE: case SPECIES_ARMALDO: case SPECIES_SHARPEDO: case SPECIES_ESPATHRA:
         case SPECIES_KABUTOPS: case SPECIES_OMASTAR: case SPECIES_SCOLIPEDE: case SPECIES_NIDOKING:
         {
-            if (FlagGet(FLAG_BADGE08_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE08_GET)){
                 return 3;
             }else{
                 return 4;
@@ -498,7 +532,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         //Terminal 3 points after 7 badges; starting 4 points
         case SPECIES_AGGRON: case SPECIES_KLAWF: case SPECIES_DUGTRIO_ALOLA:
         {
-            if (FlagGet(FLAG_BADGE07_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE07_GET)){
                 return 3;
             }else{
                 return 4;
@@ -514,7 +548,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_FLORAGATO:
         case SPECIES_KADABRA: case SPECIES_HAUNTER: case SPECIES_DUOSION:
         {
-            if (FlagGet(FLAG_BADGE05_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE05_GET)){
                 return 3;
             }else{
                 return 4;
@@ -528,9 +562,9 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_LOMBRE: case SPECIES_NUZLEAF:
         case SPECIES_FLAAFFY: case SPECIES_LUXIO:
             {
-                if (FlagGet(FLAG_BADGE04_GET)){
+                if (HasTierBadge(badgeCount, FLAG_BADGE04_GET)){
                     return 2;
-                }else if (FlagGet(FLAG_BADGE02_GET)){
+                }else if (HasTierBadge(badgeCount, FLAG_BADGE02_GET)){
                     return 3;
                 }else{
                     return 4;
@@ -541,9 +575,9 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         //Terminal 2 Points after 5 Badges; starting 4 Points
         case SPECIES_QUILAVA:
             {
-                if (FlagGet(FLAG_BADGE05_GET)){
+                if (HasTierBadge(badgeCount, FLAG_BADGE05_GET)){
                     return 2;
-                }else if (FlagGet(FLAG_BADGE02_GET)){
+                }else if (HasTierBadge(badgeCount, FLAG_BADGE02_GET)){
                     return 3;
                 }else{
                     return 4;
@@ -556,7 +590,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_DHELMISE:
         case SPECIES_VIBRAVA:
         {
-            if (FlagGet(FLAG_BADGE06_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE06_GET)){
                 return 2;
             }else{
                 return 3;
@@ -592,7 +626,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_YANMA: case SPECIES_DUNSPARCE:
         case SPECIES_WORMADAM_SANDY: case SPECIES_HEATMOR:
         {
-            if (FlagGet(FLAG_BADGE05_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE05_GET)){
                 return 2;
             }else{
                 return 3;
@@ -623,7 +657,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_HATTREM: case SPECIES_MORGREM: case SPECIES_PILOSWINE: case SPECIES_BRONZOR:
 
         {
-            if (FlagGet(FLAG_BADGE04_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE04_GET)){
                 return 2;
             }else{
                 return 3;
@@ -646,7 +680,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_PAWMO:
         case SPECIES_BUIZEL: case SPECIES_ARROKUDA:
         {
-            if (FlagGet(FLAG_BADGE03_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
                 return 2;
             }else{
                 return 3;
@@ -672,11 +706,11 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_KRICKETUNE:
         case SPECIES_SPIDOPS:
         {
-            if (FlagGet(FLAG_BADGE05_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE05_GET)){
                 return 1;
-            }else if (FlagGet(FLAG_BADGE03_GET)){
+            }else if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
                 return 2;
-            }else if (FlagGet(FLAG_BADGE02_GET)){
+            }else if (HasTierBadge(badgeCount, FLAG_BADGE02_GET)){
                 return 3;
             }else{
                 return 4;
@@ -685,19 +719,19 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
 
     //Terminal 1 Point after 4 Badges; starting 4 Points
     case SPECIES_BULBASAUR:
-    case SPECIES_MUDKIP: case SPECIES_TORCHIC:
+    case SPECIES_MUDKIP:
     case SPECIES_TURTWIG:
     case SPECIES_FROAKIE:
     case SPECIES_SCORBUNNY: case SPECIES_GROOKEY:
     case SPECIES_SPRIGATITO:
     {
-        if (FlagGet(FLAG_BADGE04_GET)){
+        if (HasTierBadge(badgeCount, FLAG_BADGE04_GET)){
             return 1;
         }
-        if (FlagGet(FLAG_BADGE03_GET)){
+        if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
             return 2;
         }
-        else if(FlagGet(FLAG_BADGE02_GET)){
+        else if(HasTierBadge(badgeCount, FLAG_BADGE02_GET)){
             return 3;
         }else{
             return 4;
@@ -718,9 +752,9 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_CLAMPERL: case SPECIES_SPRITZEE: case SPECIES_SWIRLIX: case SPECIES_MILCERY:
         case SPECIES_PORYGON: case SPECIES_MINCCINO:
         {
-            if (FlagGet(FLAG_BADGE05_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE05_GET)){
                 return 1;
-            }else if (FlagGet(FLAG_BADGE04_GET)){
+            }else if (HasTierBadge(badgeCount, FLAG_BADGE04_GET)){
                 return 2;
             }else{
                 return 3;
@@ -754,9 +788,9 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_PANSAGE: case SPECIES_TADBULB: case SPECIES_JIGGLYPUFF: case SPECIES_MUNNA: case SPECIES_PETILIL: case SPECIES_HELIOPTILE:  case SPECIES_SNORUNT:
         case SPECIES_KARRABLAST: case SPECIES_CLOBBOPUS:
         {
-            if (FlagGet(FLAG_BADGE04_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE04_GET)){
                 return 1;
-            }else if (FlagGet(FLAG_BADGE03_GET)){
+            }else if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
                 return 2;
             }else{
                 return 3;
@@ -784,9 +818,9 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_ELECTRIKE: case SPECIES_FINNEON: case SPECIES_SPOINK: case SPECIES_CACNEA: case SPECIES_SPHEAL:
         case SPECIES_GOLDEEN: case SPECIES_SWINUB:
         {
-            if (FlagGet(FLAG_BADGE03_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
                 return 1;
-            }else if (FlagGet(FLAG_BADGE02_GET)){
+            }else if (HasTierBadge(badgeCount, FLAG_BADGE02_GET)){
                 return 2;
             }else{
                 return 3;
@@ -804,7 +838,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_SKITTY:
         case SPECIES_TYNAMO:
         {
-            if (FlagGet(FLAG_BADGE03_GET)){
+            if (HasTierBadge(badgeCount, FLAG_BADGE03_GET)){
                 return 1;
             }else{
                 return 2;
@@ -817,7 +851,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
     case SPECIES_SEWADDLE: case SPECIES_VENIPEDE: case SPECIES_SNOM:
     case SPECIES_CHINGLING:
         {
-          if (FlagGet(FLAG_BADGE02_GET)){
+          if (HasTierBadge(badgeCount, FLAG_BADGE02_GET)){
                 return 1;
             }else{
                 return 2;
@@ -831,7 +865,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
         case SPECIES_SPEWPA: case SPECIES_GRUBBIN: case SPECIES_DOTTLER:
         case SPECIES_TAROUNTULA: case SPECIES_BOUNSWEET:
         {
-          if (FlagGet(FLAG_BADGE01_GET)){
+          if (HasTierBadge(badgeCount, FLAG_BADGE01_GET)){
                 return 1;
             }else{
                 return 2;
@@ -840,7 +874,7 @@ static u8 GetSpeciesAbilityTierPoints(u16 species, u32 ability)
     //Terminal 1 Point after 6 badges; Starting 2 Points
     case SPECIES_GLALIE:
     {
-        if (FlagGet(FLAG_BADGE06_GET)){
+        if (HasTierBadge(badgeCount, FLAG_BADGE06_GET)){
             return 1;
         }else{
             return 2;

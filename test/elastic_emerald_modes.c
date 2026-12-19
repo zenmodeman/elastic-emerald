@@ -153,6 +153,41 @@ TEST("Elastic-tests: Merge guard: Tier Points account for badge progression")
     EXPECT_EQ(GetMonTierPoints(&mon), 1);
 }
 
+//Having one test like this for sanity sake, but it's not worthwhile to have this for everything.
+TEST("Elastic-tests: Torchic Tier Points follow distinct Blaze and Speed Boost schedules")
+{
+    static const u8 blaze[] = {3, 3, 3, 2, 1, 1, 1, 1, 1};
+    static const u8 speedBoost[] = {5, 5, 4, 3, 2, 2, 2, 1, 1};
+
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_TORCHIC, ABILITY_BLAZE, badges), blaze[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_TORCHIC, ABILITY_SPEED_BOOST, badges), speedBoost[badges]);
+    }
+}
+
+TEST("Elastic-tests: Tier Points preview keeps badge flags intact across ability schedules")
+{
+    FlagSet(FLAG_BADGE04_GET);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX, ABILITY_FLASH_FIRE, badges),
+                  badges < 3 ? 3 : badges == 3 ? 2 : 1);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX, ABILITY_DROUGHT, badges),
+                  badges < 8 ? 6 : 5);
+    }
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        EXPECT_EQ(FlagGet(gBadgeFlags[i]), gBadgeFlags[i] == FLAG_BADGE04_GET);
+}
+
+TEST("Elastic-tests: Tier Points preview follows the active Restricted Mode setting")
+{
+    FlagClear(FLAG_RESTRICTED_MODE);
+    EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR, ABILITY_GORILLA_TACTICS, 0), 6);
+    FlagSet(FLAG_RESTRICTED_MODE);
+    EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR, ABILITY_GORILLA_TACTICS, 0), 5);
+}
+
 TEST("Elastic-tests: Merge guard: Tier Points preserve the default value for a null candidate")
 {
     EXPECT_EQ(GetMonTierPoints(NULL), 3);

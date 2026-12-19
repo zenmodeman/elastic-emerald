@@ -1500,6 +1500,11 @@ void CB2_OpenPokedex(void)
 static void CB2_Pokedex(void)
 {
     RunTasks();
+
+    // Task_ClosePokedex can free the view before the list sprites run this frame.
+    if (sPokedexView == NULL)
+        return;
+
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
@@ -1928,6 +1933,18 @@ static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
 }
 
 #undef tLoadScreenTaskId
+
+#if TESTING
+void Test_StartPokedexSearchExit(void)
+{
+    sPokedexView = AllocZeroed(sizeof(*sPokedexView));
+    ResetPokedexView(sPokedexView);
+    sPokedexView->currentPage = PAGE_SEARCH_RESULTS;
+    sPokedexView->isSearchResults = TRUE;
+    CreateTask(Task_ClosePokedexFromSearchResultsStartMenu, 0);
+    SetMainCallback2(CB2_Pokedex);
+}
+#endif
 
 // For loading main pokedex page or Pokédex search results
 static bool8 LoadPokedexListPage(u8 page)

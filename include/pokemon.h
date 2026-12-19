@@ -997,6 +997,8 @@ bool32 IsMonValidForBattle(struct Pokemon *mon);
 // Elastic Emerald mode and progression helpers.
 u8 GetMonoType(void);
 u8 GetMonTierPoints(struct Pokemon *mon);
+// Preview ordered progression from 0 through NUM_BADGES in the current game mode.
+u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount);
 u32 CountPartyTierPoints(void);
 u32 GetPartyTierPointExcessWithMon(struct Pokemon *mon);
 u32 GetCurrentPartyTierPointExcess(void);

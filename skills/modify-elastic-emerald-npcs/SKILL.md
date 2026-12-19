@@ -35,6 +35,7 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
   `tools/poryscript/poryscript -i <scripts.pory> -o <output> -fc tools/poryscript/font_config.json -cc tools/poryscript/command_config.json`
 
   Compare the generated files to confirm source/output consistency.
+- For full conversions, compare generated instructions and strings by label against the original. Native `mapscripts` tables get generated local names and may move. Check external references before replacing old table labels. If a script ends in an unconditional jump to the immediately following global entry, placing `EntryName(global):` inside the same script preserves both entry points without an implicit trailing `return`.
 
 ## Trainers and route bosses
 
