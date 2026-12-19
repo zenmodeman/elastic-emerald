@@ -9,6 +9,8 @@ bool32 ObjectEventInteractionWaterBerryTree(void);
 bool8 IsPlayerFacingEmptyBerryTreePatch(void);
 bool8 TryToWaterBerryTree(void);
 void ClearBerryTrees(void);
+void InitDefaultBerryTrees(void);
+void RefreshUnseenBerryTrees(const struct MapEvents *events);
 void BerryTreeTimeUpdate(s32 minutes);
 void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth);
 void RemoveBerryTree(u8 id);

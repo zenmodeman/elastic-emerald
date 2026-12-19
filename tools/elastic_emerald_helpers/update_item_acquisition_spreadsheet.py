@@ -355,8 +355,9 @@ def _friendly_marts(path: str, labels: list[str], names: dict[str, tuple[str, st
 
 
 def _berry_tree_assignments() -> dict[str, str]:
-    result = {}
-    paths = [REPO_ROOT / "data/scripts/new_game.inc", *sorted((REPO_ROOT / "data/maps").glob("*/scripts.pory"))]
+    defaults = (REPO_ROOT / "src/data/berry_trees.h").read_text(encoding="utf-8")
+    result = dict(re.findall(r"\[(BERRY_TREE_[A-Z0-9_]+)\]\s*=\s*(ITEM_[A-Z0-9_]+)", defaults))
+    paths = sorted((REPO_ROOT / "data/maps").glob("*/scripts.pory"))
     pattern = re.compile(r"setberrytree\s*\(?\s*(BERRY_TREE_[A-Z0-9_]+)\s*,\s*ITEM_TO_BERRY\s*\(\s*(ITEM_[A-Z0-9_]+)")
     for path in paths:
         for tree, item in pattern.findall(path.read_text(encoding="utf-8")):

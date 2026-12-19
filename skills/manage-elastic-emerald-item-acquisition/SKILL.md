@@ -110,3 +110,5 @@ python -m py_compile tools/elastic_emerald_helpers/update_item_acquisition_sprea
 ```
 
 Tag initialization writes Column F; normal population writes Column C. Review those changes separately, particularly marts, branched quantities, combined gifts, and repeated location/tag categories. Other columns and released tabs are outside the updater's intended changes.
+
+Read pregenerated tree assignments from `src/data/berry_trees.h` and retain script-only assignments as fallbacks. For new patches, follow the [existing-save guidance](../modify-elastic-emerald-npcs/SKILL.md#berry-patches-on-existing-saves).

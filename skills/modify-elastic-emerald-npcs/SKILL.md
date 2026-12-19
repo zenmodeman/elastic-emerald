@@ -158,3 +158,9 @@ Follow the configuration-driven testing guidance in [AGENTS.md](../../AGENTS.md)
 When adding party compatibility labels in `RenderPartyMenuBox`, declare `DisplayPartyPokemonDescriptionData` in the forward-declaration block because its definition follows the renderer.
 
 Register asynchronous party-selection specials with `waitstate=1` in `data/specials.inc`, matching `ChoosePartyMon`. The `special` assembly macro emits the pause automatically; the shared party-menu return callback resumes the script after selection or cancellation. Omitting this flag lets dialogue and eligibility checks execute during menu opening.
+
+## Berry patches on existing saves
+
+Set pregenerated berries in `src/data/berry_trees.h`. Keep tree IDs stable across releases. New games use these defaults. Map entry and Continue refresh only ripe trees with `stopGrowth` still set and a changed berry or out-of-range yield. Use `ItemIdToBerryType` because item order differs from berry ID order.
+
+For every new patch or conversion of empty soil, decide explicitly how older saves should receive it. An unused save slot looks like harvested soil. The refresh skips both to avoid replenishing harvested resources. If older saves need the new trees, arrange a patch-specific one-time trigger that those players can still reach. Check existing triggers such as Plenny in Dewford Town when changing defaults.

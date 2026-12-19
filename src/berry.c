@@ -15,6 +15,7 @@
 #include "text.h"
 #include "constants/event_object_movement.h"
 #include "constants/items.h"
+#include "data/berry_trees.h"
 
 static u8 BerryTreeGetNumStagesWatered(struct BerryTree *tree);
 static u8 GetNumStagesWateredByBerryTreeId(u8 id);
@@ -2602,6 +2603,39 @@ void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth)
         tree->stopGrowth = TRUE;
 
     SetTreeMutations(id, berry);
+}
+
+void InitDefaultBerryTrees(void)
+{
+    for (u32 id = 0; id < ARRAY_COUNT(sBerryTreeItems); id++)
+    {
+        if (sBerryTreeItems[id] != ITEM_NONE)
+            PlantBerryTree(id, ItemIdToBerryType(sBerryTreeItems[id]), BERRY_STAGE_BERRIES, FALSE);
+    }
+}
+
+void RefreshUnseenBerryTrees(const struct MapEvents *events)
+{
+    for (u32 i = 0; i < events->objectEventCount; i++)
+    {
+        const struct ObjectEventTemplate *object = &events->objectEvents[i];
+        if (object->movementType != MOVEMENT_TYPE_BERRY_TREE_GROWTH)
+            continue;
+
+        u32 id = object->trainerRange_berryTreeId;
+        if (id >= ARRAY_COUNT(sBerryTreeItems) || sBerryTreeItems[id] == ITEM_NONE)
+            continue;
+
+        // Seeing a pregenerated tree clears stopGrowth. Empty soil and player crops also leave it clear.
+        const struct BerryTree *tree = GetBerryTreeInfo(id);
+        if (!tree->stopGrowth || tree->stage != BERRY_STAGE_BERRIES)
+            continue;
+
+        enum BerryId berry = ItemIdToBerryType(sBerryTreeItems[id]);
+        const struct BerryInfo *info = GetBerryInfo(berry);
+        if (tree->berry != berry || tree->berryYield < info->minYield || tree->berryYield > info->maxYield)
+            PlantBerryTree(id, berry, BERRY_STAGE_BERRIES, FALSE);
+    }
 }
 
 void RemoveBerryTree(u8 id)
