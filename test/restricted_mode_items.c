@@ -26,6 +26,8 @@ TEST("Elastic-tests: Restricted Ability Patches gate only Hidden Abilities at ba
 {
     for (enum Species species = SPECIES_NONE + 1; species < NUM_SPECIES; species++)
     {
+        if (!IsSpeciesEnabled(species))
+            continue;
         enum Ability hidden = GetSpeciesAbility(species, 2);
         if (hidden == ABILITY_NONE || hidden == GetSpeciesAbility(species, 0))
             continue;

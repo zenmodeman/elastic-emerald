@@ -1999,7 +1999,9 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
         }
     }
 
-    if (numValidAbilities > 0 && IsAiBattlerPredictingAbility(battlerId))
+    // Some species (e.g. Flabebe) have no positively weighted abilities.
+    bool32 hasWeight = abilityAiRatings[0] || abilityAiRatings[1] || abilityAiRatings[2];
+    if (hasWeight && IsAiBattlerPredictingAbility(battlerId))
         return validAbilities[RandomWeighted(RNG_AI_PREDICT_ABILITY, abilityAiRatings[0], abilityAiRatings[1], abilityAiRatings[2])];
 
     if (numValidAbilities > 0)
@@ -5908,7 +5910,8 @@ void DecideTerastal(enum BattlerId battler)
     uq4_12_t effectivenessTakenWithTera[MAX_MON_MOVES];
 
     enum Move *aiMoves = GetMovesArray(battler);
-    enum Move *oppMoves = GetMovesArray(opposingBattler);
+    enum Move oppMoves[MAX_MON_MOVES];
+    GetDamageMoves(opposingBattler, oppMoves);
     u32 weather = AI_GetWeather();
 
     struct AiCalcValues aiCalcNoTera = {
@@ -5984,7 +5987,8 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
     int numPossibleTera = 0;
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < PARTY_SIZE; monIndex++)
     {
-        if (IsMonValidAndAliveForBattle(&party[monIndex]) && GetMonData(&party[monIndex], MON_DATA_TERA_TYPE) > 0)
+        enum Type tera = GetMonData(&party[monIndex], MON_DATA_TERA_TYPE);
+        if (IsMonValidAndAliveForBattle(&party[monIndex]) && tera != TYPE_NONE && tera != TYPE_MYSTERY)
         {
             numPossibleTera++;
         }
@@ -5994,7 +5998,8 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
     u32 oppHp = gBattleMons[opposingBattler].hp;
 
     enum Move *aiMoves = GetMovesArray(battler);
-    enum Move *oppMoves = GetMovesArray(opposingBattler);
+    enum Move oppMoves[MAX_MON_MOVES];
+    GetDamageMoves(opposingBattler, oppMoves);
 
     // Check whether tera enables a KO
     bool32 hasKoWithout = FALSE;
@@ -6095,7 +6100,7 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
     }
 
     // Decide to conserve tera based on number of possible later oppotunities
-    u32 conserveTeraChance = AI_CONSERVE_TERA_CHANCE_PER_MON * (numPossibleTera-1);
+    u32 conserveTeraChance = numPossibleTera > 1 ? AI_CONSERVE_TERA_CHANCE_PER_MON * (numPossibleTera - 1) : 0;
     if (RandomPercentage(RNG_AI_CONSERVE_TERA, conserveTeraChance))
         return NO_GIMMICK;
 

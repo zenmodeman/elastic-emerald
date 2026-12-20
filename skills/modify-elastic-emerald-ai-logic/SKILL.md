@@ -24,6 +24,10 @@ Before restoring older AI logic during an upgrade, check whether a newer commit 
 
 Keep ordinary status choices stochastic. The usual best damaging move gains +1, so a guaranteed +1 can already compete through tie-breaking. Check the combined score across effects and flags. Multiple guaranteed +1 bonuses can force the same choice as a guaranteed +2. Usually gate the second point behind a probability roll, with higher odds for a clear tactical advantage. Reserve deterministic preferences for explicit exceptions such as a trainer deliberately promoting a mechanic. Test the score distribution separately from the probability of selecting the move.
 
+## Moveset-specific scoring
+
+When a strategy depends on a complete moveset, check the active battler’s moves after [Monotype substitutions](../modify-elastic-emerald-npcs/SKILL.md#monotype-move-swaps). Distinguish a missing move from one with exhausted PP. A replacement can invalidate the strategy while depleted PP can trigger its fallback. Check both bad-move penalties and effect bonuses, including which generic checks still run before an early return. Compare the intact set with a substituted set and check the intended singles, doubles and gimmick boundaries.
+
 ## Condition readability
 
 Prefer named local booleans for distinct decision criteria, then combine those names with `||` or `&&` to form the operating boolean. The developer prefers seeing what each criterion means over having several inline expressions inside one condition, even when a criterion is used only once. Name criteria precisely for the information actually checked; for example, move-use history is not necessarily elapsed-turn history. Add a short comment when the gameplay reason or evidence boundary needs explanation.
@@ -41,6 +45,7 @@ Preserve short-circuit safety, evaluation order, and RNG consumption when extrac
 - Compare the same move, battler, or switch candidate across alternate states. Do not let independent maxima from different candidates satisfy separate halves of one condition.
 - When a decision requires both actual and hypothetical validity, require both explicitly. A clean-state result is a guard on real behavior, not a replacement for the current-state check.
 - Recalculate an exact move when inferred and revealed move arrays may not share cache indexes. Do not assume a cached damage slot describes a separately constructed move array.
+- Trace incoming damage through both the initial cache and hypothetical recalculations such as defensive Tera. Use `GetDamageMoves` consistently across both states. Test the same threat before and after revelation so inferred damage remains available while move-specific knowledge such as a contact exception stays gated.
 - Use effective speed helpers when stat stages, abilities, items, status, weather, or field effects matter. Decide deliberately whether priority and Trick Room belong in the comparison.
 - Preserve imperfect information. Do not read hidden moves, abilities, or party data unless the applicable AI flags or inference policy authorize it.
 - Prefer evidence-backed exceptions. For example, depleted PP can show that a battler attempted a self-debuffing move; merely knowing that the move exists is weaker evidence.

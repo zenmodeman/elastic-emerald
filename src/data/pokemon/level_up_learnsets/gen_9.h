@@ -6749,8 +6749,8 @@ static const struct LevelUpMove sSkarmoryLevelUpLearnset[] = {
     LEVEL_UP_MOVE(48, MOVE_HARD_PRESS), //New to learnset
     LEVEL_UP_MOVE(51, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE(54, MOVE_COUNTER), //Level-up addition
-    LEVEL_UP_MOVE(57, MOVE_AUTOTOMIZE), 
-    LEVEL_UP_MOVE(61, MOVE_SPIKES),
+    LEVEL_UP_MOVE(57, MOVE_SPIKES),
+    LEVEL_UP_MOVE(61, MOVE_AUTOTOMIZE), 
 
     //Modified Full Learnset
 

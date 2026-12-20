@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "test/battle.h"
 
 SINGLE_BATTLE_TEST("Battle Armor and Shell Armor block critical hits")
@@ -69,9 +70,21 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Mode blocks defensive setup with B
         PLAYER(SPECIES_KINGLER) { Ability(ABILITY_SHELL_ARMOR); }
         OPPONENT(SPECIES_MAGIKARP);
     } WHEN {
-        TURN { MOVE(player, move, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
+        TURN {
+            if (move == MOVE_ACUPRESSURE)
+                MOVE(player, move, target: player, allowed: FALSE);
+            else
+                MOVE(player, move, allowed: FALSE);
+            MOVE(player, MOVE_CELEBRATE);
+        }
         TURN { SWITCH(player, 1); }
-        TURN { MOVE(player, move, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
+        TURN {
+            if (move == MOVE_ACUPRESSURE)
+                MOVE(player, move, target: player, allowed: FALSE);
+            else
+                MOVE(player, move, allowed: FALSE);
+            MOVE(player, MOVE_CELEBRATE);
+        }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
@@ -102,6 +115,8 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted defense limits require active play
     GIVEN {
         if (restricted)
             FLAG_SET(FLAG_RESTRICTED_MODE);
+        else
+            FlagClear(FLAG_RESTRICTED_MODE);
         PLAYER(SPECIES_KINGLER) { Ability(ABILITY_SHELL_ARMOR); }
         OPPONENT(SPECIES_ARMALDO) { Ability(ABILITY_BATTLE_ARMOR); }
     } WHEN {

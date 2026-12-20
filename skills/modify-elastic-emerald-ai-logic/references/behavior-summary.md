@@ -2,7 +2,9 @@
 
 ## Documentation status
 
-- **Commit # pending (Restricted offensive boosts on hit)** — `IsOffensiveAbilityBoostRestricted` checks the player's visible Attack or Special Attack stage before a hit-triggered raise or Wind Rider activation under Tailwind. Apply the same Attack check to Tailwind scoring for each beneficiary and to switch-in simulation. At +2 or higher, omit the Justified attack penalty and the corresponding partner boost incentives, including Beat Up. Anger Point retains its ordinary critical-hit activation and partner scoring. Preserve the AI's modeled ability and existing immunity checks. Absorption still protects the target. Anger Shell skips the entire activation when either offensive stat meets the threshold.
+- **Commit # pending (Tiana)** — See Defensive Rage and Defensive Tera decision below. Rest eligibility now accounts for status replacement. When every valid ability has zero weight, ability prediction uses the existing uniform selection among valid candidates.
+
+- **Commit # 5b3c975c2b (Restricted offensive boosts on hit)** — `IsOffensiveAbilityBoostRestricted` checks the player's visible Attack or Special Attack stage before a hit-triggered raise or Wind Rider activation under Tailwind. Apply the same Attack check to Tailwind scoring for each beneficiary and to switch-in simulation. At +2 or higher, omit the Justified attack penalty and the corresponding partner boost incentives, including Beat Up. Anger Point retains its ordinary critical-hit activation and partner scoring. Preserve the AI's modeled ability and existing immunity checks. Absorption still protects the target. Anger Shell skips the entire activation when either offensive stat meets the threshold.
 
 - **Restricted defense moves (`9d5923946b`)** — `IsDefenseMoveRestricted` uses the effective ability at move selection, including the AI move limitation mask. Later ability changes leave the selected move valid. Only the player's own Battle Armor and Shell Armor users lose Reflect, Light Screen, Acupressure, and guaranteed self-boosts to either defense. Check both primary stat changes and attacking move effects. Chance-based boosts remain legal.
 
@@ -10,7 +12,7 @@
 
 - **Committed in `5ea06f1594` (Heart Scale):** Attract and Captivate use the same gender eligibility predicate in runtime and AI scoring. The AI passes the move user's modeled effective hold effect. The target's item has no bearing on gender eligibility.
 
-- **Commit # pending (Expansion 1.18.0):** the switch context uses upstream party-slot types alongside Elastic’s fast-KO escape checks. Switch-in clears commitment and contact-ability counters. The reserved heavy-switching flag has its own bit so it cannot enable upstream deep partner thinking. Eelevate is breakable, so runtime and switch-in simulation agree that Mold Breaker bypasses its Ground immunity unless Ability Shield protects it.
+- **Commit # bda68cab2c (Expansion 1.18.0):** the switch context uses upstream party-slot types alongside Elastic’s fast-KO escape checks. Switch-in clears commitment and contact-ability counters. The reserved heavy-switching flag has its own bit so it cannot enable upstream deep partner thinking. Eelevate is breakable, so runtime and switch-in simulation agree that Mold Breaker bypasses its Ground immunity unless Ability Shield protects it.
 
 - **Commit # pending (Egg Bomb):** the move table provides a +1 critical-hit stage and a 50% target Defense drop. AI damage and move scoring use the existing critical-hit and additional-effect paths, including the modeled Lucky Punch and Serene Grace effects.
 
@@ -313,9 +315,13 @@ Key commits: `9b1bdd30a6`, `ab155b1388`.
 
 ### Recovery and Rest
 
-Recovery logic compares healing against expected incoming damage, speed order, KO risk after healing, remaining party members, and repeated recovery use. Consecutive recovery effects receive a sliding probabilistic penalty, reaching a complete refusal after sustained repetition.
+Generic recovery uses survival, turn order, incoming damage and a low-HP roll in `RecoveryEnablesWinning1v1`. `AI_CanRest` temporarily clears replaceable status for sleep eligibility and restores the original status, ability battler and sleep clause flag. Ordinary Rest scoring still rewards sleep mitigation.
 
-Rest receives separate survival estimates for its sleep turns and accounts for Early Bird and probabilistic Shed Skin curing. The AI avoids healing when it will still be KOed through the recovery amount.
+### Defensive Rage
+
+In singles, the intact Rage, Amnesia, Synthesis and Rest set has dedicated effect scoring. Monotype substitutions fall back to ordinary move scoring. Against weak pressure with reserves, the first Amnesia is strongly preferred. A second speculative boost gets a bonus 65% of the time with a contact advantage and 35% otherwise. Defense drops and Heal Block stop speculative setup. Immediate special pressure is evaluated separately using turn order and the remaining Special Defense stages.
+
+Physical damage inferred by `GetDamageMoves` defaults to contact for Rocky Helmet. Only recorded attacks supply move-specific contact exceptions. Modeled Long Reach, Magic Guard and Protective Pads remove the Helmet advantage. Unpunished physical damage of at least a quarter of max HP removes the extra setup margin. Established Rage can outrank optional healing. Safe Synthesis can tie the usual finishing hit with reserves. Rest favors status removal or depleted Synthesis when three projected hits after healing are survivable.
 
 Trainer-item healing uses similar logic: heal when the item changes survival or meaningfully outpaces expected damage, rather than at a fixed HP threshold alone.
 
@@ -369,9 +375,7 @@ The following move and custom-mechanic families received explicit AI treatment. 
 
 ### Defensive Tera decision
 
-`AI_ShouldTerastal` compares the battler's current defensive typing with its Tera type against the opponent's known or inferred STABs. It avoids Tera when doing so introduces a new STAB weakness, removes a valuable immunity or double resistance, or otherwise worsens immediate survival. If Tera has no defensive type cost, the AI is generally willing to use it.
-
-Damage simulation can evaluate the AI's own prospective Tera defensively, but it does not pre-emptively assume an uncommitted player Tera.
+`DecideTerastal` and `ShouldTeraFromCalcs` use the same inferred damage slots as the initial cache. An assumed STAB attack remains in the post-Tera damage estimate without becoming a revealed move. Only living party members with a type other than `TYPE_NONE` or `TYPE_MYSTERY` count toward conservation. The last candidate can use Tera for a smaller defensive gain when no modeled move gets stronger against it.
 
 Key commits: `7fdbe2f144`, `bd8658f64c`, `10f438d2f0`, `7829b03a9c`.
 

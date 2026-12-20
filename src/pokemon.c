@@ -3424,11 +3424,16 @@ const struct Evolution *GetSpeciesEvolutions(enum Species species)
 // Keep the full species tree for ancestry, breeding, and encounter checks.
 bool32 IsEvolutionRouteAvailable(enum Species species, const struct Evolution *evo)
 {
+    bool32 shedinjaCanBeCreated; 
+
     if (species != SPECIES_NINCADA)
         return TRUE;
     if (GetMonoType() == TYPE_GHOST)
+        //Ninjask evolves to Shedninja by level-up in Mono Ghost, though the level depends on whether it's Restricted Mode or non-Restricted Mode.
         return evo->method == EVO_LEVEL && evo->targetSpecies == SPECIES_SHEDINJA;
+
     if (evo->method == EVO_SPLIT_FROM_EVO)
+        //The Shedinja split evolution method only occurs in non-restricted mode
         return !FlagGet(FLAG_RESTRICTED_MODE);
     return evo->targetSpecies == SPECIES_NINJASK;
 }

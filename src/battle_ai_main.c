@@ -1539,6 +1539,30 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
     }
 }
 
+static bool32 HasDefensiveRageSet(enum BattlerId battler)
+{
+    enum Move *moves = gBattleMons[battler].moves;
+    return !IsDoubleBattle()
+        && GetMoveSlot(moves, MOVE_RAGE) < MAX_MON_MOVES
+        && GetMoveSlot(moves, MOVE_AMNESIA) < MAX_MON_MOVES
+        && GetMoveSlot(moves, MOVE_SYNTHESIS) < MAX_MON_MOVES
+        && GetMoveSlot(moves, MOVE_REST) < MAX_MON_MOVES;
+}
+
+static bool32 AI_CanRest(enum BattlerId user, enum Ability ability)
+{
+    // Rest replaces other major status conditions. Keep sleep and all sleep blockers.
+    u32 status = gBattleMons[user].status1;
+    enum BattlerId abilityBattler = gBattlerAbility;
+    bool32 clause = gBattleStruct->sleepClauseNotBlocked;
+    gBattleMons[user].status1 &= STATUS1_SLEEP;
+    bool32 canRest = CanBeSlept(user, user, ability, NOT_BLOCKED_BY_SLEEP_CLAUSE);
+    gBattleMons[user].status1 = status;
+    gBattlerAbility = abilityBattler;
+    gBattleStruct->sleepClauseNotBlocked = clause;
+    return canRest;
+}
+
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
@@ -2509,8 +2533,11 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         break;
     case EFFECT_REST:
-        if (!CanBeSlept(battlerAtk, battlerAtk, aiData->abilities[battlerAtk], NOT_BLOCKED_BY_SLEEP_CLAUSE))
+        if (!AI_CanRest(battlerAtk, aiData->abilities[battlerAtk]))
             ADJUST_SCORE(-10);
+        if (!IsBattlerAtMaxHp(battlerAtk) && (gBattleMons[battlerAtk].status1 & STATUS1_DAMAGING)
+         && HasDefensiveRageSet(battlerAtk))
+            break;
         [[fallthrough]];
     case EFFECT_RESTORE_HP:
     case EFFECT_ROOST:
@@ -4767,6 +4794,126 @@ static void AddStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battler
     ADJUST_SCORE_PTR(benefit);
 }
 
+static s32 ScoreDefensiveRageSet(enum BattlerId user, enum BattlerId foe, enum Move move, enum Move predictedMove)
+{
+    struct AiLogicData *ai = gAiLogicData;
+    struct BattlePokemon *mon = &gBattleMons[user];
+    u32 hp = mon->hp;
+    u32 maxHP = mon->maxHP;
+    u32 physical = 0, special = 0, unpunished = 0;
+    enum Move attacks[MAX_MON_MOVES];
+    bool32 helmet = ai->holdEffects[user] == HOLD_EFFECT_ROCKY_HELMET
+        && ai->abilities[foe] != ABILITY_LONG_REACH && ai->abilities[foe] != ABILITY_MAGIC_GUARD
+        && ai->holdEffects[foe] != HOLD_EFFECT_PROTECTIVE_PADS;
+
+    GetDamageMoves(foe, attacks);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move attack = attacks[i];
+        if (IsMoveUnusable(i, attack, ai->moveLimitations[foe]) || IsBattleMoveStatus(attack))
+            continue;
+
+        u32 damage = AI_GetDamage(foe, user, i, AI_DEFENDING, ai);
+        if (IsBattleMovePhysical(attack))
+        {
+            physical = max(physical, damage);
+            // Inferred physical damage defaults to contact. Only inspect a revealed move's flags.
+            bool32 revealed = gBattleHistory->usedMoves[foe][i] == attack;
+            if (!helmet || (revealed && !AI_MoveMakesContact(foe, user, ai->abilities[foe], ai->holdEffects[foe], attack)))
+                unpunished = max(unpunished, damage);
+        }
+        else
+            special = max(special, damage);
+    }
+
+    u32 damage = max(physical, special);
+    bool32 faster = AI_IsFaster(user, foe, move, predictedMove, CONSIDER_PRIORITY);
+    bool32 reserves = CountUsablePartyMons(foe) != 0;
+    bool32 blocked = mon->volatiles.healBlockTimer != 0;
+    bool32 contactAdvantage = physical > 0 && physical >= special && helmet && 4 * unpunished < maxHP;
+    bool32 defenseDropped = mon->statStages[STAT_DEF] < DEFAULT_STAT_STAGE;
+    bool32 safe = hp > 2 * damage;
+    bool32 canBuildRage = (mon->volatiles.rage || faster) && damage && mon->statStages[STAT_ATK] < MAX_STAT_STAGE;
+    u32 rage = GetMoveSlot(mon->moves, MOVE_RAGE);
+    bool32 canFinish = !IsMoveUnusable(rage, MOVE_RAGE, ai->moveLimitations[user])
+        && CanIndexMoveFaintTarget(user, foe, rage, AI_ATTACKING);
+
+    switch (move)
+    {
+    case MOVE_AMNESIA:
+    {
+        u32 stage = mon->statStages[STAT_SPDEF];
+        bool32 specialThreat = special > physical && 5 * special >= maxHP;
+        bool32 prepare = reserves && !blocked && !defenseDropped && safe
+            && (4 * damage < maxHP || contactAdvantage);
+        if (stage == MAX_STAT_STAGE || canFinish || (!faster && damage >= hp))
+            return NO_INCREASE;
+        // Approximate the next hit using the actual stage change, including the +6 cap.
+        u32 next = min(stage + 2, MAX_STAT_STAGE);
+        u32 boostedDamage = special * gStatStageRatios[stage][0] * gStatStageRatios[next][1]
+                          / (gStatStageRatios[stage][1] * gStatStageRatios[next][0]);
+        u32 beforeBoost = faster ? 0 : damage;
+        if (specialThreat && beforeBoost + max(physical, boostedDamage) < hp)
+            return stage <= DEFAULT_STAT_STAGE + 2 ? BEST_EFFECT : DECENT_EFFECT;
+        if (!prepare || hp * 2 <= maxHP)
+            return NO_INCREASE;
+        if (stage <= DEFAULT_STAT_STAGE)
+            return BEST_EFFECT;
+        if (stage <= DEFAULT_STAT_STAGE + 2 && !mon->volatiles.rage)
+            return RandomPercentage(RNG_AI_STAT_CHANGE, contactAdvantage ? 65 : 35) ? GOOD_EFFECT : NO_INCREASE;
+        return NO_INCREASE;
+    }
+    case MOVE_REST:
+    {
+        // Two sleeping turns plus the hit after a fast Rest or before a slow wake-up.
+        if (blocked || hp == maxHP || (!faster && damage >= hp) || 3 * damage >= maxHP
+         || !AI_CanRest(user, ai->abilities[user]))
+            return NO_INCREASE;
+        if (mon->status1 & STATUS1_ANY)
+            return BEST_EFFECT + WEAK_EFFECT;
+        if (!mon->pp[GetMoveSlot(mon->moves, MOVE_SYNTHESIS)] && 2 * hp <= maxHP)
+            return GOOD_EFFECT;
+        return NO_INCREASE;
+    }
+    case MOVE_SYNTHESIS:
+    {
+        if (blocked || hp == maxHP || (!faster && damage >= hp))
+            return NO_INCREASE;
+        u32 weather = GetAttackerWeather(ai->holdEffects[user], ai->abilities[user], AI_GetWeather());
+        u32 roundedHP = maxHP + (GetConfig(B_HP_RESTORATION_ROUNDING) >= GEN_5);
+        u32 heal = roundedHP / 2;
+        if (weather & B_WEATHER_SUN)
+            heal = 2 * roundedHP / 3;
+        else if ((weather & B_WEATHER_LOW_LIGHT) && ai->holdEffects[user] != HOLD_EFFECT_UTILITY_UMBRELLA)
+            heal = roundedHP / 4;
+        u32 beforeHeal = faster ? hp : hp - damage;
+        u32 recovered = min(maxHP - beforeHeal, heal);
+        if (faster && damage >= hp && damage < hp + recovered)
+            return BEST_EFFECT;
+        if (recovered <= damage)
+            return NO_INCREASE;
+        // Allow a safe top-up to tie the ordinary KO bonus plus the best attack point.
+        if (canFinish && reserves && safe && 4 * damage < maxHP && 4 * hp <= 3 * maxHP && !defenseDropped)
+            return FAST_KILL + BEST_DAMAGE_MOVE;
+        if (!safe || 2 * hp <= maxHP)
+            return GOOD_EFFECT;
+        if (contactAdvantage && 3 * hp <= 2 * maxHP)
+            return DECENT_EFFECT;
+        return NO_INCREASE;
+    }
+    case MOVE_RAGE:
+        if (canFinish)
+            return NO_INCREASE;
+        if (canBuildRage && safe && 2 * hp > maxHP && mon->volatiles.rage)
+            return GOOD_EFFECT;
+        if (blocked || defenseDropped || (canBuildRage && safe))
+            return WEAK_EFFECT;
+        return NO_INCREASE;
+    default:
+        return NO_INCREASE;
+    }
+}
+
 static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData)
 {
     // move data
@@ -4850,6 +4997,9 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     default:
         break;
     }
+    if (HasDefensiveRageSet(battlerAtk) && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
+        return score + ScoreDefensiveRageSet(battlerAtk, battlerDef, move, predictedMove);
+
     // move effect checks
     switch (moveEffect)
     {
@@ -5085,7 +5235,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         break;
     case EFFECT_REST:
-        if (!(CanBeSlept(battlerAtk, battlerAtk, aiData->abilities[battlerAtk], NOT_BLOCKED_BY_SLEEP_CLAUSE)))
+        if (!AI_CanRest(battlerAtk, aiData->abilities[battlerAtk]))
         {
             break;
         }

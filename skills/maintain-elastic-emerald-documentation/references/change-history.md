@@ -8,13 +8,17 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
-- **Commit # pending** Wild Chansey always holds Lucky Punch or Lucky Egg. Corrected the Hidden Ability patch guard and aligned badge checks with the updated progression rules.
+- **Commit # pending** Tiana’s Tangela has maxed Synthesis PP and coordinates Rage, Amnesia and recovery. Rest recognizes replaceable status. Smart Tera preserves inferred damage and ignores unassigned Tera types. Ability prediction handles all-zero weights.
 
-- **Commit # pending** Restored the Restricted Mode trainer battle Bag ban and added badge gates for weather and terrain Ability Patches and a Moxie Mega Evolution restriction.
+- **Commit # pending** Restricted Mode tests reset badge and mode flags between cases and skip disabled species before reading Hidden Abilities. Acupressure checks explicitly target the user.
 
-- **Commit # pending** Aurelio stops offering his battle and berries after the Stone Badge in Restricted Mode.
+- **Commit # 01df9c7466** Wild Chansey always holds Lucky Punch or Lucky Egg. Corrected the Hidden Ability patch guard and aligned badge checks with the updated progression rules.
 
-- **Commit # pending** The Pokédex shows Restricted Mode evolution levels only in that mode, including item evolutions.
+- **Commit # 01df9c7466** Restored the Restricted Mode trainer battle Bag ban and added badge gates for weather and terrain Ability Patches and a Moxie Mega Evolution restriction.
+
+- **Commit # 01df9c7466** Aurelio stops offering his battle and berries after the Stone Badge in Restricted Mode.
+
+- **Commit # 01df9c7466** The Pokédex shows Restricted Mode evolution levels only in that mode, including item evolutions.
 
 - **Commit # 5b3c975c2b** Restricted Mode now blocks Box Link in Pokémon League Hall 4, which uses a separate layout from the other connecting halls.
 

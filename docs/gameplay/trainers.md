@@ -100,7 +100,7 @@ the sync fails if they diverge:
 **Shinx**
 - **Gender:** Male
 - **Ability:** Rivalry
-- **Level:** 4
+- **Level:** 5
 - **Nature:** Careful
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Moves:**
@@ -112,7 +112,7 @@ the sync fails if they diverge:
 **Litleo**
 - **Gender:** Female
 - **Ability:** Rivalry
-- **Level:** 5
+- **Level:** 6
 - **Nature:** Adamant
 - **IVs:** 10 HP / 20 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Moves:**
@@ -224,11 +224,12 @@ the sync fails if they diverge:
 - **Level:** 8
 - **EVs:** 20 HP / 20 Def / 20 Spe
 - **Nature:** Adamant
+- **Tera Type:** TYPE_DRAGON
 - **IVs:** 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe
 - **Moves:**
   - Rage\*
   - Rest\*
-  - Synthesis
+  - Synthesis (**PP Maxed**)
   - Amnesia
 <!-- trainer-party:end -->
 
@@ -750,7 +751,7 @@ the sync fails if they diverge:
 - **Level:** 13
 - **EVs:** 36 HP / 24 SpD
 - **Nature:** Calm
-- **IVs:** 31 HP / 2 Atk / 31 Def / 11 SpA / 31 SpD / 14 Spe
+- **IVs:** 31 HP / 2 Atk / 31 Def / 3 SpA / 31 SpD / 14 Spe
 - **Moves:**
   - Stockpile
   - Swallow
@@ -2524,7 +2525,7 @@ Note: Tuber Hailey's Lum Berry on Buizel helps incentivize Sailor Edmond's Spind
   - Grassy Glide
   - Stomp
 
-**Wigglytuff** @ Sitrus Berry
+**Wigglytuff** @ Power Herb
 - **Gender:** Female
 - **Ability:** Competitive
 - **Level:** 22

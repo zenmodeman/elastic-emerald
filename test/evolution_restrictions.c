@@ -165,6 +165,7 @@ TEST("Elastic-tests: Restricted item levels gate use but preserve the matching p
     }
 
     EXPECT(evolution != NULL);
+    FlagClear(FLAG_RESTRICTED_MODE);
     enum Item item = evolution->param;
     CreateMon(&mon, species, minimumLevel - 1, 0, OTID_STRUCT_PLAYER_ID);
     EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, item, NULL, NULL, CHECK_EVO), evolution->targetSpecies);
@@ -432,6 +433,9 @@ TEST("Elastic-tests: Restricted Chansey can only swap Lucky Punch and Lucky Egg 
     PARAMETRIZE { heldItem = ITEM_LUCKY_PUNCH; replacement = ITEM_LUCKY_EGG; }
     PARAMETRIZE { heldItem = ITEM_LUCKY_EGG; replacement = ITEM_LUCKY_PUNCH; }
 
+    FlagClear(FLAG_RESTRICTED_MODE);
+    FlagClear(FLAG_BADGE07_GET);
+    FlagClear(FLAG_BADGE08_GET);
     EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_NONE));
     EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_EVIOLITE));
 
