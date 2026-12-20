@@ -10,7 +10,7 @@ Level caps follow progression, including rival and Champion milestones. EV Mode 
 
 ## Monotype
 
-Wild encounters, gifts, evolutions, and Tera eligibility support the chosen type. Exceptions allow Pokemon that can evolve into a compatible type, with suitable genders for split evolutions. Ghost teams can obtain Shedinja directly from Nincada; Flying and Poison teams receive the appropriate Wurmple evolution.
+Wild encounters, gifts, evolutions, and Tera eligibility support the chosen type. Exceptions allow Pokemon that can evolve into a compatible type, with suitable genders for split evolutions. Mono Ghost Nincada evolves directly into Shedinja at level 20, or level 40 in Restricted Mode. Other teams get Ninjask at level 20. Restricted Mode prevents the extra Shedinja and preserves the Poké Ball. The Pokédex shows only routes available in the current mode. Flying and Poison teams receive the appropriate Wurmple evolution.
 
 Starting PC storage includes 12 of each resist berry covering a weakness of the selected type. Terastallization must preserve the chosen type or use Stellar.
 

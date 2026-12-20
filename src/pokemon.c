@@ -3421,6 +3421,29 @@ const struct Evolution *GetSpeciesEvolutions(enum Species species)
     return evolutions;
 }
 
+// Keep the full species tree for ancestry, breeding, and encounter checks.
+bool32 IsEvolutionRouteAvailable(enum Species species, const struct Evolution *evo)
+{
+    if (species != SPECIES_NINCADA)
+        return TRUE;
+    if (GetMonoType() == TYPE_GHOST)
+        return evo->method == EVO_LEVEL && evo->targetSpecies == SPECIES_SHEDINJA;
+    if (evo->method == EVO_SPLIT_FROM_EVO)
+        return !FlagGet(FLAG_RESTRICTED_MODE);
+    return evo->targetSpecies == SPECIES_NINJASK;
+}
+
+u32 GetEvolutionLevelForMode(const struct Evolution *evo)
+{
+    if (evo->param != 0 && evo->params != NULL && FlagGet(FLAG_RESTRICTED_MODE))
+    {
+        for (const struct EvolutionParam *param = evo->params; param->condition != CONDITIONS_END; param++)
+            if (param->condition == IF_MIN_RESTRICTED_LEVEL)
+                return max(evo->param, param->arg1);
+    }
+    return evo->param;
+}
+
 bool32 TryGiveEvolutionHeldItem(struct Pokemon *mon, enum Species originalSpecies)
 {
     enum Item item = ITEM_LUCKY_PUNCH;
@@ -4583,14 +4606,14 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
         for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         {
             bool32 conditionsMet = FALSE;
-            if (SanitizeSpeciesId(evolutions[i].targetSpecies) == SPECIES_NONE)
+            if (SanitizeSpeciesId(evolutions[i].targetSpecies) == SPECIES_NONE || !IsEvolutionRouteAvailable(species, &evolutions[i]))
                 continue;
 
             // Check main primary evolution method
             switch (evolutions[i].method)
             {
             case EVO_LEVEL:
-                if (evolutions[i].param <= level)
+                if (GetEvolutionLevelForMode(&evolutions[i]) <= level)
                     conditionsMet = TRUE;
                 break;
             case EVO_LEVEL_BATTLE_ONLY:
@@ -4779,13 +4802,13 @@ bool8 IsMonPastEvolutionLevel(struct Pokemon *mon)
 
     for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
     {
-        if (SanitizeSpeciesId(evolutions[i].targetSpecies) == SPECIES_NONE)
+        if (SanitizeSpeciesId(evolutions[i].targetSpecies) == SPECIES_NONE || !IsEvolutionRouteAvailable(species, &evolutions[i]))
             continue;
 
         switch (evolutions[i].method)
         {
         case EVO_LEVEL:
-            if (evolutions[i].param <= level)
+            if (GetEvolutionLevelForMode(&evolutions[i]) <= level)
                 return TRUE;
             break;
         }

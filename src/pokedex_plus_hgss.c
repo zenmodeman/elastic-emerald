@@ -3529,7 +3529,7 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
 
         for (j = 0; evolutions[j].method != EVOLUTIONS_END; j++)
         {
-            if (evolutions[j].targetSpecies == species)
+            if (evolutions[j].targetSpecies == species && IsEvolutionRouteAvailable(i, &evolutions[j]))
             {
                 if (numPreEvolutions == 0)
                 {
@@ -3578,7 +3578,7 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
 
             for (j = 0; evolutions[j].method != EVOLUTIONS_END; j++)
             {
-                if (evolutions[j].targetSpecies == preEvolutionOne)
+                if (evolutions[j].targetSpecies == preEvolutionOne && IsEvolutionRouteAvailable(i, &evolutions[j]))
                 {
                     preEvolutionTwo = i;
                     numPreEvolutions += 1;
@@ -3684,7 +3684,8 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
 
     //Calculate number of possible direct evolutions (e.g. Eevee has 5 but torchic has 1)
     for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
-        times += 1;
+        if (IsEvolutionRouteAvailable(species, &evolutions[i]))
+            times++;
 
     if (times > 9 && species == SPECIES_MILCERY)
         times = 9;
@@ -3695,8 +3696,12 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
     sPokedexView->sEvoScreenData.numAllEvolutions += times;
 
     //If there are evolutions find out which and print them 1 by 1
-    for (i = 0; i < times; i++)
+    u32 displayed = 0;
+    for (i = 0; displayed < times && evolutions[i].method != EVOLUTIONS_END; i++)
     {
+        if (!IsEvolutionRouteAvailable(species, &evolutions[i]))
+            continue;
+        displayed++;
         targetSpecies = evolutions[i].targetSpecies;
         if (!IsSpeciesEnabled(targetSpecies))
             continue;
@@ -3745,9 +3750,10 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
             case EVO_LEVEL:
             case EVO_LEVEL_BATTLE_ONLY:
                 StringCopy(gStringVar4, COMPOUND_STRING("{LV}{UP_ARROW}"));
-                if (evolutions[i].param > 1)
+                arg = GetEvolutionLevelForMode(&evolutions[i]);
+                if (arg > 1)
                 {
-                    ConvertIntToDecimalStringN(gStringVar2, evolutions[i].param, STR_CONV_MODE_LEFT_ALIGN, EVO_SCREEN_LVL_DIGITS); //level
+                    ConvertIntToDecimalStringN(gStringVar2, arg, STR_CONV_MODE_LEFT_ALIGN, EVO_SCREEN_LVL_DIGITS); //level
                     StringAppend(gStringVar4, gStringVar2);
                 }
                 if ((enum EvolutionMethods)evolutions[i].method == EVO_LEVEL_BATTLE_ONLY)
@@ -3786,7 +3792,8 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
             for (u32 j = 0; evolutions[i].params != NULL && evolutions[i].params[j].condition != CONDITIONS_END; j++)
             {
                 enum EvolutionConditions condition = evolutions[i].params[j].condition;
-                if (condition == IF_MIN_RESTRICTED_LEVEL && !FlagGet(FLAG_RESTRICTED_MODE))
+                if (condition == IF_MIN_RESTRICTED_LEVEL
+                    && (!FlagGet(FLAG_RESTRICTED_MODE) || (evolutions[i].method == EVO_LEVEL && evolutions[i].param != 0)))
                     continue;
 
                 StringAppend(gStringVar4, COMPOUND_STRING(", "));

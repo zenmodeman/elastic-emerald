@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "item.h"
 #include "pokemon.h"
 #include "rtc.h"
 #include "test/test.h"
@@ -61,23 +62,67 @@ TEST("Elastic-tests: Evolution restrictions: Flying and Poison monotypes choose 
     EXPECT_EQ(GetNormalEvolution(&mon), SPECIES_CASCOON);
 }
 
-TEST("Elastic-tests: Evolution restrictions: Ghost monotype evolves Nincada directly into Shedinja")
+extern void Test_CreateShedinja(struct Pokemon *mon);
+
+TEST("Elastic-tests: Mono Ghost Nincada evolves only into Shedinja at the mode's minimum level")
 {
     struct Pokemon mon;
+    bool32 restricted;
+    u32 minimum;
+
+    PARAMETRIZE { restricted = FALSE; minimum = 20; }
+    PARAMETRIZE { restricted = TRUE;  minimum = 40; }
 
     SetMonotype(TYPE_GHOST);
-    CreateMon(&mon, SPECIES_NINCADA, 19, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT_EQ(GetNormalEvolution(&mon), SPECIES_NONE);
-    CreateMon(&mon, SPECIES_NINCADA, 20, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT_EQ(GetNormalEvolution(&mon), SPECIES_SHEDINJA);
+    if (restricted)
+        FlagSet(FLAG_RESTRICTED_MODE);
+
+    for (u32 level = 19; level <= minimum + 1; level++)
+    {
+        CreateMon(&mon, SPECIES_NINCADA, level, 0, OTID_STRUCT_PLAYER_ID);
+        EXPECT_EQ(GetNormalEvolution(&mon), level < minimum ? SPECIES_NONE : SPECIES_SHEDINJA);
+        EXPECT_EQ(IsMonPastEvolutionLevel(&mon), level >= minimum);
+    }
+
+    u32 routes = 0;
+    for (const struct Evolution *evo = GetSpeciesEvolutions(SPECIES_NINCADA); evo->method != EVOLUTIONS_END; evo++)
+    {
+        if (!IsEvolutionRouteAvailable(SPECIES_NINCADA, evo))
+            continue;
+        routes++;
+        EXPECT_EQ(evo->targetSpecies, SPECIES_SHEDINJA);
+        EXPECT_EQ(evo->method, EVO_LEVEL);
+        EXPECT_EQ(GetEvolutionLevelForMode(evo), minimum);
+    }
+    EXPECT_EQ(routes, 1);
 }
 
-TEST("Elastic-tests: Evolution restrictions: ordinary Nincada evolution remains Ninjask")
+TEST("Elastic-tests: Restricted Ninjask evolution creates no Shedinja and spends no Poke Ball")
 {
-    struct Pokemon mon;
+    bool32 restricted;
+    PARAMETRIZE { restricted = FALSE; }
+    PARAMETRIZE { restricted = TRUE; }
 
-    CreateMon(&mon, SPECIES_NINCADA, 20, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT_EQ(GetNormalEvolution(&mon), SPECIES_NINJASK);
+    SetMonotype(TYPE_NONE);
+    if (restricted)
+        FlagSet(FLAG_RESTRICTED_MODE);
+
+    ZeroPlayerPartyMons();
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+    CreateMon(mon, SPECIES_NINCADA, 19, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetNormalEvolution(mon), SPECIES_NONE);
+    CreateMon(mon, SPECIES_NINCADA, 20, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetNormalEvolution(mon), SPECIES_NINJASK);
+
+    CreateMon(mon, SPECIES_NINJASK, 20, 0, OTID_STRUCT_PLAYER_ID);
+    CalculatePlayerPartyCount();
+    EXPECT(AddBagItem(ITEM_POKE_BALL, 1));
+    u32 balls = CountTotalItemQuantityInBag(ITEM_POKE_BALL);
+    Test_CreateShedinja(mon);
+    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], restricted ? 1 : 2);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_NINJASK);
+    EXPECT_EQ(GetMonData(mon + 1, MON_DATA_SPECIES), restricted ? SPECIES_NONE : SPECIES_SHEDINJA);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_POKE_BALL), balls - (!restricted && P_SHEDINJA_BALL >= GEN_4));
 }
 
 TEST("Elastic-tests: Evolution restrictions: ordinary Wurmple keeps both personality branches")

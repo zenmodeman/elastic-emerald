@@ -571,10 +571,10 @@ static void CreateShedinja(u32 preEvoSpecies, u32 postEvoSpecies, struct Pokemon
     {
         if (evolutions[i].method == EVO_SPLIT_FROM_EVO
          && evolutions[i].param == postEvoSpecies
+         && IsEvolutionRouteAvailable(preEvoSpecies, &evolutions[i])
          && gPartiesCount[B_TRAINER_PLAYER] < PARTY_SIZE
          && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SIZE, NULL, CHECK_EVO)
-         && (!FlagGet(FLAG_TIERED) || resultantTierPoints <= TIER_POINTS_CAP)
-         && (GetMonoType() != TYPE_GHOST)) //Because a different evolution method is used for Shedinja in Mono Ghost
+         && (!FlagGet(FLAG_TIERED) || resultantTierPoints <= TIER_POINTS_CAP))
         {
             s32 j;
             struct Pokemon *shedinja = &gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]];
@@ -613,6 +613,13 @@ static void CreateShedinja(u32 preEvoSpecies, u32 postEvoSpecies, struct Pokemon
         }
     }
 }
+
+#if TESTING
+void Test_CreateShedinja(struct Pokemon *mon)
+{
+    CreateShedinja(SPECIES_NINCADA, GetMonData(mon, MON_DATA_SPECIES), mon);
+}
+#endif
 
 // States for the main switch in Task_EvolutionScene
 enum {

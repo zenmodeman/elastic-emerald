@@ -3739,12 +3739,12 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sNincadaLevelUpLearnset,
         .teachableLearnset = sNincadaTeachableLearnset,
         .eggMoveLearnset = sNincadaEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_SHEDINJA, CONDITIONS({IF_MONOTYPE_STRICTLY_MATCHES_ONE_OF_TWO_TYPES, TYPE_GHOST, TYPE_GHOST})},
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_SHEDINJA, CONDITIONS({IF_MONOTYPE_STRICTLY_MATCHES_ONE_OF_TWO_TYPES, TYPE_GHOST, TYPE_GHOST}, {IF_MIN_RESTRICTED_LEVEL, 40})},
             {EVO_LEVEL, 20, SPECIES_NINJASK},
                             #if P_SHEDINJA_BALL >= GEN_4
                                 {EVO_SPLIT_FROM_EVO, SPECIES_NINJASK, SPECIES_SHEDINJA, CONDITIONS({IF_BAG_ITEM_COUNT, ITEM_POKE_BALL, 1})}),
                             #else
-                                {EVO_SPLIT_FROM_EVO, SPECIES_NINJASK, SPECIES_SHEDINJA},
+                                {EVO_SPLIT_FROM_EVO, SPECIES_NINJASK, SPECIES_SHEDINJA}),
                             #endif
     },
 
