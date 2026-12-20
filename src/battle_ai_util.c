@@ -3126,6 +3126,7 @@ bool32 ShouldBeatUpForJustified(enum BattlerId battlerAtk, enum BattlerId battle
         return FALSE;
 
     if (atkPartnerAbility != ABILITY_JUSTIFIED
+     || IsOffensiveAbilityBoostRestricted(battlerAtkPartner, STAT_ATK)
      || moveType != TYPE_DARK
      || IsBattleMoveStatus(move)
      || DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move)
@@ -6338,16 +6339,18 @@ bool32 ShouldTriggerAbility(enum BattlerId battlerAtk, enum BattlerId battlerDef
         {
         case ABILITY_LIGHTNING_ROD:
         case ABILITY_STORM_DRAIN:
-            if (GetConfig(B_REDIRECT_ABILITY_IMMUNITY) < GEN_5)
+            if (GetConfig(B_REDIRECT_ABILITY_IMMUNITY) < GEN_5 || IsOffensiveAbilityBoostRestricted(battlerDef, STAT_SPATK))
                 return FALSE;
-            else
-                return (BattlerStatCanRise(battlerDef, ability, STAT_SPATK) && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL));
+            return BattlerStatCanRise(battlerDef, ability, STAT_SPATK) && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL);
 
-        case ABILITY_DEFIANT:
         case ABILITY_JUSTIFIED:
-        case ABILITY_MOXIE:
         case ABILITY_SAP_SIPPER:
         case ABILITY_THERMAL_EXCHANGE:
+            if (IsOffensiveAbilityBoostRestricted(battlerDef, STAT_ATK))
+                return FALSE;
+            [[fallthrough]];
+        case ABILITY_DEFIANT:
+        case ABILITY_MOXIE:
             return (BattlerStatCanRise(battlerDef, ability, STAT_ATK) && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL));
 
         case ABILITY_COMPETITIVE:

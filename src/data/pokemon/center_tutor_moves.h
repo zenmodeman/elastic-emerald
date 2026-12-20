@@ -22,7 +22,6 @@ const u16 gPreGym2Tutor[] = {
     MOVE_NIGHT_SHADE,
     MOVE_PLUCK,
     MOVE_POUNCE,
-    MOVE_POWER_SWAP,
     MOVE_PSYWAVE,
     MOVE_ROLLOUT,
     MOVE_ROUND,
@@ -35,10 +34,11 @@ const u16 gPreGym2Tutor[] = {
 };
 
 const u16 gPreGym2TutorSetup[] = {
-    MOVE_POWER_SWAP,
     MOVE_PSYCH_UP,
     MOVE_COPYCAT,
     MOVE_MIMIC,
+    MOVE_POWER_SWAP,
+    MOVE_SNATCH,
 };
 
 const u16 gPreGym3TutorSetup[] = {
@@ -46,6 +46,7 @@ const u16 gPreGym3TutorSetup[] = {
     MOVE_TRAILBLAZE,
     MOVE_FLAME_CHARGE,
     MOVE_SKULL_BASH,
+    MOVE_GEAR_UP,
 };
 
 const u16 gPreGym3Tutor[] = {
@@ -93,7 +94,6 @@ const u16 gPreGym4Tutor[] = {
 const u16 gPreGym4TutorSetup[] = {
     MOVE_CHARGE_BEAM,
     MOVE_DOUBLE_TEAM,
-    MOVE_SNATCH,
     MOVE_SPIKES,
     MOVE_STEALTH_ROCK,
 };
@@ -118,7 +118,6 @@ const u16 gPreGym5Tutor[] = {
 };
 
 const u16 gPreGym5TutorSetup[] = {
-    MOVE_SPIT_UP,
     MOVE_ROCK_POLISH,
     MOVE_AGILITY,
     MOVE_FELL_STINGER,
@@ -170,7 +169,6 @@ const u16 gPreGym6TutorSetup[] = {
     MOVE_ACID_ARMOR,
     MOVE_DEFEND_ORDER,
     MOVE_SHELTER,
-    MOVE_SKULL_BASH,
     MOVE_MINIMIZE,
     MOVE_TAILWIND,
     MOVE_SUBSTITUTE,
@@ -237,6 +235,10 @@ const u16 gPreGym7TutorSetup[] = {
 };
 
 const u16 gPreGym8Tutor[] = {
+    MOVE_MISTY_TERRAIN,
+    MOVE_GRASSY_TERRAIN,
+    MOVE_ELECTRIC_TERRAIN,
+    MOVE_PSYCHIC_TERRAIN,
     MOVE_DOUBLE_EDGE,
     MOVE_EXPLOSION,
     MOVE_ACROBATICS,
@@ -391,7 +393,8 @@ const u16 gTechTutor3Badge[] = {
     MOVE_SKILL_SWAP,
     MOVE_DEFOG,
     MOVE_PAY_DAY,
-    MOVE_MISTY_TERRAIN,
+    MOVE_SPIT_UP,
+
 };
 
 const u16 gTechTutor5Badge[] = {

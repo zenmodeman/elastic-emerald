@@ -78,28 +78,43 @@ TEST("Elastic-tests: Unset stored Tera type uses curated and monotype-aware assi
     EXPECT_EQ(GetMonData(&mon, MON_DATA_TERA_TYPE), TYPE_WATER);
 }
 
-TEST("Elastic-tests: Restricted Tera permits every Pokemon below four Tier Points")
+TEST("Elastic-tests: Restricted Tera uses the current Tier Points at the three to four boundary")
 {
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_MEW, ABILITY_SYNCHRONIZE, 3));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_MEW, ABILITY_SYNCHRONIZE, 4));
+    struct Pokemon mon;
+
+    CreateMonWithIVsPersonality(&mon, SPECIES_JOLTEON, 50, 0, 1);
+    EXPECT_EQ(GetMonTierPoints(&mon), 3);
+    EXPECT(!IsRestrictedModeTeraBanned(&mon));
+
+    CreateMonWithIVsPersonality(&mon, SPECIES_SWAMPERT, 50, 0, 1);
+    EXPECT_EQ(GetMonTierPoints(&mon), 4);
+    EXPECT(IsRestrictedModeTeraBanned(&mon));
 }
 
-TEST("Elastic-tests: Restricted Tera exceptions depend on the lower power ability")
+TEST("Elastic-tests: Former Restricted Tera exceptions use the same costs as the Tier Points preview")
 {
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_AZUMARILL, ABILITY_THICK_FAT, 4));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_AZUMARILL, ABILITY_HUGE_POWER, 4));
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_DIGGERSBY, ABILITY_CHEEK_POUCH, 4));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_DIGGERSBY, ABILITY_HUGE_POWER, 4));
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_MEDICHAM, ABILITY_TELEPATHY, 4));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_MEDICHAM, ABILITY_PURE_POWER, 4));
-}
+    static const enum Species species[] = {
+        SPECIES_AZUMARILL, SPECIES_DIGGERSBY, SPECIES_MEDICHAM,
+        SPECIES_BLAZIKEN, SPECIES_GIGALITH,
+        SPECIES_POLTEAGEIST_PHONY, SPECIES_POLTEAGEIST_ANTIQUE,
+    };
+    struct Pokemon mon;
 
-TEST("Elastic-tests: Restricted Tera weather speed and armor exceptions remain ability aware")
-{
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_GIGALITH, ABILITY_STURDY, 4));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_GIGALITH, ABILITY_SAND_STREAM, 4));
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_BLAZIKEN, ABILITY_BLAZE, 4));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_BLAZIKEN, ABILITY_SPEED_BOOST, 4));
-    EXPECT(!IsRestrictedModeTeraCombinationBanned(SPECIES_POLTEAGEIST, ABILITY_CURSED_BODY, 4));
-    EXPECT(IsRestrictedModeTeraCombinationBanned(SPECIES_POLTEAGEIST, ABILITY_WEAK_ARMOR, 4));
+    for (u32 i = 0; i < ARRAY_COUNT(species); i++)
+    {
+        CreateMonWithIVsPersonality(&mon, species[i], 50, 0, 1);
+        for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            enum Ability ability = GetSpeciesAbility(species[i], slot);
+            if (ability == ABILITY_NONE)
+                continue;
+
+            u8 expected = (ability == ABILITY_SPEED_BOOST || ability == ABILITY_SAND_STREAM) ? 5 : 4;
+            SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+            EXPECT_EQ(GetMonTierPoints(&mon), expected);
+            EXPECT(IsRestrictedModeTeraBanned(&mon));
+            for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+                EXPECT_EQ(GetTierPointsAtBadgeCount(species[i], ability, badges), expected);
+        }
+    }
 }

@@ -2991,7 +2991,8 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
         }
         break;
     case ABILITY_WIND_RIDER:
-        if (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND)
+        if ((gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND)
+         && !IsOffensiveAbilityBoostRestricted(battler, STAT_ATK))
             gBattleMons[battler].statStages[STAT_ATK] += 1;
         break;
     case ABILITY_DEFIANT:

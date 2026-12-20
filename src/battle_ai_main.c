@@ -1700,7 +1700,8 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 RETURN_SCORE_MINUS(20);
             break;
         case ABILITY_JUSTIFIED:
-            if (moveType == TYPE_DARK && !IsBattleMoveStatus(move) && !IsTargetingPartner(battlerAtk, battlerDef))
+            if (moveType == TYPE_DARK && !IsBattleMoveStatus(move) && !IsTargetingPartner(battlerAtk, battlerDef)
+             && !IsOffensiveAbilityBoostRestricted(battlerDef, STAT_ATK))
                 RETURN_SCORE_MINUS(10);
             break;
         case ABILITY_RATTLED:
@@ -4389,7 +4390,8 @@ static u32 GetWindAbilityScore(enum BattlerId battlerAtk, enum BattlerId battler
 {
     u32 score = 0;
 
-    if (aiData->abilities[battlerAtk] == ABILITY_WIND_RIDER)
+    if (aiData->abilities[battlerAtk] == ABILITY_WIND_RIDER
+     && !IsOffensiveAbilityBoostRestricted(battlerAtk, STAT_ATK))
     {
         score = IncreaseStatUpScore(battlerAtk, battlerDef, STAT_ATK, 1);
     }

@@ -147,3 +147,43 @@ DOUBLE_BATTLE_TEST("Tailwind does not trigger Wind Rider on an absent ally battl
         }
     }
 }
+
+DOUBLE_BATTLE_TEST("Elastic-tests: Restricted Tailwind checks each Wind Rider user's Attack independently")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_BRAMBLIN) { Ability(ABILITY_WIND_RIDER); }
+        PLAYER(SPECIES_BRAMBLEGHAST) { Ability(ABILITY_WIND_RIDER); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SWORDS_DANCE); MOVE(playerRight, MOVE_HONE_CLAWS); }
+        TURN { MOVE(playerLeft, MOVE_TAILWIND); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
+        NOT ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
+        ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
+    } THEN {
+        EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Wind Rider checks Attack when reactivated under Tailwind")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_BRAMBLIN) { Ability(ABILITY_WIND_RIDER); }
+        OPPONENT(SPECIES_WEEZING) { Ability(ABILITY_NEUTRALIZING_GAS); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SWORDS_DANCE); }
+        TURN { MOVE(player, MOVE_TAILWIND); }
+        TURN { SWITCH(opponent, 1); }
+    } SCENE {
+        MESSAGE("The effects of the neutralizing gas wore off!");
+        NOT ABILITY_POPUP(player, ABILITY_WIND_RIDER);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+    }
+}

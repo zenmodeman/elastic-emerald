@@ -741,18 +741,19 @@ static void Task_OpenRegisteredPokeblockCase(u8 taskId)
 
 void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId)
 {
-    if ((FlagGet(FLAG_RESTRICTED_MODE) && 
-            (gMapHeader.mapLayoutId >= LAYOUT_EVER_GRANDE_CITY_SIDNEYS_ROOM
-            && gMapHeader.mapLayoutId <= LAYOUT_EVER_GRANDE_CITY_SHORT_HALL)
-        ))
-        {
-            DisplayCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem, sText_NotPermittedAtTheLeague);
-        }
-    else{
-        sItemUseOnFieldCB = Task_AccessPokemonBoxLink;
-        SetUpItemUseOnFieldCallback(taskId);
+    u32 layout = gMapHeader.mapLayoutId;
+    bool32 inLeagueChallenge = (layout >= LAYOUT_EVER_GRANDE_CITY_SIDNEYS_ROOM
+                             && layout <= LAYOUT_EVER_GRANDE_CITY_SHORT_HALL)
+                             || layout == LAYOUT_EVER_GRANDE_CITY_HALL4;
+
+    if (FlagGet(FLAG_RESTRICTED_MODE) && inLeagueChallenge)
+    {
+        DisplayCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem, sText_NotPermittedAtTheLeague);
+        return;
     }
 
+    sItemUseOnFieldCB = Task_AccessPokemonBoxLink;
+    SetUpItemUseOnFieldCallback(taskId);
 }
 
 static void Task_AccessPokemonBoxLink(u8 taskId)

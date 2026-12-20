@@ -15,7 +15,7 @@ Only when explicitly requested, update developer-owned `docs/gameplay/tier-point
 - Read the current document, `git status`, and relevant source/document diffs first. Uncommitted document statements may express intended changes that source does not yet implement. Preserve existing edits and distinguish current implementation from design intent.
 - For an analysis request, report discrepancies with source evidence and suggested resolutions; leave the gameplay document and code intact. For a requested sync to source, make narrow documentation edits in the existing style. Do not change gameplay to make the document true unless implementation was requested.
 - If the requested direction is clear, proceed. If a discrepancy leaves an actual design decision unresolved, isolate it and continue independent work; ask only for the decision needed to resolve that case.
-- Empty ability headings are placeholders, not specifications. Do not invent affected species or point schedules from an ability's reputation. Do not assume a Tera exception also changes ordinary points.
+- Empty ability headings are placeholders, not specifications. Do not invent affected species or point schedules from an ability's reputation. Restricted Tera eligibility uses current Tier Points directly. Put ability-dependent costs in `GetTierPointsAtBadgeCount`.
 
 ## Source map
 
@@ -54,7 +54,7 @@ Treat `docs/gameplay/tier-points.md` as developer-owned and make individual edit
 
 ## Implementation and intent
 
-A document edit can describe an intended change before the code implements it. Distinguish that situation from an inaccurate description of existing behavior by comparing the document, working diff, and source. Empty ability headings remain placeholders; they do not establish a point schedule. A Tera exception also does not necessarily change ordinary Tier Points.
+A document edit can describe an intended change before the code implements it. Distinguish that situation from an inaccurate description of existing behavior by comparing the document, working diff, and source. Empty ability headings remain placeholders; they do not establish a point schedule. The Restricted Tera cutoff uses the party Pokémon’s ordinary cost, independent of temporary battle abilities and MaxTierPoints.
 
 Synchronizing prose to source and changing gameplay to match an intended rule are different decisions. Discrepancy notes should keep unresolved design choices separate from factual mismatches.
 

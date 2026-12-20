@@ -78,6 +78,7 @@ bool32 IsLastMonToMove(enum BattlerId battler);
 void PrepareStringBattleWithWait(enum StringID stringId, enum BattlerId battler);
 bool32 ShouldDefiantCompetitiveActivate(enum BattlerId battler, enum Ability ability);
 u32 GetDefiantCompetitiveStatRaise(enum BattlerId battler, enum Ability ability);
+bool32 IsOffensiveAbilityBoostRestricted(enum BattlerId battler, enum Stat stat);
 bool32 CanRestrictedModePlayerStatBoost(enum BattlerId battler, enum Stat stat);
 bool32 CanMirrorHerbCopyStatBoost(enum BattlerId battler, enum BattlerId boostedBattler);
 void TryMarkBattleTriumph(enum BattlerId attacker, enum BattlerId defender, u32 partyIndex);

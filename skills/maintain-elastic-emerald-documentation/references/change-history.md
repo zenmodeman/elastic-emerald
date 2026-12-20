@@ -8,6 +8,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Restricted Mode now blocks Box Link in Pokémon League Hall 4, which uses a separate layout from the other connecting halls.
+
 - **Commit # pending** Fixed Finn's missing Union Room sprite by using Emerald's male Cooltrainer graphics.
 
 - **Commit # pending** Fixed talking to the party follower dereferencing a missing map template and prevented Trainer Hill from treating it as an opponent.

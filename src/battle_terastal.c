@@ -55,30 +55,9 @@ void ApplyBattlerVisualsForTeraAnim(enum BattlerId battler)
     BlendPalette(OBJ_PLTT_ID(battler), 16, 16, RGB_WHITEALPHA);
 }
 
-bool32 IsRestrictedModeTeraCombinationBanned(enum Species species, enum Ability ability, u32 tierPoints)
+bool32 IsRestrictedModeTeraBanned(struct Pokemon *mon)
 {
-    if (tierPoints < 4)
-        return FALSE;
-    if (species == SPECIES_AZUMARILL && ability == ABILITY_THICK_FAT)
-        return FALSE;
-    if (species == SPECIES_DIGGERSBY && ability != ABILITY_HUGE_POWER)
-        return FALSE;
-    if (species == SPECIES_MEDICHAM && ability != ABILITY_PURE_POWER)
-        return FALSE;
-    if (species == SPECIES_GIGALITH && ability != ABILITY_SAND_STREAM)
-        return FALSE;
-    if (species == SPECIES_BLAZIKEN && ability != ABILITY_SPEED_BOOST)
-        return FALSE;
-    if (species == SPECIES_POLTEAGEIST && ability != ABILITY_WEAK_ARMOR)
-        return FALSE;
-    return TRUE;
-}
-
-bool32 IsRestrictedModeTeraBanned(u32 battler)
-{
-    return IsRestrictedModeTeraCombinationBanned(gBattleMons[battler].species,
-                                                   GetBattlerAbility(battler),
-                                                   GetMonTierPoints(GetBattlerMon(battler)));
+    return GetMonTierPoints(mon) >= 4;
 }
 
 // Returns whether a battler can Terastallize.
@@ -104,7 +83,7 @@ bool32 CanTerastallize(enum BattlerId battler)
         // Skip all other checks in this block, go to HasTrainerUsedGimmick
     }
 
-    else if (FlagGet(FLAG_RESTRICTED_MODE) && IsRestrictedModeTeraBanned(battler))
+    else if (FlagGet(FLAG_RESTRICTED_MODE) && IsRestrictedModeTeraBanned(GetBattlerMon(battler)))
     {
         return FALSE;
     }

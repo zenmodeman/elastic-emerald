@@ -1126,6 +1126,15 @@ u32 GetDefiantCompetitiveStatRaise(enum BattlerId battler, enum Ability ability)
     return min(2, restrictedModeCap - gBattleMons[battler].statStages[stat]);
 }
 
+// Check the stage before each hit or Wind Rider activation. An eligible boost retains its full amount.
+bool32 IsOffensiveAbilityBoostRestricted(enum BattlerId battler, enum Stat stat)
+{
+    return (stat == STAT_ATK || stat == STAT_SPATK)
+        && gBattleMons[battler].statStages[stat] >= DEFAULT_STAT_STAGE + 2
+        && IsOnPlayerSide(battler) && !BattlerIsPartner(battler)
+        && FlagGet(FLAG_RESTRICTED_MODE);
+}
+
 bool32 CanRestrictedModePlayerStatBoost(enum BattlerId battler, enum Stat stat)
 {
     return !FlagGet(FLAG_RESTRICTED_MODE)
@@ -2400,7 +2409,8 @@ const u8 *AbsorbedByDrainHpAbility(enum BattlerId battlerDef)
 
 const u8 *AbsorbedByStatIncreaseAbility(struct DamageContext *ctx, enum Stat statId, u32 statAmount)
 {
-    if (!CompareStat(ctx->battlerDef, statId, MAX_STAT_STAGE, CMP_LESS_THAN, ctx->abilities[ctx->battlerDef]))
+    if (IsOffensiveAbilityBoostRestricted(ctx->battlerDef, statId)
+     || !CompareStat(ctx->battlerDef, statId, MAX_STAT_STAGE, CMP_LESS_THAN, ctx->abilities[ctx->battlerDef]))
     {
         return BattleScript_AbilityProtectedTarget;
     }
@@ -3497,6 +3507,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         case ABILITY_WIND_RIDER:
             if (shouldAbilityTrigger
+             && !IsOffensiveAbilityBoostRestricted(battler, STAT_ATK)
              && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility)
              && gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND)
             {
@@ -3832,6 +3843,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         case ABILITY_BERSERK:
             if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && HadMoreThanHalfHpNowDoesnt(battler)
+             && !IsOffensiveAbilityBoostRestricted(battler, STAT_SPATK)
              && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
                 gEffectBattler = gBattlerAbility = battler;
@@ -3844,6 +3856,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && HadMoreThanHalfHpNowDoesnt(battler))
             {
+                // Anger Shell's boosts and drops activate together.
+                if (IsOffensiveAbilityBoostRestricted(battler, STAT_ATK) || IsOffensiveAbilityBoostRestricted(battler, STAT_SPATK))
+                    break;
+
                 gEffectBattler = gBattlerAbility = battler;
                 if (CompareStat(battler, STAT_DEF, MIN_STAT_STAGE, CMP_GREATER_THAN, ABILITY_NONE))
                     SetStatChange(battler, STAT_DEF, -1);
@@ -3879,6 +3895,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(battler)
              && moveType == TYPE_DARK
+             && !IsOffensiveAbilityBoostRestricted(battler, STAT_ATK)
              && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
                 gEffectBattler = gBattlerAbility = battler;
@@ -3904,6 +3921,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
              && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(battler)
              && (moveType == TYPE_PSYCHIC || moveType == TYPE_FAIRY)
+             && !IsOffensiveAbilityBoostRestricted(battler, STAT_SPATK)
              && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
                 gEffectBattler = gBattlerAbility = battler;
@@ -4343,6 +4361,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         case ABILITY_THERMAL_EXCHANGE:
             if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(battler)
+             && !IsOffensiveAbilityBoostRestricted(battler, STAT_ATK)
              && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility)
              && moveType == TYPE_FIRE)
             {

@@ -24,11 +24,13 @@ See [Tier Points](../../../docs/gameplay/tier-points.md) for costs and eligibili
 
 ## Restricted Mode
 
-Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. The player can pass at most one positive stage across Attack, Defense, Special Attack, Special Defense, and Speed. With no boosts to those stats, Baton Pass permits up to two positive Evasion stages. Positive Evasion cannot accompany a boost to any of those five stats. Accuracy and stat drops do not count.
+Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. Restricted Mode blocks Box Link in the Elite Four and Champion rooms and all five connecting halls. The player can pass at most one positive stage across Attack, Defense, Special Attack, Special Defense, and Speed. With no boosts to those stats, Baton Pass permits up to two positive Evasion stages. Positive Evasion cannot accompany a boost to any of those five stats. Accuracy and stat drops do not count.
 
 With active Battle Armor or Shell Armor, the player cannot select Reflect, Light Screen, Acupressure, or moves that guarantee a Defense or Special Defense boost for the user. Chance-based boosts on attacks remain legal.
 
 Toxic Spikes consume one layer after poisoning an AI-controlled switch-in, even if the poison is immediately cured. This means if 2 Toxic Spikes are setup, it will amount to one Badly poison and one regular poison before expiring.
+
+For the player's own Pokémon, an incoming hit cannot trigger an ability boost to Attack or Special Attack when the affected stat is already at +2 or higher. This covers Justified, Thermal Exchange, Astral Charge, Berserk, Lightning Rod, Storm Drain, Sap Sipper, and Wind Rider. Wind Rider also checks Attack when Tailwind starts or the ability activates under an existing Tailwind. Anger Point remains exempt and maximizes Attack on a critical hit. Anger Shell skips all changes if either offensive stat is already at +2 or higher. Eligible boosts retain their full amount. Immunity, redirection, defensive boosts, Speed boosts, and other non-hit triggers remain unchanged.
 
 Player Defiant and Competitive boosts are capped at two positive stages. Moxie-family abilities cannot add another boost once the relevant stat is positive. Mirror Herb copies only boosts directly given to its target by Swagger, Flatter, Spicy Extract, or Decorate. Opponent abilities retain their ordinary behavior.
 
@@ -54,7 +56,7 @@ See [trainer rules](../../../docs/gameplay/trainers.md).
 
 Tera types can use curated species choices or random assignment. Compatible random types and Stellar can take precedence in Monotype runs. Tera Orb charging is free.
 
-Restricted Mode normally bans Terastallization at four or more Tier Points, with exceptions for selected lower-power ability combinations. Trainer AI accounts for player eligibility when making Tera decisions.
+Restricted Mode bans Terastallization at four or more current Tier Points. The party Pokémon's Tier Points determine eligibility even if its ability changes in battle. Trainer AI accounts for player eligibility when making Tera decisions.
 
 See [curated Tera types](../../../docs/gameplay/curated-tera-type-distribution.md).
 

@@ -8178,7 +8178,7 @@ List of Tera Types: Normal Fire Water Electric Grass Ice Fighting Poison Ground 
         /*Not included because of Tier Points: Gallade
         */
         case SPECIES_MEDITITE: case SPECIES_MEDICHAM:
-            return TYPE_ICE; //Ice Punch; Medicham is only applicable in Restricted Mode if it has Telepathy
+            return TYPE_ICE; //Ice Punch
 
 
         //Poison/Ground
@@ -8259,7 +8259,7 @@ List of Tera Types: Normal Fire Water Electric Grass Ice Fighting Poison Ground 
         /*Not included because of Tier Points: Primarina and Tapu Fini
         */
         case SPECIES_MARILL: //Dig
-        case SPECIES_AZUMARILL: //Only permitted for the Thick Fat exception
+        case SPECIES_AZUMARILL:
             return TYPE_GROUND;
 
         //Electric/Steel
@@ -8453,7 +8453,7 @@ List of Tera Types: Normal Fire Water Electric Grass Ice Fighting Poison Ground 
         /*Not included because of Tier Points: Ursaluna
         */
         case SPECIES_DIGGERSBY:
-            return TYPE_FIGHTING; //Superpower; note, only applicable when it doesn't have Huge Power in Restricted Mode
+            return TYPE_FIGHTING; //Superpower
 
         //Normal/Ghost
         /*Not included because of Tier Points: Zoroark-Hisui

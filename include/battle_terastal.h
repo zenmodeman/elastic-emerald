@@ -2,12 +2,13 @@
 #define GUARD_BATTLE_TERASTAL_H
 
 struct DamageContext;
+struct Pokemon;
 
 void ActivateTera(enum BattlerId battler);
 void ApplyBattlerVisualsForTeraAnim(enum BattlerId battler);
 bool32 IsTeraOrbCharged(void);
 bool32 CanTerastallize(enum BattlerId battler);
-bool32 IsRestrictedModeTeraCombinationBanned(enum Species species, enum Ability ability, u32 tierPoints);
+bool32 IsRestrictedModeTeraBanned(struct Pokemon *mon);
 enum Type GetBattlerTeraType(enum BattlerId battler);
 void ExpendTypeStellarBoost(enum BattlerId battler, enum Type type);
 bool32 IsTypeStellarBoosted(enum BattlerId battler, enum Type type);

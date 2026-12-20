@@ -185,6 +185,11 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
                 return 2;
             return 3;
 
+        case SPECIES_BLAZIKEN:
+            return ability == ABILITY_SPEED_BOOST ? 5 : 4;
+        case SPECIES_GIGALITH:
+            return ability == ABILITY_SAND_STREAM ? 5 : 4;
+
         //Special Ability Logic: Drizzle
         case SPECIES_POLITOED:
             if (ability == ABILITY_DRIZZLE){
@@ -299,7 +304,7 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
         case SPECIES_STEELIX_MEGA: case SPECIES_SCIZOR_MEGA: case SPECIES_HOUNDOOM_MEGA: case SPECIES_TYRANITAR_MEGA:
 
         //5 Points Hoenn
-        case SPECIES_BLAZIKEN: case SPECIES_MILOTIC: case SPECIES_SALAMENCE: case SPECIES_LATIAS: case SPECIES_LATIOS:
+        case SPECIES_MILOTIC: case SPECIES_SALAMENCE: case SPECIES_LATIAS: case SPECIES_LATIOS:
 
         //5 Points Hoenn Megas
         case SPECIES_SCEPTILE_MEGA: case SPECIES_SWAMPERT_MEGA: case SPECIES_BLAZIKEN_MEGA:
@@ -382,7 +387,7 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
         case SPECIES_ABOMASNOW_MEGA:
 
         //4 Points Unova/Regionals
-        case SPECIES_VICTINI: case SPECIES_SAMUROTT: case SPECIES_SAMUROTT_HISUI: case SPECIES_GIGALITH: case SPECIES_CONKELDURR: case SPECIES_SAWK:
+        case SPECIES_VICTINI: case SPECIES_SAMUROTT: case SPECIES_SAMUROTT_HISUI: case SPECIES_CONKELDURR: case SPECIES_SAWK:
         case SPECIES_WHIMSICOTT: case SPECIES_LILLIGANT_HISUI: case SPECIES_KROOKODILE:
         case SPECIES_ZOROARK: case SPECIES_ZOROARK_HISUI: case SPECIES_REUNICLUS: case SPECIES_ARCHEOPS: case SPECIES_ESCAVALIER:
         case SPECIES_CHANDELURE: case SPECIES_HAXORUS: case SPECIES_MIENSHAO: case SPECIES_MANDIBUZZ: case SPECIES_DURANT: case SPECIES_HYDREIGON: case SPECIES_COBALION:
@@ -403,6 +408,7 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
         case SPECIES_XURKITREE: case SPECIES_STAKATAKA: case SPECIES_NECROZMA: case SPECIES_SILVALLY:
 
         //4 Points Galar
+        case SPECIES_POLTEAGEIST_PHONY: case SPECIES_POLTEAGEIST_ANTIQUE:
         case SPECIES_INTELEON: case SPECIES_ELDEGOSS: case SPECIES_DREDNAW: case SPECIES_BARRASKEWDA: case SPECIES_COALOSSAL: case SPECIES_HATTERENE: case SPECIES_GRIMMSNARL:
         case SPECIES_PERRSERKER: case SPECIES_EISCUE: case SPECIES_INDEEDEE_F: case SPECIES_INDEEDEE_M: case SPECIES_FALINKS:
         case SPECIES_DRACOZOLT: case SPECIES_GLASTRIER: case SPECIES_ZARUDE: case SPECIES_REGIELEKI: case SPECIES_REGIDRAGO:
