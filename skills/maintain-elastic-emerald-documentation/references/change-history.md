@@ -8,7 +8,11 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
-- **Commit # pending** Fixed untagged RNG calls matching empty function-test slots and isolated Pokédex tilemap cleanup between tests. Shortened TM77 Torment's description to fit the Bag and Shop.
+- **Commit # pending** Fixed zero-damage attacks masking fast KOs and empty threat lists implying a KO at 1 HP. Smart switching checks critical damage against recovery and limits immunity switches to beneficial absorbers.
+
+- **Commit # pending** Restricted the +6 last-chance priority bonus to the first attempt with a slower KO alternative.
+
+- **Commit # 19cda216cf** Fixed untagged RNG calls matching empty function-test slots and isolated Pokédex tilemap cleanup between tests. Shortened TM77 Torment's description to fit the Bag and Shop.
 
 - **Commit # pending** Medicine and Mega Stone gifts now play the item fanfare and return to the caller, so the Oldale clerk records the Potion as claimed.
 

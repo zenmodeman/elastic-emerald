@@ -224,19 +224,18 @@ AI_SINGLE_BATTLE_TEST("Choiced Pokémon will switch if locked into a move the pl
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Choiced Pokémon will only see choiced moves when considering switching with FindMonThatAbsorbsMove")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Choiced Pokémon only consider their locked move before switching to a wounded absorber")
 {
     PASSES_RANDOMLY(SHOULD_SWITCH_ABSORBS_MOVE_PERCENTAGE, 100, RNG_AI_SWITCH_ABSORBING);
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_SANDSHREW, 0) == TYPE_GROUND);
+        ASSUME(GetSpeciesType(SPECIES_DWEBBLE, 1) == TYPE_ROCK);
         ASSUME(GetMoveType(MOVE_SCRATCH) == TYPE_NORMAL);
-        ASSUME(GetMoveType(MOVE_THUNDERBOLT) == TYPE_ELECTRIC);
         ASSUME(GetMoveType(MOVE_WATER_GUN) == TYPE_WATER);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_WOOPER) { Ability(ABILITY_WATER_ABSORB); Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_DWEBBLE) { Moves(MOVE_SURF); }
-        OPPONENT(SPECIES_MUDKIP) { Item(ITEM_CHOICE_SCARF); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
-        OPPONENT(SPECIES_WOOPER) { Ability(ABILITY_WATER_ABSORB); Moves(MOVE_SCRATCH); }
+        PLAYER(SPECIES_WOOPER) { Speed(80); Ability(ABILITY_WATER_ABSORB); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_DWEBBLE) { Level(50); MaxHP(120); HP(120); Defense(80); SpAttack(150); Speed(80); Moves(MOVE_SURF); }
+        OPPONENT(SPECIES_MUDKIP) { Level(50); Speed(100); Attack(120); SpDefense(100); MaxHP(90); HP(90); Item(ITEM_CHOICE_SCARF); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
+        OPPONENT(SPECIES_WOOPER) { Speed(60); MaxHP(150); HP(100); Ability(ABILITY_WATER_ABSORB); Moves(MOVE_SCRATCH); }
     } WHEN {
         TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(player, MOVE_SURF); EXPECT_MOVE(opponent, MOVE_SCRATCH); }

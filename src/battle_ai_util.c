@@ -1033,19 +1033,27 @@ static void AI_ApplyModifiersAfterDmgRoll(struct DamageContext *ctx, struct Simu
     simDamage->random = HandleKOThroughBerryReduction(ctx, simDamage->random, preview);
 }
 
-static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 critMode, bool32 preview);
+enum AiCritMode
+{
+    AI_CRIT_DEFAULT,
+    AI_CRIT_NEVER,
+    AI_CRIT_DISPLAY,
+    AI_CRIT_PROGRESS,
+};
+
+static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum AiCritMode critMode, bool32 preview);
 
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, 0, FALSE);
+    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, AI_CRIT_DEFAULT, FALSE);
 }
 
 struct SimulatedDamage AI_CalcDamageForDisplay(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 critical)
 {
-    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, critical ? 2 : 1, FALSE);
+    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, critical ? AI_CRIT_DISPLAY : AI_CRIT_NEVER, FALSE);
 }
 
-static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 critMode, bool32 preview)
+static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum AiCritMode critMode, bool32 preview)
 {
     struct SimulatedDamage simDamage = {0};
     enum Move move = aiCalc->move;
@@ -1123,10 +1131,13 @@ static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc
 
     ctx.moveType = GetBattleMoveType(move);
     // Display queries explicitly separate normal rolls from possible critical rolls.
-    if (critMode == 0)
+    if (critMode == AI_CRIT_DEFAULT)
         ctx.isCrit = ShouldCalcCritDamage(&ctx);
-    else if (critMode == 1)
+    else if (critMode == AI_CRIT_NEVER)
         ctx.isCrit = FALSE;
+    else if (critMode == AI_CRIT_PROGRESS)
+        // Long-term potential ignores Lucky Chant. The modeled ability already accounts for Mold Breaker.
+        ctx.isCrit = ctx.abilities[battlerDef] != ABILITY_BATTLE_ARMOR && ctx.abilities[battlerDef] != ABILITY_SHELL_ARMOR;
     else
         ctx.isCrit = (GetConfig(B_CRIT_CHANCE) == GEN_1
                     ? CalcCritChanceStageGen1(&ctx) : CalcCritChanceStage(&ctx)) != CRITICAL_HIT_BLOCKED;
@@ -2611,10 +2622,10 @@ struct StatChangeDamage
     bool32 hasAttack;
 };
 
-// Compare the same usable attacks in both states. Preview rolls must neither
-// consume the random damage roll nor mark a berry in the live damage cache.
-static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
-                                         enum Stat stat, s32 stages, enum Move initialMove)
+// Share the save/restore path for stat-stage comparisons and single-state
+// progress checks. Neither preview consumes a damage roll or marks a berry.
+static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
+                                         enum Stat stat, s32 stages, enum Move initialMove, u32 progressThreshold)
 {
     enum Move moves[MAX_MON_MOVES];
     GetDamageMoves(attacker, moves); // Revealed or authorized damage-only inference.
@@ -2658,9 +2669,17 @@ static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum B
             continue;
 
         damage.hasAttack = TRUE;
-        u32 current = CalcDamageWithCritMode(&calc, attacker, defender, 0, TRUE).median;
+        if (progressThreshold)
+        {
+            u32 hit = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_PROGRESS, TRUE).median;
+            damage.before = max(damage.before, hit);
+            if (hit >= progressThreshold)
+                break;
+            continue;
+        }
+        u32 current = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, TRUE).median;
         gBattleMons[target].statStages[stat] = min(MAX_STAT_STAGE, max(MIN_STAT_STAGE, original + stages));
-        u32 changed = CalcDamageWithCritMode(&calc, attacker, defender, 0, TRUE).median;
+        u32 changed = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, TRUE).median;
         gBattleMons[target].statStages[stat] = original;
         if (calc.move == initialMove)
             damage.initial = current;
@@ -2685,6 +2704,12 @@ static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum B
     gAiLogicData->aiCalcInProgress = calculating;
     gBattleMovePower = savedPower;
     return damage;
+}
+
+static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
+                                                 enum Stat stat, s32 stages, enum Move initialMove)
+{
+    return PreviewAttacks(attacker, defender, target, stat, stages, initialMove, 0);
 }
 
 static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, bool32 forAbility)
@@ -2721,18 +2746,58 @@ static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, 
 }
 
 // Recovery evidence comes from move knowledge, never damage-only inference.
-static bool32 HasKnownRecovery(enum BattlerId foe)
+enum KnownRecovery
+{
+    RECOVERY_UNKNOWN,
+    RECOVERY_LIFE_DEW,
+    RECOVERY_SELF,
+};
+
+static enum KnownRecovery GetKnownRecovery(enum BattlerId foe)
 {
     enum Move *moves = GetMovesArray(foe);
+    enum KnownRecovery recovery = RECOVERY_UNKNOWN;
     for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
     {
         enum Move move = moves[slot];
         if (IsMoveUnusable(slot, move, gAiLogicData->moveLimitations[foe]))
             continue;
         if (IsHealingMove(move) && IsBattleMoveStatus(move) && GetMoveTarget(move) == TARGET_USER)
-            return TRUE;
+            return RECOVERY_SELF;
+        if (GetMoveEffect(move) == EFFECT_LIFE_DEW)
+            recovery = RECOVERY_LIFE_DEW;
     }
-    return FALSE;
+    return recovery;
+}
+
+bool32 AI_IsWalled(enum BattlerId attacker, enum BattlerId defender, u32 passiveHealing)
+{
+    u32 hp = gBattleMons[defender].hp;
+    // Aim for a six-hit KO without recovery, or enough pressure to force
+    // frequent heals when the foe has shown recovery. A finishing hit always counts.
+    u32 required = (hp + 5) / 6;
+    enum KnownRecovery recovery = GetKnownRecovery(defender);
+    if (recovery != RECOVERY_UNKNOWN && !gBattleMons[defender].volatiles.healBlockTimer)
+    {
+        u32 divisor = recovery == RECOVERY_LIFE_DEW ? 4 : 3;
+        required = (gBattleMons[defender].maxHP + divisor - 1) / divisor;
+    }
+    required = min(hp, required + passiveHealing);
+    if (!required)
+        return FALSE;
+
+    // Skip the extra simulation if ordinary damage already suffices.
+    enum Move *moves = GetMovesArray(attacker);
+    for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (IsMoveUnusable(slot, moves[slot], gAiLogicData->moveLimitations[attacker]) || IsBattleMoveStatus(moves[slot]))
+            continue;
+        if (gAiLogicData->simulatedDmg[attacker][defender][slot].median >= required)
+            return FALSE;
+    }
+
+    struct StatChangeDamage damage = PreviewAttacks(attacker, defender, attacker, STAT_ATK, 0, MOVE_NONE, required);
+    return damage.hasAttack && damage.before < required;
 }
 
 static bool32 HasMoveThatChangesKOThreshold(enum BattlerId battlerId, u32 noOfHitsToFaint);
@@ -2794,7 +2859,7 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
     u32 directTurns = GetNoOfHitsToKO(damage.before, hp);
     u32 setupTurns = 1 + GetNoOfHitsToKO(damage.after, hp - damage.initial);
     bool32 savesTurn = setupTurns < directTurns;
-    bool32 recovery = HasKnownRecovery(foe);
+    bool32 recovery = GetKnownRecovery(foe) == RECOVERY_SELF;
     bool32 breaksRecovery = recovery && 2 * damage.before <= gBattleMons[foe].maxHP
                          && 2 * damage.after > gBattleMons[foe].maxHP;
     bool32 reachesKO = incoming == 0 || setupTurns <= actions;

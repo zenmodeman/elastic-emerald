@@ -1341,15 +1341,15 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if player's m
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if it has an absorber but current mon has SE move 33% of the time")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A super effective move can deter switching to a wounded absorber")
 {
-    PASSES_RANDOMLY(33, 100, RNG_AI_SWITCH_ABSORBING_STAY_IN);
+    PASSES_RANDOMLY(100 - STAY_IN_ABSORBING_PERCENTAGE, 100, RNG_AI_SWITCH_ABSORBING_STAY_IN);
     GIVEN {
         ASSUME(GetMoveType(MOVE_WATER_GUN) == TYPE_WATER);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_LUVDISC) { Moves(MOVE_WATER_GUN); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SHOCK_WAVE); }
-        OPPONENT(SPECIES_MANTINE) { Moves(MOVE_SCRATCH); Ability(ABILITY_WATER_ABSORB); }
+        PLAYER(SPECIES_LUVDISC) { Level(50); Speed(100); SpAttack(150); SpDefense(100); MaxHP(200); HP(200); Moves(MOVE_WATER_GUN); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(50); SpAttack(70); SpDefense(100); MaxHP(100); HP(100); Moves(MOVE_SHOCK_WAVE); }
+        OPPONENT(SPECIES_MANTINE) { Speed(60); MaxHP(150); HP(100); Moves(MOVE_SCRATCH); Ability(ABILITY_WATER_ABSORB); }
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN) ; EXPECT_MOVE(opponent, MOVE_SHOCK_WAVE); }
         TURN { MOVE(player, MOVE_WATER_GUN) ; EXPECT_SWITCH(opponent, 1); }
@@ -1371,86 +1371,80 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if player's m
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if player's mon is charging and it has a good switchin immunity (type)")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Dig does not prompt a switch for a type immunity or Levitate")
 {
-    PASSES_RANDOMLY(SHOULD_SWITCH_FREE_TURN_PERCENTAGE, 100, RNG_AI_SWITCH_FREE_TURN);
+    enum Species species;
+    enum Ability ability;
+    PARAMETRIZE { species = SPECIES_SWELLOW; ability = ABILITY_GUTS; }
+    PARAMETRIZE { species = SPECIES_BRONZONG; ability = ABILITY_LEVITATE; }
     GIVEN {
-        ASSUME(GetMoveType(MOVE_DIG) == TYPE_GROUND);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_SANDSHREW) { Moves(MOVE_DIG); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_SWELLOW) { Moves(MOVE_WING_ATTACK); }
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
+        PLAYER(SPECIES_SANDSHREW) { Level(50); Speed(100); Attack(100); Defense(100); MaxHP(160); HP(160); Moves(MOVE_DIG); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(50); Attack(100); Defense(100); MaxHP(120); HP(120); Moves(MOVE_SCRATCH); }
+        OPPONENT(species) { Speed(60); Moves(MOVE_PSYCHIC); Ability(ability); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DIG) ; EXPECT_MOVE(opponent, MOVE_SCRATCH); }
-        TURN { SKIP_TURN(player); EXPECT_SWITCH(opponent, 1); }
+        TURN { MOVE(player, MOVE_DIG); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
+        TURN { SKIP_TURN(player); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if player's mon is charging and it has a good switchin immunity (ability)")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Only an immunity with a boost or missing HP warrants an absorber switch")
 {
-    PASSES_RANDOMLY(SHOULD_SWITCH_ABSORBS_MOVE_PERCENTAGE, 100, RNG_AI_SWITCH_ABSORBING);
-    GIVEN {
-        ASSUME(GetMoveType(MOVE_DIG) == TYPE_GROUND);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_SANDSHREW) { Moves(MOVE_DIG); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_BRONZONG) { Moves(MOVE_PSYCHIC); Ability(ABILITY_LEVITATE); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_DIG) ; EXPECT_MOVE(opponent, MOVE_SCRATCH); }
-        TURN { SKIP_TURN(player); EXPECT_SWITCH(opponent, 1); }
-    }
-}
-
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if it has an absorber")
-{
-    u32 aiMon;
+    enum Species aiMon;
     enum Move move;
     enum Ability absorbingAbility;
+    bool32 benefit = TRUE;
+    u32 hp = 100;
     PARAMETRIZE { aiMon = SPECIES_NINETALES; absorbingAbility = ABILITY_FLASH_FIRE; move = MOVE_FLAMETHROWER; }
-    PARAMETRIZE { aiMon = SPECIES_MANTINE;   absorbingAbility = ABILITY_WATER_ABSORB; move = MOVE_SURF; }
-    PARAMETRIZE { aiMon = SPECIES_TOXICROAK; absorbingAbility = ABILITY_DRY_SKIN; move = MOVE_SURF; }
+    PARAMETRIZE { aiMon = SPECIES_MANTINE;   absorbingAbility = ABILITY_WATER_ABSORB; move = MOVE_SURF; hp = 80; }
+    PARAMETRIZE { aiMon = SPECIES_TOXICROAK; absorbingAbility = ABILITY_DRY_SKIN; move = MOVE_SURF; hp = 80; }
     PARAMETRIZE { aiMon = SPECIES_GASTRODON; absorbingAbility = ABILITY_STORM_DRAIN; move = MOVE_SURF; }
-    PARAMETRIZE { aiMon = SPECIES_JOLTEON; absorbingAbility = ABILITY_VOLT_ABSORB; move = MOVE_THUNDERBOLT; }
+    PARAMETRIZE { aiMon = SPECIES_JOLTEON; absorbingAbility = ABILITY_VOLT_ABSORB; move = MOVE_THUNDERBOLT; hp = 80; }
     PARAMETRIZE { aiMon = SPECIES_ELECTIVIRE; absorbingAbility = ABILITY_MOTOR_DRIVE; move = MOVE_THUNDERBOLT; }
     PARAMETRIZE { aiMon = SPECIES_MANECTRIC; absorbingAbility = ABILITY_LIGHTNING_ROD; move = MOVE_THUNDERBOLT; }
     PARAMETRIZE { aiMon = SPECIES_AZUMARILL; absorbingAbility = ABILITY_SAP_SIPPER; move = MOVE_GIGA_DRAIN; }
-    PARAMETRIZE { aiMon = SPECIES_ORTHWORM; absorbingAbility = ABILITY_EARTH_EATER; move = MOVE_EARTHQUAKE; }
-    PARAMETRIZE { aiMon = SPECIES_BRONZONG; absorbingAbility = ABILITY_LEVITATE; move = MOVE_EARTHQUAKE; }
-    PARAMETRIZE { aiMon = SPECIES_ELECTRODE; absorbingAbility = ABILITY_SOUNDPROOF; move = MOVE_HYPER_VOICE; }
-    PARAMETRIZE { aiMon = SPECIES_CHESNAUGHT; absorbingAbility = ABILITY_BULLETPROOF; move = MOVE_SLUDGE_BOMB; }
+    PARAMETRIZE { aiMon = SPECIES_ORTHWORM; absorbingAbility = ABILITY_EARTH_EATER; move = MOVE_EARTHQUAKE; hp = 80; }
+    PARAMETRIZE { aiMon = SPECIES_BRONZONG; absorbingAbility = ABILITY_LEVITATE; move = MOVE_EARTHQUAKE; benefit = FALSE; }
+    PARAMETRIZE { aiMon = SPECIES_ELECTRODE; absorbingAbility = ABILITY_SOUNDPROOF; move = MOVE_HYPER_VOICE; benefit = FALSE; }
+    PARAMETRIZE { aiMon = SPECIES_CHESNAUGHT; absorbingAbility = ABILITY_BULLETPROOF; move = MOVE_SLUDGE_BOMB; benefit = FALSE; }
     PARAMETRIZE { aiMon = SPECIES_BRAMBLEGHAST; absorbingAbility = ABILITY_WIND_RIDER; move = MOVE_HURRICANE; }
     PARAMETRIZE { aiMon = SPECIES_BRAMBLEGHAST; absorbingAbility = ABILITY_WIND_RIDER; move = MOVE_HEAT_WAVE; }
-    PARAMETRIZE { aiMon = SPECIES_SHELLDER; absorbingAbility = ABILITY_OVERCOAT; move = MOVE_MAGIC_POWDER; }
-    PARAMETRIZE { aiMon = SPECIES_SHELLDER; absorbingAbility = ABILITY_OVERCOAT; move = MOVE_STUN_SPORE; }
+    PARAMETRIZE { aiMon = SPECIES_SHELLDER; absorbingAbility = ABILITY_OVERCOAT; move = MOVE_MAGIC_POWDER; benefit = FALSE; }
+    PARAMETRIZE { aiMon = SPECIES_SHELLDER; absorbingAbility = ABILITY_OVERCOAT; move = MOVE_STUN_SPORE; benefit = FALSE; }
+    PARAMETRIZE { aiMon = SPECIES_MANTINE; absorbingAbility = ABILITY_WATER_ABSORB; move = MOVE_SURF; benefit = FALSE; }
+    if (benefit)
+        PASSES_RANDOMLY(SHOULD_SWITCH_ABSORBS_MOVE_PERCENTAGE, 100, RNG_AI_SWITCH_ABSORBING);
     GIVEN {
         WITH_CONFIG(B_REDIRECT_ABILITY_IMMUNITY, GEN_5);
-        WITH_CONFIG(B_POWDER_OVERCOAT, GEN_6);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_ZIGZAGOON) { Moves(move); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(aiMon) { Moves(MOVE_SCRATCH); Ability(absorbingAbility); }
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
+        PLAYER(SPECIES_ZIGZAGOON) { Level(50); Speed(100); Attack(100); SpAttack(100); MaxHP(200); HP(200); Moves(move); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(50); MaxHP(120); HP(120); Defense(100); SpDefense(100); Moves(MOVE_DRAGON_RAGE); }
+        OPPONENT(aiMon) { Speed(60); MaxHP(100); HP(hp); Moves(MOVE_SCRATCH); Ability(absorbingAbility); }
     } WHEN {
-        TURN { MOVE(player, move); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
-        TURN { MOVE(player, move); EXPECT_SWITCH(opponent, 1); }
+        TURN { MOVE(player, move); EXPECT_MOVE(opponent, MOVE_DRAGON_RAGE); }
+        TURN {
+            MOVE(player, move);
+            if (benefit)
+                EXPECT_SWITCH(opponent, 1);
+            else
+                EXPECT_MOVE(opponent, MOVE_DRAGON_RAGE);
+        }
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if opponent uses two-turn move and it has a switchin that wins 1v1")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A resistance alone does not justify switching into a two-turn attack")
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_SKY_ATTACK; }
     PARAMETRIZE { move = MOVE_FLY; }
-
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
-        ASSUME(GetMoveEffect(MOVE_SKY_ATTACK) == EFFECT_TWO_TURNS_ATTACK);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_SWELLOW) { Moves(move); }
-        OPPONENT(SPECIES_MILOTIC) { Moves(MOVE_SURF); }
-        OPPONENT(SPECIES_LAIRON) { Moves(MOVE_ROCK_SLIDE); }
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
+        PLAYER(SPECIES_SWELLOW) { Level(50); Attack(100); Speed(100); Moves(move); }
+        OPPONENT(SPECIES_MILOTIC) { Level(50); MaxHP(250); HP(250); Defense(100); Speed(50); Moves(MOVE_SURF); }
+        OPPONENT(SPECIES_LAIRON) { Speed(40); Moves(MOVE_ROCK_SLIDE); }
     } WHEN {
         TURN { MOVE(player, move); EXPECT_MOVE(opponent, MOVE_SURF); }
-        TURN { SKIP_TURN(player); EXPECT_SWITCH(opponent, 1); }
+        TURN { SKIP_TURN(player); EXPECT_MOVE(opponent, MOVE_SURF); }
     }
 }
 
@@ -1670,48 +1664,20 @@ AI_SINGLE_BATTLE_TEST("Switch AI: AI will switch out if mon has Truant and oppon
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if main attacking stat lowered by 2 stages with good switchin candidate 50% of the time")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Physical and special drops alone do not prompt switches at minus two or three")
 {
-    enum Species aiSpecies = SPECIES_NONE;
-    enum Move aiMove = MOVE_NONE, move = MOVE_NONE;
-
-    PASSES_RANDOMLY(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO_PERCENTAGE, 100, RNG_AI_SWITCH_STATS_LOWERED);
-    PARAMETRIZE { move = MOVE_CHARM; aiSpecies = SPECIES_FLAREON; aiMove = MOVE_FIRE_FANG; }
-    PARAMETRIZE { move = MOVE_EERIE_IMPULSE; aiSpecies = SPECIES_ESPEON; aiMove = MOVE_CONFUSION; }
-
+    enum Move first, second, attack;
+    PARAMETRIZE { first = MOVE_CHARM; second = MOVE_GROWL; attack = MOVE_STRENGTH; }
+    PARAMETRIZE { first = MOVE_EERIE_IMPULSE; second = MOVE_CONFIDE; attack = MOVE_SWIFT; }
     GIVEN {
-        ASSUME_STAT_CHANGE(MOVE_CHARM, attack: -2);
-        ASSUME_STAT_CHANGE(MOVE_EERIE_IMPULSE, spAtk: -2);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_ARON) { Moves(move, MOVE_SCRATCH); }
-        OPPONENT(aiSpecies) { Moves(aiMove); }
-        OPPONENT(SPECIES_MILOTIC) { Moves(MOVE_SURF); }
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
+        PLAYER(SPECIES_CHANSEY) { Speed(100); MaxHP(240); HP(240); Defense(100); SpDefense(100); Moves(first, second, MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(50); Attack(100); SpAttack(100); Speed(50); Moves(attack); }
+        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
     } WHEN {
-        TURN { MOVE(player, move); EXPECT_MOVE(opponent, aiMove); }
-        TURN { MOVE(player, MOVE_SCRATCH); EXPECT_SWITCH(opponent, 1); }
-    }
-}
-
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if main attacking stat lowered by 3+ stages")
-{
-    enum Species aiSpecies = SPECIES_NONE;
-    enum Move aiMove = MOVE_NONE, move = MOVE_NONE, move2 = MOVE_NONE;
-
-    PASSES_RANDOMLY(SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS_PERCENTAGE, 100, RNG_AI_SWITCH_STATS_LOWERED);
-    PARAMETRIZE { move = MOVE_GROWL; move2 = MOVE_CHARM; aiSpecies = SPECIES_FLAREON; aiMove = MOVE_FIRE_FANG; }
-    PARAMETRIZE { move = MOVE_CONFIDE; move2 = MOVE_EERIE_IMPULSE; aiSpecies = SPECIES_ESPEON; aiMove = MOVE_STORED_POWER; }
-
-    GIVEN {
-        ASSUME_STAT_CHANGE(MOVE_CHARM, attack: -2);
-        ASSUME_STAT_CHANGE(MOVE_EERIE_IMPULSE, spAtk: -2);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_ARON) { Moves(move, move2, MOVE_SCRATCH); }
-        OPPONENT(aiSpecies) { Moves(aiMove); }
-        OPPONENT(SPECIES_MILOTIC) { Moves(MOVE_SURF); }
-    } WHEN {
-        TURN { MOVE(player, move); EXPECT_MOVE(opponent, aiMove); }
-        TURN { MOVE(player, move2); EXPECT_MOVE(opponent, aiMove); }
-        TURN { MOVE(player, MOVE_SCRATCH); EXPECT_SWITCH(opponent, 1); }
+        TURN { MOVE(player, first); EXPECT_MOVE(opponent, attack); }
+        TURN { MOVE(player, second); EXPECT_MOVE(opponent, attack); }
+        TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVE(opponent, attack); }
     }
 }
 

@@ -19,6 +19,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Shinx gets one reliable Quick Attack befor
     } WHEN {
         TURN {
             MOVE(player, MOVE_LIFE_DEW);
+            SCORE_EQ_VAL(opponent, MOVE_QUICK_ATTACK, AI_SCORE_DEFAULT + GOOD_EFFECT);
             SCORE_GT(opponent, MOVE_QUICK_ATTACK, MOVE_MUD_SLAP);
             EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK);
         }
@@ -42,8 +43,25 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: A player switch does not refresh last chan
         TURN { SWITCH(player, 1); }
         TURN {
             MOVE(player, MOVE_SPLASH);
-            SCORE_GT_VAL(opponent, MOVE_QUICK_ATTACK, AI_SCORE_DEFAULT);
-            SCORE_GT_VAL(opponent, MOVE_AQUA_JET, AI_SCORE_DEFAULT);
+            SCORE_EQ_VAL(opponent, MOVE_QUICK_ATTACK, AI_SCORE_DEFAULT + LAST_CHANCE);
+            SCORE_EQ_VAL(opponent, MOVE_AQUA_JET, AI_SCORE_DEFAULT + LAST_CHANCE);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: First last chance can outrank a slower KO alternative")
+{
+    PASSES_RANDOMLY(PRIORITIZE_LAST_CHANCE_CHANCE, 100, RNG_AI_PRIORITIZE_LAST_CHANCE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_TRY_TO_FAINT | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_CHANSEY) { Speed(100); Defense(100); HP(32); Moves(MOVE_TACKLE, MOVE_SPLASH); }
+        OPPONENT(SPECIES_SHINX) { Level(50); Ability(ABILITY_INTIMIDATE); Speed(10); HP(1); Attack(100); Moves(MOVE_QUICK_ATTACK, MOVE_STRENGTH); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, MOVE_STRENGTH, AI_SCORE_DEFAULT + SLOW_KILL);
+            SCORE_EQ_VAL(opponent, MOVE_QUICK_ATTACK, AI_SCORE_DEFAULT + SLOW_KILL + 2);
+            EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK);
         }
     }
 }

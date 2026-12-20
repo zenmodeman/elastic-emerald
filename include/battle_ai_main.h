@@ -36,7 +36,7 @@ enum MoveComparisonResult
 };
 
 // AI_TryToFaint
-#define FAST_KILL      6 // AI is faster and faints target
+#define FAST_KILL      4 // AI is faster and faints target; currently taking the approach of equalizing Fast and Slow Kill since I have other preferences for doubles priority
 #define SLOW_KILL      4 // AI is slower and faints target
 #define LAST_CHANCE    2 // AI faints to target. It should try and do damage with a priority move
 

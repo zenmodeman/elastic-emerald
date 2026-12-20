@@ -3377,6 +3377,24 @@ static bool32 ShouldRewardLastChance(enum BattlerId battler)
     return (gAiLogicData->lastChanceAllowed & bit) != 0;
 }
 
+// Use the same cached damage and predicted opposing move as the KO scoring below.
+static bool32 HasSlowKOAlternative(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move predictedMove)
+{
+    for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move move = gBattleMons[battlerAtk].moves[slot];
+        if (slot == gAiThinkingStruct->movesetIndex || IsMoveUnusable(slot, move, gAiLogicData->moveLimitations[battlerAtk]))
+            continue;
+        if (IsBattleMoveStatus(move) || !CanIndexMoveFaintTarget(battlerAtk, battlerDef, slot, AI_ATTACKING))
+            continue;
+        if (AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
+            continue;
+        if (!IsSelfSacrificeEffect(move) || ShouldConsiderSelfSacrificeDamageEffect(battlerAtk, battlerDef, move, FALSE))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
 {
     enum MoveSlot movesetIndex = gAiThinkingStruct->movesetIndex;
@@ -3404,12 +3422,13 @@ static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
             && ShouldRewardLastChance(battlerAtk))
     {
         gAiThinkingStruct->lastChanceSlots |= 1u << movesetIndex;
-        if (!IsDoubleBattle() && RandomPercentage(RNG_AI_PRIORITIZE_LAST_CHANCE, PRIORITIZE_LAST_CHANCE_CHANCE))
-            ADJUST_SCORE(SLOW_KILL + 2); // Don't outscore Fast Kill (which gets a bonus point in AI_CompareDamagingMoves), but do outscore Slow Kill getting the same
-        else if (!IsDoubleBattle() && !gBattleStruct->battlerState[battlerAtk].usedLastChance)
-            ADJUST_SCORE(GOOD_EFFECT); // Beat ordinary +2 alternatives such as Mud-Slap on the first attempt.
-        else
+        if (IsDoubleBattle() || gBattleStruct->battlerState[battlerAtk].usedLastChance)
             ADJUST_SCORE(LAST_CHANCE);
+        else if (HasSlowKOAlternative(battlerAtk, battlerDef, predictedMove)
+              && RandomPercentage(RNG_AI_PRIORITIZE_LAST_CHANCE, PRIORITIZE_LAST_CHANCE_CHANCE))
+            ADJUST_SCORE(SLOW_KILL + 2); // Outrank a slow KO with the best-damage point.
+        else
+            ADJUST_SCORE(GOOD_EFFECT); // Beat ordinary +2 alternatives such as Mud-Slap on the first attempt.
     }
 
     return score;

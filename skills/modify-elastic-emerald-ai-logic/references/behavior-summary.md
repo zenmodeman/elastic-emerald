@@ -152,13 +152,13 @@ Key commit: `04e8acf271`.
 
 ### Matchup commitment for fast-KO switching
 
-In singles, an active Pokemon using `AI_FLAG_SMART_SWITCHING` may switch from a fast KO while it remains uncommitted to the matchup. The shared safeguards still require the player to be faster, an actual-state calculation using revealed moves plus Hidden STAB inference to find a KO, a suitable switch-in, and at least 80% HP for ordinary Pokemon. Effective Regenerator instead requires enough missing HP to receive the runtime's full healing amount (`GetNonDynamaxMaxHP / 3`) and may bypass commitment. Slow KOs do not trigger this path, and the final switch remains a single 50% roll. The independent Regenerator-benefit reason defers lethal matchups to this gate. Commit # pending for these threshold and Regenerator refinements.
+In singles, an active Pokemon using `AI_FLAG_SMART_SWITCHING` may switch from a fast KO while it remains uncommitted to the matchup. The shared safeguards still require the player to be faster, an actual-state calculation using revealed moves plus Hidden STAB inference to find a KO, a suitable switch-in, and at least 80% HP for ordinary Pokemon. Effective Regenerator instead requires enough missing HP to receive the runtime's full healing amount (`GetNonDynamaxMaxHP / 3`) and may bypass commitment. Slow KOs do not trigger this path, and the final switch remains a single 50% roll. The independent Regenerator-benefit reason defers lethal matchups to this gate. Commit # 1c5410038d for these threshold and Regenerator refinements.
 
 An opposing Pokemon becomes committed after it successfully resolves a move during a turn in which the player's active Pokemon never switches. Damaging, status, and self-targeting moves all qualify. Failure to act and no-effect results such as misses, immunity, failure, or Protect do not qualify. Commitment is finalized at the end of the turn so a player pivot that occurs after the opposing move still prevents commitment to the old matchup. Any player switch clears both pending and established commitment for the opposing battlers, while an opposing Pokemon switching out also resets its own state.
 
-Commit # pending (replacement safety): both the selected replacement and fallback candidates must survive hazards and an incoming attack, plus another attack if they cannot act first. Candidate simulation restores battlers, AI caches, saved knowledge state, protection flags, and dynamic move state. Entry hazards are counted once in this additional check.
+Commit # 1c5410038d (replacement safety): both the selected replacement and fallback candidates must survive hazards and an incoming attack, plus another attack if they cannot act first. Candidate simulation restores battlers, AI caches, saved knowledge state, protection flags, and dynamic move state. Entry hazards are counted once in this additional check.
 
-This commitment gate applies only to the fast-KO reason. Perish Song, ineffective Encore or choice locks, and the other independent switch reasons retain their own rules. Weather setters no longer receive a separate preservation path, and the heavy-switching and defensive-drop entry checks are suppressed.
+Commit # pending. A faster lethal threat gets only the fast-KO escape check before optional matchup switches. Commitment, a failed roll or an unsafe replacement precludes another roll for absorption, a charge turn, stalled damage or losing the one-on-one. Zero-damage attacks are skipped when finding the fewest hits to KO. Perish Song, ineffective Encore or choice locks, and the other independent switch reasons retain their own rules. Weather setters no longer receive a separate preservation path, and the heavy-switching and defensive-drop entry checks are suppressed.
 
 Focused regression coverage verifies the initial uncommitted switch, successful attacks and self-targeting moves, Protect-blocked moves, player pivots, the HP thresholds, faster-threat requirement, and ordinary survival checks.
 
@@ -174,11 +174,15 @@ Dig/free-turn switching and broad type-matchup switching were also removed or di
 
 ### Absorption and immunity switches
 
-The AI can switch into type immunities, blocking abilities, or healing absorbers, but checks whether staying in can outspeed and KO first. Absorber switching is probabilistic rather than guaranteed to prevent deterministic baiting.
-
-The implementation centralizes type and move-property absorbers and uses dynamic move types where necessary.
+Commit # pending. A predicted or previously used attack can prompt one absorber roll for an ability that gains a boost or heals missing HP. Plain immunities including Levitate and type resistances do not prompt this switch. A charge turn does not give the same absorber another roll or reward a resistant or immune replacement. Independent reasons to leave can still rank replacements by resistance. Player switch prediction remains separate.
 
 Key commits: `b497956f2b`, `2a278a5a56`, `7ee8501957`, `9335949404`.
+
+### Damage progress and offensive drops
+
+Commit # pending. Singles smart switching checks usable attacks against the player's current HP even without stat drops. The minimum median damage is one sixth of remaining HP, raised to one third of maximum HP for known self-recovery or one quarter for Life Dew. Add modeled recurring healing and cap at current HP. Ordinary cached damage can meet the threshold immediately. Otherwise a read-only critical preview respects modeled Battle Armor, Shell Armor and ability bypass while ignoring Lucky Chant. Fixed damage stays fixed. Recovery evidence comes from move knowledge.
+
+With a suitable replacement, insufficient progress permits a 50% switch via `SHOULD_SWITCH_STALLED_PERCENTAGE`. Important utility moves and temporary semi-invulnerability suppress this check. A damaging move with a guaranteed self-drop of at least two Attack or Special Attack stages separately allows resetting the matching stat at −2 (50%) or below (100%), including in doubles. This exception depends on moveset access, regardless of the source of the drop.
 
 ### Repeated-switch immunity prediction
 
@@ -262,7 +266,9 @@ Commit # pending (AI-007 follow-up): the existing three-entry last-moves-used ri
 
 ### Last-chance priority
 
-Commit # pending. `AI_TryToFaint` gives a damaging non-KO priority move a last-chance bonus when a faster or Speed-tied foe threatens a KO. The first attempt has no repeat roll. The ordinary singles bonus starts at +3 to beat an ordinary +2 alternative, then falls to +2. Doubles retain +2. The existing singles roll to outrank a slow KO remains separate. Actual KO scoring takes precedence.
+Commit # 19cda216cf. `AI_TryToFaint` gives a damaging non-KO priority move a last-chance bonus when a faster or Speed-tied foe threatens a KO. The first attempt has no repeat roll. The ordinary singles bonus starts at +3 to beat an ordinary +2 alternative, then falls to +2. Doubles retain +2. Actual KO scoring takes precedence.
+
+Commit # pending. Only the first eligible singles attempt can roll for +6 to outrank a slow KO. Another usable move must qualify for slow KO scoring against the same target using cached damage and the predicted opposing move. Successful repeat rolls grant only +2 from this logic.
 
 After the selected attack reaches PP deduction, `usedLastChance` persists until that battler switches out. Opponent switches and intervening moves do not refresh it. Each subsequent eligible turn shares one `REPEAT_LAST_CHANCE_CHANCE` roll (50%) across that battler's priority moves, targets and scoring passes. Failure removes only the last-chance incentive. Move predictions and simulated partner choices cannot spend the first use.
 

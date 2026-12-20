@@ -61,6 +61,7 @@ script(global) OldaleTown_PokemonCenter_1F_EventScript_FatMan {
         msgbox(format("You can get hidden information like even what the opponent will do."))
         msgbox(format("Careful, though! You can actually change a POKéMON's stats in there!"))
         msgbox(format("If you want to play more honest, turn debug mode off, and you still get some more limited info from the battle menu, so long as you have a Pokedex."))
+        msgbox(format("You can also unlock the overworld debug menu by pressing R + START!"))
     } else {
         msgbox(format("Calculating damage by yourself is too difficult."))
         msgbox(format("Luckily, if you have a Pokedex, you can press SELECT during a battle to check battle info."))
