@@ -50,7 +50,7 @@ BOOTSTRAP_TAGS = (
     BootstrapTag("Player's Room / Pokemon Center", "Default PC Items", "item-array|src/player_pc.c|sNewGamePCItems"),
     BootstrapTag("Birch's Lab", "Held Item on Starter", "held-item|data/maps/LittlerootTown_ProfessorBirchsLab/scripts.pory|givemon"),
     BootstrapTag("Oldale Town", "New Berry Patches", "berry-trees|BERRY_TREE_OLDALE_IAPAPA,BERRY_TREE_OLDALE_AGUAV"),
-    BootstrapTag("Oldale Mart", "Mart Items", "marts|data/maps/OldaleTown_Mart/scripts.pory|Oldale_BasicMartItems,Oldale_StockedMartItemsResourceEVless,Oldale_StockedMartItemsResourceEVs,Oldale_StockedMartItemsResourcefulEVless,Oldale_StockedMartItemsResourcefulEVs"),
+    BootstrapTag("Oldale Mart", "Mart Items", "marts|data/maps/OldaleTown_Mart/scripts.pory|Oldale_StockedMartItemsResourceEVless,Oldale_StockedMartItemsResourceEVs,Oldale_StockedMartItemsResourcefulEVless,Oldale_StockedMartItemsResourcefulEVs"),
     BootstrapTag("Oldale Ruins 1F", "Ground Item", "map-items|OldaleRuins_1F|FLAG_ITEM_OLDALE_RUINS_1F_ABILITY_CAPSULE"),
     BootstrapTag("Route 102", "Berry Patches", "berry-trees|BERRY_TREE_ROUTE_102_ORAN,BERRY_TREE_ROUTE_102_PECHA"),
     BootstrapTag("Route 102", "Ground Item", "map-items|Route102|FLAG_ITEM_ROUTE_102_BRAVE_MINT"),

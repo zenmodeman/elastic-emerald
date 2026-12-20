@@ -222,10 +222,11 @@ static const struct MenuAction sItemStorage_MenuActions[] =
 static const u16 sNewGamePCItems[][2] =
 {
     {ITEM_POTION, 6 },
-    {ITEM_FRESH_WATER, 24},
-    {ITEM_LAVA_COOKIE, 24},
-    {ITEM_PLAIN_BOTTLE_CAP, 24},
-    {ITEM_SERIOUS_MINT, 12},
+    {ITEM_FRESH_WATER, 8},
+    {ITEM_LAVA_COOKIE, 4},
+    {ITEM_PLAIN_BOTTLE_CAP, 6},
+    {ITEM_EXP_CANDY_XS, 3},
+    {ITEM_POKE_BALL, 5},
     {ITEM_ORAN_BERRY, 4},
     {ITEM_PECHA_BERRY, 3},
     {ITEM_CHERI_BERRY, 3},
@@ -233,7 +234,7 @@ static const u16 sNewGamePCItems[][2] =
     {ITEM_RAWST_BERRY, 2},
     {ITEM_CHESTO_BERRY, 2},
     {ITEM_ASPEAR_BERRY, 2},
-    {ITEM_REPEL, 10},
+    {ITEM_REPEL, 5},
     { ITEM_NONE, 0 }
 };
 

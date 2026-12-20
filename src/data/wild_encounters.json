@@ -127,12 +127,12 @@
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_BIDOOF"
               },
               {
                 "min_level": 2,
-                "max_level": 5,
+                "max_level": 4,
                 "species": "SPECIES_BELLSPROUT"
               },
               {
@@ -142,77 +142,77 @@
               },
               {
                 "min_level": 2,
-                "max_level": 2,
+                "max_level": 5,
                 "species": "SPECIES_INKAY"
               },
               {
                 "min_level": 2,
-                "max_level": 5,
+                "max_level": 4,
                 "species": "SPECIES_ZIGZAGOON"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_SCORBUNNY"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_WOOPER"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_DWEBBLE"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_ROOKIDEE"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_VULPIX"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_MARILL"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_SCRAGGY"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_ZIGZAGOON_GALAR"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_WOOPER_PALDEA"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_LECHONK"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_GREAVARD"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_FRIGIBAX"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_YAMPER"
               },
               {
@@ -327,27 +327,27 @@
             "mons": [
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_WURMPLE"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_PIKIPEK"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_SENTRET"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_WURMPLE"
               },
               {
                 "min_level": 2,
-                "max_level": 4,
+                "max_level": 5,
                 "species": "SPECIES_PIKIPEK"
               }
             ]
