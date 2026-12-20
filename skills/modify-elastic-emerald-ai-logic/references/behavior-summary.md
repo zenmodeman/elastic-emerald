@@ -2,6 +2,8 @@
 
 ## Documentation status
 
+- **Commit # pending (Restricted Baton Pass)** — `CheckMoveLimitations` uses the player's visible stat stages through `IsBatonPassRestricted`, matching selection and execution. Opponents and partner controllers remain exempt. Keep this check separate from `MOVE_LIMITATION_UNUSABLE`, which AI move caching excludes.
+
 - **Committed in `5ea06f1594` (Heart Scale):** Attract and Captivate use the same gender eligibility predicate in runtime and AI scoring. The AI passes the move user's modeled effective hold effect. The target's item has no bearing on gender eligibility.
 
 - **Commit # pending (Expansion 1.18.0):** the switch context uses upstream party-slot types alongside Elastic’s fast-KO escape checks. Switch-in clears commitment and contact-ability counters. The reserved heavy-switching flag has its own bit so it cannot enable upstream deep partner thinking. Eelevate is breakable, so runtime and switch-in simulation agree that Mold Breaker bypasses its Ground immunity unless Ability Shield protects it.

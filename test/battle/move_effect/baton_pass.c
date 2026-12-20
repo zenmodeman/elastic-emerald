@@ -69,3 +69,101 @@ TO_DO_BATTLE_TEST("Baton Pass doesn't pass escape prevention secondary effect if
 // - Power Boost
 // - Power Drop
 // - Guard Boost
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass counts positive stages across the five combat stats")
+{
+    enum Move boost;
+    PARAMETRIZE { boost = MOVE_SWORDS_DANCE; }
+    PARAMETRIZE { boost = MOVE_IRON_DEFENSE; }
+    PARAMETRIZE { boost = MOVE_AGILITY; }
+    PARAMETRIZE { boost = MOVE_NASTY_PLOT; }
+    PARAMETRIZE { boost = MOVE_AMNESIA; }
+    PARAMETRIZE { boost = MOVE_CALM_MIND; }
+
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, boost); }
+        if (boost == MOVE_CALM_MIND)
+            TURN { MOVE(opponent, MOVE_GROWL); }
+        TURN { MOVE(player, MOVE_BATON_PASS, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows one stage plus Accuracy and Evasion")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HONE_CLAWS); }
+        TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
+        TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->statStages[STAT_ACC], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->statStages[STAT_EVASION], DEFAULT_STAT_STAGE + 1);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Baton Pass allows multiple stages outside Restricted Mode or for opponents")
+{
+    bool32 restricted;
+    PARAMETRIZE { restricted = FALSE; }
+    PARAMETRIZE { restricted = TRUE; }
+
+    GIVEN {
+        if (restricted)
+            FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        if (restricted) {
+            TURN { MOVE(opponent, MOVE_SWORDS_DANCE); }
+            TURN { MOVE(opponent, MOVE_BATON_PASS); SEND_OUT(opponent, 1); }
+        } else {
+            TURN { MOVE(player, MOVE_SWORDS_DANCE); }
+            TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
+        }
+    } THEN {
+        EXPECT_EQ((restricted ? opponent : player)->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass rechecks boosts gained after selection")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_WYNAUT) { Speed(5); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_DECORATE); MOVE(player, MOVE_BATON_PASS); }
+    } SCENE {
+        MESSAGE("Restricted Path: you can Baton Pass only +1 total in the main five stats!");
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass forces Struggle when no other move is usable")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_SWORDS_DANCE, 1}, {MOVE_BATON_PASS, 10}); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SWORDS_DANCE); }
+        TURN { FORCED_MOVE(player); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
+    }
+}

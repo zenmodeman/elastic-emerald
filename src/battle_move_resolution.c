@@ -1397,7 +1397,9 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         }
         break;
     case EFFECT_BATON_PASS:
-        if (!CanBattlerSwitch(cv->battlerAtk))
+        if (IsBatonPassRestricted(cv->battlerAtk))
+            battleScript = BattleScript_RestrictedBatonPassFails;
+        else if (!CanBattlerSwitch(cv->battlerAtk))
         {
             battleScript = BattleScript_ButItFailed;
         }

@@ -2427,6 +2427,20 @@ BattleScript_SelectingNotAllowedStuffCheeksInPalace::
 	printstring STRINGID_STUFFCHEEKSCANTSELECT
 	goto BattleScript_SelectingUnusableMoveInPalace
 
+BattleScript_SelectingRestrictedBatonPass::
+	printselectionstring STRINGID_RESTRICTEDBATONPASS
+	endselectionscript
+
+BattleScript_SelectingRestrictedBatonPassInPalace::
+	printstring STRINGID_RESTRICTEDBATONPASS
+	goto BattleScript_SelectingUnusableMoveInPalace
+
+BattleScript_RestrictedBatonPassFails::
+	pause B_WAIT_TIME_SHORT
+	printstring STRINGID_RESTRICTEDBATONPASS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 BattleScript_SelectingNotAllowedBelch::
 	printselectionstring STRINGID_BELCHCANTSELECT
 	endselectionscript

@@ -1277,6 +1277,21 @@ bool32 IsHealBlockPreventingMove(enum BattlerId battler, enum Move move)
     return IsHealingMove(move);
 }
 
+bool32 IsBatonPassRestricted(enum BattlerId battler)
+{
+    if (!FlagGet(FLAG_RESTRICTED_MODE) || !IsOnPlayerSide(battler) || BattlerIsPartner(battler))
+        return FALSE;
+
+    u32 boosts = 0;
+    for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+    {
+        u32 stage = gBattleMons[battler].statStages[stat];
+        if (stage > DEFAULT_STAT_STAGE)
+            boosts += stage - DEFAULT_STAT_STAGE;
+    }
+    return boosts > 1;
+}
+
 bool32 IsBelchPreventingMove(enum BattlerId battler, enum Move move)
 {
     if (GetMoveEffect(move) != EFFECT_BELCH)
@@ -1384,6 +1399,12 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
     if (dynamaxBypassCheck && zMoveBypassCheck && IsHealBlockPreventingMove(battler, move))
     {
         if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveHealBlockInPalace, BattleScript_SelectingNotAllowedMoveHealBlock))
+            limitations++;
+    }
+
+    if (dynamaxBypassCheck && moveEffect == EFFECT_BATON_PASS && IsBatonPassRestricted(battler))
+    {
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingRestrictedBatonPassInPalace, BattleScript_SelectingRestrictedBatonPass))
             limitations++;
     }
 
@@ -1554,6 +1575,8 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
             unusableMoves |= 1u << i;
         // Heal Block
         else if (check & MOVE_LIMITATION_HEAL_BLOCK && IsHealBlockPreventingMove(battler, move))
+            unusableMoves |= 1u << i;
+        else if (check & MOVE_LIMITATION_RESTRICTED_BATON_PASS && moveEffect == EFFECT_BATON_PASS && IsBatonPassRestricted(battler))
             unusableMoves |= 1u << i;
         // Belch
         else if (check & MOVE_LIMITATION_BELCH && IsBelchPreventingMove(battler, move))
