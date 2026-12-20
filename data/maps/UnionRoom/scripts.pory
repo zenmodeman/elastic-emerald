@@ -1,0 +1,98 @@
+mapscripts UnionRoom_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: UnionRoom_SetVisitors
+}
+
+script UnionRoom_Entrance {
+    lock
+    faceplayer
+    if (!flag(FLAG_SYS_POKEDEX_GET)) {
+        msgbox(format("The Union Room is where Trainers from different regions meet. Bring your Pokédex next time and I'll let you in!"))
+    } else {
+        msgbox(format("Welcome! Would you like to visit the Union Room?"), MSGBOX_YESNO)
+        if (var(VAR_RESULT) == YES) {
+            closemessage
+            special(SetUnionRoomReturnWarp)
+            warp(MAP_UNION_ROOM, 7, 9)
+            waitstate
+        }
+    }
+    release
+    end
+}
+
+script UnionRoom_Enthusiasts {
+    msgbox(format("Pokémon enthusiasts meet up here. Some know tricks you won't learn from a TM!"), MSGBOX_NPC)
+    end
+}
+
+script UnionRoom_DoubleBattles {
+    msgbox(format("In a double battle, Follow Me draws attacks away from a partner. Watch out for moves like Surf that hit both Pokémon!"), MSGBOX_NPC)
+    end
+}
+
+script(local) UnionRoom_SetVisitors {
+    setflag(FLAG_TEMP_2)
+    setflag(FLAG_TEMP_1)
+    specialvar(VAR_TEMP_0, GetUnionRoomOrigin)
+    if (var(VAR_TEMP_0) == MAP_OLDALE_TOWN_POKEMON_CENTER_2F) {
+        setvar(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MAN_3)
+        setvar(VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_HIKER)
+        clearflag(FLAG_TEMP_1)
+    }
+    end
+}
+
+script UnionRoom_EventScript_Attendant {
+    msgbox(format("Different Trainers visit each Pokémon Center. Step on the pad at the bottom of the room to head back."), MSGBOX_NPC)
+    end
+}
+
+script UnionRoom_Visitor1 {
+    lock
+    faceplayer
+    if (var(VAR_TEMP_0) == MAP_OLDALE_TOWN_POKEMON_CENTER_2F) {
+        call(UnionRoom_Finn)
+    }
+    release
+    end
+}
+
+script(local) UnionRoom_Finn {
+    if (flag(FLAG_OLDALE_ZIGZAGOON_TRADED)) {
+        msgbox(format("Your Zigzagoon's been digging through my rucksack. Found a biscuit I'd lost on the train back in Galar!"))
+        return
+    }
+    msgbox(format("I'm Finn, from Galar! Back home, our Zigzagoon are black and white. First time I saw a brown one here, I thought it had rolled in mud!"))
+    msgbox(format("Fancy trading a Hoenn Zigzagoon for my Galarian Zigzagoon, Riff?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    special(ChoosePartyMon)
+    if (var(VAR_0x8004) >= PARTY_SIZE) {
+        return
+    }
+    setvar(VAR_0x8005, INGAME_TRADE_GALAR_ZIGZAGOON)
+    specialvar(VAR_RESULT, GetInGameTradeSpeciesInfo)
+    copyvar(VAR_0x8009, VAR_RESULT)
+    specialvar(VAR_RESULT, GetTradeSpecies)
+    if (var(VAR_RESULT) != VAR_0x8009) {
+        msgbox(format("I'm after the brown-striped Zigzagoon from Hoenn."))
+        return
+    }
+    bufferpartymonnick(STR_VAR_1, VAR_0x8004)
+    msgbox(format("Trade {STR_VAR_1} for Riff? Any held item goes with your Pokémon."), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        return
+    }
+    special(CreateInGameTradePokemon)
+    special(DoInGameTradeScene)
+    setflag(FLAG_OLDALE_ZIGZAGOON_TRADED)
+    msgbox(format("Cheers! Riff loves a good scrap. Take care of him!"))
+}
+
+script UnionRoom_Visitor2 {
+    if (var(VAR_TEMP_0) == MAP_OLDALE_TOWN_POKEMON_CENTER_2F) {
+        msgbox(format("I hike all over Sinnoh. On Mt. Coronet I can follow my footprints back through the snow. Here I took one wrong turn and ended up in a flower shop!"), MSGBOX_NPC)
+    }
+    end
+}

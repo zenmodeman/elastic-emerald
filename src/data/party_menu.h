@@ -777,6 +777,7 @@ static const u8 *const sDescriptionStringTable[] =
     [PARTYBOX_DESC_HAVE]       = gText_Have,
     [PARTYBOX_DESC_DONT_HAVE]  = gText_DontHave,
     [PARTYBOX_DESC_NOT_READY]  = gText_NotReady,
+    [PARTYBOX_DESC_UNQUALIFIED] = COMPOUND_STRING("Unqualified"),
 };
 
 static const u16 sUnusedData[] =

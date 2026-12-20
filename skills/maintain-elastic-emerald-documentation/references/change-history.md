@@ -8,6 +8,12 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Fixed Finn's missing Union Room sprite by using Emerald's male Cooltrainer graphics.
+
+- **Commit # pending** Fixed talking to the party follower dereferencing a missing map template and prevented Trainer Hill from treating it as an opponent.
+
+- **Commit # pending** Added Hoenn's offline Union Room, Oldale's Galarian Zigzagoon trade and free Follow Me tutor. Fixed in-game trades using the trade ID as a party slot during the swap and nickname lookup.
+
 - **Commit # pending** Fixed zero-damage attacks masking fast KOs and empty threat lists implying a KO at 1 HP. Smart switching checks critical damage against recovery and limits immunity switches to beneficial absorbers.
 
 - **Commit # pending** Restricted the +6 last-chance priority bonus to the first attempt with a slower KO alternative.

@@ -4315,10 +4315,23 @@ static bool32 PollPartnerYesNoResponse(struct WirelessLink_URoom *data)
     return FALSE;
 }
 
+void SetUnionRoomReturnWarp(void)
+{
+    const struct WarpData *origin = &gSaveBlock1Ptr->location;
+    SetDynamicWarp(0, origin->mapGroup, origin->mapNum, WARP_ID_NONE);
+}
+
+u16 GetUnionRoomOrigin(void)
+{
+    const struct WarpData *origin = &gSaveBlock1Ptr->dynamicWarp;
+    return (origin->mapGroup << 8) | origin->mapNum;
+}
+
 bool32 InUnionRoom(void)
 {
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNION_ROOM)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_UNION_ROOM)
+        && FuncIsActiveTask(Task_RunUnionRoom)
         ? TRUE : FALSE;
 }
 

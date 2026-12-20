@@ -3666,14 +3666,16 @@ void SetObjectEventDirection(struct ObjectEvent *objectEvent, enum Direction dir
     objectEvent->movementDirection = direction;
 }
 
-static const u8 *GetObjectEventScriptPointerByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
-{
-    return GetObjectEventTemplateByLocalIdAndMap(localId, mapNum, mapGroup)->script;
-}
-
 const u8 *GetObjectEventScriptPointerByObjectEventId(u8 objectEventId)
 {
-    return GetObjectEventScriptPointerByLocalIdAndMap(gObjectEvents[objectEventId].localId, gObjectEvents[objectEventId].mapNum, gObjectEvents[objectEventId].mapGroup);
+    const struct ObjectEvent *object = &gObjectEvents[objectEventId];
+
+    // The party follower is spawned at runtime and has no map template.
+    if (object->localId == OBJ_EVENT_ID_FOLLOWER)
+        return EventScript_Follower;
+
+    const struct ObjectEventTemplate *template = GetObjectEventTemplateByLocalIdAndMap(object->localId, object->mapNum, object->mapGroup);
+    return template != NULL ? template->script : NULL;
 }
 
 u16 GetObjectEventFlagIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)

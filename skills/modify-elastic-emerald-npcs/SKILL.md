@@ -166,3 +166,15 @@ Register asynchronous party-selection specials with `waitstate=1` in `data/speci
 Set pregenerated berries in `src/data/berry_trees.h`. Keep tree IDs stable across releases. New games use these defaults. Map entry and Continue refresh only ripe trees with `stopGrowth` still set and a changed berry or out-of-range yield. Use `ItemIdToBerryType` because item order differs from berry ID order.
 
 For every new patch or conversion of empty soil, decide explicitly how older saves should receive it. An unused save slot looks like harvested soil. The refresh skips both to avoid replenishing harvested resources. If older saves need the new trees, arrange a patch-specific one-time trigger that those players can still reach. Check existing triggers such as Plenny in Dewford Town when changing defaults.
+
+## Hoenn Union Room and specialist tutors
+
+The middle desk in each Hoenn Center uses `UnionRoom_Entrance`. Keep the Pokédex gate there. The dynamic warp stores the return position and origin map. In `data/maps/UnionRoom/scripts.pory`, configure both visitor graphics in `UnionRoom_SetVisitors` and route their interactions by the same origin in `VAR_TEMP_0`. Unconfigured origins hide both visitors with `FLAG_TEMP_1`. Keep the other six wireless local IDs hidden with `FLAG_TEMP_2` while the avatar code references them. Check visitor graphics against the Emerald entries in `src/data/object_events/object_event_graphics_info_pointers.h`. The shared enum includes FRLG-only sprites. Emerald uses `OBJ_EVENT_GFX_MAN_3` for male Cooltrainers. The shared first-visit dialogue lives in `data/text/cable_club.inc`.
+
+For party trades, reject `VAR_0x8004 >= PARTY_SIZE` after `ChoosePartyMon`. Its cancel value is `PARTY_SLOT_CANCEL`. Keep the selected slot in `VAR_0x8004` and the trade ID in `VAR_0x8005` through creation and animation.
+
+The Oldale Follow Me tutor uses a dedicated party action so the compatibility labels and teaching decision share the species and Triumph check. Only scores from 20 through `MAX_TRIUMPH_COUNT` qualify. The claimed-reward sentinel is outside that range. Teaching spends no points and leaves normal teachable lists unchanged. Below 20, selecting a Sentret or Furret returns `FOLLOW_ME_TUTOR_UNQUALIFIED` with its party slot in `VAR_0x8004`. Branch on that result before `Script_BufferChosenMonTriumph` replaces it with the point total.
+
+Pokémon followers are enabled globally. The offline Union Room uses normal indoor follower rules. Keep space for the first live party Pokémon during scripted movement. Use `FLAG_TEMP_HIDE_FOLLOWER` only on maps that need to suppress it. Indoor sprites larger than 32×32 are already excluded by `UpdateFollowingPokemon`.
+
+Route the runtime party follower by `OBJ_EVENT_ID_FOLLOWER` to `EventScript_Follower` before looking up map templates or Trainer Hill opponents. Static overworld Pokémon keep their own map scripts.

@@ -27,6 +27,7 @@
 #define PARTY_ACTION_MINIGAME           13
 #define PARTY_ACTION_SEND_MON_TO_BOX    14
 #define PARTY_ACTION_CHOOSE_FAINTED_MON 15
+#define PARTY_ACTION_FOLLOW_ME_TUTOR    16
 
 // IDs for DisplayPartyMenuStdMessage, to display the message at the bottom of the party menu
 #define PARTY_MSG_CHOOSE_MON                0
@@ -80,6 +81,7 @@
 #define PARTYBOX_DESC_HAVE        12
 #define PARTYBOX_DESC_DONT_HAVE   13
 #define PARTYBOX_DESC_NOT_READY   14
+#define PARTYBOX_DESC_UNQUALIFIED 15
 #define PARTY_NOTHING_CHOSEN      0xFF
 
 #define SELECTWINDOW_ACTIONS     0
@@ -105,7 +107,11 @@ enum CanMoveBeLearned
     CAN_LEARN_MOVE,
     CANNOT_LEARN_MOVE,
     ALREADY_KNOWS_MOVE,
-    CANNOT_LEARN_MOVE_IS_EGG
+    CANNOT_LEARN_MOVE_IS_EGG,
+    CANNOT_LEARN_MOVE_LOW_TRIUMPH,
 };
+
+// Follow Me tutor also returns TRUE for success and FALSE for cancellation.
+#define FOLLOW_ME_TUTOR_UNQUALIFIED 2
 
 #endif // GUARD_CONSTANTS_PARTY_MENU_H

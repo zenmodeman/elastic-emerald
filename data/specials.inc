@@ -660,3 +660,6 @@ gSpecials::
 	def_special GetWeakSplitMaxStat
 	def_special ChoosePartyMonForWeakSplitMax, waitstate=1
 	def_special IsDebugModeEnabled
+	def_special SetUnionRoomReturnWarp
+	def_special GetUnionRoomOrigin
+	def_special ChooseMonForFollowMeTutor, waitstate=1

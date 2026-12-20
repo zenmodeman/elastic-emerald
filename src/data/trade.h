@@ -968,6 +968,18 @@ static const union AffineAnimCmd *const sAffineAnims_CrossingMonPics[] =
 
 static const struct InGameTrade sIngameTrades[] =
 {
+    [INGAME_TRADE_GALAR_ZIGZAGOON] =
+    {
+        .nickname = _("RIFF"),
+        .species = SPECIES_ZIGZAGOON_GALAR,
+        .ivs = {20, 25, 15, 25, 10, 15},
+        .otId = 48219,
+        .personality = 0x86,
+        .mailNum = -1,
+        .otName = _("FINN"),
+        .otGender = MALE,
+        .requestedSpecies = SPECIES_ZIGZAGOON,
+    },
     [INGAME_TRADE_SEEDOT] =
     {
         .nickname = _("DOTS"),

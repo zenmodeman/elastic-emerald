@@ -39,14 +39,15 @@ script(global) OldaleTown_PokemonCenter_1F_EventScript_Boy {
 script(global) OldaleTown_PokemonCenter_1F_EventScript_Girl {
     lock
     faceplayer
-    goto_if_set(FLAG_SYS_POKEDEX_GET, OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable)
-    msgbox(OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable, MSGBOX_DEFAULT)
-    release
-    end
-}
-
-script(global) OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable {
-    msgbox(OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub, MSGBOX_DEFAULT)
+    msgbox(format("Real Pokémon enthusiasts gather upstairs at Pokémon Centers!"))
+    msgbox(format("There's a Trainer up there who's just crazy about Furret! I only went up to pet it, and we talked about Double Battles for an hour!"))
+    msgbox(format("If you've battled tons with a Sentret or Furret, I'll bet you two would hit it off!"))
+    if (flag(FLAG_SYS_POKEDEX_GET)) {
+        msgbox(format("Oh, have you been to the Union Room yet?"))
+    } else {
+        msgbox(format("Once you get a Pokédex, you can visit the Union Room, too!"))
+    }
+    msgbox(format("Trainers from other regions drop by. You might even trade for a Pokémon from halfway around the world!"))
     release
     end
 }
@@ -84,17 +85,4 @@ text(local) OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat {
     "You can use their services as much\n"
     "as you like, and it's all for free.\l"
     "You never have to worry!"
-}
-
-text(local) OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable {
-    "The POKéMON WIRELESS CLUB on\n"
-    "the second floor was built recently.\p"
-    "But they say they're still making\n"
-    "adjustments."
-}
-
-text(local) OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub {
-    "The POKéMON WIRELESS CLUB on\n"
-    "the second floor was built recently.\p"
-    "I traded POKéMON right away."
 }

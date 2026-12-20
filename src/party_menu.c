@@ -1176,7 +1176,7 @@ static bool8 DisplayPartyPokemonDataForMoveTutorOrEvolutionItem(u8 slot)
     struct Pokemon *currentPokemon = &gParties[B_TRAINER_PLAYER][slot];
     enum Item item = gSpecialVar_ItemId;
 
-    if (gPartyMenu.action == PARTY_ACTION_MOVE_TUTOR)
+    if (gPartyMenu.action == PARTY_ACTION_MOVE_TUTOR || gPartyMenu.action == PARTY_ACTION_FOLLOW_ME_TUTOR)
     {
         gSpecialVar_Result = FALSE;
         DisplayPartyPokemonDataToTeachMove(slot, gSpecialVar_0x8005);
@@ -1217,6 +1217,9 @@ static void DisplayPartyPokemonDataToTeachMove(u8 slot, enum Move move)
     case CANNOT_LEARN_MOVE:
     case CANNOT_LEARN_MOVE_IS_EGG:
         DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_NOT_ABLE_2);
+        break;
+    case CANNOT_LEARN_MOVE_LOW_TRIUMPH:
+        DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_UNQUALIFIED);
         break;
     case ALREADY_KNOWS_MOVE:
         DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_LEARNED);
@@ -1568,6 +1571,7 @@ static void HandleChooseMonSelection(u8 taskId, s8 *slotPtr)
                 gItemUseCB(taskId, Task_ClosePartyMenuAfterText);
             }
             break;
+        case PARTY_ACTION_FOLLOW_ME_TUTOR:
         case PARTY_ACTION_MOVE_TUTOR:
             if (IsSelectedMonNotEgg((u8 *)slotPtr))
             {
@@ -2402,13 +2406,24 @@ static enum CanMoveBeLearned CanTeachMove(struct Pokemon *mon, enum Move move)
 {
     if (GetMonData(mon, MON_DATA_IS_EGG))
         return CANNOT_LEARN_MOVE_IS_EGG;
+    if (gPartyMenu.action == PARTY_ACTION_FOLLOW_ME_TUTOR)
+    {
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+        u32 triumph = GetMonData(mon, MON_DATA_TRIUMPH);
+
+        if (move != MOVE_FOLLOW_ME || (species != SPECIES_SENTRET && species != SPECIES_FURRET)
+         || triumph > MAX_TRIUMPH_COUNT)
+            return CANNOT_LEARN_MOVE;
+        if (triumph < 20)
+            return CANNOT_LEARN_MOVE_LOW_TRIUMPH;
+    }
     else if (!CanLearnTeachableMove(GetMonData(mon, MON_DATA_SPECIES_OR_EGG), move)
           || !DoesMonMeetRestrictedTeachableMoveLevelCheck(mon, move))
         return CANNOT_LEARN_MOVE;
-    else if (MonKnowsMove(mon, move) == TRUE)
+
+    if (MonKnowsMove(mon, move))
         return ALREADY_KNOWS_MOVE;
-    else
-        return CAN_LEARN_MOVE;
+    return CAN_LEARN_MOVE;
 }
 
 static void InitPartyMenuWindows(enum PartyMenuLayout layout)
@@ -7205,6 +7220,11 @@ static void TryTutorSelectedMon(u8 taskId)
         gPartyMenu.learnMoveState = 2;
         switch (CanTeachMove(mon, gPartyMenu.data1))
         {
+        case CANNOT_LEARN_MOVE_LOW_TRIUMPH:
+            gSpecialVar_0x8004 = gPartyMenu.slotId;
+            gSpecialVar_Result = FOLLOW_ME_TUTOR_UNQUALIFIED;
+            Task_ClosePartyMenu(taskId);
+            return;
         case CANNOT_LEARN_MOVE:
             DisplayLearnMoveMessageAndClose(taskId, gText_PkmnCantLearnMove);
             return;
@@ -7626,6 +7646,12 @@ static const u8 *GetFacilityCancelString(void)
 void ChooseMonForTradingBoard(enum PartyMenuType menuType, MainCallback callback)
 {
     InitPartyMenu(menuType, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, callback);
+}
+
+void ChooseMonForFollowMeTutor(void)
+{
+    gSpecialVar_0x8005 = MOVE_FOLLOW_ME;
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_FOLLOW_ME_TUTOR, FALSE, PARTY_MSG_TEACH_WHICH_MON, Task_HandleChooseMonInput, CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
 void ChooseMonForMoveTutor(void)

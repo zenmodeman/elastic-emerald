@@ -1590,7 +1590,7 @@ Common_EventScript_UnionRoomAttendant::
 #if IS_FRLG
 	call CableClub_EventScript_UnionRoomAttendant_Frlg
 #else
-	call CableClub_EventScript_UnionRoomAttendant
+	goto UnionRoom_Entrance
 #endif
 	end
 
@@ -1598,7 +1598,7 @@ Common_EventScript_WirelessClubAttendant::
 #if IS_FRLG
 	call CableClub_EventScript_WirelessClubAttendant_Frlg
 #else
-	call CableClub_EventScript_WirelessClubAttendant
+	goto UnionRoom_Enthusiasts
 #endif
 	end
 
@@ -1606,7 +1606,7 @@ Common_EventScript_DirectCornerAttendant::
 #if IS_FRLG
 	call CableClub_EventScript_DirectCornerAttendant_Frlg
 #else
-	call CableClub_EventScript_DirectCornerAttendant
+	goto UnionRoom_DoubleBattles
 #endif
 	end
 

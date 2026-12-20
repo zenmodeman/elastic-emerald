@@ -1,0 +1,48 @@
+raw `OldaleTown_PokemonCenter_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CableClub_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, CableClub_OnWarp
+	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, CableClub_OnTransition
+	.byte 0
+`
+
+script OldaleTown_PokemonCenter_2F_Tutor {
+    lock
+    faceplayer
+    msgbox(format("Furret's my favorite Pokémon! People tell me there are plenty of stronger Pokémon out there."))
+    msgbox(format("Heh! I know just what makes my partner special!"))
+    msgbox(format("My Furret has the Hidden Ability Covered. The added effects of attacks don't faze it one bit!"))
+    msgbox(format("In a Double Battle, I have Furret use Follow Me. It takes hits for its partner without worrying about those pesky side effects!"))
+    msgbox(format("Are you a Sentret or Furret fan, too? I'll teach yours Follow Me for free!"))
+    msgbox(format("But I want to see how far you've come together. Your Sentret or Furret needs at least 20 Triumph Points."))
+    msgbox(format("So, shall I teach it Follow Me?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        fadescreen(FADE_TO_BLACK)
+        special(ChooseMonForFollowMeTutor)
+        lock
+        faceplayer
+        if (var(VAR_RESULT) == FOLLOW_ME_TUTOR_UNQUALIFIED) {
+            special(Script_BufferChosenMonTriumph)
+            msgbox(format("Let's see... {STR_VAR_1} has {STR_VAR_2} out of the 20 Triumph Points it needs."))
+            msgbox(format("Keep battling together! I bet {STR_VAR_1} will surprise you. Come see us again when you reach 20!"))
+        } elif (var(VAR_RESULT) == TRUE) {
+            msgbox(format("There you go! Try Follow Me in a Double Battle. Your partner will steal the show!"))
+        } else {
+            msgbox(format("Come back anytime! My Furret and I will be right here."))
+        }
+    } else {
+        msgbox(format("Oh, well! It's always nice to meet another Furret fan!"))
+    }
+    release
+    end
+}
+
+script OldaleTown_PokemonCenter_2F_Furret {
+    lock
+    faceplayer
+    playmoncry(SPECIES_FURRET, CRY_MODE_NORMAL)
+    msgbox(format("Furret stretched up on its hind legs. Everyone turned to look!"))
+    waitmoncry
+    release
+    end
+}
