@@ -48,3 +48,85 @@ SINGLE_BATTLE_TEST("Mold Breaker, Teravolt and Turboblaze ignore Battle Armor an
         MESSAGE("A critical hit!");
     }
 }
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Mode blocks defensive setup with Battle Armor or Shell Armor")
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_DEFENSE_CURL; }
+    PARAMETRIZE { move = MOVE_STOCKPILE; }
+    PARAMETRIZE { move = MOVE_AMNESIA; }
+    PARAMETRIZE { move = MOVE_CALM_MIND; }
+    PARAMETRIZE { move = MOVE_CURSE; }
+    PARAMETRIZE { move = MOVE_REFLECT; }
+    PARAMETRIZE { move = MOVE_LIGHT_SCREEN; }
+    PARAMETRIZE { move = MOVE_ACUPRESSURE; }
+    PARAMETRIZE { move = MOVE_PSYSHIELD_BASH; }
+    PARAMETRIZE { move = MOVE_SKULL_BASH; }
+
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_ARMALDO) { Ability(ABILITY_BATTLE_ARMOR); }
+        PLAYER(SPECIES_KINGLER) { Ability(ABILITY_SHELL_ARMOR); }
+        OPPONENT(SPECIES_MAGIKARP);
+    } WHEN {
+        TURN { MOVE(player, move, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
+        TURN { SWITCH(player, 1); }
+        TURN { MOVE(player, move, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Mode permits chance-based defense boosts and offensive setup with Battle Armor")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_ARMALDO) { Ability(ABILITY_BATTLE_ARMOR); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_ANCIENT_POWER); }
+        TURN { MOVE(player, MOVE_SWORDS_DANCE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ANCIENT_POWER, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SWORDS_DANCE, player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted defense limits require active player crit immunity")
+{
+    bool32 restricted;
+    PARAMETRIZE { restricted = TRUE; }
+    PARAMETRIZE { restricted = FALSE; }
+
+    GIVEN {
+        if (restricted)
+            FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_KINGLER) { Ability(ABILITY_SHELL_ARMOR); }
+        OPPONENT(SPECIES_ARMALDO) { Ability(ABILITY_BATTLE_ARMOR); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_REFLECT); }
+        if (restricted)
+            TURN { MOVE(opponent, MOVE_GASTRO_ACID); }
+        TURN { MOVE(player, MOVE_AMNESIA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_AMNESIA, player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Mode allows Light Screen selected before gaining Shell Armor")
+{
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Ability(ABILITY_SHADOW_TAG); }
+        OPPONENT(SPECIES_KINGLER) { Speed(20); Ability(ABILITY_SHELL_ARMOR); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SKILL_SWAP); MOVE(player, MOVE_LIGHT_SCREEN); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, player);
+    } THEN {
+        EXPECT_EQ(player->ability, ABILITY_SHELL_ARMOR);
+    }
+}

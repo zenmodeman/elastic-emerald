@@ -316,6 +316,8 @@ extern const u8 BattleScript_SelectingNotAllowedStuffCheeksInPalace[];
 extern const u8 BattleScript_SelectingRestrictedBatonPass[];
 extern const u8 BattleScript_SelectingRestrictedBatonPassInPalace[];
 extern const u8 BattleScript_RestrictedBatonPassFails[];
+extern const u8 BattleScript_SelectingRestrictedDefense[];
+extern const u8 BattleScript_SelectingRestrictedDefenseInPalace[];
 extern const u8 BattleScript_SelectingNotAllowedBelch[];
 extern const u8 BattleScript_SelectingNotAllowedBelchInPalace[];
 extern const u8 BattleScript_PsychicSurgeActivates[];

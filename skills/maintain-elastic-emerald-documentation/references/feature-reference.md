@@ -24,7 +24,9 @@ See [Tier Points](../../../docs/gameplay/tier-points.md) for costs and eligibili
 
 ## Restricted Mode
 
-Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. The player can use Baton Pass only when positive stages across Attack, Defense, Special Attack, Special Defense, and Speed total at most one. Stat drops, Accuracy, and Evasion do not count.
+Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. The player can pass at most one positive stage across Attack, Defense, Special Attack, Special Defense, and Speed. With no boosts to those stats, Baton Pass permits up to two positive Evasion stages. Positive Evasion cannot accompany a boost to any of those five stats. Accuracy and stat drops do not count.
+
+With active Battle Armor or Shell Armor, the player cannot select Reflect, Light Screen, Acupressure, or moves that guarantee a Defense or Special Defense boost for the user. Chance-based boosts on attacks remain legal.
 
 Toxic Spikes consume one layer after poisoning an AI-controlled switch-in, even if the poison is immediately cured. This means if 2 Toxic Spikes are setup, it will amount to one Badly poison and one regular poison before expiring.
 

@@ -1277,6 +1277,37 @@ bool32 IsHealBlockPreventingMove(enum BattlerId battler, enum Move move)
     return IsHealingMove(move);
 }
 
+static bool32 IsDefenseMoveRestricted(enum BattlerId battler, enum Move move, enum Ability ability)
+{
+    if (ability != ABILITY_BATTLE_ARMOR && ability != ABILITY_SHELL_ARMOR)
+        return FALSE;
+    if (!FlagGet(FLAG_RESTRICTED_MODE) || !IsOnPlayerSide(battler) || BattlerIsPartner(battler))
+        return FALSE;
+
+    enum BattleMoveEffects effect = GetMoveEffect(move);
+    if (effect == EFFECT_REFLECT || effect == EFFECT_LIGHT_SCREEN || effect == EFFECT_ACUPRESSURE)
+        return TRUE;
+
+    // Resolve Curse dynamically and exclude moves that only boost allies.
+    bool32 targetsUser = GetBattlerMoveSelectionTargetType(battler, move) == TARGET_USER;
+    bool32 boostsGrassUser = effect == EFFECT_FLOWER_SHIELD && IS_BATTLER_OF_TYPE(battler, TYPE_GRASS);
+
+    u32 count = GetMoveAdditionalEffectCount(move);
+    for (u32 i = 0; i < count; i++)
+    {
+        const struct AdditionalEffect *extra = GetMoveAdditionalEffectById(move, i);
+        // Zero denotes a primary effect
+        //Less than 100% Def increasing moves are permitted.
+        if (extra->chance != 0 && extra->chance != 100)
+            continue;
+        if ((targetsUser || boostsGrassUser) && IsDefSpDefStatUpMove(extra))
+            return TRUE;
+        if (extra->moveEffect == MOVE_EFFECT_STAT_PLUS && extra->self && (extra->defense || extra->spDef))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 IsBatonPassRestricted(enum BattlerId battler)
 {
     if (!FlagGet(FLAG_RESTRICTED_MODE) || !IsOnPlayerSide(battler) || BattlerIsPartner(battler))
@@ -1289,6 +1320,10 @@ bool32 IsBatonPassRestricted(enum BattlerId battler)
         if (stage > DEFAULT_STAT_STAGE)
             boosts += stage - DEFAULT_STAT_STAGE;
     }
+    u32 evasion = gBattleMons[battler].statStages[STAT_EVASION];
+    if (evasion > DEFAULT_STAT_STAGE)
+        return boosts > 0 || evasion > DEFAULT_STAT_STAGE + 2;
+
     return boosts > 1;
 }
 
@@ -1399,6 +1434,12 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
     if (dynamaxBypassCheck && zMoveBypassCheck && IsHealBlockPreventingMove(battler, move))
     {
         if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveHealBlockInPalace, BattleScript_SelectingNotAllowedMoveHealBlock))
+            limitations++;
+    }
+
+    if (dynamaxBypassCheck && IsDefenseMoveRestricted(battler, move, GetBattlerAbility(battler)))
+    {
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingRestrictedDefenseInPalace, BattleScript_SelectingRestrictedDefense))
             limitations++;
     }
 
@@ -1575,6 +1616,8 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
             unusableMoves |= 1u << i;
         // Heal Block
         else if (check & MOVE_LIMITATION_HEAL_BLOCK && IsHealBlockPreventingMove(battler, move))
+            unusableMoves |= 1u << i;
+        else if (check & MOVE_LIMITATION_RESTRICTED_DEFENSE && IsDefenseMoveRestricted(battler, move, ability))
             unusableMoves |= 1u << i;
         else if (check & MOVE_LIMITATION_RESTRICTED_BATON_PASS && moveEffect == EFFECT_BATON_PASS && IsBatonPassRestricted(battler))
             unusableMoves |= 1u << i;

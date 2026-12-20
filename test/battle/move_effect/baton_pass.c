@@ -95,7 +95,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass counts positive stages 
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows one stage plus Accuracy and Evasion")
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows one Attack stage plus Accuracy")
 {
     GIVEN {
         FLAG_SET(FLAG_RESTRICTED_MODE);
@@ -104,12 +104,59 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows one stage plus A
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_HONE_CLAWS); }
-        TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(player->statStages[STAT_ACC], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(player->statStages[STAT_EVASION], DEFAULT_STAT_STAGE + 1);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows up to two Evasion stages with Accuracy")
+{
+    u32 evasion;
+    PARAMETRIZE { evasion = 1; }
+    PARAMETRIZE { evasion = 2; }
+
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_HONE_CLAWS); MOVE(opponent, MOVE_GROWL); }
+        TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
+        if (evasion == 2)
+            TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
+        TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(player->statStages[STAT_ACC], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->statStages[STAT_EVASION], DEFAULT_STAT_STAGE + evasion);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass blocks mixed boosts and three Evasion stages")
+{
+    bool32 mixed;
+    PARAMETRIZE { mixed = TRUE; }
+    PARAMETRIZE { mixed = FALSE; }
+
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
+        if (mixed) {
+            TURN { MOVE(player, MOVE_HONE_CLAWS); }
+        } else {
+            TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
+            TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
+        }
+        TURN { MOVE(player, MOVE_BATON_PASS, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }
 }
 
@@ -149,7 +196,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass rechecks boosts gained 
     } WHEN {
         TURN { MOVE(opponent, MOVE_DECORATE); MOVE(player, MOVE_BATON_PASS); }
     } SCENE {
-        MESSAGE("Restricted Path: you can Baton Pass only +1 total in the main five stats!");
+        MESSAGE("Restricted Path Baton Pass Limit: Passing these stats is unfair!");
     }
 }
 

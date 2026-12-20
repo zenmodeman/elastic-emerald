@@ -2441,6 +2441,14 @@ BattleScript_RestrictedBatonPassFails::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+BattleScript_SelectingRestrictedDefense::
+	printselectionstring STRINGID_RESTRICTEDDEFENSE
+	endselectionscript
+
+BattleScript_SelectingRestrictedDefenseInPalace::
+	printstring STRINGID_RESTRICTEDDEFENSE
+	goto BattleScript_SelectingUnusableMoveInPalace
+
 BattleScript_SelectingNotAllowedBelch::
 	printselectionstring STRINGID_BELCHCANTSELECT
 	endselectionscript

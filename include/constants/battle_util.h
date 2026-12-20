@@ -20,7 +20,8 @@
 
 #define MOVE_LIMITATION_PLACEHOLDER             (1 << 16)
 #define MOVE_LIMITATION_RESTRICTED_BATON_PASS   (1 << 17)
-#define MOVE_LIMITATIONS_ALL                    (0xFFFF | MOVE_LIMITATION_RESTRICTED_BATON_PASS)
+#define MOVE_LIMITATION_RESTRICTED_DEFENSE      (1 << 18)
+#define MOVE_LIMITATIONS_ALL                    (0xFFFF | MOVE_LIMITATION_RESTRICTED_BATON_PASS | MOVE_LIMITATION_RESTRICTED_DEFENSE)
 
 // Lowest and highest percentages used for damage roll calculations
 #define DMG_ROLL_PERCENT_LO 85
