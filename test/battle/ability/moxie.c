@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "test/battle.h"
+#include "battle_util.h"
 
 SINGLE_BATTLE_TEST("Elastic-tests: Restricted Moxie cannot stack after a prior Attack boost")
 {
@@ -203,5 +204,34 @@ DOUBLE_BATTLE_TEST("Moxie/Chilling Neigh does not increase damage done by the sa
     } THEN {
         EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(damage[0], damage[1]);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Moxie blocks Salamencite and Pinsirite only with positive Attack")
+{
+    enum Species species;
+    enum Item item;
+    PARAMETRIZE { species = SPECIES_SALAMENCE; item = ITEM_SALAMENCITE; }
+    PARAMETRIZE { species = SPECIES_PINSIR; item = ITEM_PINSIRITE; }
+    GIVEN {
+        FLAG_SET(FLAG_RESTRICTED_MODE);
+        PLAYER(species) { Ability(ABILITY_MOXIE); Item(item); }
+        OPPONENT(species) { Ability(ABILITY_MOXIE); Item(item); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_HOWL); MOVE(opponent, MOVE_HOWL); }
+    } THEN {
+        enum BattlerId playerId = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        enum BattlerId opponentId = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+        EXPECT(!CanMegaEvolve(playerId));
+        EXPECT(CanMegaEvolve(opponentId));
+        FlagClear(FLAG_RESTRICTED_MODE);
+        EXPECT(CanMegaEvolve(playerId));
+        FlagSet(FLAG_RESTRICTED_MODE);
+        gBattleMons[playerId].statStages[STAT_ATK] = DEFAULT_STAT_STAGE;
+        EXPECT(CanMegaEvolve(playerId));
+        gBattleMons[playerId].statStages[STAT_ATK]++;
+        gBattleMons[playerId].ability = ABILITY_HYPER_CUTTER;
+        EXPECT(CanMegaEvolve(playerId));
     }
 }

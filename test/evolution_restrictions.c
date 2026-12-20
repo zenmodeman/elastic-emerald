@@ -90,60 +90,61 @@ TEST("Elastic-tests: Evolution restrictions: ordinary Wurmple keeps both persona
     EXPECT_EQ(GetNormalEvolution(&mon), SPECIES_SILCOON);
 }
 
-TEST("Elastic-tests: Evolution restrictions: Nidorina and Nidorino require level 25 in Restricted Mode")
+TEST("Elastic-tests: Restricted item levels gate use but preserve the matching party menu preview")
 {
-    enum Species species;
+    enum Species species = SPECIES_NONE;
+    const struct Evolution *evolution = NULL;
+    u32 minimumLevel = 0;
     struct Pokemon mon;
 
-    PARAMETRIZE { species = SPECIES_NIDORINA; }
-    PARAMETRIZE { species = SPECIES_NIDORINO; }
+    for (enum Species id = SPECIES_NONE + 1; id < NUM_SPECIES; id++)
+    {
+        if (!IsSpeciesEnabled(id))
+            continue;
+        for (const struct Evolution *evo = GetSpeciesEvolutions(id); evo != NULL && evo->method != EVOLUTIONS_END; evo++)
+        {
+            if (evo->method != EVO_ITEM || evo->params == NULL)
+                continue;
+            for (u32 j = 0; evo->params[j].condition != CONDITIONS_END; j++)
+            {
+                if (evo->params[j].condition == IF_MIN_RESTRICTED_LEVEL)
+                {
+                    PARAMETRIZE_LABEL("%S", GetSpeciesName(id)) {
+                        species = id;
+                        evolution = evo;
+                        minimumLevel = evo->params[j].arg1;
+                    }
+                }
+            }
+        }
+    }
+
+    EXPECT(evolution != NULL);
+    enum Item item = evolution->param;
+    CreateMon(&mon, species, minimumLevel - 1, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, item, NULL, NULL, CHECK_EVO), evolution->targetSpecies);
+    EXPECT(!DoesNotMeetRestrictedEvoItemConditions(&mon, item));
+
     FlagSet(FLAG_RESTRICTED_MODE);
-    CreateMon(&mon, species, 24, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT(DoesNotMeetRestrictedEvoItemConditions(&mon, ITEM_MOON_STONE));
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_CHECK, item, NULL, NULL, CHECK_EVO), evolution->targetSpecies);
+    EXPECT(DoesNotMeetRestrictedEvoItemConditions(&mon, item));
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, item, NULL, NULL, CHECK_EVO), SPECIES_NONE);
+
+    CreateMon(&mon, species, minimumLevel, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT(!DoesNotMeetRestrictedEvoItemConditions(&mon, item));
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, item, NULL, NULL, CHECK_EVO), evolution->targetSpecies);
 }
 
-TEST("Elastic-tests: Evolution restrictions: Nidorina and Nidorino unlock at level 25")
+TEST("Elastic-tests: Restricted item levels leave unrelated items and trade evolutions alone")
 {
-    enum Species species;
     struct Pokemon mon;
 
-    PARAMETRIZE { species = SPECIES_NIDORINA; }
-    PARAMETRIZE { species = SPECIES_NIDORINO; }
     FlagSet(FLAG_RESTRICTED_MODE);
-    CreateMon(&mon, species, 25, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT(!DoesNotMeetRestrictedEvoItemConditions(&mon, ITEM_MOON_STONE));
-}
-
-TEST("Elastic-tests: Evolution restrictions: trade and Slowpoke item evolutions require level 32")
-{
-    enum Species species;
-    struct Pokemon mon;
-
-    PARAMETRIZE { species = SPECIES_SLOWPOKE; }
-    PARAMETRIZE { species = SPECIES_SLOWBRO_GALAR; }
-    PARAMETRIZE { species = SPECIES_KADABRA; }
-    PARAMETRIZE { species = SPECIES_GRAVELER; }
-    PARAMETRIZE { species = SPECIES_MACHOKE; }
-    PARAMETRIZE { species = SPECIES_HAUNTER; }
-    FlagSet(FLAG_RESTRICTED_MODE);
-    CreateMon(&mon, species, 31, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT(DoesNotMeetRestrictedEvoItemConditions(&mon, ITEM_LINKING_CORD));
-}
-
-TEST("Elastic-tests: Evolution restrictions: trade and Slowpoke item evolutions unlock at level 32")
-{
-    enum Species species;
-    struct Pokemon mon;
-
-    PARAMETRIZE { species = SPECIES_SLOWPOKE; }
-    PARAMETRIZE { species = SPECIES_SLOWBRO_GALAR; }
-    PARAMETRIZE { species = SPECIES_KADABRA; }
-    PARAMETRIZE { species = SPECIES_GRAVELER; }
-    PARAMETRIZE { species = SPECIES_MACHOKE; }
-    PARAMETRIZE { species = SPECIES_HAUNTER; }
-    FlagSet(FLAG_RESTRICTED_MODE);
-    CreateMon(&mon, species, 32, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&mon, SPECIES_SLOWPOKE, 5, 0, OTID_STRUCT_PLAYER_ID);
     EXPECT(!DoesNotMeetRestrictedEvoItemConditions(&mon, ITEM_LINKING_CORD));
+
+    CreateMon(&mon, SPECIES_KADABRA, 16, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_TRADE, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_ALAKAZAM);
 }
 
 TEST("Elastic-tests: Evolution restrictions: unrelated item evolutions remain unrestricted")
@@ -380,16 +381,24 @@ TEST("Elastic-tests: Evolution never overwrites Chansey's existing held item")
     EXPECT_EQ(GetMonData(&mon, MON_DATA_HELD_ITEM), ITEM_ORAN_BERRY);
 }
 
-TEST("Elastic-tests: Chansey's Lucky Punch locks until the eighth badge in Restricted Mode")
+TEST("Elastic-tests: Restricted Chansey can only swap Lucky Punch and Lucky Egg until badge eight")
 {
-    EXPECT(!IsHeldItemLocked(SPECIES_CHANSEY, ITEM_LUCKY_PUNCH));
+    enum Item heldItem, replacement;
+    PARAMETRIZE { heldItem = ITEM_LUCKY_PUNCH; replacement = ITEM_LUCKY_EGG; }
+    PARAMETRIZE { heldItem = ITEM_LUCKY_EGG; replacement = ITEM_LUCKY_PUNCH; }
+
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_NONE));
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_EVIOLITE));
 
     FlagSet(FLAG_RESTRICTED_MODE);
     FlagSet(FLAG_BADGE07_GET);
-    EXPECT(IsHeldItemLocked(SPECIES_CHANSEY, ITEM_LUCKY_PUNCH));
-    EXPECT(!IsHeldItemLocked(SPECIES_CHANSEY, ITEM_ORAN_BERRY));
-    EXPECT(!IsHeldItemLocked(SPECIES_BLISSEY, ITEM_LUCKY_PUNCH));
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, replacement));
+    EXPECT(IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_NONE));
+    EXPECT(IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_EVIOLITE));
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, ITEM_ORAN_BERRY, ITEM_NONE));
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_BLISSEY, heldItem, ITEM_NONE));
 
     FlagSet(FLAG_BADGE08_GET);
-    EXPECT(!IsHeldItemLocked(SPECIES_CHANSEY, ITEM_LUCKY_PUNCH));
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_NONE));
+    EXPECT(!IsHeldItemChangeBlocked(SPECIES_CHANSEY, heldItem, ITEM_EVIOLITE));
 }

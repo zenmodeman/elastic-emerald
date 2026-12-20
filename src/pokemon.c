@@ -3434,38 +3434,36 @@ bool32 TryGiveEvolutionHeldItem(struct Pokemon *mon, enum Species originalSpecie
     return TRUE;
 }
 
-bool32 IsHeldItemLocked(enum Species species, enum Item item)
+bool32 IsHeldItemChangeBlocked(enum Species species, enum Item heldItem, enum Item replacement)
 {
-    return species == SPECIES_CHANSEY && item == ITEM_LUCKY_PUNCH
-        && FlagGet(FLAG_RESTRICTED_MODE) && !FlagGet(FLAG_BADGE08_GET);
+    if (species != SPECIES_CHANSEY || !FlagGet(FLAG_RESTRICTED_MODE) || FlagGet(FLAG_BADGE08_GET))
+        return FALSE;
+
+    if (heldItem == ITEM_LUCKY_PUNCH)
+        return replacement != ITEM_LUCKY_EGG;
+    if (heldItem == ITEM_LUCKY_EGG)
+        return replacement != ITEM_LUCKY_PUNCH;
+    return FALSE;
 }
 
 bool32 DoesNotMeetRestrictedEvoItemConditions(struct Pokemon *mon, enum Item item)
 {
-    enum Species species;
-    u32 level;
-
     if (!FlagGet(FLAG_RESTRICTED_MODE))
         return FALSE;
 
-    species = GetMonData(mon, MON_DATA_SPECIES);
-    level = GetMonData(mon, MON_DATA_LEVEL);
-
-    switch (species)
+    const struct Evolution *evo = GetSpeciesEvolutions(GetMonData(mon, MON_DATA_SPECIES));
+    for (; evo != NULL && evo->method != EVOLUTIONS_END; evo++)
     {
-    case SPECIES_NIDORINA:
-    case SPECIES_NIDORINO:
-        return level < 25;
-    case SPECIES_SLOWPOKE:
-    case SPECIES_SLOWBRO_GALAR:
-    case SPECIES_KADABRA:
-    case SPECIES_GRAVELER:
-    case SPECIES_MACHOKE:
-    case SPECIES_HAUNTER:
-        return level < 32;
-    default:
-        return FALSE;
+        if (evo->method != EVO_ITEM || evo->param != item)
+            continue;
+
+        for (const struct EvolutionParam *param = evo->params; param != NULL && param->condition != CONDITIONS_END; param++)
+        {
+            if (param->condition == IF_MIN_RESTRICTED_LEVEL)
+                return GetMonData(mon, MON_DATA_LEVEL) < param->arg1;
+        }
     }
+    return FALSE;
 }
 
 const u16 *GetSpeciesFormTable(enum Species species)
@@ -3893,7 +3891,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot 
                             bool32 canStopEvo = TRUE;
                             enum Species targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, item, NULL, &canStopEvo, CHECK_EVO);
 
-                            if (targetSpecies != SPECIES_NONE && !DoesNotMeetRestrictedEvoItemConditions(mon, item))
+                            if (targetSpecies != SPECIES_NONE)
                             {
                                 GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, item, NULL, &canStopEvo, DO_EVO);
                                 BeginEvolutionScene(mon, targetSpecies, canStopEvo, partyIndex);
@@ -4512,7 +4510,7 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         // Elastic Emerald additional criteria
         case IF_MIN_RESTRICTED_LEVEL:
-            if (!FlagGet(FLAG_RESTRICTED_MODE) || level >= params[i].arg1)
+            if (evoState == CHECK_EVO_ITEM_COMPATIBILITY || !FlagGet(FLAG_RESTRICTED_MODE) || level >= params[i].arg1)
                 currentCondition = TRUE;
             break;
         case IF_MONOTYPE_MATCHES_ONE_OF_TWO_TYPES:
@@ -4637,6 +4635,8 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
         break;
     case EVO_MODE_ITEM_USE:
     case EVO_MODE_ITEM_CHECK:
+        if (mode == EVO_MODE_ITEM_CHECK)
+            evoState = CHECK_EVO_ITEM_COMPATIBILITY;
         for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         {
             bool32 conditionsMet = FALSE;
@@ -5707,6 +5707,14 @@ static inline bool32 CanFirstMonBoostHeldItemRarity(void)
     return FALSE;
 }
 
+// Chansey replaces the empty roll with its common item, including on DexNav searches.
+enum Item GetWildChanseyHeldItem(u32 roll)
+{
+    return roll < (CanFirstMonBoostHeldItemRarity() ? 80 : 95)
+        ? gSpeciesInfo[SPECIES_CHANSEY].itemCommon
+        : gSpeciesInfo[SPECIES_CHANSEY].itemRare;
+}
+
 void SetWildMonHeldItem(void)
 {
     u16 rnd;
@@ -5724,7 +5732,12 @@ void SetWildMonHeldItem(void)
 
         rnd = Random() % 100;
         species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_SPECIES, 0);
-        if (gMapHeader.mapLayoutId == LAYOUT_ALTERING_CAVE)
+        if (species == SPECIES_CHANSEY)
+        {
+            enum Item item = GetWildChanseyHeldItem(rnd);
+            SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HELD_ITEM, &item);
+        }
+        else if (gMapHeader.mapLayoutId == LAYOUT_ALTERING_CAVE)
         {
             s32 alteringCaveId = GetWildMonTableIdInAlteringCave(species);
             if (alteringCaveId != 0)

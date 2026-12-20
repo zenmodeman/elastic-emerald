@@ -26,6 +26,10 @@ See [Tier Points](../../../docs/gameplay/tier-points.md) for costs and eligibili
 
 Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. Restricted Mode blocks Box Link in the Elite Four and Champion rooms and all five connecting halls. The player can pass at most one positive stage across Attack, Defense, Special Attack, Special Defense, and Speed. With no boosts to those stats, Baton Pass permits up to two positive Evasion stages. Positive Evasion cannot accompany a boost to any of those five stats. Accuracy and stat drops do not count.
 
+The player cannot use the Bag in trainer battles. Salamencite and Pinsirite cannot trigger Mega Evolution for a player's Pokémon with active Moxie and positive Attack stages.
+
+Restricted Mode gates only Ability Patches that grant Hidden Abilities. Pincurchin and both Indeedee forms require badge seven. The Wingull, Vulpix (both regions), and Grookey lines, Poliwag, Poliwhirl, Politoed, and Torkoal require badge eight. Reverse patches remain subject to the usual Tier Point check.
+
 With active Battle Armor or Shell Armor, the player cannot select Reflect, Light Screen, Acupressure, or moves that guarantee a Defense or Special Defense boost for the user. Chance-based boosts on attacks remain legal.
 
 Toxic Spikes consume one layer after poisoning an AI-controlled switch-in, even if the poison is immediately cured. This means if 2 Toxic Spikes are setup, it will amount to one Badly poison and one regular poison before expiring.
@@ -34,7 +38,11 @@ For the player's own Pokémon, an incoming hit cannot trigger an ability boost t
 
 Player Defiant and Competitive boosts are capped at two positive stages. Moxie-family abilities cannot add another boost once the relevant stat is positive. Mirror Herb copies only boosts directly given to its target by Swagger, Flatter, Spicy Extract, or Decorate. Opponent abilities retain their ordinary behavior.
 
-Happiny's evolution into Chansey awards a held Lucky Punch when the held-item slot is empty, before evolution moves are offered. In Restricted Mode, Chansey keeps its Lucky Punch equipped until badge eight and requires both level 60 and sufficient friendship to evolve into Blissey.
+The Pokédex shows additional evolution level requirements only in Restricted Mode. Moon Stone use on Nidorina and Nidorino requires level 30. King's Rock use on Slowpoke and Linking Cord use on Kadabra, Graveler, Machoke, and Haunter require level 32. These minimums apply only to the item method. The party menu shows a matching item as Not Ready below its minimum.
+
+Wild Chansey in all modes, including DexNav searches, holds Lucky Punch (95%) or Lucky Egg (5%). A Compound Eyes or Super Luck lead raises the Lucky Egg chance to 20%.
+
+Happiny's evolution into Chansey awards a held Lucky Punch when the held-item slot is empty, before evolution moves are offered. Until badge eight in Restricted Mode, Chansey holding Lucky Punch or Lucky Egg accepts only a swap for the other item. Chansey requires both level 60 and sufficient friendship to evolve into Blissey in Restricted Mode.
 
 
 ## Bag pockets

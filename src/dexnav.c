@@ -1285,6 +1285,9 @@ static enum Item DexNavGenerateHeldItem(enum Species species, u8 searchLevel)
     enum Item item1 = gSpeciesInfo[species].itemCommon;
     enum Item item2 = gSpeciesInfo[species].itemRare;
 
+    if (species == SPECIES_CHANSEY)
+        return GetWildChanseyHeldItem(randVal);
+
     // if both are the same, 100% to hold
     if (item1 == item2)
         return item1;

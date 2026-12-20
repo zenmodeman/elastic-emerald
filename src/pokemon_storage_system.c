@@ -3184,18 +3184,18 @@ static void Task_ShowMarkMenu(u8 taskId)
     }
 }
 
-static bool32 TryShowHeldItemLockMessage(void)
+static bool32 TryShowHeldItemLockMessage(enum Item replacement)
 {
     u8 message[64];
 
-    if (!IsHeldItemLocked(sStorage->displayMonSpecies, sStorage->displayMonItemId))
+    if (!IsHeldItemChangeBlocked(sStorage->displayMonSpecies, sStorage->displayMonItemId, replacement))
         return FALSE;
 
     PlaySE(SE_FAILURE);
     LoadUserWindowBorderGfx(WIN_HELD_ITEM_LOCK, 2, BG_PLTT_ID(13));
     FillWindowPixelBuffer(WIN_HELD_ITEM_LOCK, PIXEL_FILL(1));
     // This window handles dismissal in MSTATE_WAIT_HELD_ITEM_LOCK_MSG.
-    StringCopy(message, gText_ChanseyLuckyPunchLocked);
+    StringCopy(message, gText_ChanseyLuckyItemLocked);
     StripExtCtrlCodes(message);
     AddTextPrinterParameterized(WIN_HELD_ITEM_LOCK, FONT_SMALL, message, 0, 0, TEXT_SKIP_DRAW, NULL);
     DrawTextBorderOuter(WIN_HELD_ITEM_LOCK, 2, 14);
@@ -3212,7 +3212,7 @@ static void Task_TakeItemForMoving(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
-        if (TryShowHeldItemLockMessage())
+        if (TryShowHeldItemLockMessage(ITEM_NONE))
             break;
         if (!ItemIsMail(sStorage->displayMonItemId))
         {
@@ -3289,7 +3289,7 @@ static void Task_ItemToBag(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
-        if (TryShowHeldItemLockMessage())
+        if (TryShowHeldItemLockMessage(ITEM_NONE))
             break;
         if (!AddBagItem(sStorage->displayMonItemId, 1))
         {
@@ -3339,7 +3339,7 @@ static void Task_SwitchSelectedItem(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
-        if (TryShowHeldItemLockMessage())
+        if (TryShowHeldItemLockMessage(GetMovingItemId()))
             break;
         if (!ItemIsMail(sStorage->displayMonItemId))
         {

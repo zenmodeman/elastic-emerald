@@ -3785,12 +3785,11 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
             // Check for additional conditions. Skips if there's no additional conditions.
             for (u32 j = 0; evolutions[i].params != NULL && evolutions[i].params[j].condition != CONDITIONS_END; j++)
             {
-                if (j == 0)
-                {
-                    StringAppend(gStringVar4, COMPOUND_STRING(", "));
-                }
-
                 enum EvolutionConditions condition = evolutions[i].params[j].condition;
+                if (condition == IF_MIN_RESTRICTED_LEVEL && !FlagGet(FLAG_RESTRICTED_MODE))
+                    continue;
+
+                StringAppend(gStringVar4, COMPOUND_STRING(", "));
                 switch (condition)
                 {
                 // Gen 2
@@ -4014,7 +4013,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     break;
                 // Elastic additional criteria
                 case IF_MIN_RESTRICTED_LEVEL:
-                    StringAppend(gStringVar4, COMPOUND_STRING("Restricted Mode {LV}"));
+                    StringAppend(gStringVar4, COMPOUND_STRING("{LV}"));
                     ConvertIntToDecimalStringN(gStringVar2, evolutions[i].params[j].arg1, STR_CONV_MODE_LEFT_ALIGN, 3);
                     StringAppend(gStringVar4, gStringVar2);
                     StringAppend(gStringVar4, COMPOUND_STRING("+"));
@@ -4036,11 +4035,6 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     break;
                 case CONDITIONS_END:
                     break;
-                }
-
-                if (evolutions[i].params[j+1].condition != CONDITIONS_END)
-                {
-                    StringAppend(gStringVar4, COMPOUND_STRING(", "));
                 }
             }
         }

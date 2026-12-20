@@ -380,6 +380,7 @@ enum EvolutionEventResult {
 enum EvoState {
     CHECK_EVO,
     DO_EVO,
+    CHECK_EVO_ITEM_COMPATIBILITY, // Show matching items as Not Ready below a Restricted Mode level.
 };
 
 enum PokemonJumpType {

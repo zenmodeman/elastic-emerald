@@ -492,6 +492,8 @@ script PetalburgWoods_EventScript_Aurelio{
 		msgbox(format("These woods are a joy. Almost as much as studying at the Rustoboro trainer school alongside Roxanne."))
 		msgbox(format("What's that, you beat Roxanne? You must be above my league!"))
 		msgbox(format("I hope to battle her again sometime."))
+		release
+		end
 	}
     msgbox(format("I've always been fond of these woods."))
 	if(flag(TRAINER_FLAGS_START + TRAINER_JAMES_1) && flag(TRAINER_FLAGS_START + TRAINER_LYLE)){

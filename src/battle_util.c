@@ -9152,6 +9152,13 @@ bool32 CanMegaEvolve(enum BattlerId battler)
 
     enum Ability ability = GetBattlerAbility(battler);
 
+    if (ability == ABILITY_MOXIE
+        && (gBattleMons[battler].item == ITEM_SALAMENCITE || gBattleMons[battler].item == ITEM_PINSIRITE)
+        && gBattleMons[battler].statStages[STAT_ATK] > DEFAULT_STAT_STAGE
+        && IsOnPlayerSide(battler) && !BattlerIsPartner(battler)
+        && FlagGet(FLAG_RESTRICTED_MODE))
+        return FALSE;
+
     // Check if there is an entry in the form change table for regular Mega Evolution and battler is holding Mega Stone.
     if (GetBattleFormChangeTargetSpecies(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability) != gBattleMons[battler].species)
         return TRUE;
@@ -11630,6 +11637,9 @@ bool32 IsBattlerInvalidForSpreadMove(enum BattlerId battlerAtk, enum BattlerId b
 
 bool32 IsAllowedToUseBag(void)
 {
+    if (IsTrainerBattle() && FlagGet(FLAG_RESTRICTED_MODE))
+        return FALSE;
+
     switch (VarGet(B_VAR_NO_BAG_USE))
     {
     case NO_BAG_RESTRICTION:

@@ -8,7 +8,15 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
-- **Commit # pending** Restricted Mode now blocks Box Link in Pokémon League Hall 4, which uses a separate layout from the other connecting halls.
+- **Commit # pending** Wild Chansey always holds Lucky Punch or Lucky Egg. Corrected the Hidden Ability patch guard and aligned badge checks with the updated progression rules.
+
+- **Commit # pending** Restored the Restricted Mode trainer battle Bag ban and added badge gates for weather and terrain Ability Patches and a Moxie Mega Evolution restriction.
+
+- **Commit # pending** Aurelio stops offering his battle and berries after the Stone Badge in Restricted Mode.
+
+- **Commit # pending** The Pokédex shows Restricted Mode evolution levels only in that mode, including item evolutions.
+
+- **Commit # 5b3c975c2b** Restricted Mode now blocks Box Link in Pokémon League Hall 4, which uses a separate layout from the other connecting halls.
 
 - **Commit # pending** Fixed Finn's missing Union Room sprite by using Emerald's male Cooltrainer graphics.
 

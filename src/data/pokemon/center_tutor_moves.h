@@ -14,6 +14,7 @@ const u16 gPreGym1TutorSetup[] = {
     MOVE_FLOWER_SHIELD,
     MOVE_HARDEN,
     MOVE_DEFENSE_CURL,
+    MOVE_MAGNETIC_FLUX,
 };
 
 const u16 gPreGym2Tutor[] = {
@@ -130,6 +131,11 @@ const u16 gPreGym5TutorSetup[] = {
     MOVE_SWAGGER,
     MOVE_ENCORE,
     MOVE_TOXIC_SPIKES,
+    MOVE_RAIN_DANCE,
+    MOVE_SUNNY_DAY,
+    MOVE_HAIL,
+    MOVE_SANDSTORM,
+    MOVE_PROTECT, 
 };
 
 const u16 gPreGym6Tutor[] = {

@@ -2154,14 +2154,14 @@ static void GiveItemToMon(struct Pokemon *mon, enum Item item)
     TryItemHoldFormChange(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], gPartyMenu.slotId, B_TRAINER_PLAYER);
 }
 
-static bool32 IsMonHeldItemLocked(struct Pokemon *mon)
+static bool32 IsMonHeldItemChangeBlocked(struct Pokemon *mon, enum Item replacement)
 {
-    return IsHeldItemLocked(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_HELD_ITEM));
+    return IsHeldItemChangeBlocked(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_HELD_ITEM), replacement);
 }
 
 static void DisplayHeldItemLockedMessage(u8 taskId)
 {
-    DisplayPartyMenuMessage(gText_ChanseyLuckyPunchLocked, TRUE);
+    DisplayPartyMenuMessage(gText_ChanseyLuckyItemLocked, TRUE);
     ScheduleBgCopyTilemapToVram(2);
     gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
 }
@@ -2181,7 +2181,7 @@ static enum TryTakeMonItemResult TryTakeMonItem(struct Pokemon *mon)
     if (item == ITEM_NONE)
         return TAKE_NO_ITEM;
 
-    if (IsMonHeldItemLocked(mon))
+    if (IsMonHeldItemChangeBlocked(mon, ITEM_NONE))
         return TAKE_LOCKED;
 
     if (!AddBagItem(item, 1))
@@ -3606,7 +3606,7 @@ static void Task_SwitchHoldItemsPrompt(u8 taskId)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
 
-        if (IsMonHeldItemLocked(mon))
+        if (IsMonHeldItemChangeBlocked(mon, gSpecialVar_ItemId))
         {
             DisplayHeldItemLockedMessage(taskId);
             return;
@@ -3776,7 +3776,7 @@ static void CursorCb_Toss(u8 taskId)
     PlaySE(SE_SELECT);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
-    if (IsMonHeldItemLocked(mon))
+    if (IsMonHeldItemChangeBlocked(mon, ITEM_NONE))
         DisplayHeldItemLockedMessage(taskId);
     else if (item == ITEM_NONE)
     {
@@ -5150,6 +5150,41 @@ void ItemUseCB_AbilityCapsule(u8 taskId, TaskFunc task)
     gTasks[taskId].func = Task_AbilityCapsule;
 }
 
+bool32 IsAbilityPatchRestricted(enum Species species, u8 newAbilityNum)
+{
+    if (!FlagGet(FLAG_RESTRICTED_MODE))
+        return FALSE;
+
+    switch (species)
+    {
+    // Drizzle, Drought, and the Alolan Vulpix line
+    // Include pre-evolutions that carry the hidden slot into a weather setter.
+    case SPECIES_WINGULL:
+    case SPECIES_PELIPPER:
+    case SPECIES_POLIWAG:
+    case SPECIES_POLIWHIRL:
+    case SPECIES_POLITOED:
+    case SPECIES_VULPIX:
+    case SPECIES_NINETALES:
+    case SPECIES_TORKOAL:
+    case SPECIES_VULPIX_ALOLA:
+    case SPECIES_NINETALES_ALOLA:
+    // Keep Grassy Surge locked through Juan.
+    case SPECIES_GROOKEY:
+    case SPECIES_THWACKEY:
+    case SPECIES_RILLABOOM:
+    case SPECIES_RILLABOOM_GMAX:
+        return newAbilityNum == 2 && !FlagGet(FLAG_BADGE08_GET);
+    // Electric Surge and Psychic Surge
+    case SPECIES_PINCURCHIN:
+    case SPECIES_INDEEDEE_M:
+    case SPECIES_INDEEDEE_F:
+        return newAbilityNum == 2 && !FlagGet(FLAG_BADGE07_GET);
+    default:
+        return FALSE;
+    }
+}
+
 void Task_AbilityPatch(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -5158,9 +5193,8 @@ void Task_AbilityPatch(u8 taskId)
     {
     case 0:
         // Can't use.
-        if (GetSpeciesAbility(tSpecies, tAbilityNum) == 0
-            || !tSpecies
-            )
+        if (!tSpecies || GetSpeciesAbility(tSpecies, tAbilityNum) == 0
+            || IsAbilityPatchRestricted(tSpecies, tAbilityNum))
         {
             gPartyMenuUseExitCallback = FALSE;
             PlaySE(SE_SELECT);
@@ -7263,7 +7297,7 @@ static void TryGiveItemOrMailToSelectedMon(u8 taskId)
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
 
     sPartyMenuItemId = GetMonData(mon, MON_DATA_HELD_ITEM);
-    if (IsMonHeldItemLocked(mon))
+    if (IsMonHeldItemChangeBlocked(mon, gPartyMenu.bagItem))
     {
         DisplayHeldItemLockedMessage(taskId);
     }
@@ -7445,9 +7479,9 @@ static void TryGiveMailToSelectedMon(u8 taskId)
 
     gPartyMenuUseExitCallback = FALSE;
     mail = &gSaveBlock1Ptr->mail[gPlayerPCItemPageInfo.itemsAbove + PARTY_SIZE + gPlayerPCItemPageInfo.cursorPos];
-    if (IsMonHeldItemLocked(mon))
+    if (IsMonHeldItemChangeBlocked(mon, ITEM_NONE))
     {
-        DisplayPartyMenuMessage(gText_ChanseyLuckyPunchLocked, TRUE);
+        DisplayPartyMenuMessage(gText_ChanseyLuckyItemLocked, TRUE);
     }
     else if (GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_NONE)
     {
@@ -8625,7 +8659,8 @@ void CursorCb_MoveItemCallback(u8 taskId)
         item1 = GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_HELD_ITEM);
         item2 = GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId2], MON_DATA_HELD_ITEM);
 
-        if (IsMonHeldItemLocked(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId2]))
+        if (IsMonHeldItemChangeBlocked(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], item2)
+         || IsMonHeldItemChangeBlocked(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId2], item1))
         {
             AnimatePartySlot(gPartyMenu.slotId2, 0);
             AnimatePartySlot(gPartyMenu.slotId, 1);
@@ -8695,11 +8730,7 @@ void CursorCb_MoveItem(u8 taskId)
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
 
-    if (IsMonHeldItemLocked(mon))
-    {
-        DisplayHeldItemLockedMessage(taskId);
-    }
-    else if (GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_NONE)
+    if (GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_NONE)
     {
         gPartyMenu.action = PARTY_ACTION_SWITCH;
 
