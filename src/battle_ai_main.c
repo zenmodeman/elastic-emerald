@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_environment.h"
 #include "battle_ai_util.h"
 #include "battle_ai_items.h"
 #include "battle_ai_switch.h"
@@ -4794,6 +4795,86 @@ static void AddStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battler
     ADJUST_SCORE_PTR(benefit);
 }
 
+// Only ordinary move knowledge can justify preparing for a stat drop.
+static bool32 KnowsOpposingDrop(enum BattlerId foe)
+{
+    enum Move *moves = GetMovesArray(foe);
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move move = moves[slot];
+        if (IsMoveUnusable(slot, move, gAiLogicData->moveLimitations[foe]))
+            continue;
+        for (u32 i = 0; i < GetMoveAdditionalEffectCount(move); i++)
+        {
+            const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
+            if (!effect->self && (effect->moveEffect == MOVE_EFFECT_STAT_MINUS || effect->moveEffect == STAT_CHANGE_EFFECT_MINUS))
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static bool32 HasPouncePowderSet(enum BattlerId user)
+{
+    return !IsDoubleBattle() && HasMove(user, MOVE_POUNCE) && HasMove(user, MOVE_POISON_POWDER)
+        && HasMove(user, MOVE_STUN_SPORE) && HasMove(user, MOVE_SUPERSONIC);
+}
+
+static bool32 PounceWinsSpeedOrder(enum BattlerId user, enum BattlerId foe)
+{
+    struct AiLogicData *ai = gAiLogicData;
+    if (!CanLowerStat(user, foe, ai, STAT_SPEED) || (gFieldStatuses & STATUS_FIELD_TRICK_ROOM))
+        return FALSE;
+
+    u32 stage = gBattleMons[foe].statStages[STAT_SPEED];
+    s32 drop = AI_GetAdjustedStatStage(foe, MOVE_POUNCE, -1);
+    if (drop >= 0)
+        return FALSE;
+    gBattleMons[foe].statStages[STAT_SPEED] = max(MIN_STAT_STAGE, (s32)stage + drop);
+    u32 speed = GetBattlerTotalSpeedStat(foe, ai->abilities[foe], ai->holdEffects[foe]);
+    gBattleMons[foe].statStages[STAT_SPEED] = stage;
+    return speed < ai->speedStats[user];
+}
+
+// Keep legality, cures and immunities from the ordinary status scorers.
+// Pounce already offers damage and Speed control without spending a status slot.
+static s32 ScorePowderChoice(enum BattlerId user, enum BattlerId foe, enum Move move, s32 bonus)
+{
+    if (bonus <= 0)
+        return bonus;
+
+    struct AiLogicData *ai = gAiLogicData;
+    u32 slot = GetMoveSlot(gBattleMons[user].moves, MOVE_POUNCE);
+    u32 damage = IsMoveUnusable(slot, MOVE_POUNCE, ai->moveLimitations[user]) ? 0 : AI_GetDamage(user, foe, slot, AI_ATTACKING, ai);
+    u32 hp = gBattleMons[foe].hp;
+    if (damage >= hp)
+        return NO_INCREASE;
+
+    bool32 slowFight = 3 * damage < hp;
+    bool32 losing = CanTargetFaintAi(foe, user);
+    if (move == MOVE_SUPERSONIC)
+    {
+        bool32 needsDisruption = losing || (slowFight && (gBattleMons[foe].status1 & STATUS1_PARALYSIS));
+        return needsDisruption ? WEAK_EFFECT : NO_INCREASE;
+    }
+    if (ai->abilities[foe] == ABILITY_GUTS || ai->abilities[foe] == ABILITY_QUICK_FEET)
+        return NO_INCREASE;
+    if (move == MOVE_POISON_POWDER)
+    {
+        if (ai->abilities[foe] == ABILITY_POISON_HEAL || ai->abilities[foe] == ABILITY_MAGIC_GUARD)
+            return NO_INCREASE;
+        return slowFight && !losing ? RollStatChangeBonus(move, DECENT_EFFECT) : NO_INCREASE;
+    }
+
+    u32 speed = ai->speedStats[user];
+    u32 foeSpeed = ai->speedStats[foe];
+    u32 paralysisDivisor = GetConfig(B_PARALYSIS_SPEED) >= GEN_7 ? 2 : 4;
+    bool32 reversesOrder = !(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && foeSpeed >= speed && foeSpeed / paralysisDivisor < speed;
+    if (reversesOrder && !losing && 2 * damage < hp && (!damage || !PounceWinsSpeedOrder(user, foe)))
+        return RollStatChangeBonus(move, DECENT_EFFECT);
+    return losing || !damage ? WEAK_EFFECT : NO_INCREASE;
+}
+
 static s32 ScoreDefensiveRageSet(enum BattlerId user, enum BattlerId foe, enum Move move, enum Move predictedMove)
 {
     struct AiLogicData *ai = gAiLogicData;
@@ -4977,6 +5058,18 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
 
     if (IsExplosionMove(move) && gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
         ADJUST_SCORE(DECENT_EFFECT);
+
+    if ((move == MOVE_STUN_SPORE || move == MOVE_POISON_POWDER || move == MOVE_SUPERSONIC) && HasPouncePowderSet(battlerAtk))
+    {
+        s32 bonus = 0;
+        if (move == MOVE_STUN_SPORE)
+            IncreaseParalyzeScore(battlerAtk, battlerDef, move, &bonus);
+        else if (move == MOVE_POISON_POWDER)
+            IncreasePoisonScore(battlerAtk, battlerDef, move, &bonus);
+        else
+            IncreaseConfusionScore(battlerAtk, battlerDef, move, &bonus);
+        return score + ScorePowderChoice(battlerAtk, battlerDef, move, bonus);
+    }
 
     // Non-volatile statuses
     switch (GetMoveNonVolatileStatus(move))
@@ -5268,7 +5361,29 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         if (ShouldTrap(battlerAtk, battlerDef, move, DONT_CONSIDER_WRAP_DAMAGE))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
+    case EFFECT_MIST:
+        if (!IsDoubleBattle() && !(gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_MIST)
+         && !CanAIFaintTarget(battlerAtk, battlerDef, 2) && !CanTargetFaintAi(battlerDef, battlerAtk)
+         && aiData->abilities[battlerDef] != ABILITY_INFILTRATOR && KnowsOpposingDrop(battlerDef))
+            ADJUST_SCORE(WEAK_EFFECT);
+        break;
     case EFFECT_FOCUS_ENERGY:
+        if (!IsDoubleBattle() && aiData->holdEffects[battlerAtk] == HOLD_EFFECT_CRITICAL_UP)
+        {
+            // Lansat and Focus Energy set the same volatile. Attack through a
+            // projected berry activation instead of spending a turn duplicating it.
+            u32 damage = GetBestDmgFromBattler(battlerDef, battlerAtk, AI_DEFENDING);
+            u32 hp = gBattleMons[battlerAtk].hp;
+            u32 divisor = aiData->abilities[battlerAtk] == ABILITY_GLUTTONY ? 2 : GetItemHoldEffectParam(aiData->items[battlerAtk]);
+            enum Ability ability = aiData->abilities[battlerDef];
+            bool32 unnerve = ability == ABILITY_UNNERVE || ability == ABILITY_AS_ONE_ICE_RIDER || ability == ABILITY_AS_ONE_SHADOW_RIDER;
+            bool32 berryExpected = !unnerve && damage < hp && divisor && hp - damage <= gBattleMons[battlerAtk].maxHP / divisor;
+            bool32 critBlocked = ability == ABILITY_SHELL_ARMOR || ability == ABILITY_BATTLE_ARMOR;
+            if (berryExpected || critBlocked || 2 * damage >= hp || CanAIFaintTarget(battlerAtk, battlerDef, 2))
+                break;
+            ADJUST_SCORE(WEAK_EFFECT);
+            break;
+        }
         if (aiData->abilities[battlerAtk] == ABILITY_SUPER_LUCK
          || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_SCOPE_LENS
          || HasMoveWithFlag(battlerAtk, GetMoveCriticalHitStage))
@@ -5864,6 +5979,18 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_SKILL_SWAP:
     case EFFECT_OVERWRITE_ABILITY:
         AbilityChangeScore(battlerAtk, battlerDef, move, &score, aiData);
+        if (!IsDoubleBattle() && move == MOVE_ENTRAINMENT && aiData->abilities[battlerAtk] == ABILITY_RIVALRY
+         && CanEffectChangeAbility(battlerAtk, battlerDef, move, aiData))
+        {
+            if (AreBattlersOfSameGender(battlerAtk, battlerDef))
+                ADJUST_SCORE(BAD_EFFECT);
+            else if (AreBattlersOfOppositeGender(battlerAtk, battlerDef) && score == NO_INCREASE
+                  && !CanAIFaintTarget(battlerAtk, battlerDef, 2) && !CanTargetFaintAi(battlerDef, battlerAtk))
+            {
+                s32 bonus = RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
+                ADJUST_SCORE(bonus);
+            }
+        }
         return score;
     case EFFECT_IMPRISON:
         if (incomingMove != MOVE_NONE && HasMove(battlerAtk, incomingMove))
@@ -6135,6 +6262,8 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_OVERWRITE_TYPE:
+        if (move == MOVE_SOAK && !IsDoubleBattle() && !HasBattlerSideMoveSuperEffectiveAgainstType(battlerAtk, battlerDef, TYPE_WATER))
+            return score + ScoreTypeChange(battlerAtk, battlerDef, move, TYPE_WATER, FALSE);
         if (move == MOVE_SOAK
          && (CanAIFaintTarget(battlerAtk, battlerDef, 2) || CanTargetFaintAi(battlerDef, battlerAtk)))
             break;
@@ -6247,9 +6376,13 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         break;
     case EFFECT_CAMOUFLAGE:
-        if (incomingMove != MOVE_NONE && AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY) // Attacker goes first
-         && !IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
-            ADJUST_SCORE(DECENT_EFFECT);
+        if (!IsDoubleBattle() && CanCamouflage(battlerAtk))
+        {
+            enum Type type = GetCamouflageType();
+            bool32 protects = type == TYPE_GRASS && aiData->abilities[battlerAtk] == ABILITY_FLOWER_VEIL
+                           && KnowsOpposingDrop(battlerDef);
+            return score + ScoreTypeChange(battlerAtk, battlerDef, move, type, protects);
+        }
         break;
     case EFFECT_REFLECT_DAMAGE:
         if ((!IsBattlerIncapacitated(battlerDef, aiData->abilities[battlerDef]) && incomingMove != MOVE_NONE)
@@ -6573,6 +6706,11 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                     if (stage > 0)
                         continue;
 
+                    // Do not let the generic +2 for being slower crowd out
+                    // Stun Spore when one Pounce still leaves us slower.
+                    if (stat == STAT_SPEED && move == MOVE_POUNCE && HasPouncePowderSet(battlerAtk)
+                     && !PounceWinsSpeedOrder(battlerAtk, battlerDef))
+                        continue;
                     if (stat == STAT_SPEED && PartnerSpeedDropAlreadyHandlesTarget(battlerAtk, battlerDef, aiData))
                         continue;
 

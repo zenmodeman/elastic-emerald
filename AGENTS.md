@@ -18,6 +18,7 @@ Read and follow the matching repository skill before acting, and announce its us
 | NPCs, dialogue-informed party suggestions, map objects/scripts, trainers, route bosses, rewards, progression gates, or scaling | [modify-elastic-emerald-npcs](skills/modify-elastic-emerald-npcs/SKILL.md) |
 | Encounter availability audits, progression policy, encounter row mappings, or encounter spreadsheet automation | [manage-elastic-emerald-encounters](skills/manage-elastic-emerald-encounters/SKILL.md) |
 | Source-linked item acquisition rows, generic tags, mappings, or authored spreadsheet presentation | [manage-elastic-emerald-item-acquisition](skills/manage-elastic-emerald-item-acquisition/SKILL.md) |
+| Level-up learnset drafts, evolutionary line revisions, or delay incentives | [draft-elastic-emerald-learnsets](skills/draft-elastic-emerald-learnsets/SKILL.md) |
 | Tier Points/MaxTierPoints documentation audits, discrepancies, or selective synchronization | [manage-elastic-emerald-tier-points](skills/manage-elastic-emerald-tier-points/SKILL.md) |
 | Upstream conflicts, version upgrades, stale APIs, post-merge failures, or merge regression audits | [merge-upgrade-helper](skills/merge-upgrade-helper/SKILL.md) |
 | Feature/history maintenance or agent documentation structure | [maintain-elastic-emerald-documentation](skills/maintain-elastic-emerald-documentation/SKILL.md) |
@@ -36,6 +37,6 @@ When battle-AI behavior changes, update `skills/modify-elastic-emerald-ai-logic/
 
 ## Source ownership
 
-Edit map objects in `map.json`, map scripts in `scripts.pory`, parties in `src/data/trainers.party`, and teachable compatibility in `src/data/pokemon/all_learnables.json`. Regenerate affected derived files with the current targeted generator.
+Edit map objects in `map.json`, map scripts in `scripts.pory`, and parties in `src/data/trainers.party`. Edit Elastic-specific tutor compatibility in `TutorMoves` in `tools/learnset_helpers/porymoves_files/elastic.json`. Generate `src/data/pokemon/all_learnables.json` with `make_learnables.py` and preserve unrelated differences when refreshing the tracked file. Regenerate affected derived files with the current targeted generator.
 
 In function-style Poryscript, argument-bearing commands use call syntax, for example `setflag(FLAG_NAME)`. Map local-ID names enter a global header; use map-specific names. Static overworld Pokémon support `OBJ_EVENT_GFX_SPECIES(NAME)`. Check normal land encounter slots before selecting ambient species; later slots may be Monotype-specific.

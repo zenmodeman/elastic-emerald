@@ -39,6 +39,7 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
     bool32 replaceRest = trainerId == TRAINER_TIANA && (type == TYPE_STEEL || type == TYPE_ROCK || type == TYPE_GHOST);
     bool32 replaceRage = trainerId == TRAINER_TIANA && type == TYPE_GHOST;
     bool32 replaceSkullBash = trainerId == TRAINER_DARREN && (type == TYPE_STEEL || type == TYPE_GHOST);
+    bool32 maxedRage = FALSE;
     bool32 maxedSynthesis = FALSE;
     u32 replacementCount = 0;
     for (u32 i = 0; i < PARTY_SIZE; i++)
@@ -55,11 +56,13 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
         for (enum MoveSlot slot = 0; slot < MAX_MON_MOVES; slot++)
         {
             enum Move original = GetMonData(baseMon, MON_DATA_MOVE1 + slot);
-            if (trainerId == TRAINER_TIANA && species == SPECIES_TANGELA && original == MOVE_SYNTHESIS)
+            if (trainerId == TRAINER_TIANA && species == SPECIES_TANGELA
+             && (original == MOVE_RAGE || original == MOVE_SYNTHESIS))
             {
                 EXPECT_EQ((ppBonuses >> (2 * slot)) & 3, 3);
-                EXPECT_EQ(GetMonData(opponentMon, MON_DATA_PP1 + slot), CalculatePPWithBonus(original, ppBonuses, slot));
-                maxedSynthesis = TRUE;
+                EXPECT_EQ(GetMonData(baseMon, MON_DATA_PP1 + slot), CalculatePPWithBonus(original, ppBonuses, slot));
+                maxedRage |= original == MOVE_RAGE;
+                maxedSynthesis |= original == MOVE_SYNTHESIS;
             }
             enum Move expected = original;
             if (species == SPECIES_TANGELA && original == MOVE_REST && replaceRest)
@@ -79,6 +82,7 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
             EXPECT_EQ(GetMonData(opponentMon, MON_DATA_PP1 + slot), expectedPP);
         }
     }
+    EXPECT_EQ(maxedRage, trainerId == TRAINER_TIANA);
     EXPECT_EQ(maxedSynthesis, trainerId == TRAINER_TIANA);
     EXPECT_EQ(replacementCount, replaceRest + replaceRage + replaceSkullBash);
 

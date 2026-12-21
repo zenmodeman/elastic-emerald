@@ -105,7 +105,8 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Shinx does not switch to Litleo just to re
         OPPONENT(SPECIES_SHINX) { Level(5); Gender(MON_MALE); Ability(ABILITY_RIVALRY); Speed(9); Attack(10); SpDefense(12); MaxHP(22); HP(22); Moves(MOVE_QUICK_ATTACK); }
         OPPONENT(SPECIES_LITLEO) { Level(6); Ability(ABILITY_RIVALRY); Speed(10); Moves(MOVE_TACKLE); }
     } WHEN {
-        TURN { MOVE(player, MOVE_EMBER); EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK); }
+        // A burn can independently trigger a switch for insufficient damage.
+        TURN { MOVE(player, MOVE_EMBER, secondaryEffect: FALSE); EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK); }
         TURN { MOVE(player, MOVE_EMBER); EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK); }
     }
 }

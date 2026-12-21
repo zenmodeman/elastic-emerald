@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draft Elastic Emerald Learnsets"
+  short_description: "Plan level-up moves across an evolutionary line"
+  default_prompt: "Use $draft-elastic-emerald-learnsets to draft level-up moves for an evolutionary line."

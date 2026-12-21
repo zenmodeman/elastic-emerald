@@ -30,6 +30,7 @@ static const struct LevelUpMove sBulbasaurLevelUpLearnset[] = {
     LEVEL_UP_MOVE(71, MOVE_GROWTH),
 
 
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sIvysaurLevelUpLearnset[] = {
@@ -56,6 +57,7 @@ static const struct LevelUpMove sIvysaurLevelUpLearnset[] = {
     //WIP 5
     LEVEL_UP_MOVE(72, MOVE_GROWTH),
 
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVenusaurLevelUpLearnset[] = {
@@ -88,6 +90,7 @@ static const struct LevelUpMove sVenusaurLevelUpLearnset[] = {
 
     //WIP 4
     LEVEL_UP_MOVE(73, MOVE_GROWTH),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 
@@ -112,6 +115,7 @@ static const struct LevelUpMove sCharmanderLevelUpLearnset[] = {
     LEVEL_UP_MOVE(41, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(44, MOVE_DRAGON_CLAW), //New level-up addition
     LEVEL_UP_MOVE(47, MOVE_FLARE_BLITZ),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCharmeleonLevelUpLearnset[] = {
@@ -134,6 +138,7 @@ static const struct LevelUpMove sCharmeleonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(44, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(48, MOVE_DRAGON_CLAW), //New level-up addition
     LEVEL_UP_MOVE(51, MOVE_FLARE_BLITZ),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCharizardLevelUpLearnset[] = {
@@ -162,6 +167,7 @@ static const struct LevelUpMove sCharizardLevelUpLearnset[] = {
     LEVEL_UP_MOVE(57, MOVE_FLARE_BLITZ),
     LEVEL_UP_MOVE(60, MOVE_OUTRAGE),
     LEVEL_UP_MOVE(64, MOVE_HEAT_WAVE),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 
@@ -193,6 +199,7 @@ static const struct LevelUpMove sSquirtleLevelUpLearnset[] = {
 
     LEVEL_UP_MOVE(72, MOVE_SHELL_SMASH),    
 
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWartortleLevelUpLearnset[] = {
@@ -220,6 +227,7 @@ static const struct LevelUpMove sWartortleLevelUpLearnset[] = {
     LEVEL_UP_MOVE(54, MOVE_WAVE_CRASH),
 
     LEVEL_UP_MOVE(73, MOVE_SHELL_SMASH),    
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = {
@@ -252,6 +260,7 @@ static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = {
     LEVEL_UP_MOVE(64, MOVE_WAVE_CRASH),
 
     LEVEL_UP_MOVE(74, MOVE_SHELL_SMASH),
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_SQUIRTLE
 
@@ -295,6 +304,7 @@ static const struct LevelUpMove sButterfreeLevelUpLearnset[] = {
 
     //Setup Post-game
     LEVEL_UP_MOVE(71, MOVE_QUIVER_DANCE),
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_CATERPIE
 
@@ -346,6 +356,7 @@ static const struct LevelUpMove sBeedrillLevelUpLearnset[] = {
     LEVEL_UP_MOVE(71, MOVE_FELL_STINGER),
 
 
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_WEEDLE
 
@@ -368,6 +379,7 @@ static const struct LevelUpMove sPidgeyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(41, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE(45, MOVE_HURRICANE),
     LEVEL_UP_MOVE(49, MOVE_AGILITY),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPidgeottoLevelUpLearnset[] = {
@@ -390,6 +402,7 @@ static const struct LevelUpMove sPidgeottoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(44, MOVE_BRAVE_BIRD),
     LEVEL_UP_MOVE(48, MOVE_HURRICANE),
     LEVEL_UP_MOVE(52, MOVE_AGILITY),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 //Future note: probably have some trainer that gives additional power herbs for earning enough tier points
@@ -419,6 +432,7 @@ static const struct LevelUpMove sPidgeotLevelUpLearnset[] = {
     LEVEL_UP_MOVE(52, MOVE_HURRICANE),
     LEVEL_UP_MOVE(56, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(60, MOVE_AGILITY),
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_PIDGEY
 
@@ -4170,6 +4184,7 @@ static const struct LevelUpMove sGyaradosLevelUpLearnset[] = {
     LEVEL_UP_MOVE(72, MOVE_DRAGON_DANCE),
 
     // WIP 2
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_MAGIKARP
 
@@ -5097,21 +5112,22 @@ static const struct LevelUpMove sFeraligatrLevelUpLearnset[] = {
 
 #if P_FAMILY_SENTRET
 static const struct LevelUpMove sSentretLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(1, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE(1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(4, MOVE_DEFENSE_CURL),
+    LEVEL_UP_MOVE(4, MOVE_TAIL_WHIP), //New move distribution
     LEVEL_UP_MOVE(7, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(7, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(10, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(13, MOVE_SLAM),
-    LEVEL_UP_MOVE(16, MOVE_FOLLOW_ME),
+
     LEVEL_UP_MOVE(19, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(22, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(25, MOVE_SUCKER_PUNCH),
     // WIP 2
 
+    LEVEL_UP_MOVE(37, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE(28, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(30, MOVE_REST),
     LEVEL_UP_MOVE(36, MOVE_AMNESIA),
@@ -5129,7 +5145,6 @@ static const struct LevelUpMove sFurretLevelUpLearnset[] = {
     LEVEL_UP_MOVE(7, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(10, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(13, MOVE_SLAM),
-    LEVEL_UP_MOVE(17, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE(19, MOVE_HYPER_VOICE),
     LEVEL_UP_MOVE(22, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(25, MOVE_BABY_DOLL_EYES),
@@ -5139,6 +5154,7 @@ static const struct LevelUpMove sFurretLevelUpLearnset[] = {
     // WIP 2
 
     LEVEL_UP_MOVE(32, MOVE_REST),
+    LEVEL_UP_MOVE(40, MOVE_FOLLOW_ME),
     LEVEL_UP_MOVE(42, MOVE_AMNESIA),
     LEVEL_UP_MOVE(50, MOVE_DOUBLE_EDGE),
     LEVEL_UP_MOVE(70, MOVE_COIL),
@@ -5430,9 +5446,10 @@ static const struct LevelUpMove sMareepLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(3, MOVE_THUNDER_SHOCK),
-    LEVEL_UP_MOVE(5, MOVE_COTTON_SPORE),
+    LEVEL_UP_MOVE(5, MOVE_TAIL_WHIP), //New move addition
     LEVEL_UP_MOVE(8, MOVE_CHARGE),
     LEVEL_UP_MOVE(11, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(11, MOVE_COTTON_SPORE), //This level double-up is just a placeholder under refining this learnset
     LEVEL_UP_MOVE(14, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(17, MOVE_COTTON_GUARD),
     LEVEL_UP_MOVE(20, MOVE_SHOCK_WAVE),
@@ -6492,6 +6509,7 @@ static const struct LevelUpMove sSlugmaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(42, MOVE_OVERHEAT), //Level-up addition 
     LEVEL_UP_MOVE(45, MOVE_AMNESIA),
     LEVEL_UP_MOVE(48, MOVE_BODY_SLAM),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMagcargoLevelUpLearnset[] = {
@@ -7186,74 +7204,95 @@ static const struct LevelUpMove sSceptileLevelUpLearnset[] = {
 
 #if P_FAMILY_TORCHIC
 static const struct LevelUpMove sTorchicLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_PECK),
-    LEVEL_UP_MOVE(12, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(12, MOVE_MIRROR_MOVE),
     LEVEL_UP_MOVE(15, MOVE_INCINERATE),
-    LEVEL_UP_MOVE(17, MOVE_AERIAL_ACE),
-    LEVEL_UP_MOVE(19, MOVE_SLASH),
-    LEVEL_UP_MOVE(22, MOVE_FIRE_SPIN),
-    // WIP 2
+    LEVEL_UP_MOVE(18, MOVE_AERIAL_ACE),
+    LEVEL_UP_MOVE(21, MOVE_SLASH),
+    LEVEL_UP_MOVE(24, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(24, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(27, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(31, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(31, MOVE_FIRE_SPIN),
+    LEVEL_UP_MOVE(35, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(42, MOVE_FLAMETHROWER), //Can delay for Winona Flamethrower, but means fighting Winona with Combusken rather than Blaziken
+    LEVEL_UP_MOVE(46, MOVE_REVERSAL),
+    LEVEL_UP_MOVE(51, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(55, MOVE_DETECT),
 
-    LEVEL_UP_MOVE(26, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE(40, MOVE_DETECT),
-    LEVEL_UP_MOVE(28, MOVE_BOUNCE),
-    LEVEL_UP_MOVE(30, MOVE_FLAMETHROWER),
-    LEVEL_UP_MOVE(33, MOVE_FEATHER_DANCE),
-    LEVEL_UP_MOVE(36, MOVE_REVERSAL),
-    LEVEL_UP_MOVE(39, MOVE_FLARE_BLITZ),
+    //Modified full learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCombuskenLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_DOUBLE_KICK),
+    LEVEL_UP_MOVE(1, MOVE_DOUBLE_KICK),
+    LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_PECK),
-    LEVEL_UP_MOVE(12, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(12, MOVE_MIRROR_MOVE),
     LEVEL_UP_MOVE(15, MOVE_INCINERATE),
     LEVEL_UP_MOVE(19, MOVE_AERIAL_ACE),
     LEVEL_UP_MOVE(22, MOVE_SLASH),
-    LEVEL_UP_MOVE(25, MOVE_FIRE_SPIN),
-
-    // WIP 2
-    LEVEL_UP_MOVE(28, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE(30, MOVE_FLAMETHROWER),
-    LEVEL_UP_MOVE(31, MOVE_FEATHER_DANCE),
-    LEVEL_UP_MOVE(32, MOVE_DETECT),
-    LEVEL_UP_MOVE(33, MOVE_BOUNCE),
-    LEVEL_UP_MOVE(40, MOVE_DETECT),
-    LEVEL_UP_MOVE(40, MOVE_BLAZE_KICK),
-    LEVEL_UP_MOVE(45, MOVE_BULK_UP),
-    LEVEL_UP_MOVE(50, MOVE_REVERSAL),
+    LEVEL_UP_MOVE(26, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(26, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(30, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(33, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(33, MOVE_FIRE_SPIN),
+    LEVEL_UP_MOVE(38, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(41, MOVE_SKY_UPPERCUT),
+    LEVEL_UP_MOVE(44, MOVE_FLAMETHROWER),
+    //Combusken actually gets Blaze Kick later than Blaziken for a flavor nod (until gen 8, Combusken didn't get level-up Blaze Kick)
+    //This also prevents Combusken delay to get Blaze Kick for Winona
+    LEVEL_UP_MOVE(47, MOVE_BLAZE_KICK), 
+    LEVEL_UP_MOVE(50, MOVE_REVERSAL), //This delay grants Reversal to Blaziken for Tate and Liza.
     LEVEL_UP_MOVE(55, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(59, MOVE_DETECT),
+    LEVEL_UP_MOVE(73, MOVE_BULK_UP), //Naturally post-game setup move
+
+    //Modified full learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBlazikenLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BLAZE_KICK),
-    LEVEL_UP_MOVE(1, MOVE_FIRE_PUNCH),
-    LEVEL_UP_MOVE(1, MOVE_EMBER),
-    LEVEL_UP_MOVE(1, MOVE_FLAMETHROWER),
-    LEVEL_UP_MOVE(1, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), //Swapped Evo move from Blaze Kick, for the power curve
+    LEVEL_UP_MOVE(1, MOVE_DOUBLE_KICK), //Combusken evo move
+
+    //Torchic level-up move begins here.
+    LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
-    LEVEL_UP_MOVE(1, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE(9, MOVE_FLAME_CHARGE),
-    LEVEL_UP_MOVE(12, MOVE_DETECT),
-    LEVEL_UP_MOVE(15, MOVE_SAND_ATTACK),
-    LEVEL_UP_MOVE(20, MOVE_AERIAL_ACE),
-    LEVEL_UP_MOVE(25, MOVE_SLASH),
-    LEVEL_UP_MOVE(30, MOVE_BOUNCE),
-    LEVEL_UP_MOVE(35, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE(42, MOVE_BULK_UP),
-    LEVEL_UP_MOVE(49, MOVE_REVERSAL),
-    LEVEL_UP_MOVE(56, MOVE_FLARE_BLITZ),
-    LEVEL_UP_MOVE(63, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(3, MOVE_FOCUS_ENERGY),
+    LEVEL_UP_MOVE(6, MOVE_EMBER),
+    LEVEL_UP_MOVE(9, MOVE_PECK),
+    LEVEL_UP_MOVE(12, MOVE_MIRROR_MOVE),
+    LEVEL_UP_MOVE(15, MOVE_INCINERATE),
+    LEVEL_UP_MOVE(19, MOVE_AERIAL_ACE),
+    LEVEL_UP_MOVE(22, MOVE_SLASH),
+    LEVEL_UP_MOVE(26, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(26, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(30, MOVE_FEATHER_DANCE),
+    LEVEL_UP_MOVE(33, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(33, MOVE_FIRE_SPIN),
+    LEVEL_UP_MOVE(40, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(44, MOVE_BLAZE_KICK),
+    LEVEL_UP_MOVE(44, MOVE_SKY_UPPERCUT),
+    LEVEL_UP_MOVE(48, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(51, MOVE_BRAVE_BIRD),
+    LEVEL_UP_MOVE(55, MOVE_HIGH_JUMP_KICK),
+    LEVEL_UP_MOVE(55, MOVE_REVERSAL),
+    LEVEL_UP_MOVE(60, MOVE_FLARE_BLITZ),
+    LEVEL_UP_MOVE(65, MOVE_DETECT), //Fairly late because of Speed Boost
+    LEVEL_UP_MOVE(70, MOVE_CLOSE_COMBAT), //Fairly late for identity factors compared to High Jump Kick or Sky Uppercut
+    LEVEL_UP_MOVE(80, MOVE_BULK_UP), ////Naturally post-game setup move
+
+    //Modified full learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_TORCHIC
 
@@ -11060,6 +11099,7 @@ static const struct LevelUpMove sStunkyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(1, MOVE_SMOG),
     LEVEL_UP_MOVE(3, MOVE_FEINT),
+    LEVEL_UP_MOVE(5, MOVE_LEER), //Important to fit leer somewhere pre-Tiana.
     LEVEL_UP_MOVE(6, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE(9, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE(12, MOVE_BITE),
@@ -12522,6 +12562,7 @@ static const struct LevelUpMove sDrilburLevelUpLearnset[] = {
 
     LEVEL_UP_MOVE(73, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(76, MOVE_SWORDS_DANCE),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sExcadrillLevelUpLearnset[] = {
@@ -12552,6 +12593,7 @@ static const struct LevelUpMove sExcadrillLevelUpLearnset[] = {
     LEVEL_UP_MOVE(74, MOVE_HONE_CLAWS),
     LEVEL_UP_MOVE(79, MOVE_SWORDS_DANCE),
 
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_DRILBUR
 
@@ -12599,6 +12641,7 @@ static const struct LevelUpMove sTimburrLevelUpLearnset[] = {
     LEVEL_UP_MOVE(46, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(49, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(52, MOVE_BULK_UP),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGurdurrLevelUpLearnset[] = {
@@ -12623,6 +12666,7 @@ static const struct LevelUpMove sGurdurrLevelUpLearnset[] = {
     LEVEL_UP_MOVE(47, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(50, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(55, MOVE_BULK_UP),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sConkeldurrLevelUpLearnset[] = {
@@ -12648,6 +12692,7 @@ static const struct LevelUpMove sConkeldurrLevelUpLearnset[] = {
     LEVEL_UP_MOVE(50, MOVE_STONE_EDGE),
     LEVEL_UP_MOVE(55, MOVE_SUPERPOWER),
     LEVEL_UP_MOVE(60, MOVE_BULK_UP),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 #endif // P_FAMILY_TIMBURR
@@ -14845,6 +14890,7 @@ static const struct LevelUpMove sHeatmorLevelUpLearnset[] = {
     LEVEL_UP_MOVE(51, MOVE_AMNESIA),
     LEVEL_UP_MOVE(54, MOVE_INFERNO), //Mostly move padding, since the tech tutor exists
     LEVEL_UP_MOVE(57, MOVE_CURSE), //Level-up addition
+    //Modified Full Learnset
     LEVEL_UP_END};
 
     /*
@@ -16091,6 +16137,7 @@ static const struct LevelUpMove sMalamarLevelUpLearnset[] = {
 
 #if P_FAMILY_BINACLE
 static const struct LevelUpMove sBinacleLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_LEER), //New move addition
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(4, MOVE_WATER_GUN),
@@ -17053,11 +17100,12 @@ static const struct LevelUpMove sPrimarinaLevelUpLearnset[] = {
 static const struct LevelUpMove sPikipekLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(5, MOVE_SUPERSONIC),
-    LEVEL_UP_MOVE(8, MOVE_ECHOED_VOICE),
-    LEVEL_UP_MOVE(11, MOVE_ROCK_SMASH),
-    LEVEL_UP_MOVE(14, MOVE_PLUCK),
-    LEVEL_UP_MOVE(17, MOVE_SCREECH),
+    LEVEL_UP_MOVE(3, MOVE_LEER), //New move addition
+    LEVEL_UP_MOVE(6, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(9, MOVE_ECHOED_VOICE),
+    LEVEL_UP_MOVE(12, MOVE_ROCK_SMASH),
+    LEVEL_UP_MOVE(15, MOVE_PLUCK),
+    LEVEL_UP_MOVE(18, MOVE_SCREECH),
     LEVEL_UP_MOVE(19, MOVE_ROOST),
     LEVEL_UP_MOVE(22, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(25, MOVE_DRILL_PECK),
@@ -18708,9 +18756,10 @@ static const struct LevelUpMove sScorbunnyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
-    LEVEL_UP_MOVE(6, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(6, MOVE_LEER), //New move distribution
     LEVEL_UP_MOVE(9, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(12, MOVE_AGILITY),
+    LEVEL_UP_MOVE(12, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(15, MOVE_COUNTER),
     LEVEL_UP_MOVE(19, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE(23, MOVE_HEADBUTT),
@@ -18884,6 +18933,7 @@ static const struct LevelUpMove sRookideeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(52, MOVE_POWER_TRIP), //Relearn to avoid using up the relearner
 
     LEVEL_UP_MOVE(70, MOVE_HONE_CLAWS), //Delaying this long gives access to Hone Claws, but means entering the league with Corvisquire.
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = {
@@ -18912,6 +18962,7 @@ static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = {
 
     
     LEVEL_UP_MOVE(71, MOVE_HONE_CLAWS),
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCorviknightLevelUpLearnset[] = {
@@ -19201,6 +19252,7 @@ static const struct LevelUpMove sRolycolyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(38, MOVE_HEAT_CRASH),
     LEVEL_UP_MOVE(43, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(47, MOVE_EXPLOSION), //Level-up addition
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCarkolLevelUpLearnset[] = {
@@ -19218,6 +19270,7 @@ static const struct LevelUpMove sCarkolLevelUpLearnset[] = {
     LEVEL_UP_MOVE(47, MOVE_BURN_UP),
     LEVEL_UP_MOVE(50, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(54, MOVE_EXPLOSION), //Level-up addition
+    //Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCoalossalLevelUpLearnset[] = {
@@ -22333,6 +22386,7 @@ static const struct LevelUpMove sChienPaoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(72, MOVE_THROAT_CHOP), 
     LEVEL_UP_MOVE(75, MOVE_ICICLE_CRASH), 
     LEVEL_UP_MOVE(79, MOVE_SWORDS_DANCE),
+    //Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_CHIEN_PAO
 

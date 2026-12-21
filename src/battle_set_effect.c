@@ -2933,11 +2933,16 @@ static void HandleSetEffectSnatch(struct BattleCalcValues *cv, struct SetEffect 
     }
 }
 
+enum Type GetCamouflageType(void)
+{
+    return gFieldTimers.terrain != B_TERRAIN_NONE
+         ? gBattleTerrainInfo[gFieldTimers.terrain].type
+         : gBattleEnvironmentInfo[gBattleEnvironment].camouflageType;
+}
+
 static void HandleSetEffectCamouflage(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    enum Type type = gFieldTimers.terrain != B_TERRAIN_NONE
-                   ? gBattleTerrainInfo[gFieldTimers.terrain].type
-                   : gBattleEnvironmentInfo[gBattleEnvironment].camouflageType;
+    enum Type type = GetCamouflageType();
 
     if (IS_BATTLER_OF_TYPE(se->effectBattler, type) || GetActiveGimmick(se->effectBattler) == GIMMICK_TERA)
     {

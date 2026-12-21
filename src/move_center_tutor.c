@@ -1,9 +1,11 @@
 #include "global.h"
 #include "main.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "bg.h"
 #include "contest_effect.h"
 #include "data.h"
+#include "decompress.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "gpu_regs.h"
@@ -174,6 +176,7 @@ static EWRAM_DATA struct
     u8 moveListScrollArrowTask;                          /*0x113*/
     u8 moveDisplayArrowTask;                             /*0x114*/
     u16 scrollOffset;                                    /*0x116*/
+    u8 categoryIconSpriteId;
 } *sMoveTutorStruct = {0};
 
 static EWRAM_DATA struct {
@@ -357,8 +360,9 @@ static void CB2_InitLearnMoveReturnFromSelectMove(void);
 static void InitMoveTutorBackgroundLayers(void);
 static void AddScrollArrows(void);
 static void HandleInput(u8);
-static void ShowTeachMoveText(u8);
+static void ShowTeachMoveText(void);
 static s32 GetCurrentSelectedMove(void);
+static void UpdateMoveTutorSprites(s32 moveId);
 static void FreeMoveTutor(void);
 static void RemoveScrollArrows(void);
 static void HideHeartSpritesAndShowTeachMoveText(bool8);
@@ -502,7 +506,7 @@ static void DoMoveTutorMain(void)
         HandleInput(FALSE);
         break;
     case MENU_STATE_SETUP_CONTEST_MODE:
-        ShowTeachMoveText(FALSE);
+        ShowTeachMoveText();
         sMoveTutorStruct->state++;
         AddScrollArrows();
         break;
@@ -700,10 +704,6 @@ static void DoMoveTutorMain(void)
         {
             HideHeartSpritesAndShowTeachMoveText(TRUE);
         }
-        else if (sMoveTutorMenuSate.showContestInfo == TRUE)
-        {
-            ShowTeachMoveText(TRUE);
-        }
         RemoveScrollArrows();
         CopyWindowToVram(RELEARNERWIN_MSG, COPYWIN_GFX);
         break;
@@ -794,11 +794,7 @@ static void HideHeartSpritesAndShowTeachMoveText(bool8 onlyHideSprites)
         gSprites[sMoveTutorStruct->heartSpriteIds[i]].invisible = TRUE;
 
     if (!onlyHideSprites)
-    {
-        StringExpandPlaceholders(gStringVar2, gText_TeachWhichMoveToPkmn);
-        FillWindowPixelBuffer(RELEARNERWIN_MSG, 0x11);
-        AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
-    }
+        ShowTeachMoveText();
 }
 
 static void HandleInput(bool8 showContest)
@@ -828,7 +824,7 @@ static void HandleInput(bool8 showContest)
         }
 
         ScheduleBgCopyTilemapToVram(1);
-        MoveCenterTutorShowHideHearts(GetCurrentSelectedMove());
+        UpdateMoveTutorSprites(GetCurrentSelectedMove());
         break;
     case LIST_CANCEL:
         PlaySE(SE_SELECT);
@@ -853,21 +849,13 @@ static s32 GetCurrentSelectedMove(void)
     return sMoveTutorStruct->menuItems[sMoveTutorMenuSate.listRow + sMoveTutorMenuSate.listOffset].id;
 }
 
-// Theory: This used to make the heart sprites visible again (i.e.
-// this was the inverse of HideHeartsAndShowTeachMoveText), but the
-// code was commented out. The bool argument would have been named
-// "justShowHearts." The code for showing/hiding the heards was moved
-// to MoveCenterTutorShowHideHearts, which is called whenever a new move is
-// selected and whenever the display mode changes.
-static void ShowTeachMoveText(bool8 shouldDoNothingInstead)
+static void ShowTeachMoveText(void)
 {
-
-    if (shouldDoNothingInstead == FALSE)
-    {
-        StringExpandPlaceholders(gStringVar4, gText_TeachWhichMoveToPkmn);
-        FillWindowPixelBuffer(RELEARNERWIN_MSG, 0x11);
-        AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
-    }
+    // The shared prompt needs a terminated move label even when the relearner hasn't run.
+    StringCopy(gStringVar3, MoveRelearner_Text_MoveLWR);
+    StringExpandPlaceholders(gStringVar4, gText_TeachWhichMoveToPkmn);
+    FillWindowPixelBuffer(RELEARNERWIN_MSG, 0x11);
+    AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
 }
 
 static void CreateUISprites(void)
@@ -877,6 +865,14 @@ static void CreateUISprites(void)
     sMoveTutorStruct->moveDisplayArrowTask = TASK_NONE;
     sMoveTutorStruct->moveListScrollArrowTask = TASK_NONE;
     AddScrollArrows();
+
+    sMoveTutorStruct->categoryIconSpriteId = MAX_SPRITES;
+    if (B_SHOW_CATEGORY_ICON == TRUE)
+    {
+        LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
+        LoadSpritePalette(&gSpritePal_CategoryIcons);
+        sMoveTutorStruct->categoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 66, 40, 0);
+    }
 
     // These are the appeal hearts.
     for (i = 0; i < 8; i++)
@@ -922,6 +918,25 @@ static void RemoveScrollArrows(void)
     }
 }
 
+static void UpdateMoveTutorSprites(s32 moveId)
+{
+    u8 iconId = sMoveTutorStruct->categoryIconSpriteId;
+
+    MoveCenterTutorShowHideHearts(moveId);
+    if (iconId < MAX_SPRITES)
+    {
+        gSprites[iconId].invisible = sMoveTutorMenuSate.showContestInfo || moveId == LIST_CANCEL;
+        if (!gSprites[iconId].invisible)
+            StartSpriteAnim(&gSprites[iconId], GetBattleMoveCategory(moveId));
+    }
+}
+
+static void MoveTutorCursorCallback(s32 itemIndex, bool8 onInit, struct ListMenu *list)
+{
+    UpdateMoveTutorSprites(itemIndex);
+    DrawMoveMenuDescriptions(itemIndex, onInit);
+}
+
 static void CreateLearnableMovesList(void)
 {
     s32 i;
@@ -941,6 +956,8 @@ static void CreateLearnableMovesList(void)
     sMoveTutorStruct->menuItems[sMoveTutorStruct->numMenuChoices].id = LIST_CANCEL;
     sMoveTutorStruct->numMenuChoices++;
     sMoveTutorStruct->numToShowAtOnce = LoadMoveRelearnerMovesList(sMoveTutorStruct->menuItems, sMoveTutorStruct->numMenuChoices);
+    // The default cursor callback owns sprites allocated only by the Move Relearner.
+    gMultiuseListMenuTemplate.moveCursorFunc = MoveTutorCursorCallback;
 }
 
 void MoveCenterTutorShowHideHearts(s32 moveId)
@@ -955,7 +972,7 @@ void MoveCenterTutorShowHideHearts(s32 moveId)
     }
     else
     {
-        numHearts = (u8)(gContestEffects[gMovesInfo[moveId].contestEffect].appeal / 10);
+        numHearts = (u8)(gContestEffects[GetMoveContestEffect(moveId)].appeal / 10);
 
         if (numHearts == 0xFF)
             numHearts = 0;
@@ -969,7 +986,7 @@ void MoveCenterTutorShowHideHearts(s32 moveId)
             gSprites[sMoveTutorStruct->heartSpriteIds[i]].invisible = FALSE;
         }
 
-        numHearts = (u8)(gContestEffects[gMovesInfo[moveId].contestEffect].jam / 10);
+        numHearts = (u8)(gContestEffects[GetMoveContestEffect(moveId)].jam / 10);
 
         if (numHearts == 0xFF)
             numHearts = 0;

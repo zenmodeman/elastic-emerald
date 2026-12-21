@@ -6329,7 +6329,7 @@ AI: Smart Trainer
 
 Shinx (M)  
 Ability: Rivalry  
-Level: 5
+Level: 6
 Careful Nature  
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
 - Thunder Shock  
@@ -6339,7 +6339,7 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Litleo (F)  
 Ability: Rivalry  
-Level: 6  
+Level: 7  
 Adamant Nature  
 IVs: 10 HP / 20 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
 - Ember  
@@ -6706,7 +6706,7 @@ AI: Smart Trainer
 
 Zigzagoon @ Ganlon Berry  
 Ability: Gluttony  
-Level: 5  
+Level: 6
 Impish Nature  
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe  
 - Sand Attack  
@@ -6716,7 +6716,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 
 Taillow @ Lansat Berry  
 Ability: Guts  
-Level: 6  
+Level: 7  
 Careful Nature  
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
 - Peck  
@@ -11854,12 +11854,12 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Flabebe @ Oran Berry  
+Flabebe @ Occa Berry
 Ability: Flower Veil  
 Level: 7  
 EVs: 8 SpD / 16 Spe  
 Bold Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
+IVs: 14 HP / 14 Atk / 24 Def / 12 SpA / 21 SpD / 15 Spe  
 - Camouflage  
 - Magical Leaf  
 - Fairy Wind  
@@ -11872,7 +11872,7 @@ EVs: 20 HP / 20 Def / 20 Spe
 Adamant Nature  
 Tera Type: TYPE_DRAGON /*To avoid being too easy for Torchic*/
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe  
-PP Ups: 0/0/3/0
+PP Ups: 3/0/3/0
 - Rage  
 - Rest 
 - Synthesis  
@@ -12092,9 +12092,9 @@ AI: Smart Trainer
 
 Surskit (M) @ Aguav Berry  
 Ability: Swift Swim  
-Level: 5  
+Level: 6 
 Bashful Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
+IVs: 14 HP / 11 Atk / 12 Def / 13 SpA / 18 SpD / 20 Spe  
 - Soak  
 - Bubble  
 - Quick Attack  
@@ -12102,9 +12102,9 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Venonat (M) @ Wide Lens  
 Ability: Tinted Lens  
-Level: 6  
-Quiet Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
+Level: 7  
+Careful Nature  
+IVs: 12 HP / 4 Atk / 18 Def / 8 SpA / 7 SpD / 16 Spe  
 - Stun Spore  
 - Pounce  
 - Poison Powder  

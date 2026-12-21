@@ -19,6 +19,7 @@ struct BattleEnvironment
     TaskFunc battleIntroSlide;
 };
 
+enum Type GetCamouflageType(void);
 extern const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT];
 
 #endif // GUARD_BATTLE_ENVIRONMENT_H

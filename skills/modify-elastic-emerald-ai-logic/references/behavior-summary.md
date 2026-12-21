@@ -2,7 +2,9 @@
 
 ## Documentation status
 
-- **Commit # pending (Tiana)** — See Defensive Rage and Defensive Tera decision below. Rest eligibility now accounts for status replacement. When every valid ability has zero weight, ability prediction uses the existing uniform selection among valid candidates.
+- **Commit # pending (Route 102)** — See [Route 102 singles](#route-102-singles) for type changes, status choices and item timing.
+
+- **Commit # eef44390d6 (Tiana)** — See Defensive Rage and Defensive Tera decision below. Rest eligibility now accounts for status replacement. When every valid ability has zero weight, ability prediction uses the existing uniform selection among valid candidates.
 
 - **Commit # 5b3c975c2b (Restricted offensive boosts on hit)** — `IsOffensiveAbilityBoostRestricted` checks the player's visible Attack or Special Attack stage before a hit-triggered raise or Wind Rider activation under Tailwind. Apply the same Attack check to Tailwind scoring for each beneficiary and to switch-in simulation. At +2 or higher, omit the Justified attack penalty and the corresponding partner boost incentives, including Beat Up. Anger Point retains its ordinary critical-hit activation and partner scoring. Preserve the AI's modeled ability and existing immunity checks. Absorption still protects the target. Anger Shell skips the entire activation when either offensive stat meets the threshold.
 
@@ -346,9 +348,7 @@ The following move and custom-mechanic families received explicit AI treatment. 
 - **Knock Off and item manipulation:** avoids generic item-removal bonuses overpowering damage logic; Trick, Switcheroo, Bestow, Sticky Barb, Ring Target, Sticky Hold, substitute, and item-transfer legality receive contextual checks. Resource Mode additionally treats Trick/Switcheroo as unusable when a wild consumable would move to the player; damaging steal moves keep their damage while their shared legality check suppresses the transfer. Commits: `8e63c039d1`, `93531a3cea`, `920ea368f5`, `cd5f2fdc9b`, `0799104ebb`.
 - **Parting Shot and pivoting:** reuses Attack and Special Attack reduction value, switch availability, target state, and pivot safety. Commits: `8e63c039d1`, `8911bb3be4`.
 - **Pain Split:** estimates post-hit HP when moving second and scores the resulting split rather than using static HP thresholds. Commit: `6e5f7576f7`.
-- **Soak:** checks whether the user can exploit Water typing with Electric, Grass, or Freeze-Dry-like effects, whether direct damage already wins quickly, danger to the user, and recent Soak use. Commit: `920ea368f5`.
-- **Camouflage:** considers defensive value against inferred STABs, new STAB opportunities, terrain type, Flower Veil/Flower Shield synergy, and whether direct offense already 2HKOs. Commit: `6e5f7576f7`.
-- **Mist and anti-stat-drop effects:** valued when the matchup is expected to last and the user is not in immediate lethal danger. Commit: `6e5f7576f7`.
+- **Soak, Camouflage and Mist** — See [Route 102 singles](#route-102-singles). Earlier designs appear in `920ea368f5` and `6e5f7576f7`.
 - **Leech Seed:** values long-term progress only when immediate KO lines do not make it unnecessary and integrates seed pressure with recovery decisions. Commits: `50a6b64898`, `a9de966b7a`.
 - **Water Sport and Mud Sport:** checks only opposing targets for known damaging Fire/Electric offense and rewards the protection only when the user does not resist that type. The older generic any-move heuristic was a merge regression; the current port uses current move-knowledge and type APIs. Commits: `9b7f7206c0`, `9fe2bc8d56`, `8911bb3be4`, `9febfb4eb7`.
 - **Damp healing and pivot synergy:** Water Sport gains extra value when a Damp user has a damaging pivot, a usable reserve, and survives after the one-third heal; once Water Sport is active, Damp adds an extra incentive to hit-and-switch effects. Commits: `8911bb3be4`, `9febfb4eb7`.
@@ -404,3 +404,15 @@ Key commit: `f70470b888`.
 ### Adaptive Hidden Power ties
 
 **Committed in `6f319a0f09`:** `GetHiddenPowerTypeInternal` retains all types tied at the highest computed score, discarding earlier candidates when a higher score appears. Move execution uses `SetHiddenPowerType(..., TRUE)` and a single `RandomUniform(RNG_HIDDEN_POWER_TYPE, 0, count - 1)` draw when more than one best type exists. AI damage/effectiveness queries use `SetHiddenPowerType(..., FALSE)`; `GetHiddenPowerType` used by Anticipation is also deterministic. These queries retain a representative best type and do not consume or preselect the runtime roll. Revelation policy, scoring modifiers, and announcement timing are unchanged. Explicit candidate-index overrides pin existing examples; the tied-type regressions exercise all best choices and equal selection probability.
+
+### Route 102 singles
+
+These rules follow moves, abilities and items across trainers. `ScoreTypeChange` compares the best usable attacks in each direction before and after changing all three type slots. It keeps damage-only inference separate from known effects. A current two-hit finish, increased incoming damage or no opportunity to follow up removes the incentive. Preventing a lethal hit, surviving two hits or improving both offense and defense qualifies for the shared probabilistic second point.
+
+- Camouflage uses the runtime terrain or environment type. Its incoming damage preview for the new typing ignores one-use resist berries so a known or inferred attack is evaluated at its repeat damage. The original typing, outgoing damage and Soak retain normal item handling. Hidden coverage and potential replacements do not introduce new threats. Grass with Flower Veil can earn one point against known stat drops. Soak retains its existing super-effective coverage path and considers defensive use when that coverage is absent. Sacrificing damage requires a survival benefit. Mist considers known opposing drops in longer fights.
+- The intact Pounce, Poison Powder, Stun Spore and Supersonic set compares poison against a three-hit finish and paralysis against one Pounce. Supersonic gets at most a tie with ordinary best damage under lethal pressure or in a long fight against a paralyzed foe. Generic legality and cure checks still apply.
+- Rivalry Entrainment discourages helping a same-gender foe. Against an opposite-gender foe with neutral ability-transfer score, safe setup in a longer fight earns one point with a 50% chance of a second. This roll does not specify the selection rate.
+- Mud-Slap and Sand Attack skip accuracy bonuses against No Guard and for repeated drops with a two-hit finish. Against a faster lethal attacker, Sand Attack gets no incentive and Mud-Slap gets at most one point for its effect. This keeps the trapped-target bonus from overriding first-use last-chance priority.
+- Lansat users consider Focus Energy in longer safe fights and avoid duplicating the same critical-hit boost when an incoming hit should trigger the berry.
+
+Focused scenarios live in `test/battle/ai/route_102.c`.

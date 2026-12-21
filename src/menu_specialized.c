@@ -760,9 +760,6 @@ static void MoveRelearnerLoadBattleMoveDescription(u32 chosenMove)
     u8 buffer[32];
     const u8 *str;
 
-    if (B_SHOW_CATEGORY_ICON == TRUE)
-        MoveRelearnerShowHideCategoryIcon(chosenMove);
-
     FillWindowPixelBuffer(RELEARNERWIN_DESC_BATTLE, PIXEL_FILL(1));
     str = gText_MoveRelearnerBattleMoves;
     x = GetStringCenterAlignXOffset(FONT_NORMAL, str, 128);
@@ -823,7 +820,6 @@ static void MoveRelearnerMenuLoadContestMoveDescription(u32 chosenMove)
     s32 x;
     const u8 *str;
 
-    MoveRelearnerShowHideHearts(chosenMove);
     FillWindowPixelBuffer(RELEARNERWIN_DESC_CONTEST, PIXEL_FILL(1));
     str = gText_MoveRelearnerContestMovesTitle;
     x = GetStringCenterAlignXOffset(FONT_NORMAL, str, 128);
@@ -853,6 +849,14 @@ static void MoveRelearnerMenuLoadContestMoveDescription(u32 chosenMove)
 }
 
 static void MoveRelearnerCursorCallback(s32 itemIndex, bool8 onInit, struct ListMenu *list)
+{
+    if (B_SHOW_CATEGORY_ICON == TRUE)
+        MoveRelearnerShowHideCategoryIcon(itemIndex);
+    MoveRelearnerShowHideHearts(itemIndex);
+    DrawMoveMenuDescriptions(itemIndex, onInit);
+}
+
+void DrawMoveMenuDescriptions(s32 itemIndex, bool8 onInit)
 {
     if (onInit != TRUE)
         PlaySE(SE_SELECT);

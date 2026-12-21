@@ -647,21 +647,27 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "HAUNTER": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "GENGAR": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "ONIX": {
     "LevelMoves": [],
@@ -1155,14 +1161,18 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "NOCTOWL": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "LEDYBA": {
     "LevelMoves": [],
@@ -1983,35 +1993,45 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "KIRLIA": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "GARDEVOIR": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "SURSKIT": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "MASQUERAIN": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "SHROOMISH": {
     "LevelMoves": [],
@@ -2300,14 +2320,18 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "GRUMPIG": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "SPINDA": {
     "LevelMoves": [],
@@ -2647,21 +2671,27 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "METANG": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "METAGROSS": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "REGIROCK": {
     "LevelMoves": [],
@@ -3364,7 +3394,9 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "PROBOPASS": {
     "LevelMoves": [],
@@ -4206,14 +4238,18 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "GALVANTULA": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "FERROSEED": {
     "LevelMoves": [],
@@ -4784,7 +4820,9 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "MEOWSTIC_M": {
     "LevelMoves": [],
@@ -4847,7 +4885,9 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "MALAMAR": {
     "LevelMoves": [],
@@ -5330,14 +5370,18 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "SHIINOTIC": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "SALANDIT": {
     "LevelMoves": [],
@@ -6137,14 +6181,18 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "ALCREMIE": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "FALINKS": {
     "LevelMoves": [],
@@ -6734,14 +6782,18 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "RABSCA": {
     "LevelMoves": [],
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "FLITTLE": {
     "LevelMoves": [],
@@ -7758,7 +7810,9 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HEAL_BLOCK"
+    ]
   },
   "HOOPA_UNBOUND": {
     "LevelMoves": [],

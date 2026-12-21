@@ -5523,9 +5523,8 @@ static void Cmd_tryrecycleitem(void)
 
 bool32 CanCamouflage(enum BattlerId battler)
 {
-    if (IS_BATTLER_OF_TYPE(battler, gBattleEnvironmentInfo[gBattleEnvironment].camouflageType))
-        return FALSE;
-    return TRUE;
+    enum Type type = GetCamouflageType();
+    return !IS_BATTLER_OF_TYPE(battler, type) && GetActiveGimmick(battler) != GIMMICK_TERA;
 }
 
 static void Cmd_snatchsetbattlers(void)

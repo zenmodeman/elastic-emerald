@@ -58,16 +58,23 @@ Route102_Text_RickPostBattle:
 	.string "you have to challenge! It's a rule!$"
 
 Route102_Text_TianaIntro:
-	.string "I'm going to keep winning and aim\n"
-	.string "to be the best TRAINER.\p"
-	.string "Help me further my career!$"
+	.string "Mom taught me how to change my\n"
+	.string "POKéMON's types!\p"
+	.string "Want to see my favorite trick?$"
 
 Route102_Text_TianaDefeated:
-	.string "I ended up furthering your career…$"
+	.string "How'd you see through that?$"
 
 Route102_Text_TianaPostBattle:
-	.string "To keep winning my way up, I see that\n"
-	.string "I have to catch more POKéMON.$"
+	.string "Mom showed me how FLABéBé can\n"
+	.string "use CAMOUFLAGE to become a\l"
+	.string "GRASS type out here.\p"
+	.string "Then she gave me a TANGELA\n"
+	.string "and a Tera Orb!\p"
+	.string "I said, “But Mom, TANGELA's\n"
+	.string "already a GRASS type!”\p"
+	.string "You should've seen my face when\n"
+	.string "it turned into a DRAGON type!$"
 
 Route103_Text_DaisyIntro:
 	.string "Did you feel the tug of our\n"

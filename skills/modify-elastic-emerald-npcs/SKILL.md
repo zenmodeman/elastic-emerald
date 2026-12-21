@@ -163,6 +163,12 @@ When adding party compatibility labels in `RenderPartyMenuBox`, declare `Display
 
 Register asynchronous party-selection specials with `waitstate=1` in `data/specials.inc`, matching `ChoosePartyMon`. The `special` assembly macro emits the pause automatically; the shared party-menu return callback resumes the script after selection or cancellation. Omitting this flag lets dialogue and eligibility checks execute during menu opening.
 
+## Tech and Pokémon Center tutor menus
+
+Both tutors use `src/move_center_tutor.c`. After `LoadMoveRelearnerMovesList` installs the default template, assign the tutor cursor callback before `ListMenuInit` runs it. Share description rendering through `DrawMoveMenuDescriptions`. Each menu owns its category icon and contest hearts, including on return from move replacement.
+
+Initialize `STR_VAR_3` with a terminated move label before expanding `gText_TeachWhichMoveToPkmn`. Expand and print through `gStringVar4`. An untouched string variable contains zero bytes, while the text engine expects `EOS` (0xFF). Expanding into an adjacent buffer can overwrite memory while reading back the prompt.
+
 ## Berry patches on existing saves
 
 Set pregenerated berries in `src/data/berry_trees.h`. Keep tree IDs stable across releases. New games use these defaults. Map entry and Continue refresh only ripe trees with `stopGrowth` still set and a changed berry or out-of-range yield. Use `ItemIdToBerryType` because item order differs from berry ID order.

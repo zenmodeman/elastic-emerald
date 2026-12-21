@@ -1041,20 +1041,28 @@ enum AiCritMode
     AI_CRIT_PROGRESS,
 };
 
-static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum AiCritMode critMode, bool32 preview);
+enum AiDamageMode
+{
+    AI_DAMAGE_NORMAL,
+    AI_DAMAGE_PREVIEW,
+    AI_DAMAGE_PREVIEW_WITHOUT_RESIST_BERRY,
+};
+
+static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum AiCritMode critMode, enum AiDamageMode mode);
 
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, AI_CRIT_DEFAULT, FALSE);
+    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, AI_CRIT_DEFAULT, AI_DAMAGE_NORMAL);
 }
 
 struct SimulatedDamage AI_CalcDamageForDisplay(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 critical)
 {
-    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, critical ? AI_CRIT_DISPLAY : AI_CRIT_NEVER, FALSE);
+    return CalcDamageWithCritMode(aiCalc, battlerAtk, battlerDef, critical ? AI_CRIT_DISPLAY : AI_CRIT_NEVER, AI_DAMAGE_NORMAL);
 }
 
-static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum AiCritMode critMode, bool32 preview)
+static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, enum AiCritMode critMode, enum AiDamageMode mode)
 {
+    bool32 preview = mode != AI_DAMAGE_NORMAL;
     struct SimulatedDamage simDamage = {0};
     enum Move move = aiCalc->move;
     enum BattleMoveEffects moveEffect = GetMoveEffect(move);
@@ -1123,6 +1131,11 @@ static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc
 
         ctx.holdEffects[battler] = aiData->holdEffects[battler];
     }
+
+    // Only the local damage context changes. Leave the actual berry and
+    // cached item knowledge available for the current turn and later switches.
+    if (mode == AI_DAMAGE_PREVIEW_WITHOUT_RESIST_BERRY && ctx.holdEffects[battlerDef] == HOLD_EFFECT_RESIST_BERRY)
+        ctx.holdEffects[battlerDef] = HOLD_EFFECT_NONE;
 
     SetDynamicMoveCategory(battlerAtk, battlerDef, move);
     SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
@@ -2624,13 +2637,17 @@ struct StatChangeDamage
     bool32 hasAttack;
 };
 
-// Share the save/restore path for stat-stage comparisons and single-state
+// Share the save/restore path for type and stat comparisons and single-state
 // progress checks. Neither preview consumes a damage roll or marks a berry.
 static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
-                                         enum Stat stat, s32 stages, enum Move initialMove, u32 progressThreshold)
+                                         enum Stat stat, s32 stages, enum Move evaluatedMove, u32 progressThreshold, enum Type newType)
 {
     enum Move moves[MAX_MON_MOVES];
     GetDamageMoves(attacker, moves); // Revealed or authorized damage-only inference.
+    // Camouflage must be safe against repeated attacks after a one-use
+    // resistance expires. Soak and outgoing damage retain normal item rules.
+    bool32 defensiveCamouflage = newType != TYPE_NONE && evaluatedMove == MOVE_CAMOUFLAGE && target == defender;
+    enum AiDamageMode changedMode = defensiveCamouflage ? AI_DAMAGE_PREVIEW_WITHOUT_RESIST_BERRY : AI_DAMAGE_PREVIEW;
     u32 limitations = gAiLogicData->moveLimitations[attacker];
     struct StatChangeDamage damage = {0};
     u16 savedPower = gBattleMovePower;
@@ -2660,6 +2677,8 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
         SetBattlerData(attacker);
     if (!savedDefender.saved)
         SetBattlerData(defender);
+    enum Type originalTypes[3];
+    AI_StoreBattlerTypes(target, originalTypes);
     gBattleStruct->dynamicMoveType = TYPE_NONE;
     gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
     gBattleStruct->battlerState[attacker].ateBoost = FALSE;
@@ -2673,17 +2692,25 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
         damage.hasAttack = TRUE;
         if (progressThreshold)
         {
-            u32 hit = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_PROGRESS, TRUE).median;
+            u32 hit = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_PROGRESS, AI_DAMAGE_PREVIEW).median;
             damage.before = max(damage.before, hit);
             if (hit >= progressThreshold)
                 break;
             continue;
         }
-        u32 current = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, TRUE).median;
-        gBattleMons[target].statStages[stat] = min(MAX_STAT_STAGE, max(MIN_STAT_STAGE, original + stages));
-        u32 changed = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, TRUE).median;
-        gBattleMons[target].statStages[stat] = original;
-        if (calc.move == initialMove)
+        u32 current = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, AI_DAMAGE_PREVIEW).median;
+        if (newType != TYPE_NONE)
+        {
+            SET_BATTLER_TYPE(target, newType);
+        }
+        else
+            gBattleMons[target].statStages[stat] = min(MAX_STAT_STAGE, max(MIN_STAT_STAGE, original + stages));
+        u32 changed = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, changedMode).median;
+        if (newType != TYPE_NONE)
+            AI_RestoreBattlerTypes(target, originalTypes);
+        else
+            gBattleMons[target].statStages[stat] = original;
+        if (calc.move == evaluatedMove)
             damage.initial = current;
         damage.before = max(damage.before, current);
         damage.after = max(damage.after, changed);
@@ -2711,7 +2738,41 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
 static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
                                                  enum Stat stat, s32 stages, enum Move initialMove)
 {
-    return PreviewAttacks(attacker, defender, target, stat, stages, initialMove, 0);
+    return PreviewAttacks(attacker, defender, target, stat, stages, initialMove, 0, TYPE_NONE);
+}
+
+// Compare the strongest available attacks on both sides. Resolve inferred
+// slots before changing types so Soak cannot erase a modeled STAB attack.
+enum AIScore ScoreTypeChange(enum BattlerId user, enum BattlerId foe, enum Move move, enum Type type, bool32 protectsFromDrops)
+{
+    enum BattlerId target = move == MOVE_SOAK ? foe : user;
+    if (GetActiveGimmick(target) == GIMMICK_TERA || CanAIFaintTarget(user, foe, 2))
+        return NO_INCREASE;
+
+    struct StatChangeDamage taken = PreviewAttacks(foe, user, target, STAT_ATK, 0, move, 0, type);
+    bool32 first = !AI_IsFaster(foe, user, GetPredictedMove(user, foe, gAiLogicData), move, CONSIDER_PRIORITY);
+    u32 firstHit = first ? taken.after : taken.before;
+    u32 hp = gBattleMons[user].hp;
+    if (firstHit >= hp || taken.after > taken.before)
+        return NO_INCREASE;
+
+    struct StatChangeDamage dealt = PreviewAttacks(user, foe, target, STAT_ATK, 0, move, 0, type);
+    bool32 safer = taken.after < taken.before;
+    bool32 stronger = dealt.after > dealt.before;
+    bool32 survivesExtraHit = safer && 2 * taken.before >= hp && firstHit + taken.after < hp;
+    bool32 savesUser = first && taken.before >= hp;
+    bool32 canFollowUp = first || firstHit + taken.after < hp;
+    if (!canFollowUp || !dealt.after)
+        return NO_INCREASE;
+
+    // Giving up Bubble damage needs a concrete payoff beyond losing STAB.
+    if (dealt.after < dealt.before && !survivesExtraHit && !savesUser)
+        return NO_INCREASE;
+    if (savesUser || survivesExtraHit || (safer && stronger))
+        return RollStatChangeBonus(move, DECENT_EFFECT);
+    if (safer || stronger || protectsFromDrops)
+        return WEAK_EFFECT;
+    return NO_INCREASE;
 }
 
 static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, bool32 forAbility)
@@ -2798,7 +2859,7 @@ bool32 AI_IsWalled(enum BattlerId attacker, enum BattlerId defender, u32 passive
             return FALSE;
     }
 
-    struct StatChangeDamage damage = PreviewAttacks(attacker, defender, attacker, STAT_ATK, 0, MOVE_NONE, required);
+    struct StatChangeDamage damage = PreviewAttacks(attacker, defender, attacker, STAT_ATK, 0, MOVE_NONE, required, TYPE_NONE);
     return damage.hasAttack && damage.before < required;
 }
 
@@ -2960,6 +3021,22 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
         break;
     }
     case STAT_ACC:
+        // A second accuracy drop should not displace progress in a short fight.
+        if (!IsDoubleBattle() && (move == MOVE_SAND_ATTACK || move == MOVE_MUD_SLAP))
+        {
+            bool32 alreadyLowered = gBattleMons[battlerDef].statStages[STAT_ACC] < DEFAULT_STAT_STAGE;
+            bool32 noGuard = gAiLogicData->abilities[battlerAtk] == ABILITY_NO_GUARD
+                          || gAiLogicData->abilities[battlerDef] == ABILITY_NO_GUARD;
+            if (noGuard || (alreadyLowered && CanAIFaintTarget(battlerAtk, battlerDef, 2)))
+                return NO_INCREASE;
+
+            // A slower drop cannot avert a lethal hit. Mud-Slap can still
+            // break a damage tie if the foe spends the turn on recovery.
+            bool32 tooLate = CanTargetFaintAi(battlerDef, battlerAtk)
+                && AI_IsSlower(battlerAtk, battlerDef, move, GetPredictedMove(battlerAtk, battlerDef, gAiLogicData), CONSIDER_PRIORITY);
+            if (tooLate)
+                return move == MOVE_MUD_SLAP ? WEAK_EFFECT : NO_INCREASE;
+        }
         tempScore += WEAK_EFFECT;
         if (IsBattlerTrapped(battlerAtk, battlerDef))
             tempScore += DECENT_EFFECT;

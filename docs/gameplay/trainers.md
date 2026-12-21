@@ -100,7 +100,7 @@ the sync fails if they diverge:
 **Shinx**
 - **Gender:** Male
 - **Ability:** Rivalry
-- **Level:** 5
+- **Level:** 6
 - **Nature:** Careful
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Moves:**
@@ -112,7 +112,7 @@ the sync fails if they diverge:
 **Litleo**
 - **Gender:** Female
 - **Ability:** Rivalry
-- **Level:** 6
+- **Level:** 7
 - **Nature:** Adamant
 - **IVs:** 10 HP / 20 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Moves:**
@@ -137,9 +137,9 @@ the sync fails if they diverge:
 **Surskit** @ Aguav Berry
 - **Gender:** Male
 - **Ability:** Swift Swim
-- **Level:** 5
+- **Level:** 6
 - **Nature:** Bashful
-- **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- **IVs:** 14 HP / 11 Atk / 12 Def / 13 SpA / 18 SpD / 20 Spe
 - **Moves:**
   - Soak
   - Bubble
@@ -149,9 +149,9 @@ the sync fails if they diverge:
 **Venonat** @ Wide Lens
 - **Gender:** Male
 - **Ability:** Tinted Lens
-- **Level:** 6
-- **Nature:** Quiet
-- **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- **Level:** 7
+- **Nature:** Careful
+- **IVs:** 12 HP / 4 Atk / 18 Def / 8 SpA / 7 SpD / 16 Spe
 - **Moves:**
   - Stun Spore
   - Pounce
@@ -175,7 +175,7 @@ the sync fails if they diverge:
 **Zigzagoon** @ Ganlon Berry
 - **Gender:** Male
 - **Ability:** Gluttony
-- **Level:** 5
+- **Level:** 6
 - **Nature:** Impish
 - **IVs:** 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - **Moves:**
@@ -187,7 +187,7 @@ the sync fails if they diverge:
 **Taillow** @ Lansat Berry
 - **Gender:** Male
 - **Ability:** Guts
-- **Level:** 6
+- **Level:** 7
 - **Nature:** Careful
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Moves:**
@@ -205,13 +205,13 @@ the sync fails if they diverge:
 
 **Pre-battle healing:** None.
 
-**Flabebe** @ Oran Berry
+**Flabebe** @ Occa Berry
 - **Gender:** Female
 - **Ability:** Flower Veil
 - **Level:** 7
 - **EVs:** 8 SpD / 16 Spe
 - **Nature:** Bold
-- **IVs:** 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- **IVs:** 14 HP / 14 Atk / 24 Def / 12 SpA / 21 SpD / 15 Spe
 - **Moves:**
   - Camouflage
   - Magical Leaf
@@ -227,7 +227,7 @@ the sync fails if they diverge:
 - **Tera Type:** TYPE_DRAGON
 - **IVs:** 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe
 - **Moves:**
-  - Rage\*
+  - Rage\* (**PP Maxed**)
   - Rest\*
   - Synthesis (**PP Maxed**)
   - Amnesia
