@@ -2,7 +2,9 @@
 
 ## Documentation status
 
-- **Commit # pending (Route 104 south)** — See [Route 104 south](#route-104-south).
+- **Commit # pending (Route 104 north)** — See [Route 104 north](#route-104-north).
+
+- **Commit # bc14909298 (Route 104 south)** — See [Route 104 south](#route-104-south).
 
 - **Commit # bca4d6031b (Rivalry Entrainment)** — See [Route 102 singles](#route-102-singles) for ability replacement and KO estimates.
 
@@ -435,3 +437,12 @@ Focused scenarios live in `test/battle/ai/route_102.c`.
 - In singles, Sand Veil users get +1 for ordinary Sandstorm setup, falling to zero with a two-hit finish, an incoming KO, or modeled No Guard or Illuminate. Higher weather scores for other synergies remain intact.
 
 The rules follow the mechanics across trainers. See `test/battle/ai/route_104.c` for score checks.
+
+### Route 104 north
+
+- Singles Stockpile, Swallow, Skull Bash and Double Team use one score for the complete set when Skull Bash requires charging. Check move presence separately from usability. Substituting Chilling Water, instant activation, doubles or Dynamax restores ordinary scoring. Retain failure and best-damage checks. Skip the immediate KO and separate Defense bonus for charging.
+- Compare modeled incoming damage, residual damage, Leftovers and turn order through release. A marginal second hit gets a Defense preview. Favor an available safe finish, otherwise establish Stockpile and complementary protection. Known Sweet Scent and modeled evasion bypass discourage Double Team. A second evasion stage can compete with charging. Swallow values urgent recovery, partial spending and boosts that survive consumption. Rebuild after the last pile is spent.
+- A lead Dottler with a living Stockpile and Swallow Seel in reserve values the first useful Struggle Bug drop and a legal Supersonic before a predicted lethal hit. Ordinary Reflect and switch checks remain in force.
+- In singles a remaining trainer HP item gives a weak Tearful Look drop a 50% chance of a second point. Ordinary Aqua Ring gets +1 with time to survive three hits and no two-hit finish. Sweet Scent earns +1 with a 50% chance of another point against a target where a partner's usable move has calculated accuracy below 100%.
+
+See [the first-pass review](../../../analysis/route-104-north-ai.md) and `test/battle/ai/route_104.c`.

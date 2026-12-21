@@ -274,6 +274,8 @@ enum RandomTag
     RNG_RANDOM_BALL,
     RNG_HIDDEN_POWER_TYPE,
     RNG_AI_ATTRACT,
+    RNG_AI_STOCKPILE,
+    RNG_AI_DOUBLE_TEAM,
 };
 
 #define RandomWeighted(tag, ...) \

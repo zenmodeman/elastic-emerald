@@ -442,7 +442,7 @@
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_MILCERY"
+                "species": "SPECIES_SPRITZEE"
               },
               {
                 "min_level": 3,
@@ -721,7 +721,7 @@
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_MILCERY"
+                "species": "SPECIES_SPRITZEE"
               },
               {
                 "min_level": 3,
@@ -25407,7 +25407,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_MILCERY"
+                "species": "SPECIES_SPRITZEE"
               },
               {
                 "min_level": 7,
@@ -25487,7 +25487,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_SPRITZEE"
+                "species": "SPECIES_MILCERY"
               },
               {
                 "min_level": 7,

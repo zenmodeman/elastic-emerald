@@ -2788,6 +2788,122 @@ enum AIScore ScoreTypeChange(enum BattlerId user, enum BattlerId foe, enum Move 
     return NO_INCREASE;
 }
 
+// Use modeled damage for the charge window. A miss is upside, never required
+// for a safe line. A slower user takes another hit before releasing Skull Bash.
+s32 ScoreStockpileSet(enum BattlerId user, enum BattlerId foe, enum Move move)
+{
+    struct BattlePokemon *mon = &gBattleMons[user];
+    struct AiLogicData *ai = gAiLogicData;
+    u32 piles = mon->volatiles.stockpileCounter;
+    u32 hp = mon->hp;
+    u32 damage = GetBestDmgFromBattler(foe, user, AI_DEFENDING);
+    enum Move predicted = GetPredictedMove(user, foe, ai);
+    bool32 faster = !AI_IsFaster(foe, user, predicted, move, CONSIDER_PRIORITY);
+    u32 residual = GetBattlerSecondaryDamage(user);
+    u32 recovery = ai->holdEffects[user] == HOLD_EFFECT_LEFTOVERS && !mon->volatiles.healBlockTimer
+        ? max(1, mon->maxHP / 16) : 0;
+    u32 firstHit = damage + residual;
+    u32 nextHit = faster ? 0 : damage;
+    bool32 safe = hp > firstHit && hp + recovery > firstHit + nextHit;
+    u32 bash = GetMoveSlot(mon->moves, MOVE_SKULL_BASH);
+    bool32 canHit = !IsMoveUnusable(bash, MOVE_SKULL_BASH, ai->moveLimitations[user])
+        && AI_GetDamage(user, foe, bash, AI_ATTACKING, ai) > 0;
+    // If the second hit is the problem, preview the charge boost. This
+    // preserves special and fixed-damage alternatives at their full value.
+    if (canHit && !safe && !faster && hp > firstHit && mon->statStages[STAT_DEF] < MAX_STAT_STAGE)
+    {
+        s32 boost = AI_GetAdjustedStatStage(user, MOVE_SKULL_BASH, 1);
+        struct StatChangeDamage taken = PreviewStatChange(foe, user, user, STAT_DEF, boost, MOVE_SKULL_BASH);
+        safe = hp + recovery > firstHit + taken.after;
+    }
+    bool32 finish = canHit && safe && CanIndexMoveFaintTarget(user, foe, bash, AI_ATTACKING);
+    enum Ability ability = ai->abilities[foe];
+    bool32 bypass = ability == ABILITY_NO_GUARD || ai->abilities[user] == ABILITY_NO_GUARD
+        || ability == ABILITY_KEEN_EYE || ability == ABILITY_MINDS_EYE || ability == ABILITY_UNAWARE
+        || (ability == ABILITY_ILLUMINATE && GetConfig(B_ILLUMINATE_EFFECT) >= GEN_9)
+        || mon->volatiles.foresight || mon->volatiles.miracleEye || HasMove(foe, MOVE_SWEET_SCENT);
+    bool32 evasive = !bypass && mon->statStages[STAT_EVASION] > DEFAULT_STAT_STAGE;
+    bool32 lastingDefense = mon->statStages[STAT_DEF] > DEFAULT_STAT_STAGE + mon->volatiles.stockpileDef;
+    bool32 covered = evasive || lastingDefense || (gSideStatuses[GetBattlerSide(user)] & SIDE_STATUS_REFLECT);
+
+    switch (move)
+    {
+    case MOVE_SWALLOW:
+    {
+        if (!piles || mon->volatiles.healBlockTimer || hp == mon->maxHP || hp <= nextHit)
+            return NO_INCREASE;
+        // As in HandleSetEffectSwallow, only spend enough piles to fill the gap.
+        u32 missing = mon->maxHP - (hp - nextHit);
+        u32 perPile = mon->maxHP / 3 * (ai->abilities[user] == ABILITY_GLUTTONY ? 2 : 1);
+        u32 gain = min(missing, piles * perPile);
+        bool32 keepsPile = gain <= (piles - 1) * perPile;
+        if (!safe)
+            return hp + gain > firstHit ? BEST_EFFECT : NO_INCREASE;
+        if (finish || gain < perPile * 3 / 4)
+            return BAD_EFFECT;
+        if (2 * hp <= mon->maxHP || hp + recovery <= firstHit + damage)
+            return BEST_EFFECT;
+        if (covered || keepsPile)
+            return RandomPercentage(RNG_AI_STOCKPILE, 50) ? GOOD_EFFECT : WEAK_EFFECT;
+        return NO_INCREASE;
+    }
+    case MOVE_STOCKPILE:
+        if (piles >= 3 || finish || hp <= nextHit)
+            return NO_INCREASE;
+        if (!safe || !piles)
+            return GOOD_EFFECT;
+        if (lastingDefense && evasive && canHit)
+            return WEAK_EFFECT;
+        if (piles == 1 && (covered || 4 * damage >= mon->maxHP))
+            return RandomPercentage(RNG_AI_STOCKPILE, 50) ? GOOD_EFFECT : DECENT_EFFECT;
+        return RandomPercentage(RNG_AI_STOCKPILE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
+    case MOVE_DOUBLE_TEAM:
+        if (bypass || finish || !safe || mon->statStages[STAT_EVASION] == MAX_STAT_STAGE)
+            return BAD_EFFECT;
+        if (!evasive)
+            return piles ? GOOD_EFFECT : WEAK_EFFECT;
+        if (piles && mon->statStages[STAT_EVASION] < DEFAULT_STAT_STAGE + 2)
+            return RandomPercentage(RNG_AI_DOUBLE_TEAM, 50) ? GOOD_EFFECT : WEAK_EFFECT;
+        return canHit ? NO_INCREASE : WEAK_EFFECT;
+    case MOVE_SKULL_BASH:
+        if (!safe)
+            return BAD_EFFECT;
+        if (finish)
+            return BEST_EFFECT;
+        if (piles && (covered || piles >= 2))
+            return DECENT_EFFECT;
+        return NO_INCREASE;
+    default:
+        return NO_INCREASE;
+    }
+}
+
+// Infer the support role from the AI's own lead and living reserve.
+// Seel still benefits when Monotype replaces its attack.
+static bool32 SupportsStockpileSeel(enum BattlerId user)
+{
+    if (IsDoubleBattle() || !BattlerHasAi(user) || gBattlerPartyIndexes[user] != PARTY_SLOT_0
+     || gBattleMons[user].species != SPECIES_DOTTLER)
+        return FALSE;
+
+    struct Pokemon *party = GetBattlerParty(user);
+    for (u32 i = 1; i < PARTY_SIZE; i++)
+    {
+        if (!IsMonValidAndAliveForBattle(&party[i]) || GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_SEEL)
+            continue;
+        bool32 stockpile = FALSE, swallow = FALSE;
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move move = GetMonData(&party[i], MON_DATA_MOVE1 + slot);
+            stockpile |= move == MOVE_STOCKPILE;
+            swallow |= move == MOVE_SWALLOW;
+        }
+        if (stockpile && swallow)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, bool32 forAbility)
 {
     struct StatChangeDamage damage = PreviewStatChange(foe, user, foe, stat, -drop, MOVE_NONE);
@@ -3097,7 +3213,15 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
     {
     case STAT_ATK:
     case STAT_SPATK:
-        return ScoreOffensiveDrop(battlerAtk, battlerDef, stat, drop, move == MOVE_NONE);
+    {
+        enum AIScore benefit = ScoreOffensiveDrop(battlerAtk, battlerDef, stat, drop, move == MOVE_NONE);
+        // The first useful drop buys time for the reserve even if the lead falls.
+        if (move == MOVE_STRUGGLE_BUG && benefit == WEAK_EFFECT
+         && gBattleMons[battlerDef].statStages[stat] >= DEFAULT_STAT_STAGE
+         && CanLowerStat(battlerAtk, battlerDef, gAiLogicData, stat) && SupportsStockpileSeel(battlerAtk))
+            return DECENT_EFFECT;
+        return benefit;
+    }
     case STAT_DEF:
     case STAT_SPDEF:
         return ScoreDefensiveDrop(battlerAtk, battlerDef, move, stat, drop);
@@ -3139,6 +3263,10 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
         break;
     }
     case STAT_EVASION:
+        if (move == MOVE_SWEET_SCENT && HasPartner(battlerAtk)
+         && CanLowerStat(battlerAtk, battlerDef, gAiLogicData, stat)
+         && HasMoveWithLowAccuracy(partnerAtk, battlerDef, 99, FALSE))
+            tempScore += RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
         if (gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
             tempScore += WEAK_EFFECT;
         if (gBattleMons[battlerDef].volatiles.leechSeed)
@@ -5754,6 +5882,11 @@ void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
       && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_CONFUSION
       && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS)
     {
+        // Prefer leaving confusion behind when a faster supporter has one action left.
+        if (move == MOVE_SUPERSONIC && SupportsStockpileSeel(battlerAtk)
+         && CanTargetFaintAi(battlerDef, battlerAtk)
+         && !AI_IsFaster(battlerDef, battlerAtk, GetPredictedMove(battlerAtk, battlerDef, gAiLogicData), move, CONSIDER_PRIORITY))
+            ADJUST_SCORE_PTR(WEAK_EFFECT);
         if (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS
           || gBattleMons[battlerDef].volatiles.infatuation
           || (gAiLogicData->abilities[battlerAtk] == ABILITY_SERENE_GRACE && HasMoveWithMoveEffectExcept(battlerAtk, MOVE_EFFECT_FLINCH, EFFECT_FIRST_TURN_ONLY)))
@@ -7281,6 +7414,21 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                 else
                     score += benefit;
             }
+        }
+    }
+
+    // A later heal extends the value of a useful drop. Roll once across both stats.
+    if (move == MOVE_TEARFUL_LOOK && damageChangeScore == WEAK_EFFECT && !IsDoubleBattle()
+     && GetBattlerSide(battlerAtk) == B_SIDE_OPPONENT)
+    {
+        for (u32 i = 0; i < MAX_TRAINER_ITEMS; i++)
+        {
+            enum Item item = gBattleHistory->trainerItems[i];
+            if (item == ITEM_NONE)
+                continue;
+            enum EffectItem usage = GetItemBattleUsage(item);
+            if (usage == EFFECT_ITEM_RESTORE_HP || usage == EFFECT_ITEM_HEAL_AND_CURE_STATUS)
+                return RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
         }
     }
 

@@ -1540,6 +1540,17 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
     }
 }
 
+static bool32 HasStockpileBashSet(enum BattlerId user)
+{
+    enum Move *moves = gBattleMons[user].moves;
+    return !IsDoubleBattle() && GetActiveGimmick(user) != GIMMICK_DYNAMAX
+        && GetMoveSlot(moves, MOVE_SKULL_BASH) < MAX_MON_MOVES
+        && GetMoveSlot(moves, MOVE_STOCKPILE) < MAX_MON_MOVES
+        && GetMoveSlot(moves, MOVE_SWALLOW) < MAX_MON_MOVES
+        && GetMoveSlot(moves, MOVE_DOUBLE_TEAM) < MAX_MON_MOVES
+        && IsTwoTurnNotSemiInvulnerableMove(user, MOVE_SKULL_BASH);
+}
+
 static bool32 HasDefensiveRageSet(enum BattlerId battler)
 {
     enum Move *moves = gBattleMons[battler].moves;
@@ -2394,7 +2405,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         {
             if (IsBattlerAtMaxHp(battlerAtk))
                 ADJUST_SCORE(-10);
-            else if (GetHealthPercentage(battlerAtk) >= 80)
+            else if (GetHealthPercentage(battlerAtk) >= 80 && !HasStockpileBashSet(battlerAtk))
                 ADJUST_SCORE(-5); // do it if nothing better
         }
         break;
@@ -3435,6 +3446,10 @@ static s32 AI_TryToFaint(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
 
     if (IsBattleMoveStatus(move))
         return score; // status moves aren't accounted here
+
+    // The charge turn cannot KO. Viability checks survival through release.
+    if (move == MOVE_SKULL_BASH && HasStockpileBashSet(battlerAtk))
+        return score;
 
     if (CanIndexMoveFaintTarget(battlerAtk, battlerDef, movesetIndex, AI_ATTACKING)
         && (!IsSelfSacrificeEffect(move) || ShouldConsiderSelfSacrificeDamageEffect(battlerAtk, battlerDef, move, aiIsFaster)))
@@ -5107,6 +5122,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_AQUA_RING:
         if (aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT)
             ADJUST_SCORE(DECENT_EFFECT);
+        else if (!IsDoubleBattle() && !gBattleMons[battlerAtk].volatiles.aquaRing
+              && !gBattleMons[battlerAtk].volatiles.healBlockTimer
+              && !CanAIFaintTarget(battlerAtk, battlerDef, 2)
+              && GetBestDmgFromBattler(battlerDef, battlerAtk, AI_DEFENDING) * 3 < gBattleMons[battlerAtk].hp)
+            ADJUST_SCORE(WEAK_EFFECT);
         break;
     case EFFECT_STRENGTH_SAP:
     {
@@ -6947,6 +6967,15 @@ static s32 AI_CheckViability(enum BattlerId battlerAtk, enum BattlerId battlerDe
      && !IsBattleMoveStatus(move)
      && gBattleMons[battlerAtk].volatiles.battlerWithSureHit == battlerDef + 1)
         ADJUST_SCORE(WEAK_EFFECT);
+
+    // Score the charge boost once, together with the other three moves.
+    if (HasStockpileBashSet(battlerAtk))
+    {
+        s32 setScore = ScoreStockpileSet(battlerAtk, battlerDef, move);
+        ADJUST_SCORE(setScore);
+        ADJUST_SCORE(AI_CalcHoldEffectMoveScore(battlerAtk, battlerDef, move, aiData));
+        return score;
+    }
 
     // ADJUST_SCORE evaluates its argument twice when tracing scores in tests.
     s32 effectScore = AI_CalcMoveEffectScore(battlerAtk, battlerDef, move, aiData);
