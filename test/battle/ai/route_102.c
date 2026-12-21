@@ -229,3 +229,137 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Route 102 Flabebe takes a direct finish be
         EXPECT_EQ(opponent->types[2], TYPE_MYSTERY);
     }
 }
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Mud-Slap weighs a free accuracy drop against delaying the KO")
+{
+    u32 hp, ownHP, speed, bonus;
+    // Seismic Toss deals 20 on both sides. Mud-Slap deals only a few HP.
+    PARAMETRIZE { hp = 20; ownHP = 40; speed = 30; bonus = NO_INCREASE; } // Direct KO
+    PARAMETRIZE { hp = 21; ownHP = 60; speed = 30; bonus = WEAK_EFFECT; } // Free drop
+    PARAMETRIZE { hp = 40; ownHP = 60; speed = 30; bonus = NO_INCREASE; } // Easy 2HKO
+    PARAMETRIZE { hp = 40; ownHP = 40; speed = 10; bonus = WEAK_EFFECT; } // Losing on Speed
+    PARAMETRIZE { hp = 80; ownHP = 100; speed = 30; bonus = WEAK_EFFECT; } // Long fight
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_ZIGZAGOON) { Level(20); Speed(20); SpDefense(100); MaxHP(100); HP(hp); Moves(MOVE_SEISMIC_TOSS); }
+        PLAYER(SPECIES_MUDKIP);
+        OPPONENT(SPECIES_SHINX) {
+            Level(20); Speed(speed); SpAttack(10); MaxHP(100); HP(ownHP); Ability(ABILITY_INTIMIDATE);
+            Moves(MOVE_SEISMIC_TOSS, MOVE_MUD_SLAP);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_MUD_SLAP, AI_SCORE_DEFAULT + bonus); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A supported lead favors the first Mud-Slap when it preserves the two-hit finish")
+{
+    bool32 reserve;
+    PARAMETRIZE { reserve = FALSE; }
+    PARAMETRIZE { reserve = TRUE; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_ZIGZAGOON) { SpDefense(100); MaxHP(60); HP(21); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MUDKIP);
+        OPPONENT(SPECIES_SHINX) {
+            Level(20); SpAttack(10); Ability(ABILITY_INTIMIDATE);
+            Moves(MOVE_SEISMIC_TOSS, MOVE_MUD_SLAP);
+        }
+        if (reserve) { OPPONENT(SPECIES_LITLEO); }
+    } WHEN {
+        TURN {
+            if (reserve) {
+                SCORE_GT(opponent, MOVE_MUD_SLAP, MOVE_SEISMIC_TOSS);
+                EXPECT_MOVE(opponent, MOVE_MUD_SLAP);
+            } else {
+                SCORE_EQ_VAL(opponent, MOVE_MUD_SLAP, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE);
+            }
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Mud-Slap gets more leeway in longer races and with a reserve behind the lead")
+{
+    u32 hp, chance;
+    bool32 reserve;
+    PARAMETRIZE { hp = 40; reserve = FALSE; chance = 25; }
+    PARAMETRIZE { hp = 40; reserve = TRUE;  chance = 50; }
+    PARAMETRIZE { hp = 60; reserve = TRUE;  chance = 75; }
+    PARAMETRIZE { hp = 80; reserve = FALSE; chance = 75; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_ZIGZAGOON) { Level(20); Speed(20); SpDefense(100); MaxHP(100); HP(hp); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_SHINX) {
+            Level(20); Speed(30); SpAttack(10); MaxHP(100); HP(hp); Ability(ABILITY_INTIMIDATE);
+            Moves(MOVE_SEISMIC_TOSS, MOVE_MUD_SLAP);
+        }
+        if (reserve) { OPPONENT(SPECIES_LITLEO); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_MUD_SLAP, AI_SCORE_DEFAULT + WEAK_EFFECT); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Rivalry Entrainment must survive the reply and reach the KO")
+{
+    u32 speed, hp, foeHP, bonus;
+    // Thick Fat keeps Ember from finishing. Giving Spheal Rivalry weakens
+    // Tackle enough to survive one reply at 16 HP, but not two.
+    PARAMETRIZE { speed = 30; hp = 16; foeHP = 16; bonus = GOOD_EFFECT; }
+    PARAMETRIZE { speed = 20; hp = 16; foeHP = 16; bonus = NO_INCREASE; }
+    PARAMETRIZE { speed = 10; hp = 16; foeHP = 16; bonus = NO_INCREASE; }
+    PARAMETRIZE { speed = 30; hp = 12; foeHP = 16; bonus = NO_INCREASE; }
+    PARAMETRIZE { speed = 30; hp = 16; foeHP = 30; bonus = NO_INCREASE; }
+    PARAMETRIZE { speed = 30; hp = 16; foeHP =  8; bonus = NO_INCREASE; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_SPHEAL) {
+            Level(50); Gender(MON_MALE); Ability(ABILITY_THICK_FAT); Speed(20);
+            Attack(100); SpDefense(100); MaxHP(100); HP(foeHP); Moves(MOVE_TACKLE, MOVE_CELEBRATE);
+        }
+        OPPONENT(SPECIES_LITLEO) {
+            Level(50); Gender(MON_FEMALE); Ability(ABILITY_RIVALRY); Speed(speed);
+            SpAttack(100); Defense(100); MaxHP(100); HP(hp); Moves(MOVE_EMBER, MOVE_ENTRAINMENT);
+        }
+    } WHEN {
+        TURN {
+            SCORE_EQ_VAL(opponent, MOVE_ENTRAINMENT, AI_SCORE_DEFAULT + bonus);
+            if (bonus == GOOD_EFFECT) {
+                MOVE(player, MOVE_TACKLE);
+                EXPECT_MOVE(opponent, MOVE_ENTRAINMENT);
+            } else {
+                MOVE(player, MOVE_CELEBRATE);
+                EXPECT_MOVE(opponent, MOVE_EMBER);
+            }
+        }
+    } THEN {
+        if (bonus == GOOD_EFFECT) {
+            EXPECT_EQ(player->ability, ABILITY_RIVALRY);
+            EXPECT_GT(opponent->hp, 0);
+        } else if (foeHP > 8) {
+            EXPECT_EQ(player->ability, ABILITY_THICK_FAT);
+            EXPECT_EQ(gAiLogicData->abilities[B_POSITION_PLAYER_LEFT], ABILITY_THICK_FAT);
+            EXPECT_EQ(gAiLogicData->speedStats[B_POSITION_PLAYER_LEFT], 20);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Removing Thick Fat can save a turn even without an immediate KO threat")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_SPHEAL) {
+            Level(50); Gender(MON_MALE); Ability(ABILITY_THICK_FAT); Speed(20);
+            SpDefense(100); MaxHP(100); HP(38); Moves(MOVE_CELEBRATE);
+        }
+        OPPONENT(SPECIES_LITLEO) {
+            Level(50); Gender(MON_FEMALE); Ability(ABILITY_RIVALRY); Speed(30);
+            SpAttack(100); Moves(MOVE_EMBER, MOVE_ENTRAINMENT);
+        }
+    } WHEN {
+        TURN {
+            SCORE_EQ_VAL(opponent, MOVE_ENTRAINMENT, AI_SCORE_DEFAULT + DECENT_EFFECT);
+            EXPECT_MOVE(opponent, MOVE_ENTRAINMENT);
+        }
+    }
+}

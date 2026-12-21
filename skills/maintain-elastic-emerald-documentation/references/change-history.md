@@ -8,13 +8,19 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
-- **Commit # pending** Tech and Pokémon Center tutor prompts initialize the move label and use the same buffer for expansion and display to prevent a runaway text copy.
+- **Commit # pending** Faster Rivalry users favor Entrainment when replacing an ability turns a projected loss into a win or safely shortens the fight.
 
-- **Commit # pending** Tech and Pokémon Center tutor lists use their own sprite IDs when selecting moves, avoiding access to unallocated Move Relearner state.
+- **Commit # pending** In singles, Fake Tears can compete on a safe tied finish and beats ordinary damage when the first drop saves a turn with time to spare.
 
-- **Commit # pending** Tiana’s Tangela now has maximum PP for Rage as well as Synthesis.
+- **Commit # pending** Singles Mud-Slap weighs lost damage against both KO timelines and favors a first accuracy drop that preserves the KO turn for opening leads with a teammate in reserve.
 
-- **Commit # pending** Route 102 singles AI weighs defensive type changes, status choices, Rivalry and Lansat timing. Camouflage eligibility follows active terrain and Tera. Its defensive preview no longer treats Occa or other resist berries as lasting protection. Mud-Slap no longer crowds out first-use last-chance priority.
+- **Commit # 0452e5c6cd** Tech and Pokémon Center tutor prompts initialize the move label and use the same buffer for expansion and display to prevent a runaway text copy.
+
+- **Commit # 0452e5c6cd** Tech and Pokémon Center tutor lists use their own sprite IDs when selecting moves, avoiding access to unallocated Move Relearner state.
+
+- **Commit # 0452e5c6cd** Tiana’s Tangela now has maximum PP for Rage as well as Synthesis.
+
+- **Commit # 0452e5c6cd** Route 102 singles AI weighs defensive type changes, status choices, Rivalry and Lansat timing. Camouflage eligibility follows active terrain and Tera. Its defensive preview no longer treats Occa or other resist berries as lasting protection. Mud-Slap no longer crowds out first-use last-chance priority.
 
 - **Commit # eef44390d6** Tiana’s Tangela has maxed Synthesis PP and coordinates Rage, Amnesia and recovery. Rest recognizes replaceable status. Smart Tera preserves inferred damage and ignores unassigned Tera types. Ability prediction handles all-zero weights.
 

@@ -630,7 +630,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Defensive drops need a profitable follow-u
 {
     enum Move drop, attack;
     u32 hp, bonus;
-    PARAMETRIZE { drop = MOVE_FAKE_TEARS; attack = MOVE_SWIFT; hp = 96; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { drop = MOVE_FAKE_TEARS; attack = MOVE_SWIFT; hp = 96; bonus = DECENT_EFFECT; }
     PARAMETRIZE { drop = MOVE_FAKE_TEARS; attack = MOVE_SWIFT; hp = 44; bonus = NO_INCREASE; }
     PARAMETRIZE { drop = MOVE_SCREECH; attack = MOVE_SWIFT; hp = 96; bonus = NO_INCREASE; }
     PARAMETRIZE { drop = MOVE_SCREECH; attack = MOVE_BITE; hp = 96; bonus = WEAK_EFFECT; }
@@ -646,6 +646,40 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Defensive drops need a profitable follow-u
             MOVE(player, MOVE_SPLASH);
             SCORE_EQ_VAL(opponent, drop, AI_SCORE_DEFAULT + bonus);
         }
+    }
+}
+
+// Swift needs three hits at 70 HP and four at 96 HP. After Fake Tears
+// both targets need two hits. Seismic Toss takes 20 HP per turn.
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears can compete on a tied finish and usually wins with exactly enough time to save a turn")
+{
+    u32 hp, chance, bonus;
+    PARAMETRIZE { hp = 70; chance = 50; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { hp = 96; chance = STAT_CHANGE_BONUS_CHANCE; bonus = DECENT_EFFECT; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_CHANSEY) { Level(20); Speed(10); MaxHP(hp); HP(hp); SpDefense(100); Moves(MOVE_SEISMIC_TOSS); }
+        PLAYER(SPECIES_RATTATA);
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(20); MaxHP(80); HP(60); SpAttack(100); Moves(MOVE_FAKE_TEARS, MOVE_SWIFT); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT + bonus); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears requires a reachable KO and favors a faster finish with a spare action")
+{
+    u32 hp, ownHP, speed, bonus;
+    PARAMETRIZE { hp = 70; ownHP = 40; speed = 20; bonus = NO_INCREASE; }
+    PARAMETRIZE { hp = 96; ownHP = 60; speed = 5;  bonus = NO_INCREASE; }
+    PARAMETRIZE { hp = 96; ownHP = 80; speed = 20; bonus = DECENT_EFFECT; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_CHANSEY) { Level(20); Speed(10); MaxHP(hp); HP(hp); SpDefense(100); Moves(MOVE_SEISMIC_TOSS); }
+        PLAYER(SPECIES_RATTATA);
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(speed); MaxHP(80); HP(ownHP); SpAttack(100); Moves(MOVE_FAKE_TEARS, MOVE_SWIFT); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT + bonus); }
     }
 }
 
@@ -676,7 +710,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Known recovery favors Fake Tears and Acid 
 {
     enum Move move;
     u32 chance, hp, damageScore;
-    PARAMETRIZE { move = MOVE_FAKE_TEARS; chance = STAT_CHANGE_BONUS_CHANCE; hp = 96; damageScore = 0; }
+    PARAMETRIZE { move = MOVE_FAKE_TEARS; chance = STAT_CHANGE_BONUS_CHANCE; hp = 70; damageScore = 0; }
     PARAMETRIZE { move = MOVE_ACID_SPRAY; chance = DAMAGING_STAT_CHANGE_BONUS_CHANCE; hp = 62; damageScore = BEST_DAMAGE_MOVE; }
     PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
     GIVEN {

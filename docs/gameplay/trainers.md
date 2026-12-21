@@ -2,8 +2,6 @@
 # Elastic Emerald — Trainer Documentation
 
 -  Any specified EVs apply only to EV mode. 
-- There are some additional information such as some select AI notes for particular fights. 
-	- Note that unlike in vanilla Emerald, the best damaging move gets a +1 score, so moves with a +1 score usually will tie with the best damaging move.
 - For a lot of less important and especially early trainers, IVs and EVs are jumbled up for flavor reasons. Sometimes I tweak these values slightly to hit certain stat thresholds or to meet the progression EV caps, but there's also a level of arbitrariness here. This is to mirror the fact that the only controllable IV values in universe are 0, 15, and 31; thus it'd be odd for a lower-class trainer to have all say 5IV values in stats. But I make some occasionaly fine-tuned adjustments for balance sake when I feel it's warranted.
 - Runtime trainer-level increases evolve a Pokémon when the increase newly satisfies its evolution conditions. Pokémon that could already evolve at their documented base level remain intentionally unevolved. The evolved Pokémon retains the configured ability slot, moves, item, nature, and other party properties.
 
@@ -21,6 +19,10 @@ the sync fails if they diverge:
 ...generated shared trainer items, healing policy, and party data...
 <!-- trainer-party:end -->
 ```
+
+
+#### AI Notes
+Many trainers will include some notes on key pieces of AI-logic, since the game has a lot of highly specific cases. I often use *competes* to denote that a move can tie with a best-damaging move score-wise and *favored* to mean a move is expected to have higher incentive than best-damaging move. Descriptions of *competes* can also emphasize liklihood, e.g. an 80% chance to be used over the best damaging move score, could be described as "has a high competing incentive".
 
 ---
 
@@ -123,8 +125,19 @@ the sync fails if they diverge:
 <!-- trainer-party:end -->
 
 **AI Notes:**  
-- Entrainment is incentivized if the target has a non-Rivalry ability and is of the opposite gender of the Entrainment mon.  
-- Odds of using Entrainment over the ordinary best attacking move is about **75%** when the target can't faint the AI mon.
+Mud-Slap:
+  - Because Shinx is a lead mon, while the opponent's accuracy is neutral and Mud-Slap doesn't change the number of turns for Shinx to KO, Mud-Slap will be *favored*. 
+  - Mud-Slap has a  *competing incentive* in mutual 2KO scenarios. 
+  - Mud-Slap has a *competing  incentive* if Shinx if faster and knows it will be KOd in the next hit. 
+Fake Tears:
+  - It has a *competing incentive* if neither Pokemon 2KOs and using Fake Tears does not reduce Shinx's KO turn economy.
+  - It has a high  *competing incentive* if it reduces turn: e.g. normally a 4KO but using Fake Tears makes Shinx only need 3 turns; provided Shinx is expected to have 3 turns. This incentive shifts to being *favored* if Shinx has extra lee-way turns (e.g. it has 4 turns to act but only needs 3 to KO thanks to Fake Tears).
+  - It has a *competing incentive* if Fake Tears would help break a defensive recovery Pokemon.
+
+Entrainment:
+  - Has a *competing incentive* if Litleo is up against a male Pokemon when Litleo cannot 2KO and the opponent cannot OHKO. 
+  - Has a *competing incentive* if Litleo is faster and would be KO'd in the next hit, but using Entrainment allows it to survive.
+  - Is *favored* if overwriting the ability with Entrainment projects winning a matchup that would otherwise be lost (usually arises from a combination of debuffing a different gender foe and overwriting an ability that would hurt Litleo's matchup, e.g. Thick Fat or Huge Power).
 
 ---
 
@@ -233,10 +246,11 @@ the sync fails if they diverge:
   - Amnesia
 <!-- trainer-party:end -->
 
+**Monotype Move Changes**:
+  - Rage is replaced with Absorb in Mono Ghost (so that Tangela can touch Ghost types).
+  - Rest is replaced with Leech Seed in Mono Ghost, Rock, and Steel.
+
 **AI notes:**  
-- **Monotype Move Changes**:
-  - Rage is replaced with Absorb in Mono Ghost (so that Tangela can touch Ghost types)
-  - Rest is replaced with Leech Seed in Mono Ghost, Rock, and Steel
 - **Camouflage** context:
   - Tiana is guaranteed to be fought on a grass patch so Camouflage considers whether it's worthwhile to turn **Grass**.  
   - Camouflage will **not** be incentivized if the AI mon can 2KO the target, the Camouflaged type is weak to the target's STABs, or the current AI type resists all of the target's STABs.  

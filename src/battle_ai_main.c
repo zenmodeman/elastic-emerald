@@ -5979,18 +5979,6 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_SKILL_SWAP:
     case EFFECT_OVERWRITE_ABILITY:
         AbilityChangeScore(battlerAtk, battlerDef, move, &score, aiData);
-        if (!IsDoubleBattle() && move == MOVE_ENTRAINMENT && aiData->abilities[battlerAtk] == ABILITY_RIVALRY
-         && CanEffectChangeAbility(battlerAtk, battlerDef, move, aiData))
-        {
-            if (AreBattlersOfSameGender(battlerAtk, battlerDef))
-                ADJUST_SCORE(BAD_EFFECT);
-            else if (AreBattlersOfOppositeGender(battlerAtk, battlerDef) && score == NO_INCREASE
-                  && !CanAIFaintTarget(battlerAtk, battlerDef, 2) && !CanTargetFaintAi(battlerDef, battlerAtk))
-            {
-                s32 bonus = RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
-                ADJUST_SCORE(bonus);
-            }
-        }
         return score;
     case EFFECT_IMPRISON:
         if (incomingMove != MOVE_NONE && HasMove(battlerAtk, incomingMove))

@@ -2637,7 +2637,7 @@ struct StatChangeDamage
     bool32 hasAttack;
 };
 
-// Share the save/restore path for type and stat comparisons and single-state
+// Share the save/restore path for type, ability and stat comparisons and single-state
 // progress checks. Neither preview consumes a damage roll or marks a berry.
 static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
                                          enum Stat stat, s32 stages, enum Move evaluatedMove, u32 progressThreshold, enum Type newType)
@@ -2677,6 +2677,8 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
         SetBattlerData(attacker);
     if (!savedDefender.saved)
         SetBattlerData(defender);
+    enum Ability modeledAbility = gAiLogicData->abilities[target];
+    enum Ability battleAbility = gBattleMons[target].ability;
     enum Type originalTypes[3];
     AI_StoreBattlerTypes(target, originalTypes);
     gBattleStruct->dynamicMoveType = TYPE_NONE;
@@ -2699,14 +2701,25 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
             continue;
         }
         u32 current = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, AI_DAMAGE_PREVIEW).median;
-        if (newType != TYPE_NONE)
+        if (evaluatedMove == MOVE_ENTRAINMENT)
+        {
+            // The target is the recipient in both attack directions.
+            enum BattlerId source = target == attacker ? defender : attacker;
+            gBattleMons[target].ability = gAiLogicData->abilities[target] = gAiLogicData->abilities[source];
+        }
+        else if (newType != TYPE_NONE)
         {
             SET_BATTLER_TYPE(target, newType);
         }
         else
             gBattleMons[target].statStages[stat] = min(MAX_STAT_STAGE, max(MIN_STAT_STAGE, original + stages));
         u32 changed = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, changedMode).median;
-        if (newType != TYPE_NONE)
+        if (evaluatedMove == MOVE_ENTRAINMENT)
+        {
+            gBattleMons[target].ability = battleAbility;
+            gAiLogicData->abilities[target] = modeledAbility;
+        }
+        else if (newType != TYPE_NONE)
             AI_RestoreBattlerTypes(target, originalTypes);
         else
             gBattleMons[target].statStages[stat] = original;
@@ -2940,6 +2953,15 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
         return NO_INCREASE;
     }
 
+    bool32 firstFakeTears = move == MOVE_FAKE_TEARS && !IsDoubleBattle()
+        && gBattleMons[foe].statStages[STAT_SPDEF] >= DEFAULT_STAT_STAGE;
+    if (firstFakeTears && savesTurn)
+    {
+        // The KO is reachable. A spare action makes the second point certain.
+        bool32 spareAction = incoming == 0 || actions > setupTurns;
+        return spareAction ? GOOD_EFFECT : DECENT_EFFECT;
+    }
+
     bool32 bulky = directTurns > AI_DEFENSIVE_KO_THRESHOLD;
     bool32 winsRace = incoming != 0 && setupTurns <= actions && directTurns > actions;
     // Discount benefits that need several turns against a possible switch.
@@ -2949,12 +2971,18 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
     u32 followUps = incoming ? min(actions - 1, 2) : 2;
     bool32 repaysCost = followUps * (damage.after - damage.before) >= damage.before - damage.initial;
     bool32 sustainedAdvantage = reachesKO && savesTurn && (pinned || recovery);
-    if (!repaysCost && !sustainedAdvantage)
-        return NO_INCREASE;
-    if (winsRace || sustainedAdvantage || (reachesKO && breaksRecovery))
-        return DECENT_EFFECT;
-    if (savesTurn || recovery || (bulky && setupTurns == directTurns) || damage.initial > 0)
-        return WEAK_EFFECT;
+    if (repaysCost || sustainedAdvantage)
+    {
+        if (winsRace || sustainedAdvantage || (reachesKO && breaksRecovery))
+            return DECENT_EFFECT;
+        if (savesTurn || recovery || (bulky && setupTurns == directTurns) || damage.initial > 0)
+            return WEAK_EFFECT;
+    }
+
+    // A tied finish can still pressure a switch. Keep stronger recovery and
+    // bulky-target incentives above, even when neither side can 2HKO.
+    if (firstFakeTears && directTurns > 2 && setupTurns == directTurns && 2 * incoming < availableHP)
+        return RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? WEAK_EFFECT : NO_INCREASE;
     return NO_INCREASE;
 }
 
@@ -2984,6 +3012,66 @@ static enum AIScore ScoreDefensiveDrop(enum BattlerId user, enum BattlerId foe, 
     return improvesAllyHit ? WEAK_EFFECT : NO_INCREASE;
 }
 
+static bool32 IsSupportedOpeningLead(enum BattlerId user)
+{
+    if (gBattlerPartyIndexes[user] != PARTY_SLOT_0)
+        return FALSE;
+
+    enum BattleTrainer trainer = GetBattlerTrainer(user);
+    for (u32 slot = 1; slot < PARTY_SIZE; slot++)
+        if (gBattleStruct->partyState[trainer][slot].sentOut)
+            return FALSE;
+    return CountUsablePartyMons(user) != 0;
+}
+
+// Price the lost damage against the number of attacks available before a KO.
+// Use cached damage in both directions, including inferred incoming attacks.
+static enum AIScore ScoreMudSlap(enum BattlerId user, enum BattlerId foe, u32 bestDamage, bool32 alreadyLowered, enum AIScore bonus)
+{
+    u32 slot = GetMoveSlot(gBattleMons[user].moves, MOVE_MUD_SLAP);
+    if (slot >= MAX_MON_MOVES || !bestDamage)
+        return NO_INCREASE;
+
+    u32 damage = AI_GetDamage(user, foe, slot, AI_ATTACKING, gAiLogicData);
+    if (!damage)
+        return NO_INCREASE;
+
+    u32 hp = gBattleMons[foe].hp;
+    u32 directTurns = GetNoOfHitsToKO(bestDamage, hp);
+    bool32 delaysKO = damage + (directTurns - 1) * bestDamage < hp;
+    if (!delaysKO && !alreadyLowered && IsSupportedOpeningLead(user))
+        return max(bonus, DECENT_EFFECT);
+
+    if (delaysKO)
+    {
+        u32 incoming = GetBestDmgFromBattler(foe, user, AI_DEFENDING);
+        u32 hitsToLose = GetNoOfHitsToKO(incoming, gBattleMons[user].hp);
+        bool32 first = AI_IsFaster(user, foe, MOVE_MUD_SLAP, GetPredictedMove(user, foe, gAiLogicData), CONSIDER_PRIORITY);
+        //incoming is factoring whether the opponent can damage
+        u32 actions = incoming ? hitsToLose - 1 + first : directTurns + 1;
+        bool32 losesRace = actions < directTurns;
+        bool32 risksWin = actions == directTurns;
+
+        // Keep an easy two-hit finish. In a close race, the lead can also
+        // leave a first accuracy drop for a teammate without simulating it.
+        if (directTurns == 2 && (!incoming || hitsToLose > 2))
+            return NO_INCREASE;
+        if (alreadyLowered && (directTurns <= 3 || risksWin))
+            return NO_INCREASE;
+        if (!losesRace && (directTurns <= 3 || risksWin))
+        {
+            bool32 supportedLead = !alreadyLowered && IsSupportedOpeningLead(user);
+            u32 chance = directTurns == 2 ? 25 : directTurns == 3 ? 50 : 75;
+            if (supportedLead)
+                chance += 25;
+            // Even a trapped foe shouldn't force giving up a winning race.
+            return RandomPercentage(RNG_AI_STAT_CHANGE, chance) ? WEAK_EFFECT : NO_INCREASE;
+        }
+    }
+
+    return bonus;
+}
+
 enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum Stat stat, s32 drop)
 {
     enum AIScore tempScore = NO_INCREASE;
@@ -3001,7 +3089,8 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
         return NO_INCREASE;
 
     // Don't increase score if AI can just KO
-    if (GetNoOfHitsToKOBattlerDmg(GetBestDmgFromBattler(battlerAtk, battlerDef, AI_ATTACKING), battlerDef) == 1)
+    u32 bestDamage = GetBestDmgFromBattler(battlerAtk, battlerDef, AI_ATTACKING);
+    if (bestDamage >= gBattleMons[battlerDef].hp)
         return NO_INCREASE;
 
     switch (stat)
@@ -3021,13 +3110,14 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
         break;
     }
     case STAT_ACC:
+    {
+        bool32 alreadyLowered = gBattleMons[battlerDef].statStages[STAT_ACC] < DEFAULT_STAT_STAGE;
         // A second accuracy drop should not displace progress in a short fight.
         if (!IsDoubleBattle() && (move == MOVE_SAND_ATTACK || move == MOVE_MUD_SLAP))
         {
-            bool32 alreadyLowered = gBattleMons[battlerDef].statStages[STAT_ACC] < DEFAULT_STAT_STAGE;
             bool32 noGuard = gAiLogicData->abilities[battlerAtk] == ABILITY_NO_GUARD
                           || gAiLogicData->abilities[battlerDef] == ABILITY_NO_GUARD;
-            if (noGuard || (alreadyLowered && CanAIFaintTarget(battlerAtk, battlerDef, 2)))
+            if (noGuard || (alreadyLowered && 2 * bestDamage >= gBattleMons[battlerDef].hp))
                 return NO_INCREASE;
 
             // A slower drop cannot avert a lethal hit. Mud-Slap can still
@@ -3044,7 +3134,10 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
             tempScore += WEAK_EFFECT;
         if (gBattleMons[battlerDef].volatiles.cursed)
             tempScore += WEAK_EFFECT;
+        if (!IsDoubleBattle() && move == MOVE_MUD_SLAP)
+            tempScore = ScoreMudSlap(battlerAtk, battlerDef, bestDamage, alreadyLowered, tempScore);
         break;
+    }
     case STAT_EVASION:
         if (gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
             tempScore += WEAK_EFFECT;
@@ -3065,6 +3158,9 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
 // Roll once for the strongest damage benefit across the move's stat changes.
 enum AIScore RollStatChangeBonus(enum Move move, enum AIScore benefit)
 {
+    // A comfortable Fake Tears finish guarantees the usual two-point ceiling.
+    if (move == MOVE_FAKE_TEARS && benefit == GOOD_EFFECT)
+        return DECENT_EFFECT;
     if (benefit != DECENT_EFFECT)
         return benefit;
 
@@ -6603,6 +6699,56 @@ bool32 DoesEffectReplaceTargetAbility(u32 effect)
     }
 }
 
+// Compare attacking immediately with spending the first action on Entrainment.
+// The existing ability valuation still covers benefits outside direct damage.
+static s32 ScoreRivalryEntrainment(enum BattlerId user, enum BattlerId foe, s32 abilityScore)
+{
+    bool32 sameGender = AreBattlersOfSameGender(user, foe);
+    s32 baseline = abilityScore + (sameGender ? BAD_EFFECT : 0);
+    if (abilityScore < 0 || CanAIFaintTarget(user, foe, 1))
+        return baseline;
+
+    struct AiLogicData *ai = gAiLogicData;
+    enum Move predicted = GetPredictedMove(user, foe, ai);
+    // Require a strict advantage. AI_IsFaster gives ties to its first argument.
+    bool32 first = !AI_IsFaster(foe, user, predicted, MOVE_ENTRAINMENT, CONSIDER_PRIORITY);
+    u32 hp = gBattleMons[user].hp;
+    u32 residual = GetBattlerSecondaryDamage(user);
+    if (first && residual < hp)
+    {
+        struct StatChangeDamage taken = PreviewAttacks(foe, user, foe, STAT_ATK, 0, MOVE_ENTRAINMENT, 0, TYPE_NONE);
+        struct StatChangeDamage dealt = PreviewAttacks(user, foe, foe, STAT_ATK, 0, MOVE_ENTRAINMENT, 0, TYPE_NONE);
+        u32 foeHP = gBattleMons[foe].hp;
+        u32 directHits = GetNoOfHitsToKO(dealt.before, foeHP);
+        u32 followUps = GetNoOfHitsToKO(dealt.after, foeHP);
+
+        // Removing a Speed ability or Stall can change who gets the last hit.
+        enum Ability savedAbility = ai->abilities[foe];
+        u32 savedSpeed = ai->speedStats[foe];
+        ai->abilities[foe] = ABILITY_RIVALRY;
+        ai->speedStats[foe] = GetBattlerTotalSpeedStat(foe, ABILITY_RIVALRY, ai->holdEffects[foe]);
+        bool32 stillFirst = !AI_IsFaster(foe, user, predicted, MOVE_NONE, CONSIDER_PRIORITY);
+        ai->abilities[foe] = savedAbility;
+        ai->speedStats[foe] = savedSpeed;
+
+        // Direct attacks take one fewer reply than a setup followed by attacks.
+        bool32 losesDirectly = !directHits || (directHits - 1) * (taken.before + residual) >= hp;
+        u32 cost = followUps * (taken.after + residual) + (stillFirst ? 0 : taken.after);
+        bool32 winsAfterTransfer = followUps && cost < hp;
+        if (winsAfterTransfer && losesDirectly)
+            return max(baseline, GOOD_EFFECT);
+
+        bool32 savesTurn = directHits > 1 + followUps;
+        if (winsAfterTransfer && savesTurn && taken.after <= taken.before)
+            return max(baseline, DECENT_EFFECT);
+    }
+
+    if (abilityScore == 0 && AreBattlersOfOppositeGender(user, foe)
+     && !CanAIFaintTarget(user, foe, 2) && !CanTargetFaintAi(foe, user))
+        return RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
+    return baseline;
+}
+
 void AbilityChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score, struct AiLogicData *aiData)
 {
     enum BattleMoveEffects effect = GetMoveEffect(move);
@@ -6671,7 +6817,11 @@ void AbilityChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
         {
             currentAbilityScore = BattlerBenefitsFromAbilityScore(battlerDef, abilityDef, aiData);
             transferredAbilityScore = BattlerBenefitsFromAbilityScore(battlerDef, abilityAtk, aiData);
-            ADJUST_SCORE_PTR(currentAbilityScore - transferredAbilityScore);
+            s32 benefit = currentAbilityScore - transferredAbilityScore;
+            if (!IsDoubleBattle() && move == MOVE_ENTRAINMENT && abilityAtk == ABILITY_RIVALRY
+             && CanEffectChangeAbility(battlerAtk, battlerDef, move, aiData))
+                benefit = ScoreRivalryEntrainment(battlerAtk, battlerDef, benefit);
+            ADJUST_SCORE_PTR(benefit);
         }
     }
 }

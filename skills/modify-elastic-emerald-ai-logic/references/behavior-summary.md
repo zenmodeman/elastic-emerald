@@ -2,7 +2,13 @@
 
 ## Documentation status
 
-- **Commit # pending (Route 102)** — See [Route 102 singles](#route-102-singles) for type changes, status choices and item timing.
+- **Commit # pending (Rivalry Entrainment)** — See [Route 102 singles](#route-102-singles) for ability replacement and KO estimates.
+
+- **Commit # pending (Fake Tears)** — See [Setup and progress checks](#setup-and-progress-checks) for the singles first-drop incentives.
+
+- **Commit # pending (Mud-Slap)** — [Route 102 singles](#route-102-singles) accounts for both KO timelines and opening lead support.
+
+- **Commit # 0452e5c6cd (Route 102)** — See [Route 102 singles](#route-102-singles) for type changes, status choices and item timing.
 
 - **Commit # eef44390d6 (Tiana)** — See Defensive Rage and Defensive Tera decision below. Rest eligibility now accounts for status replacement. When every valid ability has zero weight, ability prediction uses the existing uniform selection among valid candidates.
 
@@ -331,6 +337,8 @@ Key commits: `6e5f7576f7`, `08b7585ba5`, `7ee8501957`.
 
 ### Setup and progress checks
 
+In singles, Fake Tears checks whether the target's Special Defense is still at or above neutral. Count the setup action in the projected KO time and require the user to survive to the finish. Saving a turn earns +1 with the shared status chance of +2 when the finish uses every available action. With an action to spare or zero incoming damage, `RollStatChangeBonus` converts `GOOD_EFFECT` to a guaranteed +2. If both sides need at least three hits and setup ties the direct finish, a 50% chance of +1 applies only when existing scoring gives no incentive. These first-drop rules can bypass the two-hit damage repayment check. Known recovery and bulky targets retain their existing incentives on tied finishes. Repeat drops below neutral and doubles use ordinary defensive drop scoring.
+
 Committed in `f2db93e4e6`. Attack and Special Attack self-boosts use the same paired median damage previews as defensive drops. The AI compares attacking immediately with spending an action boosting, counting any initial hit before the boost. It uses the setup-specific incoming damage roll, effective Speed order, known priority and Speed-drop threats, and applicable HP costs to estimate follow-up opportunities. Hidden STAB supplies damage only. An opposing switch leaves the boost intact, so no trapping check or two-follow-up repayment limit applies.
 
 Matching the direct KO time earns +1. Shortening it or exceeding half of the target's maximum HP per hit against known recovery can earn +2 at the shared 80% status or 95% damaging rate. A failed roll gives +1. A pure boost needs a reachable KO when incoming damage is modeled. Attack and Special Attack share one incentive, with stages adjusted once for Simple or Contrary and capped at the stage limits. Other stats retain their own scoring. Trainer items and ally-targeted boosts retain separate heuristics.
@@ -411,8 +419,9 @@ These rules follow moves, abilities and items across trainers. `ScoreTypeChange`
 
 - Camouflage uses the runtime terrain or environment type. Its incoming damage preview for the new typing ignores one-use resist berries so a known or inferred attack is evaluated at its repeat damage. The original typing, outgoing damage and Soak retain normal item handling. Hidden coverage and potential replacements do not introduce new threats. Grass with Flower Veil can earn one point against known stat drops. Soak retains its existing super-effective coverage path and considers defensive use when that coverage is absent. Sacrificing damage requires a survival benefit. Mist considers known opposing drops in longer fights.
 - The intact Pounce, Poison Powder, Stun Spore and Supersonic set compares poison against a three-hit finish and paralysis against one Pounce. Supersonic gets at most a tie with ordinary best damage under lethal pressure or in a long fight against a paralyzed foe. Generic legality and cure checks still apply.
-- Rivalry Entrainment discourages helping a same-gender foe. Against an opposite-gender foe with neutral ability-transfer score, safe setup in a longer fight earns one point with a 50% chance of a second. This roll does not specify the selection rate.
+- Rivalry Entrainment retains the generic ability valuation and usual same-gender penalty. For legal transfers with nonnegative ability value and no immediate finish, a strictly faster user compares median attacks in both directions before and after replacing the modeled ability. Count the setup turn, estimated residual damage and any loss of turn order. Turning a projected loss into a win earns at least +3. A reachable finish that saves a turn without increasing incoming damage earns at least +2. These floors do not stack with the generic value. Otherwise an opposite-gender target with neutral transfer score in a safe longer fight earns +1 with a 50% chance of +2. Use damage-only inference only for attacks. Restore both the battle and AI ability fields after each preview and the cached Speed after checking follow-up order.
 - Mud-Slap and Sand Attack skip accuracy bonuses against No Guard and for repeated drops with a two-hit finish. Against a faster lethal attacker, Sand Attack gets no incentive and Mud-Slap gets at most one point for its effect. This keeps the trapped-target bonus from overriding first-use last-chance priority.
+- Singles Mud-Slap compares direct hits with one Mud-Slap followed by the best cached attack. When the KO turn is unchanged and accuracy has not already fallen, an opening lead with a living reserve earns at least +2, enough to beat ordinary best damage. Other users keep the usual accuracy bonus. Stronger trapping bonuses and the faster lethal threat exception remain intact. When it costs a turn, a comfortable 2HKO gets no incentive. A losing race retains normal incentives. In other two- or three-hit races and longer races where the delay risks a win, the first drop can only tie ordinary best damage, with a 25/50/75% bonus roll for 2/3/4+ hits. Add 25 percentage points for slot zero with a living reserve before any teammate has been sent out. Longer safe fights retain normal incentives. Repeated costly drops require at least four hits and cannot sacrifice a projected win. These are score chances, separate from move selection.
 - Lansat users consider Focus Energy in longer safe fights and avoid duplicating the same critical-hit boost when an incoming hit should trigger the berry.
 
 Focused scenarios live in `test/battle/ai/route_102.c`.
