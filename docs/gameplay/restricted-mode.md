@@ -24,7 +24,7 @@ Tutor Moves removed in restricted Mode:
 - Swagger (for Mirror Herb containment)
 - Rain Dance, Hail, Sandstorm, and Sunny Day (Weather-setting moves)
 - Hazards: Stealth Rock, Spikes, Toxic Spikes
-- Encore, Protect, Substitute (High-end status moves that should be narrowly distributed)
+- Encore, Protect, Substitute, Fling (any other moves I'd prefer being distribution centric)
 
 Notably, weather setting moves would have some exceptions in certain Monotypes, but this has yet to be solidified.
 

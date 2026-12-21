@@ -1581,6 +1581,7 @@ static const u16 sSentretEggMoveLearnset[] = {
     MOVE_IRON_TAIL,
     MOVE_CAPTIVATE,
     MOVE_BABY_DOLL_EYES,
+    //MOVE_TIDY_UP
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SENTRET
