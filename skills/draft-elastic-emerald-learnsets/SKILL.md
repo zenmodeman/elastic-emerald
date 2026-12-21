@@ -9,6 +9,7 @@ description: Draft or revise Elastic Emerald level-up learnsets across an evolut
 
 - Read the current line in [gen_9.h](../../src/data/pokemon/level_up_learnsets/gen_9.h). Search case-insensitively for `Modified Full Learnset` and compare completed lines with similar evolution methods, roles and power curves. Preserve developer adjustments and treat an edited stage as the anchor.
 - Check the species heading in any supplied move analysis. Use the [learnset helpers](../../tools/learnset_helpers/README.md) for missing stages. For example, run `python3 tools/learnset_helpers/mon_move_analysis.py Torchic -o /tmp/torchic.md` from the repository root. Keep the default historical datasets and check current Elastic additions separately.
+- If the analysis helper cannot resolve a shared form learnset such as Alcremie, check the family macro in species data and compare the base key’s `LevelMoves` across the historical files in `tools/learnset_helpers/porymoves_files/`. Keep `elastic.json` separate.
 - Cover each stage’s combined historical level-up moves, including evolution moves and older names such as Hi Jump Kick. Resolve aliases against `include/constants/moves.h`. Check evolution-relative differences before carrying moves forward. Preserve intentional additions. Egg, teachable and standout lists provide ideas, not automatic inclusions. Historical average levels describe past games and can be skewed by level-zero and level-one entries.
 
 ## Plan the progression

@@ -273,6 +273,7 @@ enum RandomTag
     RNG_DEXNAV_RANDOM_EGG_MOVE,
     RNG_RANDOM_BALL,
     RNG_HIDDEN_POWER_TYPE,
+    RNG_AI_ATTRACT,
 };
 
 #define RandomWeighted(tag, ...) \

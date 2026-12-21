@@ -2,11 +2,13 @@
 
 ## Documentation status
 
-- **Commit # pending (Rivalry Entrainment)** — See [Route 102 singles](#route-102-singles) for ability replacement and KO estimates.
+- **Commit # pending (Route 104 south)** — See [Route 104 south](#route-104-south).
 
-- **Commit # pending (Fake Tears)** — See [Setup and progress checks](#setup-and-progress-checks) for the singles first-drop incentives.
+- **Commit # bca4d6031b (Rivalry Entrainment)** — See [Route 102 singles](#route-102-singles) for ability replacement and KO estimates.
 
-- **Commit # pending (Mud-Slap)** — [Route 102 singles](#route-102-singles) accounts for both KO timelines and opening lead support.
+- **Commit # bca4d6031b (Fake Tears)** — See [Setup and progress checks](#setup-and-progress-checks) for the singles first-drop incentives.
+
+- **Commit # bca4d6031b (Mud-Slap)** — [Route 102 singles](#route-102-singles) accounts for both KO timelines and opening lead support.
 
 - **Commit # 0452e5c6cd (Route 102)** — See [Route 102 singles](#route-102-singles) for type changes, status choices and item timing.
 
@@ -425,3 +427,11 @@ These rules follow moves, abilities and items across trainers. `ScoreTypeChange`
 - Lansat users consider Focus Energy in longer safe fights and avoid duplicating the same critical-hit boost when an incoming hit should trigger the berry.
 
 Focused scenarios live in `test/battle/ai/route_102.c`.
+
+### Route 104 south
+
+- Foe stat scoring includes Cute Charm’s extra stage for enticing moves before Simple or Contrary. Use modeled Oblivious and the runtime check for opposite genders or Heart Scale. In singles, legal Attract from Cute Charm earns no bonus with a two-hit finish. Otherwise it earns +1 with a 50% chance of another point against paralysis or confusion.
+- Sound moves earn +1 with effective Throat Spray unless Special Attack is capped or Contrary would reverse the boost. This applies in both formats. Metal Sound still needs a useful damage improvement for separate Special Defense drop credit. Round into Ghost provides none.
+- In singles, Sand Veil users get +1 for ordinary Sandstorm setup, falling to zero with a two-hit finish, an incoming KO, or modeled No Guard or Illuminate. Higher weather scores for other synergies remain intact.
+
+The rules follow the mechanics across trainers. See `test/battle/ai/route_104.c` for score checks.

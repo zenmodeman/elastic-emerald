@@ -272,7 +272,7 @@ Entrainment:
 **Skitty** @ Oran Berry
 - **Gender:** Female
 - **Ability:** Cute Charm
-- **Level:** 8
+- **Level:** 9
 - **Nature:** Calm
 - **IVs:** 10 HP / 4 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Moves:**
@@ -284,7 +284,7 @@ Entrainment:
 **Stufful** @ Rawst Berry
 - **Gender:** Male
 - **Ability:** Cute Charm
-- **Level:** 8
+- **Level:** 9
 - **EVs:** 12 Def / 12 SpD / 12 Spe
 - **Nature:** Impish
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
@@ -300,6 +300,10 @@ Entrainment:
 ---
 
 ### Youngster Billy — *Optional, Reward*
+
+**Reward Notes:**  
+- Billy gives a *Naughty Mint* if beaten before beating the Woods Aqua Grunt; otherwise, he gives a *Serious Mint*. 
+
 <!-- trainer-party:start id=TRAINER_BILLY -->
 **Battle type:** Singles.
 
@@ -308,7 +312,7 @@ Entrainment:
 **Meowth-Galar** @ Throat Spray
 - **Gender:** Male
 - **Ability:** Pickup
-- **Level:** 7
+- **Level:** 9
 - **EVs:** 20 HP / 36 Def
 - **IVs:** 10 HP / 31 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **Nature:** Serious
@@ -321,7 +325,7 @@ Entrainment:
 **Tyrogue** @ Flame Orb
 - **Gender:** Male
 - **Ability:** Guts
-- **Level:** 8
+- **Level:** 9
 - **EVs:** 24 HP / 24 Def / 24 SpD
 - **IVs:** 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - **Nature:** Naughty
@@ -336,9 +340,7 @@ Entrainment:
 - Sound moves have a **+1 score** while AI mon has Throat Spray.  
 - Metal Sound's incentives for Sp.Def dropping do not apply if all the mon's moves of that split are ineffective (e.g., against a Ghost type since Round is the only Special move).
 
-**Reward Notes:**  
-- If Billy is defeated **before** beating Woods Aqua Grunt, he gives a **Naughty Mint**.  
-- If beaten **after**, he gives a **Serious Mint**.
+
 
 ---
 
@@ -350,7 +352,7 @@ Entrainment:
 
 **Magikarp**
 - **Gender:** Male
-- **Level:** 9
+- **Level:** 11
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 <!-- trainer-party:end -->
 
@@ -358,6 +360,8 @@ Entrainment:
 
 ### Schoolkid Jimmy — *Branched Mandatory / Optional*
 **Item note:** Jimmy is guarding the hidden **Ability Patch**.
+**Level-scaling note**: Jimmy's Pokemon increase by 2 levels if the Petalburg Woods grunt is beaten, and increase by 2 levels if Collector Darren is beaten. 
+
 <!-- trainer-party:start id=TRAINER_JIMMY -->
 **Battle type:** Singles.
 
@@ -366,7 +370,7 @@ Entrainment:
 **Ekans** @ Chesto Berry
 - **Gender:** Male
 - **Ability:** Shed Skin
-- **Level:** 8
+- **Level:** 9
 - **Nature:** Quirky
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **EVs:** 8 Def
@@ -379,7 +383,7 @@ Entrainment:
 **Sandshrew** @ Normal Gem
 - **Gender:** Male
 - **Ability:** Sand Veil
-- **Level:** 9
+- **Level:** 10
 - **Nature:** Jolly
 - **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - **EVs:** 8 HP
@@ -437,10 +441,10 @@ Entrainment:
 <!-- trainer-party:end -->
 
 **Mechanics Notes:**  
-- Happy Hour and Pay Day are reciprocal and apply to the **winner** rather than only if the user won the battle.
-
+- Happy Hour and Pay Day are reciprocal and apply to the winner rather than only if the user won the battle.
+ 
 **AI Notes:**  
-- Happy Hour has a **+2 score** before Happy Hour has been used.
+- Happy Hour is *favored* if the move hasn't been used before. (Because Happy Hour trainers are prioritizing money over winning the battle.)
 
 ---
 

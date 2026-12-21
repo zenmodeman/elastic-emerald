@@ -7256,6 +7256,13 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
             if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
                 stage = -1 * stage;
 
+            // Match the runtime drop before Simple or Contrary, using modeled abilities.
+            if (stage < 0 && IsEnticingMove(move)
+             && gAiLogicData->abilities[battlerAtk] == ABILITY_CUTE_CHARM
+             && gAiLogicData->abilities[battlerDef] != ABILITY_OBLIVIOUS
+             && CanUseOppositeGenderEffects(battlerAtk, battlerDef, gAiLogicData->holdEffects[battlerAtk]))
+                stage--;
+
             stage = AI_GetAdjustedStatStage(battlerDef, move, stage);
 
             if (stage > 0)

@@ -1804,7 +1804,7 @@ AI: Smart Trainer
 
 Ekans (M) @ Chesto Berry  
 Ability: Shed Skin  
-Level: 8  
+Level: 9 
 Quirky Nature  
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe   
 EVs: 8 Def
@@ -1815,7 +1815,7 @@ EVs: 8 Def
 
 Sandshrew (M) @ Normal Gem  
 Ability: Sand Veil  
-Level: 9  
+Level: 10 
 Jolly Nature  
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 EVs: 8 HP
@@ -2720,7 +2720,7 @@ AI: Smart Trainer
 
 Skitty (F) @ Oran Berry  
 Ability: Cute Charm  
-Level: 8  
+Level: 9  
 Calm Nature  
 IVs: 10 HP / 4 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
 - Charm  
@@ -2730,7 +2730,7 @@ IVs: 10 HP / 4 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Stufful (M) @ Rawst Berry  
 Ability: Cute Charm  
-Level: 8  
+Level: 9  
 EVs: 12 Def / 12 SpD / 12 Spe  
 Impish Nature  
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
@@ -6359,7 +6359,7 @@ AI: Smart Trainer
 
 Meowth-Galar (M) @ Throat Spray  
 Ability: Pickup  
-Level: 7  
+Level: 9  
 EVs: 20 HP / 36 Def  
 IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe  
 Serious Nature
@@ -6370,7 +6370,7 @@ Serious Nature
 
 Tyrogue @ Flame Orb  
 Ability: Guts  
-Level: 8  
+Level: 9  
 EVs: 24 HP / 24 Def / 24 SpD  
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
 Naughty Nature
@@ -13940,7 +13940,7 @@ Battle Type: Singles
 AI: Smart Trainer
 
 Magikarp
-Level: 9
+Level: 11
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_HAILEY ===

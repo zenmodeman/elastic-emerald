@@ -71,6 +71,8 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 - Make cumulative progression explicit. Independent achieved flags should contribute independently when later milestones add to earlier bonuses.
 - Record the exact trigger and cumulative modifier in this skill or its supporting references. Directly edit authored prose in `docs/gameplay/trainers.md` only when explicitly instructed; source-driven generated sections may be synchronized as part of relevant trainer changes.
 
+Schoolkid Jimmy gains two levels after the Petalburg Woods grunt (cap 13) and two more after Darren (cap 15). The bonus stays at +4 after Roxanne. Use the defeat flags so disabling level caps does not grant the bonus early.
+
 ## Monotype move swaps
 
 - `PP Ups: 0/0/3/0` in `trainers.party` maximizes PP for the third move. Keep the values aligned when reordering moves. A replacement inherits the slot’s bonus. Check both the packed bonus and starting PP on the generated party, including unchanged recovery moves.

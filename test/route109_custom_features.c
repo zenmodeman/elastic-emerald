@@ -78,6 +78,22 @@ TEST("Elastic-tests: Route 109: Cindy badge scaling is cumulative")
     EXPECT_EQ(GetTrainerLevelModifier(TRAINER_CINDY_1), 7);
 }
 
+TEST("Elastic-tests: Route 104: Jimmy scales at caps 13 and 15 and stops after Roxanne")
+{
+    FlagSet(FLAG_LEVEL_CAP);
+    FlagSet(TRAINER_FLAGS_START + TRAINER_TIANA);
+    EXPECT_EQ(GetCurrentLevelCap(TRUE), 11);
+    EXPECT_EQ(GetTrainerLevelModifier(TRAINER_JIMMY), 0);
+    FlagSet(TRAINER_FLAGS_START + TRAINER_GRUNT_PETALBURG_WOODS);
+    EXPECT_EQ(GetCurrentLevelCap(TRUE), 13);
+    EXPECT_EQ(GetTrainerLevelModifier(TRAINER_JIMMY), 2);
+    FlagSet(TRAINER_FLAGS_START + TRAINER_DARREN);
+    EXPECT_EQ(GetCurrentLevelCap(TRUE), 15);
+    EXPECT_EQ(GetTrainerLevelModifier(TRAINER_JIMMY), 4);
+    FlagSet(FLAG_BADGE01_GET);
+    EXPECT_EQ(GetTrainerLevelModifier(TRAINER_JIMMY), 4);
+}
+
 TEST("Elastic-tests: Route 109: Darren progression scales the connected trainer group")
 {
     FlagSet(TRAINER_FLAGS_START + TRAINER_DARREN);

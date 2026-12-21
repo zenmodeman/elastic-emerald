@@ -2604,6 +2604,12 @@ u32 GetTrainerLevelModifier(u16 trainerNum)
 
     switch (trainerNum)
     {
+    case TRAINER_JIMMY:
+        if (FlagGet(TRAINER_FLAGS_START + TRAINER_GRUNT_PETALBURG_WOODS))
+            levelModifier += 2;
+        if (FlagGet(TRAINER_FLAGS_START + TRAINER_DARREN))
+            levelModifier += 2;
+        break;
     case TRAINER_CINDY_1:
     case TRAINER_CINDY_2:
     case TRAINER_CINDY_3:

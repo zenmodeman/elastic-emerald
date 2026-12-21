@@ -4767,6 +4767,11 @@ static s32 AI_CalcHoldEffectMoveScore(enum BattlerId battlerAtk, enum BattlerId 
 
     switch (holdEffect)
     {
+    case HOLD_EFFECT_THROAT_SPRAY:
+        if (IsSoundMove(move) && aiData->abilities[battlerAtk] != ABILITY_CONTRARY
+         && gBattleMons[battlerAtk].statStages[STAT_SPATK] < MAX_STAT_STAGE)
+            ADJUST_SCORE(WEAK_EFFECT);
+        break;
     case HOLD_EFFECT_BLUNDER_POLICY:
     {
         u32 moveAcc = aiData->moveAccuracy[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex];
@@ -5659,8 +5664,19 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(GOOD_EFFECT);
         break;
     case EFFECT_WEATHER:
-        ADJUST_SCORE(CalcWeatherScore(battlerAtk, battlerDef, move, aiData));
+    {
+        s32 weatherScore = CalcWeatherScore(battlerAtk, battlerDef, move, aiData);
+        // Sand Veil alone is a gamble. Preserve separate weather synergies.
+        if (!IsDoubleBattle() && move == MOVE_SANDSTORM && aiData->abilities[battlerAtk] == ABILITY_SAND_VEIL
+         && weatherScore == DECENT_EFFECT)
+        {
+            bool32 shortFight = CanAIFaintTarget(battlerAtk, battlerDef, 2) || CanTargetFaintAi(battlerDef, battlerAtk);
+            bool32 ignoresEvasion = aiData->abilities[battlerDef] == ABILITY_NO_GUARD || aiData->abilities[battlerDef] == ABILITY_ILLUMINATE;
+            weatherScore = shortFight || ignoresEvasion ? NO_INCREASE : WEAK_EFFECT;
+        }
+        ADJUST_SCORE(weatherScore);
         break;
+    }
     case EFFECT_FELL_STINGER:
         if (gBattleMons[battlerAtk].statStages[STAT_ATK] < MAX_STAT_STAGE
         && aiData->abilities[battlerAtk] != ABILITY_CONTRARY
@@ -5754,6 +5770,19 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         && (AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY))
         && BattlerWillFaintFromSecondaryDamage(battlerDef, aiData->abilities[battlerDef]))
             break; // Don't use if the attract won't have a change to activate
+        if (!IsDoubleBattle() && aiData->abilities[battlerAtk] == ABILITY_CUTE_CHARM)
+        {
+            // Contact can already infatuate. Let attacks and useful drops compete.
+            if (!AI_CanBeInfatuated(battlerAtk, battlerDef, aiData->abilities[battlerDef])
+             || CanAIFaintTarget(battlerAtk, battlerDef, 2))
+                break;
+            ADJUST_SCORE(WEAK_EFFECT);
+            bool32 mayLoseTurn = (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS)
+                                  || gBattleMons[battlerDef].volatiles.confusionTimer > 0;
+            if (mayLoseTurn && RandomPercentage(RNG_AI_ATTRACT, 50))
+                ADJUST_SCORE(WEAK_EFFECT);
+            break;
+        }
         if (gBattleMons[battlerDef].status1 & STATUS1_ANY
         || gBattleMons[battlerDef].volatiles.confusionTimer > 0
         || IsBattlerTrapped(battlerAtk, battlerDef))
