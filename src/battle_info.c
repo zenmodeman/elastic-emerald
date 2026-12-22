@@ -681,6 +681,11 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Laser Focus"),
         COMPOUND_STRING("The next move used will always result in a critical hit.")
     },
+    [INFO_CHILL] =
+    {
+        COMPOUND_STRING("Chill"),
+        COMPOUND_STRING("Halves special damage dealt, blocks burns and doubles freeze chances.")
+    },
     [INFO_TAR_SHOT] =
     {
         COMPOUND_STRING("Tar Shot"),
@@ -2224,6 +2229,7 @@ static void Detail_BuildActiveEffectsForBattler(void)
     TryAddActiveStatus(INFO_CURSE, vol->cursed, side);
     TryAddActiveStatus(INFO_DESTINY_BOND, vol->destinyBond, side);
     TryAddActiveStatus(INFO_AUTOTOMIZE, vol->autotomizeCount, side);
+    TryAddActiveStatus(INFO_CHILL, vol->chill, side);
     TryAddActiveStatus(INFO_TAR_SHOT, vol->tarShot, side);
     TryAddActiveStatus(INFO_OCTOLOCK, vol->octolock, side);
     TryAddActiveStatus(INFO_WIDE_OPEN, vol->glaiveRush, side);

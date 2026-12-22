@@ -575,6 +575,17 @@ BattleScript_Purify::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_Chill::
+	jumpifstatus BS_EFFECT_BATTLER, STATUS1_BURN, BattleScript_ChillCureBurn
+BattleScript_ChillMessage:
+	printstring STRINGID_PKMNCHILLED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_ChillCureBurn:
+	call BattleScript_PurifyCureStatus
+	goto BattleScript_ChillMessage
+
 BattleScript_PurifyCureStatus::
 	curestatus BS_EFFECT_BATTLER
 	updatestatusicon BS_EFFECT_BATTLER

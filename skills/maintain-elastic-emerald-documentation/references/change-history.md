@@ -8,7 +8,9 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
-- **Commit # pending** Corrected duplicate Sandstorm scoring for Sand Veil in singles and repaired AI battle fixtures.
+- **Commit # pending** Sun blocks new applications of Chill while preserving existing Chill effects.
+
+- **Commit # pending** Corrected duplicate Sandstorm scoring for Sand Veil in singles and repaired AI battle fixtures and Tiana’s test party PP bonuses.
 
 - **Commit # pending** Singles AI can anticipate player Tera and Mega Evolution when scoring attacks and choosing safe fast-KO switches. Available player Tera no longer grants automatic damage bonuses.
 

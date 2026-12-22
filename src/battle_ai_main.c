@@ -3301,6 +3301,12 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             }*/
         }
         break;
+    case EFFECT_COLD_SNAP:
+        if (!CanBeChilled(battlerAtk, battlerDef, abilityAtk, abilityDef, aiData->holdEffects[battlerDef], weather)
+         || PartnerMoveIsSameAsAttacker(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove)
+         || ((gBattleMons[battlerDef].status1 & STATUS1_BURN) && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL)))
+            ADJUST_SCORE(-10);
+        break;
     case EFFECT_EMBARGO:
         if (!IsBattlerItemEnabled(battlerAtk)
           || gBattleMons[battlerDef].volatiles.embargoTimer
@@ -6498,6 +6504,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(GOOD_EFFECT);
             break;
         }*/
+        break;
+    case EFFECT_COLD_SNAP:
+        if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)
+         || (HasMoveWithAdditionalEffect(battlerAtk, MOVE_EFFECT_FREEZE) && CanBeFrozen(battlerAtk, battlerDef, aiData->abilities[battlerDef])))
+            ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_EMBARGO:
         if (aiData->holdEffects[battlerDef] != HOLD_EFFECT_NONE)

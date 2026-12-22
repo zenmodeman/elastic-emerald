@@ -625,6 +625,7 @@ extern const u8 BattleScript_PrintSavedMessage[];
 extern const u8 BattleScript_MoveEffectTeatime[];
 extern const u8 BattleScript_RestoreHpEffectBattler[];
 extern const u8 BattleScript_Purify[];
+extern const u8 BattleScript_Chill[];
 extern const u8 BattleScript_PurifyCureStatus[];
 extern const u8 BattleScript_MoveEffectTrick[];
 extern const u8 BattleScript_MoveEffectSkillSwap[];

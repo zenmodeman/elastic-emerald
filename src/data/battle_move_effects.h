@@ -935,6 +935,11 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_COLD_SNAP] =
+    {
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_EMBARGO] =
     {
         .battleTvScore = 0, // TODO: Assign points

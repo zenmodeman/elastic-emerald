@@ -81,6 +81,7 @@ Egg Bomb has one additional critical-hit stage and a 50% chance to lower the tar
 ## Custom moves and effects
 
 - Overwhelm Beam is a 120-power, 80%-accuracy Special Normal attack with 10 PP and an Insomnia ability-replacement secondary effect.
+- Cold Snap is an 85%-accurate Ice status move with 15 PP. Alolan Vulpix learns it at level 25 and Alolan Ninetales at level 1. Chill cures and prevents burns, halves special damage dealt and doubles secondary freeze odds until switching out. Thawing leaves Chill intact. Sun prevents new applications of Chill. Existing Chill remains active in sun. Ice types, Magma Armor and Safeguard protect against application.
 - Mesmerize is an ascended version of Hypnosis, as a semi-signature move for Hypno and Malamar. It's fully accurate but has -1 priority.
 - Drain Douse and Metal Rush add custom battle effects.
 - Big Root increases drain recovery by 40%; Water Veil doubles Aqua Ring's final recovery.

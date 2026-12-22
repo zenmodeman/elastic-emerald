@@ -912,6 +912,7 @@ enum __attribute__((packed)) Move
     MOVE_PERPLEX_DANCE,
     MOVE_OVERWHELM_BEAM,
     MOVE_MESMERIZE,
+    MOVE_COLD_SNAP,
 
     MOVES_COUNT,
 

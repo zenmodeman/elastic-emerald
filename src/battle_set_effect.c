@@ -260,10 +260,16 @@ static void HandleSetEffectRandomFromList(struct BattleCalcValues *cv, struct Se
     }
 
     u32 chosenMoveEffect = RandomUniform(RNG_RANDOM_FROM_LIST, 0, validEffectCount - 1);
-    if (sRandomFromListEffects[chosenMoveEffect] == MOVE_EFFECT_BURN)
-        gBattleStruct->triAttackBurn = TRUE;
-
     se->moveEffect = sRandomFromListEffects[chosenMoveEffect];
+    if (se->moveEffect == MOVE_EFFECT_BURN)
+    {
+        // Tri Attack can give its blocked burn roll to freeze without changing paralysis odds.
+        if (cv->move == MOVE_TRI_ATTACK && MOVE_EFFECT_FREEZE_OR_FROSTBITE == MOVE_EFFECT_FREEZE
+         && gBattleMons[se->effectBattler].volatiles.chill)
+            se->moveEffect = MOVE_EFFECT_FREEZE;
+        else
+            gBattleStruct->triAttackBurn = TRUE;
+    }
     SetMoveEffect(cv, se);
 }
 
@@ -2039,6 +2045,21 @@ static void HandleSetEffectPowder(struct BattleCalcValues *cv, struct SetEffect 
 static void HandleSetEffectAquaRing(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     TryEffectVolatile(cv, se, VOLATILE_AQUA_RING, TRUE, STRINGID_PKMNSURROUNDEDWITHVEILOFWATER);
+}
+
+static void HandleSetEffectChill(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    enum BattlerId target = se->effectBattler;
+
+    if (!CanBeChilled(cv->battlerAtk, target, cv->abilities[cv->battlerAtk], cv->abilities[target], cv->holdEffects[target], GetWeather()))
+    {
+        SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+    }
+    else if (!cv->onlyChecking)
+    {
+        gBattleMons[target].volatiles.chill = TRUE;
+        BattleScriptPushAndSet(se->script, BattleScript_Chill);
+    }
 }
 
 static void HandleSetEffectEmbargo(struct BattleCalcValues *cv, struct SetEffect *se)
@@ -4300,6 +4321,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_LASER_FOCUS] = HandleSetEffectLaserFocus,
     [MOVE_EFFECT_POWDER] = HandleSetEffectPowder,
     [MOVE_EFFECT_AQUA_RING] = HandleSetEffectAquaRing,
+    [MOVE_EFFECT_CHILL] = HandleSetEffectChill,
     [MOVE_EFFECT_EMBARGO] = HandleSetEffectEmbargo,
     [MOVE_EFFECT_MIRACLE_EYE] = HandleSetEffectMiracleEye,
     [MOVE_EFFECT_DESTINY_BOND] = HandleSetEffectDestinyBond,

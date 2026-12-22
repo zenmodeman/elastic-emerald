@@ -4050,7 +4050,11 @@ static void TryTriggerAdditionalEffect(struct BattleCalcValues *cv, const struct
 {
     struct SetEffect se = {0};
 
-    bool32 percentChance = CalcSecondaryEffectChance(cv->battlerAtk, cv->abilities[cv->battlerAtk], additionalEffect, cv->move);
+    u32 percentChance = CalcSecondaryEffectChance(cv->battlerAtk, cv->abilities[cv->battlerAtk], additionalEffect, cv->move);
+    if (additionalEffect->moveEffect == MOVE_EFFECT_FREEZE
+     && gBattleMons[effectBattler].volatiles.chill)
+        percentChance = min(100, percentChance * 2);
+
     bool32 isAppliedRandomly = RandomPercentage(RNG_SECONDARY_EFFECT + gBattleStruct->additionalEffectsCounter, percentChance);
     bool32 isPrimary = percentChance == 0;
     bool32 failedToTrigger = TRUE;
@@ -5189,13 +5193,17 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 u32 chance = GetMoveSecondaryEffectChance(cv->move);
                 bool32 hasSereneGrace = cv->abilities[cv->battlerAtk] == ABILITY_SERENE_GRACE;
                 bool32 hasRainbow = gSideStatuses[GetBattlerSide(cv->battlerAtk)] & SIDE_STATUS_RAINBOW;
-                bool32 hasFlinchEffect = gFieldTimers.terrain == B_TERRAIN_NONE
-                                      && gBattleEnvironmentInfo[gBattleEnvironment].secretPowerEffect == MOVE_EFFECT_FLINCH;
+                enum MoveEffect effect = gFieldTimers.terrain == B_TERRAIN_NONE
+                    ? gBattleEnvironmentInfo[gBattleEnvironment].secretPowerEffect
+                    : gBattleTerrainInfo[gFieldTimers.terrain].secretPowerEffect;
+                bool32 hasFlinchEffect = gFieldTimers.terrain == B_TERRAIN_NONE && effect == MOVE_EFFECT_FLINCH;
 
                 if (hasSereneGrace)
                     chance *= 2;
                 if (hasRainbow && !(hasSereneGrace && hasFlinchEffect))
                     chance *= 2;
+                if (effect == MOVE_EFFECT_FREEZE && gBattleMons[battlerDef].volatiles.chill)
+                    chance = min(100, chance * 2);
 
                 if (RandomPercentage(RNG_SECONDARY_EFFECT, chance))
                 {

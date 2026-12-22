@@ -263,6 +263,7 @@ extern const u8 gBattleAnimMove_HeatWave[];
 extern const u8 gBattleAnimMove_Hail[];
 extern const u8 gBattleAnimMove_Torment[];
 extern const u8 gBattleAnimMove_Flatter[];
+extern const u8 gBattleAnimMove_ColdSnap[];
 extern const u8 gBattleAnimMove_WillOWisp[];
 extern const u8 gBattleAnimMove_Memento[];
 extern const u8 gBattleAnimMove_Facade[];

@@ -1060,6 +1060,7 @@ static const struct LevelUpMove sVulpixAlolaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(22, MOVE_AURORA_BEAM),
 
     // WIP 2
+    LEVEL_UP_MOVE(25, MOVE_COLD_SNAP), // New move
     LEVEL_UP_MOVE(25, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(28, MOVE_EXTRASENSORY),
     LEVEL_UP_MOVE(32, MOVE_ICE_BEAM),
@@ -1071,6 +1072,7 @@ static const struct LevelUpMove sVulpixAlolaLevelUpLearnset[] = {
 
 static const struct LevelUpMove sNinetalesAlolaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(1, MOVE_COLD_SNAP), // New move
     LEVEL_UP_MOVE(1, MOVE_DISABLE),
     LEVEL_UP_MOVE(1, MOVE_MIST),
     LEVEL_UP_MOVE(1, MOVE_ICE_BEAM),

@@ -26305,7 +26305,24 @@ gBattleAnimMove_TriAttack::
 	waitforvisualfinish
 	end
 
+gBattleAnimMove_ColdSnap::
+	createvisualtask AnimTask_BlendPalInAndOutByTag, 5, ANIM_TAG_WISP_ORB, RGB(10, 26, 31), 12, 0, 3
+	call ColdSnap_Wisps
+	createvisualtask AnimTask_BlendPalInAndOutByTag, 5, ANIM_TAG_WISP_FIRE, RGB(10, 26, 31), 12, 0, 2
+	playsewithpan SE_M_ICY_WIND, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 0, 9, RGB(12, 26, 31)
+	call ColdSnap_Flames
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 2, 9, 0, RGB(12, 26, 31)
+	waitforvisualfinish
+	end
+
 gBattleAnimMove_WillOWisp::
+	call ColdSnap_Wisps
+	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_TARGET
+	call ColdSnap_Flames
+	end
+
+ColdSnap_Wisps:
 	monbg ANIM_DEF_PARTNER
 	splitbgprio_foes ANIM_TARGET
 	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
@@ -26322,7 +26339,9 @@ gBattleAnimMove_WillOWisp::
 	createvisualtask SoundTask_AdjustPanningVar, 2, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
 	waitforvisualfinish
 	splitbgprio_all
-	playsewithpan SE_M_FLAME_WHEEL2, SOUND_PAN_TARGET
+	return
+
+ColdSnap_Flames:
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 13, 1
 	createsprite gWillOWispFireSpriteTemplate, ANIM_ATTACKER, 2, 0
 	createsprite gWillOWispFireSpriteTemplate, ANIM_ATTACKER, 2, 42
@@ -26332,7 +26351,7 @@ gBattleAnimMove_WillOWisp::
 	createsprite gWillOWispFireSpriteTemplate, ANIM_ATTACKER, 2, 210
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
-	end
+	return
 
 gBattleAnimMove_Encore::
 	createvisualtask AnimTask_CreateSpotlight, 2

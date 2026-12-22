@@ -5545,6 +5545,15 @@ bool32 CanBePoisoned(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     return FALSE;
 }
 
+bool32 CanBeChilled(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum Ability abilityDef, enum HoldEffect holdEffect, u32 weather)
+{
+    return !gBattleMons[battlerDef].volatiles.chill
+        && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE)
+        && abilityDef != ABILITY_MAGMA_ARMOR
+        && (!(weather & B_WEATHER_SUN) || holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA)
+        && !IsSafeguardProtected(battlerAtk, battlerDef, abilityAtk);
+}
+
 // TODO: check order of battlerAtk and battlerDef
 bool32 CanBeBurned(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
 {
@@ -5657,7 +5666,8 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
         {
             battleScript = BattleScript_AlreadyBurned;
         }
-        else if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_FIRE))
+        else if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_FIRE)
+              || gBattleMons[battlerDef].volatiles.chill)
         {
             battleScript = BattleScript_DoesntAffectScripting;
         }
@@ -7762,7 +7772,8 @@ uq4_12_t GetBurnOrFrostBiteModifier(struct DamageContext *ctx)
         && ctx->abilities[ctx->battlerAtk] != ABILITY_HYPER_CUTTER
         && ctx->abilities[ctx->battlerAtk] != ABILITY_FLARE_BOOST)
         return UQ_4_12(0.5);
-    if (gBattleMons[ctx->battlerAtk].status1 & STATUS1_FROSTBITE
+    if (((gBattleMons[ctx->battlerAtk].status1 & STATUS1_FROSTBITE)
+         || gBattleMons[ctx->battlerAtk].volatiles.chill)
         && IsBattleMoveSpecial(ctx->move)
         && (GetConfig(B_BURN_FACADE_DMG) < GEN_6 || moveEffect != EFFECT_FACADE))
         return UQ_4_12(0.5);
