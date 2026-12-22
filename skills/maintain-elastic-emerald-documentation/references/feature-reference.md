@@ -109,7 +109,7 @@ Egg Bomb has one additional critical-hit stage and a 50% chance to lower the tar
 
 ## Battle AI
 
-Trainer AI compares damage, residual effects, resist berries, priority, hazards, weather, and recovery when choosing moves and switches. It knows player held items, coordinates doubles targeting and Speed control, and uses Tera for knockouts or survival.
+Trainer AI compares damage, residual effects, resist berries, priority, hazards, weather, and recovery when choosing moves and switches. In singles it can anticipate player Tera types and known Mega Stone evolutions when choosing attacks or escaping a fast knockout. It knows player held items, coordinates doubles targeting and Speed control, and uses Tera for knockouts or survival.
 
 Hidden attack damage estimates include eligible known Mega Stone types and conditional Archaludon Electro Shot without revealing move effects. Fast-KO escapes require 80% HP or full Regenerator healing and a survivable replacement; full-value Regenerator can escape after commitment. Sucker Punch status caution follows its recent use and observed opposing moves.
 

@@ -436,7 +436,9 @@ void SetBattlerData(enum BattlerId battlerId)
         struct AiPartyMon *aiPartyMon = GetRecordedPartyMonData(battlerId);
 
         // Use the known battler's ability.
-        if (aiPartyMon->ability != ABILITY_NONE)
+        if (gSpeciesInfo[species].isMegaEvolution)
+            gBattleMons[battlerId].ability = gAiLogicData->abilities[battlerId];
+        else if (aiPartyMon->ability != ABILITY_NONE)
         {
             gBattleMons[battlerId].ability = aiPartyMon->ability;
         }
@@ -1994,6 +1996,10 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
     if (knownAbility == ABILITY_NONE)
         return knownAbility;
 
+    // A Mega form replaces the ability recorded before evolution.
+    if (gSpeciesInfo[gBattleMons[battlerId].species].isMegaEvolution)
+        return knownAbility;
+
     enum Ability recordedAbility = GetRecordedPartyMonData(battlerId)->ability;
     if (recordedAbility != ABILITY_NONE)
         return recordedAbility;
@@ -2667,7 +2673,7 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
     struct AiCalcValues calc = {
         .weather = AI_GetWeather(),
         .terrain = gFieldTimers.terrain,
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[attacker],
+        .gimmickAtk = AI_GetDamageGimmick(attacker),
         .gimmickDef = GIMMICK_NONE,
     };
 
@@ -6207,7 +6213,7 @@ void DecideTerastal(enum BattlerId battler)
 
     enum BattlerId opposingBattler = GetOppositeBattler(battler);
 
-    // Default calculations automatically assume gimmicks for the attacker, but not the defender.
+    // Default calculations assume the trainer attacks with Tera and defends without it.
     // Consider calcs for the other possibilities.
     struct AltTeraCalcs altCalcs;
 
@@ -6228,7 +6234,7 @@ void DecideTerastal(enum BattlerId battler)
     };
 
     struct AiCalcValues aiCalcWithTera = {
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[opposingBattler],
+        .gimmickAtk = AI_GetDamageGimmick(opposingBattler),
         .gimmickDef = gBattleStruct->gimmick.usableGimmick[battler],
         .weather = weather,
         .terrain = gFieldTimers.terrain,

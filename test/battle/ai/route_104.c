@@ -103,7 +103,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Throat Spray adds a point to a damaging so
 
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Stockpile Seel builds lasting evasion unless Sweet Scent is known")
 {
-    u32 flags;
+    u64 flags;
     PARAMETRIZE { flags = AI_FLAG_BASIC_TRAINER; }
     PARAMETRIZE { flags = AI_FLAG_BASIC_TRAINER | AI_FLAG_MOVE_OMNISCIENCE; }
     GIVEN {
@@ -127,12 +127,13 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: A lethal Skull Bash needs to survive the r
     PARAMETRIZE { speed = 30; }
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_ODDISH) { Speed(15); MaxHP(500); HP(500); Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_RATTATA) { Level(30); Speed(20); HP(1); Moves(MOVE_SEISMIC_TOSS, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_SEEL) {
-            MaxHP(120); HP(50); Speed(speed); Moves(MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_SKULL_BASH, MOVE_DOUBLE_TEAM);
+            Level(13); MaxHP(120); HP(50); Speed(speed); Moves(MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_SKULL_BASH, MOVE_DOUBLE_TEAM);
         }
     } WHEN {
-        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_STOCKPILE); }
+        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
         TURN {
             MOVE(player, MOVE_SEISMIC_TOSS);
             if (speed == 10) { SCORE_GT(opponent, MOVE_SWALLOW, MOVE_SKULL_BASH); EXPECT_MOVE(opponent, MOVE_SWALLOW); }
@@ -150,8 +151,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Seel rebuilds after spending its last Stoc
             Level(13); MaxHP(120); HP(45); Moves(MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_SKULL_BASH, MOVE_DOUBLE_TEAM);
         }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_STOCKPILE); }
-        TURN { MOVE(opponent, MOVE_DOUBLE_TEAM); }
+        TURN { EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
         TURN { EXPECT_MOVE(opponent, MOVE_SWALLOW); }
         TURN { SCORE_GT(opponent, MOVE_STOCKPILE, MOVE_SWALLOW); EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
     }
@@ -185,7 +185,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Dottler values parting confusion for a liv
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_MOVE_OMNISCIENCE);
         PLAYER(SPECIES_RATTATA) { Speed(10); Level(30); Moves(MOVE_SEISMIC_TOSS); }
         OPPONENT(SPECIES_DOTTLER) { HP(20); Speed(20); Moves(MOVE_SUPERSONIC); }
-        OPPONENT(SPECIES_SEEL) { Moves(reserveMove, MOVE_SWALLOW, MOVE_CHILLING_WATER, MOVE_DOUBLE_TEAM); }
+        OPPONENT(SPECIES_SEEL) { Speed(15); Moves(reserveMove, MOVE_SWALLOW, MOVE_CHILLING_WATER, MOVE_DOUBLE_TEAM); }
     } WHEN {
         TURN {
             if (reserveMove == MOVE_STOCKPILE) { SCORE_EQ_VAL(opponent, MOVE_SUPERSONIC, AI_SCORE_DEFAULT + GOOD_EFFECT); }
@@ -216,16 +216,20 @@ AI_DOUBLE_BATTLE_TEST("Elastic-tests: Sweet Scent supports a partner with imperf
 AI_SINGLE_BATTLE_TEST("Elastic-tests: A partial Swallow leaves Seel able to charge behind the remaining boosts")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_BASIC_TRAINER);
-        PLAYER(SPECIES_ODDISH) { MaxHP(500); HP(500); Moves(MOVE_CELEBRATE); }
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_MOVE_OMNISCIENCE);
+        // Sweet Scent rules out evasion. The second pile is ready when
+        // Seismic Toss takes Seel to half HP, so Gluttony saves one pile.
+        PLAYER(SPECIES_GASTLY) { Level(60); Speed(10); Moves(MOVE_CELEBRATE, MOVE_SWEET_SCENT, MOVE_SEISMIC_TOSS); }
+        PLAYER(SPECIES_ODDISH) { Speed(30); MaxHP(500); HP(500); Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_SEEL) {
-            Level(13); MaxHP(120); HP(80); Moves(MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_SKULL_BASH, MOVE_DOUBLE_TEAM);
+            Level(13); Speed(20); MaxHP(120); HP(120); Ability(ABILITY_GLUTTONY);
+            Moves(MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_SKULL_BASH, MOVE_DOUBLE_TEAM);
         }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_STOCKPILE); }
-        TURN { MOVE(opponent, MOVE_STOCKPILE); }
-        TURN { MOVE(opponent, MOVE_DOUBLE_TEAM); }
-        TURN { MOVE(opponent, MOVE_SWALLOW); }
+        TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
+        TURN { MOVE(player, MOVE_SEISMIC_TOSS); EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
+        TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_SWALLOW); }
+        TURN { EXPECT_MOVE(opponent, MOVE_DOUBLE_TEAM); }
         TURN {
             SCORE_GT_VAL(opponent, MOVE_SKULL_BASH, AI_SCORE_DEFAULT + BEST_DAMAGE_MOVE);
             SCORE_LT_VAL(opponent, MOVE_SWALLOW, AI_SCORE_DEFAULT);
@@ -260,8 +264,8 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Seel sometimes contests a safe charge with
             Level(13); Moves(MOVE_STOCKPILE, MOVE_SWALLOW, MOVE_SKULL_BASH, MOVE_DOUBLE_TEAM);
         }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_STOCKPILE); }
-        TURN { MOVE(opponent, MOVE_DOUBLE_TEAM); }
+        TURN { EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
+        TURN { EXPECT_MOVE(opponent, MOVE_DOUBLE_TEAM); }
         TURN { SCORE_EQ_VAL(opponent, MOVE_DOUBLE_TEAM, AI_SCORE_DEFAULT + GOOD_EFFECT); }
     }
 }

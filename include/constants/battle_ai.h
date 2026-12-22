@@ -44,7 +44,7 @@
 #define AI_FLAG_HEAVY_SWITCHING             AI_FLAG(38)  // Reserved legacy flag; the separate heavy-switching path is currently suppressed.
 
 #define AI_FLAG_ABILITY_OMNISCIENCE         AI_FLAG(34)  // AI knows the player's ability
-#define AI_FLAG_ITEM_OMNISCIENCE            AI_FLAG(35)  // AI knows the player's item
+#define AI_FLAG_ITEM_OMNISCIENCE            AI_FLAG(35)  // AI knows the player's item and Tera type
 #define AI_FLAG_MOVE_OMNISCIENCE            AI_FLAG(36)  // AI knows the player's moves
 #define AI_FLAG_DEEP_PARTNER_THINKING       AI_FLAG(37)  // AI will consider its partner's highest scoring moves as determined by looping partner scoring with each of its own moves assumed to be clicked (high impact on AI thinking time).
 

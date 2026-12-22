@@ -73,8 +73,8 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: ordinary commitment survives successful hi
 {
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ASSUME_STAB);
-        PLAYER(SPECIES_MEWTWO) { Level(100); HP(1000); MaxHP(1000); SpAttack(150); Speed(100); Moves(MOVE_SUBSTITUTE, MOVE_NASTY_PLOT, MOVE_PSYCHIC); }
-        OPPONENT(SPECIES_SNORLAX) { Level(100); HP(200); MaxHP(200); SpDefense(200); Attack(1); Speed(1); Moves(MOVE_TACKLE); }
+        PLAYER(SPECIES_MEWTWO) { Level(100); HP(1000); MaxHP(1000); Defense(100); SpAttack(150); Speed(100); Moves(MOVE_SUBSTITUTE, MOVE_NASTY_PLOT, MOVE_PSYCHIC); }
+        OPPONENT(SPECIES_SNORLAX) { Level(100); HP(200); MaxHP(200); SpDefense(200); Attack(370); Speed(1); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_TYRANITAR) { Speed(10); Moves(MOVE_CRUNCH); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); EXPECT_MOVE(opponent, MOVE_TACKLE); }

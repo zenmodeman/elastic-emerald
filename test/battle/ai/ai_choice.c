@@ -234,7 +234,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Choiced Pokémon only consider their locke
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
         PLAYER(SPECIES_WOOPER) { Speed(80); Ability(ABILITY_WATER_ABSORB); Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_DWEBBLE) { Level(50); MaxHP(120); HP(120); Defense(80); SpAttack(150); Speed(80); Moves(MOVE_SURF); }
-        OPPONENT(SPECIES_MUDKIP) { Level(50); Speed(100); Attack(120); SpDefense(100); MaxHP(90); HP(90); Item(ITEM_CHOICE_SCARF); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
+        OPPONENT(SPECIES_MUDKIP) { Level(50); Speed(100); Attack(210); SpDefense(100); MaxHP(90); HP(90); Item(ITEM_CHOICE_SCARF); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
         OPPONENT(SPECIES_WOOPER) { Speed(60); MaxHP(150); HP(100); Ability(ABILITY_WATER_ABSORB); Moves(MOVE_SCRATCH); }
     } WHEN {
         TURN { SWITCH(player, 1); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
@@ -243,56 +243,52 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Choiced Pokémon only consider their locke
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("Choiced Pokémon won't switch out if they can still affect one opposing Pokémon in doubles")
+AI_DOUBLE_BATTLE_TEST("Elastic-tests: Choiced Pokémon won't switch out if they can still affect one opposing Pokémon in doubles")
 {
     enum Species defendingSpecies = SPECIES_NONE;
     enum Ability defendingAbility = ABILITY_NONE;
     PARAMETRIZE { defendingSpecies = SPECIES_VAPOREON; defendingAbility = ABILITY_WATER_ABSORB; }
     PARAMETRIZE { defendingSpecies = SPECIES_ZIGZAGOON; defendingAbility = ABILITY_GLUTTONY; }
 
-    PASSES_RANDOMLY(SHOULD_SWITCH_CHOICE_LOCKED_PERCENTAGE, 100, RNG_AI_SWITCH_CHOICE_LOCKED);
-
     GIVEN {
         WITH_CONFIG(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE, 0);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_RISKY | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_CHARMANDER) { Level(5); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_CHARMANDER) { Level(50); MaxHP(500); HP(500); SpDefense(400); Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_VAPOREON) { Ability(ABILITY_WATER_ABSORB); Moves(MOVE_CELEBRATE); }
-        PLAYER(defendingSpecies) { Ability(defendingAbility); SpDefense(500); Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD); Item(ITEM_CHOICE_SPECS); }
-        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD); Item(ITEM_CHOICE_SPECS); }
+        PLAYER(defendingSpecies) { Ability(defendingAbility); SpDefense(500); MaxHP(500); HP(500); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD, MOVE_TACKLE); Item(ITEM_CHOICE_SPECS); }
+        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD, MOVE_TACKLE); Item(ITEM_CHOICE_SPECS); }
         OPPONENT(SPECIES_ZIGZAGOON);
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_SCALD, target:playerLeft); EXPECT_MOVE(opponentRight, MOVE_SCALD, target:playerLeft); }
         if (defendingSpecies == SPECIES_VAPOREON)
             TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_SWITCH(opponentLeft, 2); EXPECT_MOVE(opponentRight, MOVE_SCALD); }
         else
-            TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_SCALD, target:playerLeft); EXPECT_MOVE(opponentRight, MOVE_SCALD, target:playerLeft); SEND_OUT(playerLeft, 0); }
+            TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_SCALD, target:playerLeft); EXPECT_MOVE(opponentRight, MOVE_SCALD, target:playerLeft); }
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("Choiced Pokémon won't switch out if they can still affect one opposing Pokémon in doubles (reversed)")
+AI_DOUBLE_BATTLE_TEST("Elastic-tests: Choiced Pokémon won't switch out if they can still affect one opposing Pokémon in doubles (reversed)")
 {
     u32 defendingSpecies = SPECIES_NONE;
     enum Ability defendingAbility = ABILITY_NONE;
     PARAMETRIZE { defendingSpecies = SPECIES_VAPOREON; defendingAbility = ABILITY_WATER_ABSORB; }
     PARAMETRIZE { defendingSpecies = SPECIES_ZIGZAGOON; defendingAbility = ABILITY_GLUTTONY; }
 
-    PASSES_RANDOMLY(SHOULD_SWITCH_CHOICE_LOCKED_PERCENTAGE, 100, RNG_AI_SWITCH_CHOICE_LOCKED);
-
     GIVEN {
         WITH_CONFIG(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE, 100);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_RISKY | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_CHARMANDER) { Level(5); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_CHARMANDER) { Level(50); MaxHP(500); HP(500); SpDefense(400); Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_VAPOREON) { Ability(ABILITY_WATER_ABSORB); Moves(MOVE_CELEBRATE); }
-        PLAYER(defendingSpecies) { Ability(defendingAbility); SpDefense(500); Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD); Item(ITEM_CHOICE_SPECS); }
-        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD); Item(ITEM_CHOICE_SPECS); }
+        PLAYER(defendingSpecies) { Ability(defendingAbility); SpDefense(500); MaxHP(500); HP(500); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD, MOVE_TACKLE); Item(ITEM_CHOICE_SPECS); }
+        OPPONENT(SPECIES_VAPOREON) { Moves(MOVE_SCALD, MOVE_TACKLE); Item(ITEM_CHOICE_SPECS); }
         OPPONENT(SPECIES_ZIGZAGOON);
     } WHEN {
         TURN { SWITCH(playerLeft, 2); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_SCALD, target:playerLeft); EXPECT_MOVE(opponentRight, MOVE_SCALD, target:playerLeft); }
         if (defendingSpecies == SPECIES_VAPOREON)
             TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_SWITCH(opponentRight, 2); EXPECT_MOVE(opponentLeft, MOVE_SCALD); }
         else
-            TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_SCALD, target:playerLeft); EXPECT_MOVE(opponentRight, MOVE_SCALD, target:playerLeft); SEND_OUT(playerLeft, 0); }
+            TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_SCALD, target:playerLeft); EXPECT_MOVE(opponentRight, MOVE_SCALD, target:playerLeft); }
     }
 }

@@ -274,7 +274,7 @@ u32 GetSwitchChance(enum ShouldSwitchScenario shouldSwitchScenario)
     case SHOULD_SWITCH_INFATUATION:
         return SHOULD_SWITCH_INFATUATION_PERCENTAGE;
     case SHOULD_SWITCH_HASBADODDS:
-        return SHOULD_SWITCH_HASBADODDS_PERCENTAGE;
+        return GetConfig(SHOULD_SWITCH_HASBADODDS_PERCENTAGE);
     case SHOULD_SWITCH_NATURAL_CURE_STRONG:
         return SHOULD_SWITCH_NATURAL_CURE_STRONG_PERCENTAGE;
     case SHOULD_SWITCH_NATURAL_CURE_STRONG_STATS_RAISED:
@@ -452,16 +452,10 @@ static bool32 DoesMostSuitableSwitchinBenefitFromWish(enum BattlerId battler)
     return possibleHeal > (s32)(maxHp / AI_WISH_HEAL_THRESHOLD);
 }
 
-// A successful move against an unchanged player matchup commits this active
-// Pokemon to staying in against fast KOs, except for full-value Regenerator escapes.
-static bool32 ShouldSwitchIfHasBadOdds(struct SwitchAiContext *switchContext)
+static bool32 CanConsiderFastKoEscape(enum BattlerId battler)
 {
-    enum BattlerId battler = switchContext->battler;
-    enum BattlerId opposingBattler = switchContext->opposingBattler;
-    u32 switchinId = gAiLogicData->mostSuitableMonId[battler];
-
     // Only use this if AI_FLAG_SMART_SWITCHING is set for the trainer
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // Double Battles aren't included in AI_FLAG_SMART_MON_CHOICE. Defaults to regular switch in logic
@@ -479,6 +473,20 @@ static bool32 ShouldSwitchIfHasBadOdds(struct SwitchAiContext *switchContext)
     if (gAiLogicData->abilities[battler] == ABILITY_REGENERATOR
         ? !canRegenerate
         : gBattleMons[battler].hp * 5 < gBattleMons[battler].maxHP * 4)
+        return FALSE;
+
+    return TRUE;
+}
+
+// A successful move against an unchanged player matchup commits this active
+// Pokemon to staying in against fast KOs, except for full-value Regenerator escapes.
+static bool32 ShouldSwitchIfHasBadOdds(struct SwitchAiContext *switchContext)
+{
+    enum BattlerId battler = switchContext->battler;
+    enum BattlerId opposingBattler = switchContext->opposingBattler;
+    u32 switchinId = gAiLogicData->mostSuitableMonId[battler];
+
+    if (!CanConsiderFastKoEscape(battler))
         return FALSE;
 
     if (switchinId == PARTY_SIZE
@@ -1556,12 +1564,38 @@ bool32 ShouldSwitch(enum BattlerId battler)
     // through absorption, a charge turn or poor damage progress.
     bool32 facingFastKO = !IsDoubleBattle() && switchContext.battlerGetsOHKOd
         && AI_IsSlower(battler, switchContext.opposingBattler, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY);
-    if (facingFastKO)
+    if (facingFastKO && ShouldSwitchIfHasBadOdds(&switchContext))
+        return TRUE;
+
+    if (!IsDoubleBattle() && !switchContext.battlerGetsOHKOd
+     && (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING))
     {
-        if (ShouldSwitchIfHasBadOdds(&switchContext))
-            return TRUE;
+        struct PlayerGimmickPreview *saved = AI_BeginFastKoPlayerGimmickPreview(battler);
+        if (saved != NULL)
+        {
+            struct SwitchAiContext predicted = switchContext;
+            bool32 switching = FALSE;
+            GetShouldSwitchMoveData(&predicted);
+            facingFastKO = predicted.battlerGetsOHKOd
+                && AI_IsSlower(battler, predicted.opposingBattler, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY)
+                && RandomPercentage(RNG_AI_PREDICT_GIMMICK_KO, PREDICT_PLAYER_FAST_KO_CHANCE);
+            if (facingFastKO)
+            {
+                // Keep Regenerator from rolling a second escape after cleanup.
+                switchContext.battlerGetsOHKOd = TRUE;
+                if (CanConsiderFastKoEscape(battler))
+                {
+                    enum SwitchType type = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL;
+                    gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, type);
+                    switching = ShouldSwitchIfHasBadOdds(&predicted);
+                }
+            }
+            AI_EndPlayerGimmickPreview(battler, saved);
+            if (switching)
+                return TRUE;
+        }
     }
-    else if (FindMonThatAbsorbsOpponentsMove(&switchContext) || ShouldSwitchIfOpponentChargingOrInvulnerable(&switchContext))
+    if (!facingFastKO && (FindMonThatAbsorbsOpponentsMove(&switchContext) || ShouldSwitchIfOpponentChargingOrInvulnerable(&switchContext)))
         return TRUE;
     if (ShouldSwitchIfTruant(&switchContext))
         return TRUE;

@@ -79,6 +79,7 @@ For upgrade or merge work that touches AI, load `skills/merge-upgrade-helper/SKI
 - Use `rg` to confirm callers, state fields, move-effect coverage, and stale logic.
 - Run `git diff --check` and inspect the complete diff. Do not run a full build unless explicitly requested.
 - Name new tests with the `Elastic-tests: ` prefix. Prefer tests that distinguish actual versus hypothetical state and verify restoration after simulation.
+- In priority-choice fixtures, set battler speeds explicitly and avoid unrelated weather-setup incentives that can outrank the move under test.
 - Update `skills/modify-elastic-emerald-ai-logic/references/behavior-summary.md` with the behavior and key commits.
 - Use `Commit # pending` in the AI summary until the implementation commit ID is verified. On later documentation edits, reconcile that marker with `git log` and the relevant committed diff before advancing the last-documented commit.
 
@@ -168,7 +169,7 @@ Filter hidden attacks using `gBattleMoveEffects[effect].twoTurnEffect` and `Move
 
 ### AI-001–010 policy follow-up
 
-Hidden STAB eligibility includes types gained by a known matching Mega Stone while runtime Mega eligibility remains available. Do not simulate prospective Mega combat stats or ability for this inference. Archaludon Electro Shot is a damage-only exception subject to the ordinary charge-skip gate. Keep diagnostic ability inference deferred to [future considerations](../../analysis/ai-future-considerations.md).
+Hidden STAB eligibility includes types gained by a known matching Mega Stone while runtime Mega eligibility remains available. Keep the ordinary cache in the current form. Use the paired player gimmick preview helpers for alternate damage, Speed and replacement checks. Never use the player's selected action as prediction evidence. See [player gimmick prediction](references/behavior-summary.md#player-gimmick-prediction). Archaludon Electro Shot is a damage-only exception subject to the ordinary charge-skip gate. Keep diagnostic ability inference deferred to [future considerations](../../analysis/ai-future-considerations.md).
 
 Fast-KO escapes require 80% HP for ordinary users or full effective Regenerator healing, a faster lethal opponent, and a replacement that survives entry and acts before being removed. Full-value Regenerator may bypass commitment; do not add a second lethal-matchup probability through the general ability-benefit reason. Preserve independent nonlethal switching reasons.
 

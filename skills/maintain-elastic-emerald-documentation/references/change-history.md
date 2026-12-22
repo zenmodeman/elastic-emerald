@@ -8,6 +8,10 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Corrected duplicate Sandstorm scoring for Sand Veil in singles and repaired AI battle fixtures.
+
+- **Commit # pending** Singles AI can anticipate player Tera and Mega Evolution when scoring attacks and choosing safe fast-KO switches. Available player Tera no longer grants automatic damage bonuses.
+
 - **Commit # pending** Faster Rivalry users favor Entrainment when replacing an ability turns a projected loss into a win or safely shortens the fight.
 
 - **Commit # pending** In singles, Fake Tears can compete on a safe tied finish and beats ordinary damage when the first drop saves a turn with time to spare.

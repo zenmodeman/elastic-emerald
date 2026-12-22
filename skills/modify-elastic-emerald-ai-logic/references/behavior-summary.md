@@ -2,6 +2,10 @@
 
 ## Documentation status
 
+- **Commit # pending (Sand Veil)** — Ordinary Sandstorm uses the singles weather score once. Its additional effect grants no second setup bonus to Sand Veil users.
+
+- **Commit # pending (player Tera and Mega)** — See [player gimmick prediction](#player-gimmick-prediction).
+
 - **Commit # pending (Route 104 north)** — See [Route 104 north](#route-104-north).
 
 - **Commit # bc14909298 (Route 104 south)** — See [Route 104 south](#route-104-south).
@@ -90,7 +94,7 @@ Powder is rejected for lacking a Fire target move only after all four target mov
 
 Commit # pending (cache repair): during masked battler setup, damage-only inference reads the saved original move slots, so hidden STAB damage reaches the initial active-matchup cache without entering revealed history.
 
-Commit # pending (AI-001 follow-up): eligible known Mega Stones expand damage-only move eligibility to the union of current and prospective Mega species types. Actual Mega species replace the old species types after evolution. This does not model prospective Mega stats, ability, Speed, or defensive typing. Archaludon Electro Shot is the sole non-STAB exception and retains the ordinary known charge-skip requirements. Neither exception records move/effect knowledge.
+Commit # pending (AI-001 follow-up): eligible known Mega Stones expand damage-only move eligibility to the union of current and prospective Mega species types. Actual Mega species replace the old species types after evolution. Only the separate prediction pass models prospective Mega stats, ability, Speed and defensive typing. Archaludon Electro Shot is the sole non-STAB exception and retains the ordinary known charge-skip requirements. Neither exception records move/effect knowledge.
 
 Key commits: `59b76d3fcd`, `4bb634c651`, `829ec9c367`, `7ee8501957`.
 
@@ -172,7 +176,7 @@ Key commit: `04e8acf271`.
 
 ### Matchup commitment for fast-KO switching
 
-In singles, an active Pokemon using `AI_FLAG_SMART_SWITCHING` may switch from a fast KO while it remains uncommitted to the matchup. The shared safeguards still require the player to be faster, an actual-state calculation using revealed moves plus Hidden STAB inference to find a KO, a suitable switch-in, and at least 80% HP for ordinary Pokemon. Effective Regenerator instead requires enough missing HP to receive the runtime's full healing amount (`GetNonDynamaxMaxHP / 3`) and may bypass commitment. Slow KOs do not trigger this path, and the final switch remains a single 50% roll. The independent Regenerator-benefit reason defers lethal matchups to this gate. Commit # 1c5410038d for these threshold and Regenerator refinements.
+In singles, an active Pokemon using `AI_FLAG_SMART_SWITCHING` may switch from a fast KO while it remains uncommitted to the matchup. The shared safeguards still require the player to be faster, a KO in the current or predicted gimmick state using revealed moves plus Hidden STAB inference, a suitable switch-in, and at least 80% HP for ordinary Pokemon. Effective Regenerator instead requires enough missing HP to receive the runtime's full healing amount (`GetNonDynamaxMaxHP / 3`) and may bypass commitment. Slow KOs do not trigger this path, and the final switch remains a single 50% roll. The independent Regenerator-benefit reason defers lethal matchups to this gate. Commit # 1c5410038d for these threshold and Regenerator refinements.
 
 An opposing Pokemon becomes committed after it successfully resolves a move during a turn in which the player's active Pokemon never switches. Damaging, status, and self-targeting moves all qualify. Failure to act and no-effect results such as misses, immunity, failure, or Protect do not qualify. Commitment is finalized at the end of the turn so a player pivot that occurs after the opposing move still prevents commitment to the old matchup. Any player switch clears both pending and established commitment for the opposing battlers, while an opposing Pokemon switching out also resets its own state.
 
@@ -376,6 +380,16 @@ The following move and custom-mechanic families received explicit AI treatment. 
 - **Solar Core and Big Pecks parity:** the shared damage calculation again applies Solar Core's doubled special Attack in effective sun and preserves Big Pecks' physical defensive stages and Reflect/Aurora Veil protection against critical hits and Chip Away, so runtime and AI damage estimates use the same restored custom rules. Restoration commit: `9febfb4eb7`.
 
 ## 7. Terastalization logic
+
+### Player gimmick prediction
+
+In singles, item or full omniscience supplies the player's Tera type. Mega prediction needs a known matching Mega Stone. Both use the available gimmick without reading the selected action. The current cache excludes unactivated player Tera and Mega. A preview models active typing, form stats, effective ability, weather and Speed. Hidden STAB includes the active or projected Tera type and Normal attacks that the Mega ability converts to STAB. Existing recharge and charge restrictions still apply. Inferred moves remain damage-only.
+
+After ordinary viability scoring, a predicted switch takes precedence. Otherwise the AI compares each tied best attack against itself and rolls once at the highest applicable chance. A new immunity from neutral or better gets 85%, a new resistance gets 60%, and a worse KO turn count alone gets 35%. Success reruns scoring in the projected state.
+
+Smart switching checks for a projected faster KO only when current damage cannot KO. A 50% prediction roll precedes the ordinary commitment, HP, safety and escape rules. Rank replacements and check fallback survival inside that same preview. Preserve the selected party slot through cleanup. The chances live in `include/config/ai.h` and focused cases in `test/battle/ai/player_gimmicks.c`.
+
+The fast-KO preview checks projected turn order before rebuilding damage caches and restores its snapshot immediately if the player is not faster. After a successful prediction roll, commitment and HP eligibility gate replacement ranking without changing suppression of other switch reasons. Attack comparison stops when it reaches the maximum configured prediction chance. Skipped simulations avoid their damage-roll RNG draws, so a fixed seed may produce different subsequent outcomes.
 
 ### Switch-prediction scope
 

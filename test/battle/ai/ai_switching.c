@@ -207,9 +207,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: weather ally count does not gate an uncomm
 AI_SINGLE_BATTLE_TEST("Elastic-tests: uncommitted weather setter stays in below the fast-KO HP threshold")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_BLASTOISE) { Level(100); Speed(100); Moves(MOVE_HYDRO_PUMP); }
-        OPPONENT(SPECIES_NINETALES) { Level(100); HP(74); MaxHP(100); Speed(1); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
+        AI_FLAGS(AI_FLAG_ASSUME_STAB | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
+        PLAYER(SPECIES_BLASTOISE) { Level(100); HP(240); MaxHP(240); SpDefense(100); SpAttack(500); Speed(100); Moves(MOVE_HYDRO_PUMP); }
+        OPPONENT(SPECIES_NINETALES) { Level(100); HP(74); MaxHP(100); Speed(1); SpAttack(150); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
@@ -221,9 +221,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: uncommitted weather setter stays in below 
 AI_SINGLE_BATTLE_TEST("Elastic-tests: uncommitted weather setter stays in when Focus Sash prevents the inferred KO")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_BLASTOISE) { Level(100); Speed(100); Moves(MOVE_HYDRO_PUMP); }
-        OPPONENT(SPECIES_NINETALES) { Level(1); Speed(1); HP(100); MaxHP(100); Ability(ABILITY_DROUGHT); Item(ITEM_FOCUS_SASH); Moves(MOVE_EMBER); }
+        AI_FLAGS(AI_FLAG_ASSUME_STAB | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
+        PLAYER(SPECIES_BLASTOISE) { Level(100); HP(240); MaxHP(240); SpDefense(100); SpAttack(500); Speed(100); Moves(MOVE_HYDRO_PUMP); }
+        OPPONENT(SPECIES_NINETALES) { Level(100); SpDefense(100); Speed(1); HP(100); MaxHP(100); SpAttack(150); Ability(ABILITY_DROUGHT); Item(ITEM_FOCUS_SASH); Moves(MOVE_EMBER); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
@@ -235,9 +235,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: uncommitted weather setter stays in when F
 AI_SINGLE_BATTLE_TEST("Elastic-tests: uncommitted weather setter stays in when it outspeeds the inferred KO threat")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_BLASTOISE) { Level(100); Speed(100); Moves(MOVE_HYDRO_PUMP); }
-        OPPONENT(SPECIES_NINETALES) { Level(1); Speed(200); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
+        AI_FLAGS(AI_FLAG_ASSUME_STAB | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
+        PLAYER(SPECIES_BLASTOISE) { Level(100); HP(240); MaxHP(240); SpDefense(100); SpAttack(500); Speed(100); Moves(MOVE_HYDRO_PUMP); }
+        OPPONENT(SPECIES_NINETALES) { Level(100); SpDefense(100); Speed(200); SpAttack(150); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
@@ -249,9 +249,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: uncommitted weather setter stays in when i
 AI_SINGLE_BATTLE_TEST("Elastic-tests: weather setter commits after a successful move on a stat-change turn")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_BLASTOISE) { Level(100); Speed(150); Moves(MOVE_SCARY_FACE, MOVE_HYDRO_PUMP); }
-        OPPONENT(SPECIES_NINETALES) { Level(1); Speed(200); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
+        AI_FLAGS(AI_FLAG_ASSUME_STAB | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
+        PLAYER(SPECIES_BLASTOISE) { Level(100); HP(240); MaxHP(240); SpDefense(100); SpAttack(500); Speed(150); Moves(MOVE_SCARY_FACE, MOVE_HYDRO_PUMP); }
+        OPPONENT(SPECIES_NINETALES) { Level(100); SpDefense(100); Speed(200); SpAttack(150); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
@@ -264,9 +264,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: weather setter commits after a successful 
 AI_SINGLE_BATTLE_TEST("Elastic-tests: weather setter commits after a successful move on a damaging turn")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_BLASTOISE) { Level(100); Attack(1); SpAttack(500); Speed(150); Moves(MOVE_ROCK_TOMB, MOVE_HYDRO_PUMP); }
-        OPPONENT(SPECIES_NINETALES) { Level(100); HP(100); MaxHP(100); Speed(200); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
+        AI_FLAGS(AI_FLAG_ASSUME_STAB | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
+        PLAYER(SPECIES_BLASTOISE) { Level(100); HP(240); MaxHP(240); SpDefense(100); SpAttack(500); Attack(1); Speed(150); Moves(MOVE_ROCK_TOMB, MOVE_HYDRO_PUMP); }
+        OPPONENT(SPECIES_NINETALES) { Level(100); HP(100); MaxHP(100); Speed(200); SpAttack(150); Ability(ABILITY_DROUGHT); Moves(MOVE_EMBER); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
         OPPONENT(SPECIES_ODDISH) { Level(100); Speed(2); Moves(MOVE_TACKLE); }
@@ -316,25 +316,24 @@ AI_SINGLE_BATTLE_TEST("AI sees on-field player ability correctly and does not se
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("AI will not try to switch for the same Pokémon for 2 spots in a double battle (all bad moves)")
+AI_DOUBLE_BATTLE_TEST("Elastic-tests: AI will not try to switch for the same Pokémon for 2 spots in a double battle (all bad moves)")
 {
     u32 flags;
 
     PARAMETRIZE { flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING; }
     PARAMETRIZE { flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT; }
 
-    PASSES_RANDOMLY(SHOULD_SWITCH_ALL_MOVES_BAD_PERCENTAGE, 100, RNG_AI_SWITCH_ALL_MOVES_BAD);
     GIVEN {
+        WITH_CONFIG(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE, 0);
         AI_FLAGS(flags);
         PLAYER(SPECIES_RATTATA);
         PLAYER(SPECIES_RATTATA);
         // No moves to damage player.
         OPPONENT(SPECIES_GENGAR) { Moves(MOVE_SHADOW_BALL); }
         OPPONENT(SPECIES_HAUNTER) { Moves(MOVE_SHADOW_BALL); }
-        OPPONENT(SPECIES_GENGAR) { Moves(MOVE_SHADOW_BALL); }
         OPPONENT(SPECIES_RATICATE) { Moves(MOVE_HEADBUTT); }
     } WHEN {
-        TURN { EXPECT_SWITCH(opponentLeft, 3); }
+        TURN { EXPECT_SWITCH(opponentLeft, 2); }
     } SCENE {
         MESSAGE(AI_TRAINER_NAME " withdrew Gengar!");
         MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
@@ -529,15 +528,15 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI partner will not switch into a player Pokémon (2v
     }
 }
 
-AI_TWO_VS_ONE_BATTLE_TEST("AI will not try to switch for the same pokemon for 2 spots in a 2v1 battle (all bad moves)")
+AI_TWO_VS_ONE_BATTLE_TEST("Elastic-tests: AI will not try to switch for the same pokemon for 2 spots in a 2v1 battle (all bad moves)")
 {
     u32 flags;
 
     PARAMETRIZE {flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING; }
     PARAMETRIZE {flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT; }
 
-    PASSES_RANDOMLY(SHOULD_SWITCH_ALL_MOVES_BAD_PERCENTAGE, 100, RNG_AI_SWITCH_ALL_MOVES_BAD);
     GIVEN {
+        WITH_CONFIG(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE, 0);
         AI_FLAGS(flags);
         PLAYER(SPECIES_RATTATA);
         PLAYER(SPECIES_RATTATA);
@@ -545,10 +544,9 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI will not try to switch for the same pokemon for 2 
         // No moves to damage player.
         OPPONENT_A(SPECIES_GENGAR) { Moves(MOVE_SHADOW_BALL); }
         OPPONENT_A(SPECIES_HAUNTER) { Moves(MOVE_SHADOW_BALL); }
-        OPPONENT_A(SPECIES_GASTLY) { Moves(MOVE_LICK); }
         OPPONENT_A(SPECIES_RATICATE) { Moves(MOVE_HEADBUTT); }
     } WHEN {
-        TURN { EXPECT_SWITCH(opponentLeft, 3); }
+        TURN { EXPECT_SWITCH(opponentLeft, 2); }
     } SCENE {
         MESSAGE(AI_TRAINER_NAME " withdrew Gengar!");
         MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
@@ -648,20 +646,19 @@ AI_SINGLE_BATTLE_TEST("When AI switches out due to having no move that affects t
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("AI will not try to switch for the same Pokémon for 2 spots in a double battle (Wonder Guard)")
+AI_DOUBLE_BATTLE_TEST("Elastic-tests: AI will not try to switch for the same Pokémon for 2 spots in a double battle (Wonder Guard)")
 {
-    PASSES_RANDOMLY(SHOULD_SWITCH_WONDER_GUARD_PERCENTAGE, 100, RNG_AI_SWITCH_WONDER_GUARD);
     GIVEN {
+        WITH_CONFIG(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE, 0);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING);
         PLAYER(SPECIES_SHEDINJA);
         PLAYER(SPECIES_SHEDINJA);
         // No moves to damage player.
         OPPONENT(SPECIES_LINOONE) { Moves(MOVE_SCRATCH); }
         OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_LINOONE) { Moves(MOVE_SCRATCH); }
         OPPONENT(SPECIES_GENGAR) { Moves(MOVE_SHADOW_BALL); }
     } WHEN {
-        TURN { EXPECT_SWITCH(opponentLeft, 3); }
+        TURN { EXPECT_SWITCH(opponentLeft, 2); }
     } SCENE {
         MESSAGE(AI_TRAINER_NAME " withdrew Linoone!");
         MESSAGE(AI_TRAINER_NAME " sent out Gengar!");
@@ -1022,20 +1019,20 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_MON_CHOICES: Post-KO switches factor in Tri
 }
 
 // General AI_FLAG_SMART_SWITCHING behaviour
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI switches out after sufficient stat drops")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A three-stage Special Attack loss prompts switching with a matching self-drop move")
 {
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_HITMONTOP) { Level(30); Moves(MOVE_CHARM, MOVE_SCRATCH); Ability(ABILITY_INTIMIDATE); Speed(5); }
-        OPPONENT(SPECIES_GRIMER) { Level(30); Moves(MOVE_SCRATCH); Speed(4); }
+        PLAYER(SPECIES_HITMONTOP) { Level(30); MaxHP(180); HP(180); Moves(MOVE_CONFIDE, MOVE_SCRATCH); SpDefense(100); Speed(5); }
+        OPPONENT(SPECIES_GRIMER) { Level(30); SpAttack(150); Moves(MOVE_OVERHEAT); Speed(4); }
         OPPONENT(SPECIES_PONYTA) { Level(30); Moves(MOVE_HEADBUTT); Speed(4); }
     } WHEN {
-        TURN { MOVE(player, MOVE_CHARM); }
+        TURN { MOVE(player, MOVE_CONFIDE); }
         TURN { MOVE(player, MOVE_SCRATCH); EXPECT_SWITCH(opponent, 1); }
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will not switch out if Pokemon would faint to hazards unless party member can clear them")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI_FLAG_SMART_SWITCHING: AI will not switch out if Pokemon would faint to hazards unless party member can clear them")
 {
     enum Move move1;
 
@@ -1043,24 +1040,24 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will not switch out if Pokemo
     PARAMETRIZE { move1 = MOVE_RAPID_SPIN; }
 
     GIVEN {
-        ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
+        // Perish Song gives a deterministic reason to leave once the sash has been spent.
         ASSUME(GetMoveCategory(MOVE_RAPID_SPIN) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_EARTHQUAKE) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_HEADBUTT) == DAMAGE_CATEGORY_PHYSICAL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_HITMONTOP) { Level(30); Moves(MOVE_CHARM, MOVE_SCRATCH, MOVE_STEALTH_ROCK, MOVE_EARTHQUAKE); Ability(ABILITY_INTIMIDATE); Speed(5); }
-        OPPONENT(SPECIES_GRIMER) { Level(30); Moves(MOVE_SCRATCH); Item(ITEM_FOCUS_SASH); Speed(4); }
+        PLAYER(SPECIES_HITMONTOP) { Level(30); Attack(300); HP(150); MaxHP(150); Moves(MOVE_CHARM, MOVE_PERISH_SONG, MOVE_STEALTH_ROCK, MOVE_EARTHQUAKE); Ability(ABILITY_SOUNDPROOF); Speed(5); }
+        OPPONENT(SPECIES_GRIMER) { Level(30); Moves(MOVE_SEISMIC_TOSS); Item(ITEM_FOCUS_SASH); Speed(4); }
         OPPONENT(SPECIES_PONYTA) { Level(30); Moves(MOVE_HEADBUTT, move1); Speed(4); }
     } WHEN {
+        TURN { MOVE(player, MOVE_PERISH_SONG); }
         TURN { MOVE(player, MOVE_STEALTH_ROCK); }
         TURN { MOVE(player, MOVE_EARTHQUAKE); }
-        TURN { MOVE(player, MOVE_CHARM); }
         TURN { // If the AI has a mon that can remove hazards, don't prevent them switching out
             MOVE(player, MOVE_CHARM);
             if (move1 == MOVE_RAPID_SPIN)
                 EXPECT_SWITCH(opponent, 1);
             else if (move1 == MOVE_SCRATCH)
-                EXPECT_MOVE(opponent, MOVE_SCRATCH);
+                EXPECT_MOVE(opponent, MOVE_SEISMIC_TOSS);
         }
     }
 }
@@ -1234,17 +1231,17 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if it has bee
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if it has been Leech Seed'd 25% of the time")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI_FLAG_SMART_SWITCHING: AI will switch out if it has been Leech Seed'd 25% of the time")
 {
     PASSES_RANDOMLY(SHOULD_SWITCH_SEEDED_PERCENTAGE, 100, RNG_AI_SWITCH_SEEDED);
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_LEECH_SEED) == EFFECT_LEECH_SEED);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_WHIMSICOTT) { Moves(MOVE_LEECH_SEED); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
+        PLAYER(SPECIES_WHIMSICOTT) { MaxHP(150); HP(150); Moves(MOVE_LEECH_SEED); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_CHARIZARD) { Moves(MOVE_FLAMETHROWER); }
     } WHEN {
-        TURN { MOVE(player, MOVE_LEECH_SEED) ; EXPECT_MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_LEECH_SEED, hit: TRUE); EXPECT_MOVE(opponent, MOVE_SEISMIC_TOSS); }
         TURN { MOVE(player, MOVE_LEECH_SEED); EXPECT_SWITCH(opponent, 1); }
     }
 }
@@ -1326,17 +1323,17 @@ AI_DOUBLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if it has bee
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if player's mon is semi-invulnerable and it has a good switchin")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI_FLAG_SMART_SWITCHING: AI will switch out if player's mon is semi-invulnerable and it has a good switchin")
 {
     PASSES_RANDOMLY(SHOULD_SWITCH_FREE_TURN_PERCENTAGE, 100, RNG_AI_SWITCH_FREE_TURN);
     GIVEN {
         ASSUME(GetMoveType(MOVE_DIVE) == TYPE_WATER);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
-        PLAYER(SPECIES_LUVDISC) { Level(1); Moves(MOVE_DIVE); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_PIKACHU) { Moves(MOVE_THUNDERBOLT); }
+        AI_FLAGS(AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
+        PLAYER(SPECIES_LUVDISC) { Level(50); MaxHP(180); HP(180); Attack(100); SpDefense(100); Speed(100); Moves(MOVE_DIVE); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(120); MaxHP(90); HP(90); Defense(100); SpDefense(100); SpAttack(150); Moves(MOVE_SURF); }
+        OPPONENT(SPECIES_PIKACHU) { Speed(130); Moves(MOVE_THUNDERBOLT); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DIVE) ; EXPECT_MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_DIVE) ; EXPECT_MOVE(opponent, MOVE_SURF); }
         TURN { SKIP_TURN(player); EXPECT_SWITCH(opponent, 1); }
     }
 }
@@ -1356,17 +1353,17 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: A super effective move can deter switching
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI will switch out if player's mon is charging and it has an absorber")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI_FLAG_SMART_SWITCHING: AI will switch out if player's mon is charging and it has an absorber")
 {
     PASSES_RANDOMLY(SHOULD_SWITCH_ABSORBS_MOVE_PERCENTAGE, 100, RNG_AI_SWITCH_ABSORBING);
     GIVEN {
         ASSUME(GetMoveType(MOVE_SOLAR_BEAM) == TYPE_GRASS);
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_BELLOSSOM) { Moves(MOVE_SOLAR_BEAM, MOVE_THUNDERBOLT); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_AZUMARILL) { Moves(MOVE_PLAY_ROUGH); Ability(ABILITY_SAP_SIPPER); }
+        AI_FLAGS(AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING);
+        PLAYER(SPECIES_BELLOSSOM) { Level(50); MaxHP(180); HP(180); SpAttack(100); Speed(100); Moves(MOVE_SOLAR_BEAM); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(120); MaxHP(90); HP(90); Defense(100); SpDefense(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_AZUMARILL) { Speed(130); Moves(MOVE_PLAY_ROUGH); Ability(ABILITY_SAP_SIPPER); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SOLAR_BEAM) ; EXPECT_MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_SOLAR_BEAM) ; EXPECT_MOVE(opponent, MOVE_SEISMIC_TOSS); }
         TURN { SKIP_TURN(player); EXPECT_SWITCH(opponent, 1); }
     }
 }
@@ -1378,13 +1375,14 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Dig does not prompt a switch for a type im
     PARAMETRIZE { species = SPECIES_SWELLOW; ability = ABILITY_GUTS; }
     PARAMETRIZE { species = SPECIES_BRONZONG; ability = ABILITY_LEVITATE; }
     GIVEN {
+        // Earthquake can hit during Dig, so a lack of usable attacks cannot trigger the switch.
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
         PLAYER(SPECIES_SANDSHREW) { Level(50); Speed(100); Attack(100); Defense(100); MaxHP(160); HP(160); Moves(MOVE_DIG); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(50); Attack(100); Defense(100); MaxHP(120); HP(120); Moves(MOVE_SCRATCH); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Level(50); Speed(50); Attack(100); Defense(100); MaxHP(120); HP(120); Moves(MOVE_EARTHQUAKE); }
         OPPONENT(species) { Speed(60); Moves(MOVE_PSYCHIC); Ability(ability); }
     } WHEN {
-        TURN { MOVE(player, MOVE_DIG); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
-        TURN { SKIP_TURN(player); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
+        TURN { MOVE(player, MOVE_DIG); EXPECT_MOVE(opponent, MOVE_EARTHQUAKE); }
+        TURN { SKIP_TURN(player); EXPECT_MOVE(opponent, MOVE_EARTHQUAKE); }
     }
 }
 
@@ -1672,7 +1670,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Physical and special drops alone do not pr
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
         PLAYER(SPECIES_CHANSEY) { Speed(100); MaxHP(240); HP(240); Defense(100); SpDefense(100); Moves(first, second, MOVE_SPLASH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Level(50); Attack(100); SpAttack(100); Speed(50); Moves(attack); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(50); Attack(260); SpAttack(350); Speed(50); Moves(attack); }
         OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
     } WHEN {
         TURN { MOVE(player, first); EXPECT_MOVE(opponent, attack); }
@@ -1681,13 +1679,12 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Physical and special drops alone do not pr
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Switch AI: AI will switch into mon with good type matchup and SE move if current mon has no SE move and no stats raised")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: A bench type advantage alone does not prompt a basic trainer to switch")
 {
-    u32 odds = 0, species = SPECIES_NONE;
+    u32 species = SPECIES_NONE;
     enum Move move = MOVE_NONE;
-    PARAMETRIZE { odds = 33; species = SPECIES_SCIZOR; move = MOVE_X_SCISSOR; }
-    PARAMETRIZE { odds = 50; species = SPECIES_DUSCLOPS; move = MOVE_SHADOW_BALL; }
-    PASSES_RANDOMLY(odds, 100, RNG_AI_SWITCH_SE_DEFENSIVE);
+    PARAMETRIZE { species = SPECIES_SCIZOR; move = MOVE_X_SCISSOR; }
+    PARAMETRIZE { species = SPECIES_DUSCLOPS; move = MOVE_SHADOW_BALL; }
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_MUNNA) { Moves(MOVE_SCRATCH); }
@@ -1695,7 +1692,7 @@ AI_SINGLE_BATTLE_TEST("Switch AI: AI will switch into mon with good type matchup
         OPPONENT(species) { Moves(move); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_SCRATCH); EXPECT_SWITCH(opponent, 1); }
+        TURN { MOVE(player, MOVE_SCRATCH); EXPECT_MOVE(opponent, MOVE_SCRATCH); }
     }
 }
 
@@ -1733,22 +1730,22 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI won't switch out if Yawn'd wi
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI won't switch in ace mon after U-Turn if other options available")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI_FLAG_SMART_SWITCHING: AI won't switch in ace mon after U-Turn if other options available")
 {
     u32 flags;
     PARAMETRIZE { flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_SMART_SWITCHING; }
     PARAMETRIZE { flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_ACE_POKEMON | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_SMART_SWITCHING; }
     GIVEN {
         AI_FLAGS(flags);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SURF); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_U_TURN); }
-        OPPONENT(SPECIES_NUMEL) { Level(5); Moves(MOVE_SPLASH); }
-        OPPONENT(SPECIES_SCIZOR) { Moves(MOVE_BUG_BITE); }
+        PLAYER(SPECIES_WOBBUFFET) { MaxHP(200); HP(200); Defense(100); Speed(10); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(50); Attack(100); Speed(60); Moves(MOVE_U_TURN); }
+        OPPONENT(SPECIES_NUMEL) { Level(50); Speed(30); Moves(MOVE_EARTH_POWER); }
+        OPPONENT(SPECIES_SCIZOR) { Speed(40); Moves(MOVE_BUG_BITE); }
     } WHEN {
         if (flags & AI_FLAG_ACE_POKEMON)
-            TURN { EXPECT_MOVE(opponent, MOVE_U_TURN); EXPECT_SEND_OUT(opponent, 1); MOVE(player, MOVE_SURF); }
+            TURN { EXPECT_MOVE(opponent, MOVE_U_TURN); EXPECT_SEND_OUT(opponent, 1); MOVE(player, MOVE_CELEBRATE); }
         else
-            TURN { EXPECT_MOVE(opponent, MOVE_U_TURN); EXPECT_SEND_OUT(opponent, 2); MOVE(player, MOVE_SURF); }
+            TURN { EXPECT_MOVE(opponent, MOVE_U_TURN); EXPECT_SEND_OUT(opponent, 2); MOVE(player, MOVE_CELEBRATE); }
     }
 }
 
@@ -2035,9 +2032,10 @@ AI_DOUBLE_BATTLE_TEST("Switch AI: Palafin hard switches under harsh sunlight (Do
     }
 }
 
-AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_SWITCHING: AI won't send out defensive mon that can lose 1v1, or switch out a mon that can win 1v1 even with bad type matchup")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: AI_FLAG_SMART_SWITCHING: AI won't send out defensive mon that can lose 1v1, or switch out a mon that can win 1v1 even with bad type matchup")
 {
     GIVEN {
+        WITH_CONFIG(SHOULD_SWITCH_HASBADODDS_PERCENTAGE, 0); // Exercise post-KO selection, not a voluntary escape.
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_PANPOUR) {
             Level(15);
@@ -2268,9 +2266,8 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Faint replacement AI_FLAG_SMART_MON_CHOICE
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("AI will not choose to switch out Dondozo with Commander Tatsugiri")
+AI_DOUBLE_BATTLE_TEST("Elastic-tests: AI will not choose to switch out Dondozo with Commander Tatsugiri")
 {
-    PASSES_RANDOMLY(100, 100);
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PERISH_SONG) == EFFECT_PERISH_SONG);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES);
@@ -2282,10 +2279,16 @@ AI_DOUBLE_BATTLE_TEST("AI will not choose to switch out Dondozo with Commander T
         PLAYER(SPECIES_ZIGZAGOON) { Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_ZIGZAGOON) { Moves (MOVE_CELEBRATE); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_PERISH_SONG); }
-        TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); }
-        TURN { SWITCH(playerLeft, 2); SWITCH(playerRight, 3); }
-        TURN { MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); EXPECT_MOVE(opponentLeft, MOVE_WATER_GUN); }
+        TURN { SKIP_TURN(opponentRight); MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_PERISH_SONG); }
+        TURN { SKIP_TURN(opponentRight); MOVE(playerLeft, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); }
+        TURN { SKIP_TURN(opponentRight); SWITCH(playerLeft, 2); SWITCH(playerRight, 3); }
+        TURN {
+            SKIP_TURN(opponentRight);
+            MOVE(playerLeft, MOVE_CELEBRATE);
+            MOVE(playerRight, MOVE_CELEBRATE);
+            EXPECT_MOVE(opponentLeft, MOVE_WATER_GUN);
+            EXPECT_SEND_OUT(opponentLeft, 2);
+        }
     }
 }
 

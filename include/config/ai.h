@@ -110,6 +110,10 @@
 
 // AI prediction chances
 #define PREDICT_SWITCH_CHANCE                                   50
+#define PREDICT_PLAYER_KO_CHANGE_CHANCE                         35
+#define PREDICT_PLAYER_RESIST_CHANCE                            60
+#define PREDICT_PLAYER_IMMUNITY_CHANCE                          85
+#define PREDICT_PLAYER_FAST_KO_CHANCE                           50
 #define PREDICT_MOVE_CHANCE                                     100
 
 // AI Terastalization chances

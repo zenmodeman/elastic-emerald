@@ -800,6 +800,14 @@ static enum Species GetKnownProspectiveMegaSpecies(enum BattlerId battler)
     return GetFormChangeTargetSpecies_Internal(ctx);
 }
 
+static bool32 HasConvertedMegaStab(enum BattlerId battler, enum Move move)
+{
+    if (!gSpeciesInfo[gBattleMons[battler].species].isMegaEvolution || GetMoveType(move) != TYPE_NORMAL)
+        return FALSE;
+    enum Type type = TrySetAteType(move, battler, gAiLogicData->abilities[battler]);
+    return type != TYPE_NONE && IsSpeciesOfType(gBattleMons[battler].species, type);
+}
+
 // Damage-only assumptions never reveal the move or its strategic effects.
 void GetDamageMoves(enum BattlerId battler, enum Move moves[MAX_MON_MOVES])
 {
@@ -809,6 +817,8 @@ void GetDamageMoves(enum BattlerId battler, enum Move moves[MAX_MON_MOVES])
 
     enum Species species = gBattleMons[battler].species;
     enum Species megaSpecies = GetKnownProspectiveMegaSpecies(battler);
+    bool32 tera = GetActiveGimmick(battler) == GIMMICK_TERA;
+    enum Type teraType = tera ? GetBattlerTeraType(battler) : TYPE_NONE;
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
@@ -832,6 +842,8 @@ void GetDamageMoves(enum BattlerId battler, enum Move moves[MAX_MON_MOVES])
         if (GetMovePower(playerMove) != 0
          && (IsSpeciesOfType(species, GetMoveType(playerMove))
           || IsSpeciesOfType(megaSpecies, GetMoveType(playerMove))
+          || (tera && (GetMoveType(playerMove) == teraType || GetMoveEffect(playerMove) == EFFECT_TERA_BLAST))
+          || HasConvertedMegaStab(battler, playerMove)
           || (species == SPECIES_ARCHALUDON && playerMove == MOVE_ELECTRO_SHOT)))
             moves[moveIndex] = playerMove;
     }
@@ -910,7 +922,7 @@ void CalcBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAt
     u32 moveLimitations = aiData->moveLimitations[battlerAtk];
 
     struct AiCalcValues aiCalc = {
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[battlerAtk],
+        .gimmickAtk = AI_GetDamageGimmick(battlerAtk),
         .gimmickDef = GIMMICK_NONE,
         .weather = weather,
         .terrain = terrain,
@@ -957,6 +969,157 @@ static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId bat
         RestoreBattlerData(battlerDef);
     }
     RestoreBattlerData(battlerAtk);
+}
+
+// Availability alone must not grant the player Tera STAB in the current-state cache.
+enum Gimmick AI_GetDamageGimmick(enum BattlerId battler)
+{
+    enum Gimmick gimmick = gBattleStruct->gimmick.usableGimmick[battler];
+    if (!BattlerHasAi(battler) && (gimmick == GIMMICK_TERA || gimmick == GIMMICK_MEGA))
+        return GIMMICK_NONE;
+    return gimmick;
+}
+
+struct PlayerGimmickPreview
+{
+    struct AiLogicData ai;
+    struct AI_SavedBattleMon masked[MAX_BATTLERS_COUNT];
+    struct BattlePokemon mons[MAX_BATTLERS_COUNT];
+    struct SpecialStatus statuses[MAX_BATTLERS_COUNT];
+    struct ProtectStruct protect[MAX_BATTLERS_COUNT];
+    struct BattlerState state[MAX_BATTLERS_COUNT];
+    enum Type type;
+    enum DamageCategory category;
+    u32 magnitude, present;
+    u16 weather;
+    enum Gimmick trainerActive;
+    enum Gimmick trainerAvailable;
+};
+
+static void PreviewPlayerForm(enum BattlerId player, enum Species species)
+{
+    // Run the battle stat calculation on a copy, including Speed Swap rules.
+    struct Pokemon copy = *GetBattlerMon(player);
+    s32 savedLevelUpHP = gBattleScripting.levelUpHP;
+    copy.hp = gBattleMons[player].hp;
+    SetMonData(&copy, MON_DATA_SPECIES, &species);
+    gBattleMons[player].species = species;
+    RecalcBattlerStats(player, &copy, FALSE);
+    gBattleScripting.levelUpHP = savedLevelUpHP;
+    gAiLogicData->abilities[player] = GetBattlerAbilityIgnoreMoldBreaker(player);
+}
+
+// Use the available gimmick, never the player's selected action. Only singles
+// decisions own a preview. Candidate calculations may nest inside it.
+static struct PlayerGimmickPreview *BeginPlayerGimmickPreview(enum BattlerId battler, bool32 scoring, bool32 requireFasterPlayer)
+{
+    enum BattlerId player = GetOppositeBattler(battler);
+    enum Gimmick gimmick = gBattleStruct->gimmick.usableGimmick[player];
+    enum Species form = gBattleMons[player].species;
+    if (IsDoubleBattle() || gAiLogicData->aiPredictionInProgress || BattlerHasAi(player)
+     || !IsOnPlayerSide(player) || GetActiveGimmick(player) != GIMMICK_NONE)
+        return NULL;
+
+    if (gimmick == GIMMICK_MEGA)
+    {
+        form = GetKnownProspectiveMegaSpecies(player);
+        if (form == SPECIES_NONE || form == gBattleMons[player].species)
+            return NULL;
+    }
+    else if (gimmick == GIMMICK_TERA)
+    {
+        // The same knowledge policy that exposes held items exposes Tera types.
+        if (!(gAiThinkingStruct->aiFlags[battler] & (AI_FLAG_ITEM_OMNISCIENCE | AI_FLAG_OMNISCIENT))
+         || GetBattlerTeraType(player) == TYPE_MYSTERY || GetBattlerTeraType(player) == TYPE_NONE)
+            return NULL;
+        if (!gBattleMons[player].volatiles.transformed)
+        {
+            struct FormChangeContext ctx = {
+                .currentSpecies = form,
+                .method = FORM_CHANGE_BATTLE_TERASTALLIZATION,
+                .teraType = GetBattlerTeraType(player),
+            };
+            form = GetFormChangeTargetSpecies_Internal(ctx);
+        }
+    }
+    else
+        return NULL;
+
+    struct PlayerGimmickPreview *saved = Alloc(sizeof(*saved));
+    if (saved == NULL)
+        return NULL;
+    saved->ai = *gAiLogicData;
+    memcpy(saved->masked, gAiThinkingStruct->saved, sizeof(saved->masked));
+    memcpy(saved->mons, gBattleMons, sizeof(saved->mons));
+    memcpy(saved->statuses, gSpecialStatuses, sizeof(saved->statuses));
+    memcpy(saved->protect, gProtectStructs, sizeof(saved->protect));
+    memcpy(saved->state, gBattleStruct->battlerState, sizeof(saved->state));
+    saved->type = gBattleStruct->dynamicMoveType;
+    saved->category = gBattleStruct->dynamicMoveCategory;
+    saved->weather = gBattleWeather;
+    saved->magnitude = gBattleStruct->magnitudeBasePower;
+    saved->present = gBattleStruct->presentBasePower;
+
+    // Switching runs before DecideTerastal. Final scoring must preserve its
+    // decision in both damage directions without rolling trainer Tera again.
+    saved->trainerActive = GetActiveGimmick(battler);
+    saved->trainerAvailable = gBattleStruct->gimmick.usableGimmick[battler];
+    if (scoring && saved->trainerAvailable == GIMMICK_TERA && saved->trainerActive == GIMMICK_NONE)
+    {
+        if (gAiBattleData->aiUsingGimmick & (1u << battler))
+            SetActiveGimmick(battler, GIMMICK_TERA);
+        else
+            gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;
+    }
+    SetActiveGimmick(player, gimmick);
+    if (form != gBattleMons[player].species)
+        PreviewPlayerForm(player, form);
+    if (gimmick == GIMMICK_MEGA)
+        gBattleWeather = AI_GetSwitchinWeather(player);
+    if (gimmick != GIMMICK_MEGA || GetConfig(B_MEGA_EVO_TURN_ORDER) >= GEN_7)
+    {
+        gAiLogicData->speedStats[player] = GetBattlerTotalSpeedStat(player, gAiLogicData->abilities[player], gAiLogicData->holdEffects[player]);
+        gAiLogicData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, gAiLogicData->abilities[battler], gAiLogicData->holdEffects[battler]);
+    }
+    if (requireFasterPlayer && !AI_IsSlower(battler, player, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY))
+    {
+        AI_EndPlayerGimmickPreview(battler, saved);
+        return NULL;
+    }
+    u32 weather = AI_GetWeather();
+    SetBattlerAiMovesData(gAiLogicData, player, gBattlersCount, weather);
+    SetBattlerAiMovesData(gAiLogicData, battler, gBattlersCount, weather);
+    gAiLogicData->aiCalcInProgress = saved->ai.aiCalcInProgress;
+    return saved;
+}
+
+struct PlayerGimmickPreview *AI_BeginPlayerGimmickPreview(enum BattlerId battler)
+{
+    return BeginPlayerGimmickPreview(battler, FALSE, FALSE);
+}
+
+struct PlayerGimmickPreview *AI_BeginFastKoPlayerGimmickPreview(enum BattlerId battler)
+{
+    return BeginPlayerGimmickPreview(battler, FALSE, TRUE);
+}
+
+void AI_EndPlayerGimmickPreview(enum BattlerId battler, struct PlayerGimmickPreview *saved)
+{
+    SetActiveGimmick(GetOppositeBattler(battler), GIMMICK_NONE);
+    SetActiveGimmick(battler, saved->trainerActive);
+    gBattleStruct->gimmick.usableGimmick[battler] = saved->trainerAvailable;
+    *gAiLogicData = saved->ai;
+    memcpy(gAiThinkingStruct->saved, saved->masked, sizeof(saved->masked));
+    memcpy(gBattleMons, saved->mons, sizeof(saved->mons));
+    memcpy(gSpecialStatuses, saved->statuses, sizeof(saved->statuses));
+    memcpy(gProtectStructs, saved->protect, sizeof(saved->protect));
+    memcpy(gBattleStruct->battlerState, saved->state, sizeof(saved->state));
+    gBattleStruct->dynamicMoveType = saved->type;
+    gBattleStruct->dynamicMoveCategory = saved->category;
+    gBattleWeather = saved->weather;
+    gBattleStruct->magnitudeBasePower = saved->magnitude;
+    gBattleStruct->presentBasePower = saved->present;
+    Free(saved);
 }
 
 void SetAiLogicDataForTurn(struct AiLogicData *aiData)
@@ -1083,6 +1246,61 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
         AI_CompareDamagingMoves(battlerAtk, battlerDef);
 }
 
+static void TryRescoreAgainstPlayerGimmick(enum BattlerId battler, enum BattlerId player)
+{
+    if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_CHECK_VIABILITY)
+     || IsBattlerPredictedToSwitch(player) || gAiLogicData->aiPredictionInProgress)
+        return;
+
+    s32 best = 0;
+    u32 hits[MAX_MON_MOVES] = {0};
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[battler].moves[i];
+        if (!IsMoveUnusable(i, move, gAiLogicData->moveLimitations[battler]))
+            best = max(best, gAiThinkingStruct->score[i]);
+    }
+    bool32 hasAttack = FALSE;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[battler].moves[i];
+        if (gAiThinkingStruct->score[i] != best || IsMoveUnusable(i, move, gAiLogicData->moveLimitations[battler])
+         || IsBattleMoveStatus(move))
+            continue;
+        hits[i] = GetNoOfHitsToKOBattler(battler, player, i, AI_ATTACKING, CONSIDER_ENDURE);
+        if (hits[i])
+            hasAttack = TRUE;
+    }
+    if (!hasAttack)
+        return;
+
+    struct PlayerGimmickPreview *saved = BeginPlayerGimmickPreview(battler, TRUE, FALSE);
+    if (saved == NULL)
+        return;
+
+    // One roll across tied best attacks. Compare each attack with itself.
+    u32 chance = 0;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (!hits[i])
+            continue;
+        u32 after = GetNoOfHitsToKOBattler(battler, player, i, AI_ATTACKING, CONSIDER_ENDURE);
+        bool32 wasUnresisted = saved->ai.effectiveness[battler][player][i] >= UQ_4_12(1.0);
+        bool32 nowResisted = gAiLogicData->effectiveness[battler][player][i] < UQ_4_12(1.0);
+        if (wasUnresisted && after == 0)
+            chance = max(chance, PREDICT_PLAYER_IMMUNITY_CHANCE);
+        else if (wasUnresisted && nowResisted)
+            chance = max(chance, PREDICT_PLAYER_RESIST_CHANCE);
+        else if (after == 0 || after > hits[i])
+            chance = max(chance, PREDICT_PLAYER_KO_CHANGE_CHANCE);
+        if (chance == max(PREDICT_PLAYER_IMMUNITY_CHANCE, max(PREDICT_PLAYER_RESIST_CHANCE, PREDICT_PLAYER_KO_CHANGE_CHANCE)))
+            break;
+    }
+    if (chance && RandomPercentage(RNG_AI_PREDICT_GIMMICK_ATTACK, chance))
+        DoAIScoreProcessing(battler, player);
+    AI_EndPlayerGimmickPreview(battler, saved);
+}
+
 static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
 {
     u8 currentMoveArray[MAX_MON_MOVES];
@@ -1118,6 +1336,8 @@ scoreMoves:
             goto scoreMoves;
         }
     }
+
+    TryRescoreAgainstPlayerGimmick(battler, opposingBattler);
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
@@ -6847,6 +7067,9 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                     ADJUST_SCORE(BAD_EFFECT);
                 break;
             case MOVE_EFFECT_SANDSTORM:
+                // Sand Veil already receives its singles weather score in AI_CalcMoveEffectScore.
+                if (!IsDoubleBattle() && move == MOVE_SANDSTORM && aiData->abilities[battlerAtk] == ABILITY_SAND_VEIL)
+                    break;
                 if (ShouldSetWeather(battlerAtk, B_WEATHER_SANDSTORM))
                     ADJUST_SCORE(DECENT_EFFECT);
                 if (ShouldClearWeather(battlerAtk, B_WEATHER_SANDSTORM))

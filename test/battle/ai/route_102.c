@@ -242,13 +242,16 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Mud-Slap weighs a free accuracy drop again
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_ZIGZAGOON) { Level(20); Speed(20); SpDefense(100); MaxHP(100); HP(hp); Moves(MOVE_SEISMIC_TOSS); }
-        PLAYER(SPECIES_MUDKIP);
+        PLAYER(SPECIES_MUDKIP) { Speed(15); }
         OPPONENT(SPECIES_SHINX) {
             Level(20); Speed(speed); SpAttack(10); MaxHP(100); HP(ownHP); Ability(ABILITY_INTIMIDATE);
             Moves(MOVE_SEISMIC_TOSS, MOVE_MUD_SLAP);
         }
     } WHEN {
-        TURN { SCORE_EQ_VAL(opponent, MOVE_MUD_SLAP, AI_SCORE_DEFAULT + bonus); }
+        TURN {
+            SCORE_EQ_VAL(opponent, MOVE_MUD_SLAP, AI_SCORE_DEFAULT + bonus);
+            if (hp == 20) { SEND_OUT(player, 1); }
+        }
     }
 }
 
@@ -292,9 +295,9 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Mud-Slap gets more leeway in longer races 
         PLAYER(SPECIES_ZIGZAGOON) { Level(20); Speed(20); SpDefense(100); MaxHP(100); HP(hp); Moves(MOVE_SEISMIC_TOSS); }
         OPPONENT(SPECIES_SHINX) {
             Level(20); Speed(30); SpAttack(10); MaxHP(100); HP(hp); Ability(ABILITY_INTIMIDATE);
-            Moves(MOVE_SEISMIC_TOSS, MOVE_MUD_SLAP);
+            MovesWithPP({MOVE_SEISMIC_TOSS, 1}, {MOVE_MUD_SLAP, 1});
         }
-        if (reserve) { OPPONENT(SPECIES_LITLEO); }
+        if (reserve) { OPPONENT(SPECIES_LITLEO) { Speed(15); } }
     } WHEN {
         TURN { SCORE_EQ_VAL(opponent, MOVE_MUD_SLAP, AI_SCORE_DEFAULT + WEAK_EFFECT); }
     }
