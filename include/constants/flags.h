@@ -51,6 +51,7 @@
 
 #else
 
+// Each of these were previously unused flags repurposed for Elastic Emerald flags
 #define FLAG_RESTRICTED_MODE          0x20
 #define FLAG_RESOURCE_MODE            0x21
 #define FLAG_EV_MODE                  0x22
@@ -63,11 +64,11 @@
 #define FLAG_RIVAL_110_DEFEATED       0x29
 #define FLAG_TIERED                   0x2A
 #define FLAG_MIRAGE_ISLAND_UNLOCKED   0x2B
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT     0x2C
+#define FLAG_OLDALE_ZIGZAGOON_TRADED             0x2D
+#define FLAG_BOUGHT_SERIOUS_MINTS                0x2E
+#define FLAG_BOUGHT_LAX_MINTS                    0x2F
+#define FLAG_BOUGHT_GENTLE_MINTS                 0x30
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag
@@ -1639,10 +1640,11 @@
 #define DAILY_FLAGS_END                             (FLAG_UNUSED_0x95F + (7 - FLAG_UNUSED_0x95F % 8))
 #define NUM_DAILY_FLAGS                             (DAILY_FLAGS_END - DAILY_FLAGS_START + 1)
 
-// Persistent flags reserved for custom features.
+// Additional persistent storage beyond the original Emerald flags.
+// Reserve the first two bits for importing saves until the next save signature change.
 #define CUSTOM_FLAGS_START (DAILY_FLAGS_END + 1)
-#define FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT        (CUSTOM_FLAGS_START + 0x00)
-#define FLAG_OLDALE_ZIGZAGOON_TRADED                (CUSTOM_FLAGS_START + 0x01)
+#define FLAG_LEGACY_OLDALE_RUINS_TM_TORMENT         (CUSTOM_FLAGS_START + 0x00)
+#define FLAG_LEGACY_OLDALE_ZIGZAGOON_TRADED         (CUSTOM_FLAGS_START + 0x01)
 #define CUSTOM_FLAGS_END   (CUSTOM_FLAGS_START + 0xFF)
 #define FLAGS_COUNT        (CUSTOM_FLAGS_END + 1)
 

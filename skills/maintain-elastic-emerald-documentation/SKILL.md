@@ -37,7 +37,7 @@ Medicine and Mega Stones use ordinary encrypted item slots in `struct Bag`. Both
 
 ## Persistent script state
 
-In Emerald, allocate new persistent flag and var names from the `CUSTOM_FLAGS_START` and `CUSTOM_VARS_START` ranges in `include/constants/flags.h` and `include/constants/vars.h`. They reserve 256 bits and 64 halfwords respectively. Assign names as needed using offsets within each range and verify that the offset is free. Keep miscellaneous flags after the daily range so the daily reset leaves them intact. Each group of eight flags costs one byte and each var costs two bytes in SaveBlock1.
+For new Emerald flags and vars, first look for generic unused persistent slots in `include/constants/flags.h` and `include/constants/vars.h`. Check references, numeric ranges and reset behavior. Preserve location placeholders and slots with dedicated purposes. The additional ranges at `CUSTOM_FLAGS_START` and `CUSTOM_VARS_START` reserve 256 bits and 64 halfwords respectively. Use free offsets there when existing slots are unsuitable. Preserve saved IDs or migrate existing state, including flag IDs in saved object templates. Keep legacy offsets reserved while compatible saves can still use them.
 
 ## Verification
 

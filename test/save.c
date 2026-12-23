@@ -33,6 +33,33 @@ TEST("Elastic-tests: PokemonStorage has its expected layout size")
     EXPECT_EQ(sizeof(struct PokemonStorage), T_POKEMONSTORAGE_SIZE);
 }
 
+TEST("Elastic-tests: Oldale pickup and trade migrate independently on Continue")
+{
+    u32 state = 0;
+    for (u32 i = 0; i < 4; i++)
+        PARAMETRIZE { state = i; }
+
+    FlagClear(FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT);
+    FlagClear(FLAG_OLDALE_ZIGZAGOON_TRADED);
+    FlagClear(CUSTOM_FLAGS_START);
+    FlagClear(CUSTOM_FLAGS_START + 1);
+    if (state & 1)
+        FlagSet(CUSTOM_FLAGS_START);
+    if (state & 2)
+        FlagSet(CUSTOM_FLAGS_START + 1);
+    gSaveBlock1Ptr->objectEventTemplates[0].flagId = CUSTOM_FLAGS_START;
+    gSaveBlock1Ptr->objectEventTemplates[1].flagId = FLAG_ITEM_OLDALE_RUINS_1F_ABILITY_CAPSULE;
+
+    MigrateOldaleFlags();
+    EXPECT(!FlagGet(CUSTOM_FLAGS_START));
+    EXPECT(!FlagGet(CUSTOM_FLAGS_START + 1));
+    MigrateOldaleFlags();
+    EXPECT_EQ(FlagGet(FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT), !!(state & 1));
+    EXPECT_EQ(FlagGet(FLAG_OLDALE_ZIGZAGOON_TRADED), !!(state & 2));
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[0].flagId, FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT);
+    EXPECT_EQ(gSaveBlock1Ptr->objectEventTemplates[1].flagId, FLAG_ITEM_OLDALE_RUINS_1F_ABILITY_CAPSULE);
+}
+
 TEST("Elastic-tests: Persistent flags and vars survive map and daily resets")
 {
     for (u16 flag = CUSTOM_FLAGS_START; flag <= CUSTOM_FLAGS_END; flag++)

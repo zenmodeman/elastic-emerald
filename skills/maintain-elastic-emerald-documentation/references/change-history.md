@@ -8,6 +8,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Moved Oldale and Mint flags into unused persistent slots, preserved existing Oldale progress on Continue, and cleared hatch and evolution compiler warnings.
+
 - **Commit # pending** Sun blocks new applications of Chill while preserving existing Chill effects.
 
 - **Commit # pending** Corrected duplicate Sandstorm scoring for Sand Veil in singles and repaired AI battle fixtures and Tiana’s test party PP bonuses.

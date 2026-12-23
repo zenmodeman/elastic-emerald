@@ -1317,3 +1317,40 @@ script RustburoRival_GiveBottleCap{
 		call(Common_EventScript_ShowBagIsFull)
 	}
 }
+
+const MINT_BATCH_PRICE = 6000
+
+script RustboroCity_EventScript_MintCollector {
+    lock
+    faceplayer
+    if (!flag(FLAG_RESOURCE_MODE)) {
+        msgbox(format("I got a bunch of Gentle Mints from this mart."))
+		msgbox(format("Who cares about durability when you have mental fortitude?"))
+    } elif (flag(FLAG_BOUGHT_GENTLE_MINTS)) {
+        msgbox(format("I've got plenty more to sell, but that are too many durability junkies around."))
+    } else {
+        msgbox(format("I bought dozens of Gentle Mints, but it seems they haven't been restocked afterwards because of lack of demand."))
+		msgbox(format("You can have some of mine, if you're willing to play twice the standard price."))
+        showmoneybox(0, 0)
+        msgbox(format("Buy 6 Gentle Mints for ¥6,000?"), MSGBOX_YESNO)
+        hidemoneybox
+        if (var(VAR_RESULT) == TRUE) {
+            checkmoney(MINT_BATCH_PRICE)
+            if (var(VAR_RESULT) == FALSE) {
+                msgbox(format("You're a little short. Come back when you've got enough!"))
+            } else {
+                giveitem(ITEM_GENTLE_MINT, 6)
+                if (var(VAR_RESULT) == TRUE) {
+                    removemoney(MINT_BATCH_PRICE)
+                    setflag(FLAG_BOUGHT_GENTLE_MINTS)
+                    playse(SE_SHOP)
+                    msgbox(format("Pleasure doing business with you!"))
+                } else {
+                    msgbox(format("Make room in your Bag or PC and come back. I'll hold them for you!"))
+                }
+            }
+        }
+    }
+    release
+    end
+}

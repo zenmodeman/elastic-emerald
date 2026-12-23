@@ -3424,8 +3424,6 @@ const struct Evolution *GetSpeciesEvolutions(enum Species species)
 // Keep the full species tree for ancestry, breeding, and encounter checks.
 bool32 IsEvolutionRouteAvailable(enum Species species, const struct Evolution *evo)
 {
-    bool32 shedinjaCanBeCreated; 
-
     if (species != SPECIES_NINCADA)
         return TRUE;
     if (GetMonoType() == TYPE_GHOST)

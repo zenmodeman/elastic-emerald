@@ -90,8 +90,9 @@ Schoolkid Jimmy gains two levels after the Petalburg Woods grunt (cap 13) and tw
 - Scripted `additem`/`giveItem` uses the project-wide Bag-then-PC fallback through `AddBagItemOrPC`. Important items and Battle Pyramid inventory must not be diverted into normal PC item storage.
 - Cover every Bag pocket in both switches in `data/scripts/obtain_item.inc`. An unmatched case can end the calling script after delivery and skip a one-time gift flag.
 - Preserve `VAR_RESULT`: success means either Bag or PC accepted the full quantity; failure means neither applicable destination could accept it.
+- For one-time sales, check funds before `giveitem` and charge and set the purchase flag only on success. The early Mint collectors charge ¥1,000 per Mint at the ¥500 Mart price. Keep their batch totals and prompts at twice the regular unit price in `src/data/items.h` times the quantity.
 - Keep standard obtain-item messaging accurate when fallback sends the item to the PC. If both destinations are full and no retry state exists, explain the failure in the NPC script.
-- Reclaim an abandoned custom flag by restoring its `FLAG_UNUSED_*` definition and confirm no live references remain with `rg`.
+- Prefer generic unused persistent flags for new one-time events. Follow the [allocation and save compatibility guidance](../maintain-elastic-emerald-documentation/SKILL.md#persistent-script-state) before reusing an ID.
 
 ## Documentation and verification
 

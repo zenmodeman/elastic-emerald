@@ -2629,6 +2629,77 @@ RustburoRival_GiveBottleCap_1:
 	return
 
 
+RustboroCity_EventScript_MintCollector::
+# 1324 "data/maps/RustboroCity/scripts.pory"
+	lock
+# 1325 "data/maps/RustboroCity/scripts.pory"
+	faceplayer
+# 1326 "data/maps/RustboroCity/scripts.pory"
+	goto_if_unset FLAG_RESOURCE_MODE, RustboroCity_EventScript_MintCollector_2
+# 1329 "data/maps/RustboroCity/scripts.pory"
+	goto_if_set FLAG_BOUGHT_GENTLE_MINTS, RustboroCity_EventScript_MintCollector_3
+# 1332 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_3
+# 1333 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_4
+# 1334 "data/maps/RustboroCity/scripts.pory"
+	showmoneybox 0, 0
+# 1335 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_5, MSGBOX_YESNO
+# 1336 "data/maps/RustboroCity/scripts.pory"
+	hidemoneybox
+# 1337 "data/maps/RustboroCity/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq RustboroCity_EventScript_MintCollector_7
+RustboroCity_EventScript_MintCollector_1:
+# 1354 "data/maps/RustboroCity/scripts.pory"
+	release
+	end
+
+RustboroCity_EventScript_MintCollector_2:
+# 1327 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_0
+# 1328 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_1
+	goto RustboroCity_EventScript_MintCollector_1
+
+RustboroCity_EventScript_MintCollector_3:
+# 1330 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_2
+	goto RustboroCity_EventScript_MintCollector_1
+
+RustboroCity_EventScript_MintCollector_7:
+# 1338 "data/maps/RustboroCity/scripts.pory"
+	checkmoney 6000
+# 1339 "data/maps/RustboroCity/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq RustboroCity_EventScript_MintCollector_9
+# 1342 "data/maps/RustboroCity/scripts.pory"
+	giveitem ITEM_GENTLE_MINT, 6
+# 1343 "data/maps/RustboroCity/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq RustboroCity_EventScript_MintCollector_12
+# 1349 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_8
+	goto RustboroCity_EventScript_MintCollector_1
+
+RustboroCity_EventScript_MintCollector_9:
+# 1340 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_6
+	goto RustboroCity_EventScript_MintCollector_1
+
+RustboroCity_EventScript_MintCollector_12:
+# 1344 "data/maps/RustboroCity/scripts.pory"
+	removemoney 6000
+# 1345 "data/maps/RustboroCity/scripts.pory"
+	setflag FLAG_BOUGHT_GENTLE_MINTS
+# 1346 "data/maps/RustboroCity/scripts.pory"
+	playse SE_SHOP
+# 1347 "data/maps/RustboroCity/scripts.pory"
+	msgbox RustboroCity_EventScript_MintCollector_Text_7
+	goto RustboroCity_EventScript_MintCollector_1
+
+
 RustboroCity_EventScript_LectureInformant_Text_0:
 # 1307 "data/maps/RustboroCity/scripts.pory"
 	.string "Roxanne's away from the Gym right now.\n"
@@ -2646,3 +2717,48 @@ RustburoRival_GiveBottleCap_Text_1:
 	.string "my team is ready for Hyper Training.\l"
 	.string "Here, maybe you'll make better use of\l"
 	.string "it!$"
+
+RustboroCity_EventScript_MintCollector_Text_0:
+# 1327 "data/maps/RustboroCity/scripts.pory"
+	.string "I got a bunch of Gentle Mints from this\n"
+	.string "mart.$"
+
+RustboroCity_EventScript_MintCollector_Text_1:
+# 1328 "data/maps/RustboroCity/scripts.pory"
+	.string "Who cares about durability when you\n"
+	.string "have mental fortitude?$"
+
+RustboroCity_EventScript_MintCollector_Text_2:
+# 1330 "data/maps/RustboroCity/scripts.pory"
+	.string "I've got plenty more to sell, but that\n"
+	.string "are too many durability junkies around.$"
+
+RustboroCity_EventScript_MintCollector_Text_3:
+# 1332 "data/maps/RustboroCity/scripts.pory"
+	.string "I bought dozens of Gentle Mints, but it\n"
+	.string "seems they haven't been restocked\l"
+	.string "afterwards because of lack of demand.$"
+
+RustboroCity_EventScript_MintCollector_Text_4:
+# 1333 "data/maps/RustboroCity/scripts.pory"
+	.string "You can have some of mine, if you're\n"
+	.string "willing to play twice the standard\l"
+	.string "price.$"
+
+RustboroCity_EventScript_MintCollector_Text_5:
+# 1335 "data/maps/RustboroCity/scripts.pory"
+	.string "Buy 6 Gentle Mints for ¥6,000?$"
+
+RustboroCity_EventScript_MintCollector_Text_6:
+# 1340 "data/maps/RustboroCity/scripts.pory"
+	.string "You're a little short. Come back when\n"
+	.string "you've got enough!$"
+
+RustboroCity_EventScript_MintCollector_Text_7:
+# 1347 "data/maps/RustboroCity/scripts.pory"
+	.string "Pleasure doing business with you!$"
+
+RustboroCity_EventScript_MintCollector_Text_8:
+# 1349 "data/maps/RustboroCity/scripts.pory"
+	.string "Make room in your Bag or PC and come\n"
+	.string "back. I'll hold them for you!$"

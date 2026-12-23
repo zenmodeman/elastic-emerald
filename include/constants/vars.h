@@ -283,7 +283,7 @@
 #if IS_FRLG
 #define VARS_END                                         VARS_END_FRLG
 #else
-// Persistent vars reserved for custom features.
+// Additional persistent storage beyond the original Emerald vars.
 #define CUSTOM_VARS_START                                0x4100
 #define CUSTOM_VARS_END                                  (CUSTOM_VARS_START + 0x3F)
 #define VARS_END                                         CUSTOM_VARS_END

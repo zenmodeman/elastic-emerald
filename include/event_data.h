@@ -2,6 +2,9 @@
 #define GUARD_EVENT_DATA_H
 
 void InitEventData(void);
+#if !IS_FRLG
+void MigrateOldaleFlags(void);
+#endif
 void ClearTempFieldEventData(void);
 void ClearDailyFlags(void);
 void DisableNationalPokedex(void);

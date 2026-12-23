@@ -55,6 +55,30 @@ void InitEventData(void)
     memset(sSpecialFlags, 0, sizeof(sSpecialFlags));
 }
 
+#if !IS_FRLG
+void MigrateOldaleFlags(void)
+{
+    if (FlagGet(FLAG_LEGACY_OLDALE_RUINS_TM_TORMENT))
+    {
+        FlagSet(FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT);
+        FlagClear(FLAG_LEGACY_OLDALE_RUINS_TM_TORMENT);
+    }
+    if (FlagGet(FLAG_LEGACY_OLDALE_ZIGZAGOON_TRADED))
+    {
+        FlagSet(FLAG_OLDALE_ZIGZAGOON_TRADED);
+        FlagClear(FLAG_LEGACY_OLDALE_ZIGZAGOON_TRADED);
+    }
+
+    // Continue reloads scripts but keeps the saved item ball's flag ID.
+    for (u32 i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+    {
+        struct ObjectEventTemplate *obj = &gSaveBlock1Ptr->objectEventTemplates[i];
+        if (obj->flagId == FLAG_LEGACY_OLDALE_RUINS_TM_TORMENT)
+            obj->flagId = FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT;
+    }
+}
+#endif
+
 void ClearTempFieldEventData(void)
 {
     memset(&gSaveBlock1Ptr->flags[TEMP_FLAGS_START / 8], 0, TEMP_FLAGS_SIZE);

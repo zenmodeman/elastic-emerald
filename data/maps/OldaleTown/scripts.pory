@@ -549,3 +549,41 @@ movement OldaleTown_Movement_PlayerApproachTaxiFromNorthRight {
 script OldaleTown_EventScript_RuinsSign{
 	msgbox(format("Oldale Ruins \n An Enigmatic Link to the Past."), MSGBOX_SIGN)
 }
+
+const MINT_BATCH_PRICE = 12000
+
+script OldaleTown_EventScript_MintCollector {
+    lock
+    faceplayer
+    if (!flag(FLAG_RESOURCE_MODE)) {
+        msgbox(format("I'm purchasing a bunch of Serious Mints from this Mart!"))
+		msgbox(format("Mints are very valuable for serious trainers, and most Marts only sell certain types of mints."))
+		msgbox(format("Once I got all the ones my team needs, I might sell them in other towns for profit."))
+    } elif (flag(FLAG_BOUGHT_SERIOUS_MINTS)) {
+        msgbox(format("I made a killing on those mints!"))
+    } else {
+        msgbox(format("This mart ran out of Serious Mints and I bought the last ones!"))
+		msgbox(format("I can sell your a dozen if you'd like, but at twice the usual price."))
+        showmoneybox(0, 0)
+        msgbox(format("Buy 12 Serious Mints for ¥12,000?"), MSGBOX_YESNO)
+        hidemoneybox
+        if (var(VAR_RESULT) == TRUE) {
+            checkmoney(MINT_BATCH_PRICE)
+            if (var(VAR_RESULT) == FALSE) {
+                msgbox(format("You're a little short. Come back when you've got enough!"))
+            } else {
+                giveitem(ITEM_SERIOUS_MINT, 12)
+                if (var(VAR_RESULT) == TRUE) {
+                    removemoney(MINT_BATCH_PRICE)
+                    setflag(FLAG_BOUGHT_SERIOUS_MINTS)
+                    playse(SE_SHOP)
+                    msgbox(format("Pleasure doing business with you!"))
+                } else {
+                    msgbox(format("Make room in your Bag or PC and come back. I'll hold them for you!"))
+                }
+            }
+        }
+    }
+    release
+    end
+}

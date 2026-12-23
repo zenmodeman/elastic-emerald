@@ -1022,6 +1022,79 @@ OldaleTown_EventScript_RuinsSign::
 	return
 
 
+OldaleTown_EventScript_MintCollector::
+# 556 "data/maps/OldaleTown/scripts.pory"
+	lock
+# 557 "data/maps/OldaleTown/scripts.pory"
+	faceplayer
+# 558 "data/maps/OldaleTown/scripts.pory"
+	goto_if_unset FLAG_RESOURCE_MODE, OldaleTown_EventScript_MintCollector_2
+# 562 "data/maps/OldaleTown/scripts.pory"
+	goto_if_set FLAG_BOUGHT_SERIOUS_MINTS, OldaleTown_EventScript_MintCollector_3
+# 565 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_4
+# 566 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_5
+# 567 "data/maps/OldaleTown/scripts.pory"
+	showmoneybox 0, 0
+# 568 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_6, MSGBOX_YESNO
+# 569 "data/maps/OldaleTown/scripts.pory"
+	hidemoneybox
+# 570 "data/maps/OldaleTown/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq OldaleTown_EventScript_MintCollector_7
+OldaleTown_EventScript_MintCollector_1:
+# 587 "data/maps/OldaleTown/scripts.pory"
+	release
+	end
+
+OldaleTown_EventScript_MintCollector_2:
+# 559 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_0
+# 560 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_1
+# 561 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_2
+	goto OldaleTown_EventScript_MintCollector_1
+
+OldaleTown_EventScript_MintCollector_3:
+# 563 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_3
+	goto OldaleTown_EventScript_MintCollector_1
+
+OldaleTown_EventScript_MintCollector_7:
+# 571 "data/maps/OldaleTown/scripts.pory"
+	checkmoney 12000
+# 572 "data/maps/OldaleTown/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq OldaleTown_EventScript_MintCollector_9
+# 575 "data/maps/OldaleTown/scripts.pory"
+	giveitem ITEM_SERIOUS_MINT, 12
+# 576 "data/maps/OldaleTown/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq OldaleTown_EventScript_MintCollector_12
+# 582 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_9
+	goto OldaleTown_EventScript_MintCollector_1
+
+OldaleTown_EventScript_MintCollector_9:
+# 573 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_7
+	goto OldaleTown_EventScript_MintCollector_1
+
+OldaleTown_EventScript_MintCollector_12:
+# 577 "data/maps/OldaleTown/scripts.pory"
+	removemoney 12000
+# 578 "data/maps/OldaleTown/scripts.pory"
+	setflag FLAG_BOUGHT_SERIOUS_MINTS
+# 579 "data/maps/OldaleTown/scripts.pory"
+	playse SE_SHOP
+# 580 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_8
+	goto OldaleTown_EventScript_MintCollector_1
+
+
 OldaleTown_EventScript_Fisherman_Text_0:
 # 415 "data/maps/OldaleTown/scripts.pory"
 	.string "This is one of my favorite fishing\n"
@@ -1073,6 +1146,55 @@ OldaleTown_EventScript_RuinsSign_Text_0:
 # 550 "data/maps/OldaleTown/scripts.pory"
 	.string "Oldale Ruins\n"
 	.string "An Enigmatic Link to the Past.$"
+
+OldaleTown_EventScript_MintCollector_Text_0:
+# 559 "data/maps/OldaleTown/scripts.pory"
+	.string "I'm purchasing a bunch of Serious Mints\n"
+	.string "from this Mart!$"
+
+OldaleTown_EventScript_MintCollector_Text_1:
+# 560 "data/maps/OldaleTown/scripts.pory"
+	.string "Mints are very valuable for serious\n"
+	.string "trainers, and most Marts only sell\l"
+	.string "certain types of mints.$"
+
+OldaleTown_EventScript_MintCollector_Text_2:
+# 561 "data/maps/OldaleTown/scripts.pory"
+	.string "Once I got all the ones my team needs, I\n"
+	.string "might sell them in other towns for\l"
+	.string "profit.$"
+
+OldaleTown_EventScript_MintCollector_Text_3:
+# 563 "data/maps/OldaleTown/scripts.pory"
+	.string "I made a killing on those mints!$"
+
+OldaleTown_EventScript_MintCollector_Text_4:
+# 565 "data/maps/OldaleTown/scripts.pory"
+	.string "This mart ran out of Serious Mints and I\n"
+	.string "bought the last ones!$"
+
+OldaleTown_EventScript_MintCollector_Text_5:
+# 566 "data/maps/OldaleTown/scripts.pory"
+	.string "I can sell your a dozen if you'd like, but\n"
+	.string "at twice the usual price.$"
+
+OldaleTown_EventScript_MintCollector_Text_6:
+# 568 "data/maps/OldaleTown/scripts.pory"
+	.string "Buy 12 Serious Mints for ¥12,000?$"
+
+OldaleTown_EventScript_MintCollector_Text_7:
+# 573 "data/maps/OldaleTown/scripts.pory"
+	.string "You're a little short. Come back when\n"
+	.string "you've got enough!$"
+
+OldaleTown_EventScript_MintCollector_Text_8:
+# 580 "data/maps/OldaleTown/scripts.pory"
+	.string "Pleasure doing business with you!$"
+
+OldaleTown_EventScript_MintCollector_Text_9:
+# 582 "data/maps/OldaleTown/scripts.pory"
+	.string "Make room in your Bag or PC and come\n"
+	.string "back. I'll hold them for you!$"
 
 OldaleTown_Text_ThrowInFishingAdvice::
 # 398 "data/maps/OldaleTown/scripts.pory"
