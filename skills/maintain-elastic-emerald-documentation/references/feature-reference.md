@@ -146,7 +146,7 @@ The in-game clock supports time advancement, including eight-hour Pokemon Center
 
 Split EXP becomes more generous with badges. With two participants, each receives 50%, 62.5%, 75%, 87.5%, and 100% at zero, two, four, six, and eight badges. A sole participant receives full EXP.
 
-Fishing uses shorter rounds and more lenient input timing. Suction Cups can award Bottle Caps after failed bites, with badge and Resource Mode restrictions. Berry yields have increased minimums and selected individual adjustments.
+Fishing uses shorter rounds. The Old, Good, and Super Rods have base bite rates of 85%, 90%, and 95% and reel timeouts of 90, 84, and 78 frames respectively. When the selected rod has no eligible Monotype catch, fishing reports this unless Suction Cups finds an item. Suction Cups can award Bottle Caps after failed bites, with badge and Resource Mode restrictions. Berry yields have increased minimums and selected individual adjustments.
 
 The Summary Screen includes IV/EV information and a Details page for Tier Points, Triumphs, and Tera Type.
 

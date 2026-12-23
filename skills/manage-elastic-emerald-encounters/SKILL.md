@@ -29,6 +29,7 @@ Inspect relevant map or species files only when the requested change requires th
 - Add a route to both the audit policy and spreadsheet row mappings when it belongs in both outputs.
 - Use the first matching encounter header for a map, matching runtime lookup behavior.
 - Read encounter rates and fishing slot groups from `wild_encounters.json` rather than duplicating them.
+- Keep `ChooseFishingMon` and `ChooseWildMonIndex_Fishing` aligned with each rod’s own slot group. Monotype eligibility includes evolutions. Keep the selected slot through reeling and resolve Suction Cups rewards before displaying the no-match message or applying the doubled bite chance.
 - Read `MAX_REGULAR_LAND_SLOTS` from `src/wild_encounter.c`; normal land encounters use only those slots.
 - Treat later land slots as Monotype candidates. Preserve evolution-based type eligibility used by the spreadsheet renderer.
 - Combine alternate floors of one logical location without double-counting availability.

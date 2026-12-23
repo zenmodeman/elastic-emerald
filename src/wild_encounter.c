@@ -58,7 +58,7 @@ static void ApplyCleanseTagEncounterRateMod(u32 *encRate);
 static u8 GetMaxLevelOfSpeciesInWildTable(const struct WildPokemon *wildMon, u16 species, enum WildPokemonArea area);
 static bool8 IsMonMonotypeException(u16 species, enum Type type);
 static bool8 TryGetMonotypeWildMonIndex(const struct WildPokemon *wildMon, enum Type type, u8 numMon, u8 *monIndex);
-static u8 GetFishingWildCount(u8 rod);
+static bool32 MatchesMonotype(u16 species, enum Type type);
 #ifdef BUGFIX
 static bool8 TryGetAbilityInfluencedWildMonIndex(const struct WildPokemon *wildMon, enum Type type, enum Ability ability, u8 *monIndex, u32 size);
 #else
@@ -654,29 +654,6 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     return TRUE;
 }
 
-static u16 GenerateFishingWildMon(const struct WildPokemonInfo *wildMonInfo, u8 rod)
-{
-    u8 wildMonIndex = ChooseWildMonIndex_Fishing(rod);
-    u16 wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
-    u8 level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, WILD_AREA_FISHING);
-    enum Type monotype = GetMonoType();
-
-    if (monotype != TYPE_NONE
-     && GetSpeciesType(wildMonSpecies, 0) != monotype
-     && GetSpeciesType(wildMonSpecies, 1) != monotype
-     && !IsMonMonotypeException(wildMonSpecies, monotype))
-    {
-        if (TryGetMonotypeWildMonIndex(wildMonInfo->wildPokemon, monotype, GetFishingWildCount(rod), &wildMonIndex))
-            wildMonSpecies = wildMonInfo->wildPokemon[wildMonIndex].species;
-        else
-            wildMonSpecies = SPECIES_MAGIKARP;
-    }
-
-    UpdateChainFishingStreak();
-    CreateWildMon(wildMonSpecies, level);
-    return wildMonSpecies;
-}
-
 static bool8 EncounterOddsCheck(u16 encounterRate)
 {
     if (Random() % MAX_ENCOUNTER_RATE < encounterRate)
@@ -1100,38 +1077,48 @@ void ShakeWildEncounter(void)
     }
 }
 
-bool8 DoesCurrentMapHaveFishingMons(void)
+const struct WildPokemon *ChooseFishingMon(u8 rod, bool32 *noMatch)
 {
+    static const u8 starts[] = { [OLD_ROD] = 0, [GOOD_ROD] = 2, [SUPER_ROD] = 5, [SUPER_ROD + 1] = NUM_FISHING_MONS_ENCOUNTER_SLOTS };
     u32 headerId = GetCurrentMapWildMonHeaderId();
-    enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_FISHING);
+    enum TimeOfDay timeOfDay;
+    const struct WildPokemonInfo *info;
+    enum Type type = GetMonoType();
+    u8 index, start;
 
-    if (headerId != HEADER_NONE && gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo != NULL)
-        return TRUE;
-    else
-        return FALSE;
+    *noMatch = FALSE;
+    if (headerId == HEADER_NONE || rod > SUPER_ROD)
+        return NULL;
+
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_FISHING);
+    info = gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo;
+    if (info == NULL)
+        return NULL;
+
+    if (CheckFeebas() && (type == TYPE_NONE || MatchesMonotype(sWildFeebas.species, type)))
+        return &sWildFeebas;
+
+    index = ChooseWildMonIndex_Fishing(rod);
+    if (type == TYPE_NONE || MatchesMonotype(info->wildPokemon[index].species, type))
+        return &info->wildPokemon[index];
+
+    start = starts[rod];
+    if (TryGetMonotypeWildMonIndex(info->wildPokemon + start, type, starts[rod + 1] - start, &index))
+        return &info->wildPokemon[start + index];
+
+    *noMatch = TRUE;
+    return NULL;
 }
 
-void FishingWildEncounter(u8 rod)
+void FishingWildEncounter(const struct WildPokemon *mon)
 {
-    u16 species;
-    u32 headerId;
-    enum TimeOfDay timeOfDay;
+    u16 species = mon->species;
+    u8 level = ChooseWildMonLevel(mon, 0, WILD_AREA_FISHING);
 
     gIsFishingEncounter = TRUE;
-    if (CheckFeebas() == TRUE)
-    {
-        u8 level = ChooseWildMonLevel(&sWildFeebas, 0, WILD_AREA_FISHING);
-
-        species = sWildFeebas.species;
-        CreateWildMon(species, level);
-    }
-    else
-    {
-        headerId = GetCurrentMapWildMonHeaderId();
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_FISHING);
-        species = GenerateFishingWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo, rod);
-    }
-
+    if (mon != &sWildFeebas)
+        UpdateChainFishingStreak();
+    CreateWildMon(species, level);
     IncrementGameStat(GAME_STAT_FISHING_ENCOUNTERS);
     SetPokemonAnglerSpecies(species);
     BattleSetup_StartWildBattle();
@@ -1311,6 +1298,11 @@ static bool8 IsMonMonotypeException(u16 species, enum Type type)
     return FALSE;
 }
 
+static bool32 MatchesMonotype(u16 species, enum Type type)
+{
+    return GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type || IsMonMonotypeException(species, type);
+}
+
 static bool8 TryGetMonotypeWildMonIndex(const struct WildPokemon *wildMon, enum Type type, u8 numMon, u8 *monIndex)
 {
     u8 validIndexes[numMon];
@@ -1319,7 +1311,7 @@ static bool8 TryGetMonotypeWildMonIndex(const struct WildPokemon *wildMon, enum 
     for (validMonCount = 0, i = 0; i < numMon; i++)
     {
         u16 species = wildMon[i].species;
-        if (GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type || IsMonMonotypeException(species, type))
+        if (MatchesMonotype(species, type))
             validIndexes[validMonCount++] = i;
     }
 
@@ -1328,21 +1320,6 @@ static bool8 TryGetMonotypeWildMonIndex(const struct WildPokemon *wildMon, enum 
 
     *monIndex = validIndexes[Random() % validMonCount];
     return TRUE;
-}
-
-static u8 GetFishingWildCount(u8 rod)
-{
-    switch (rod)
-    {
-    case OLD_ROD:
-        return 2;
-    case GOOD_ROD:
-        return 5;
-    case SUPER_ROD:
-        return NUM_FISHING_MONS_ENCOUNTER_SLOTS;
-    default:
-        return NUM_FISHING_MONS_ENCOUNTER_SLOTS;
-    }
 }
 
 #include "data.h"

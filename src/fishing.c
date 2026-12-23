@@ -52,7 +52,7 @@ u8 GetFishingMinRoundsRange(u8 rod)
 
 u8 GetFishingReelTimeout(u8 rod)
 {
-    static const u8 timeouts[] = { [OLD_ROD] = 45, [GOOD_ROD] = 42, [SUPER_ROD] = 39 };
+    static const u8 timeouts[] = { [OLD_ROD] = 90, [GOOD_ROD] = 84, [SUPER_ROD] = 78 };
     return rod <= SUPER_ROD ? timeouts[rod] : timeouts[OLD_ROD];
 }
 
@@ -72,8 +72,7 @@ bool32 ShouldForgiveFishingEarlyPress(u8 roundsPlayed, u8 numDots, u8 dotsRequir
 }
 static bool32 Fishing_DoesFirstMonInPartyHaveSuctionCupsOrStickyHold(void);
 static void Fishing_GiveItem(void);
-static bool32 Fishing_RollForBite(u32, bool32);
-static u32 CalculateFishingBiteOdds(u32, bool32);
+
 static u32 CalculateFishingFollowerBoost(void);
 static u32 CalculateFishingProximityBoost(void);
 static u32 CalculateFishingTimeOfDayBoost(void);
@@ -83,9 +82,9 @@ static u32 CalculateFishingTimeOfDayBoost(void);
 #define FISHING_GEN3_STICKY_CHANCE 85  //Active if config I_FISHING_STICKY_BOOST is set to GEN_3 or lower
 
 #if I_FISHING_BITE_ODDS >= GEN_4
-    #define FISHING_OLD_ROD_ODDS 25
-    #define FISHING_GOOD_ROD_ODDS 50
-    #define FISHING_SUPER_ROD_ODDS 75
+    #define FISHING_OLD_ROD_ODDS 85
+    #define FISHING_GOOD_ROD_ODDS 90
+    #define FISHING_SUPER_ROD_ODDS 95
 #elif I_FISHING_BITE_ODDS >= GEN_3
     #define FISHING_OLD_ROD_ODDS 50
     #define FISHING_GOOD_ROD_ODDS 50
@@ -99,6 +98,7 @@ static u32 CalculateFishingTimeOfDayBoost(void);
 static const u8 sText_OhABite[] = _("Oh! A bite!");
 static const u8 sText_PokemonOnHook[] = _("A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_NotEvenANibble[] = _("Not even a nibble…{PAUSE_UNTIL_PRESS}");
+static const u8 sText_NoMonotypeFish[] = _("No fish could be found\nfor your Monotype.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItGotAway[] = _("It got away…{PAUSE_UNTIL_PRESS}");
 
 struct FriendshipHookChanceBoost
@@ -168,6 +168,9 @@ static bool32 (*const sFishingStateFuncs[])(struct Task *) =
 #define tFrameCounter      data[1]
 #define tNumDots           data[2]
 #define tDotsRequired      data[3]
+#define tNoMonotypeFish    data[4]
+#define tFoundItem         data[5]
+#define FISHING_MON_ARG    6 // Pointer to the selected encounter slot, stored in data[6..7].
 #define tRoundsPlayed      data[12]
 #define tMinRoundsRequired data[13]
 #define tPlayerGfxId       data[14]
@@ -258,9 +261,9 @@ static bool32 Fishing_ShowDots(struct Task *task)
             task->tStep = FISHING_CHECK_FOR_BITE;
         else
         {
-            task->tStep = FISHING_NOT_EVEN_NIBBLE;
-            if (task->tRoundsPlayed != 0)
-                task->tStep = FISHING_GOT_AWAY;
+            task->tStep = task->tRoundsPlayed ? FISHING_GOT_AWAY : FISHING_NOT_EVEN_NIBBLE;
+            if (!task->tRoundsPlayed)
+                task->tFoundItem = CanPlayerGetSuctionCupsFishingItem();
         }
         return TRUE;
     }
@@ -288,25 +291,40 @@ static bool32 Fishing_ShowDots(struct Task *task)
 
 static bool32 Fishing_CheckForBite(struct Task *task)
 {
-    bool32 bite, firstMonHasSuctionOrSticky;
+    bool32 bite, firstMonHasSuctionOrSticky, noMatch;
+    const struct WildPokemon *mon;
 
     AlignFishingAnimationFrames();
     task->tStep = FISHING_GOT_BITE;
     bite = FALSE;
 
-    if (!DoesCurrentMapHaveFishingMons())
+    mon = ChooseFishingMon(task->tFishingRod, &noMatch);
+    if (mon == NULL)
     {
+        task->tNoMonotypeFish = noMatch;
+        task->tFoundItem = CanPlayerGetSuctionCupsFishingItem();
         task->tStep = FISHING_NOT_EVEN_NIBBLE;
         return TRUE;
     }
 
+    SetWordTaskArg(FindTaskIdByFunc(Task_Fishing), FISHING_MON_ARG, (u32)mon);
     firstMonHasSuctionOrSticky = Fishing_DoesFirstMonInPartyHaveSuctionCupsOrStickyHold();
 
     if (firstMonHasSuctionOrSticky && I_FISHING_STICKY_BOOST < GEN_4)
         bite = RandomPercentage(RNG_FISHING_GEN3_STICKY, FISHING_GEN3_STICKY_CHANCE);
 
     if (!bite)
-        bite = Fishing_RollForBite(task->tFishingRod, firstMonHasSuctionOrSticky);
+    {
+        u32 roll = RandomUniform(RNG_FISHING_BITE, 1, 100);
+        u32 odds = CalculateFishingBiteOdds(task->tFishingRod);
+
+        // Give Suction Cups its item roll before the ability boost can guarantee a bite.
+        if (roll > odds && firstMonHasSuctionOrSticky)
+            task->tFoundItem = CanPlayerGetSuctionCupsFishingItem();
+        if (firstMonHasSuctionOrSticky && I_FISHING_STICKY_BOOST >= GEN_4)
+            odds *= 2;
+        bite = !task->tFoundItem && roll <= odds;
+    }
 
     if (!bite)
         task->tStep = FISHING_NOT_EVEN_NIBBLE;
@@ -421,7 +439,7 @@ static bool32 Fishing_StartEncounter(struct Task *task)
     {
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
-        FishingWildEncounter(task->tFishingRod);
+        FishingWildEncounter((const struct WildPokemon *)GetWordTaskArg(FindTaskIdByFunc(Task_Fishing), FISHING_MON_ARG));
         RecordFishingAttemptForTV(TRUE);
         DestroyTask(FindTaskIdByFunc(Task_Fishing));
     }
@@ -434,9 +452,11 @@ static bool32 Fishing_NotEvenNibble(struct Task *task)
     AlignFishingAnimationFrames();
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingNoCatchDirectionAnimNum(GetPlayerFacingDirection()));
     FillWindowPixelBuffer(0, PIXEL_FILL(1));
-    AddTextPrinterParameterized2(0, FONT_NORMAL, sText_NotEvenANibble, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    if (CanPlayerGetSuctionCupsFishingItem())
+    if (task->tFoundItem)
         Fishing_GiveItem();
+    else
+        AddTextPrinterParameterized2(0, FONT_NORMAL, task->tNoMonotypeFish ? sText_NoMonotypeFish : sText_NotEvenANibble,
+                                     1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
     task->tStep = FISHING_NO_MON;
     return TRUE;
 }
@@ -562,14 +582,9 @@ static void Fishing_GiveItem(void)
     AddTextPrinterParameterized2(0, FONT_NORMAL, gStringVar4, 1, 0, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
 }
 
-static bool32 Fishing_RollForBite(u32 rod, bool32 isStickyHold)
+u32 CalculateFishingBiteOdds(u32 rod)
 {
-    return ((RandomUniform(RNG_FISHING_BITE, 1, 100)) <= CalculateFishingBiteOdds(rod, isStickyHold));
-}
-
-static u32 CalculateFishingBiteOdds(u32 rod, bool32 isStickyHold)
-{
-    u32 odds;
+    u32 odds = 0;
 
     if (rod == OLD_ROD)
         odds = FISHING_OLD_ROD_ODDS;
@@ -581,9 +596,6 @@ static u32 CalculateFishingBiteOdds(u32 rod, bool32 isStickyHold)
     odds += CalculateFishingFollowerBoost();
     odds += CalculateFishingProximityBoost();
     odds += CalculateFishingTimeOfDayBoost();
-
-    if (isStickyHold && I_FISHING_STICKY_BOOST >= GEN_4)
-        odds *= 2;
 
     odds = min(100, odds);
     return odds;
@@ -657,6 +669,9 @@ static u32 CalculateFishingTimeOfDayBoost()
 #undef tFrameCounter
 #undef tNumDots
 #undef tDotsRequired
+#undef tNoMonotypeFish
+#undef tFoundItem
+#undef FISHING_MON_ARG
 #undef tRoundsPlayed
 #undef tMinRoundsRequired
 #undef tPlayerGfxId

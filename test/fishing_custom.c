@@ -16,14 +16,24 @@ static u8 FindAbilitySlot(enum Species species, enum Ability ability)
     return NUM_ABILITY_SLOTS;
 }
 
+TEST("Elastic-tests: All rods have frequent bites and leave room for Suction Cups items")
+{
+    for (u8 rod = OLD_ROD; rod <= SUPER_ROD; rod++)
+    {
+        u32 odds = CalculateFishingBiteOdds(rod);
+        EXPECT(odds >= 85);
+        EXPECT(odds < 100);
+    }
+}
+
 TEST("Elastic-tests: Fishing retains its shortened rounds and extended reel windows")
 {
     EXPECT_EQ(GetFishingMinRoundsRange(OLD_ROD), 1);
     EXPECT_EQ(GetFishingMinRoundsRange(GOOD_ROD), 2);
     EXPECT_EQ(GetFishingMinRoundsRange(SUPER_ROD), 3);
-    EXPECT_EQ(GetFishingReelTimeout(OLD_ROD), 45);
-    EXPECT_EQ(GetFishingReelTimeout(GOOD_ROD), 42);
-    EXPECT_EQ(GetFishingReelTimeout(SUPER_ROD), 39);
+    EXPECT_EQ(GetFishingReelTimeout(OLD_ROD), 90);
+    EXPECT_EQ(GetFishingReelTimeout(GOOD_ROD), 84);
+    EXPECT_EQ(GetFishingReelTimeout(SUPER_ROD), 78);
     EXPECT_EQ(GetFishingMoreDotsChance(GOOD_ROD, 0), 15);
     EXPECT_EQ(GetFishingMoreDotsChance(GOOD_ROD, 1), 3);
     EXPECT_EQ(GetFishingMoreDotsChance(SUPER_ROD, 0), 30);
