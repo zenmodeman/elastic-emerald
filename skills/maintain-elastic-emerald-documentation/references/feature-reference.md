@@ -24,7 +24,7 @@ See [Tier Points](../../../docs/gameplay/tier-points.md) for costs and eligibili
 
 ## Restricted Mode
 
-Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. Restricted Mode blocks Box Link in the Elite Four and Champion rooms and all five connecting halls. The player can pass at most one positive stage across Attack, Defense, Special Attack, Special Defense, and Speed. With no boosts to those stats, Baton Pass permits up to two positive Evasion stages. Positive Evasion cannot accompany a boost to any of those five stats. Accuracy and stat drops do not count.
+Restricted Mode limits battle items, evolution and ability changes, stat-boosting abilities, and Terastallization. Trainer battles enforce a held-item clause. Restricted Mode blocks Box Link in the Elite Four and Champion rooms and all five connecting halls. Baton Pass fails for the player with any positive stage in Attack, Defense, Special Attack, Special Defense, or Speed, or more than two positive Evasion stages. Accuracy and stat drops do not count.
 
 The player cannot use the Bag in trainer battles. Salamencite and Pinsirite cannot trigger Mega Evolution for a player's Pokémon with active Moxie and positive Attack stages.
 

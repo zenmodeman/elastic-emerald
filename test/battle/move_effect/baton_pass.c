@@ -70,9 +70,10 @@ TO_DO_BATTLE_TEST("Baton Pass doesn't pass escape prevention secondary effect if
 // - Power Drop
 // - Guard Boost
 
-SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass counts positive stages across the five combat stats")
+SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass blocks positive stages across the five combat stats")
 {
     enum Move boost;
+    PARAMETRIZE { boost = MOVE_HONE_CLAWS; }
     PARAMETRIZE { boost = MOVE_SWORDS_DANCE; }
     PARAMETRIZE { boost = MOVE_IRON_DEFENSE; }
     PARAMETRIZE { boost = MOVE_AGILITY; }
@@ -95,25 +96,10 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass counts positive stages 
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows one Attack stage plus Accuracy")
-{
-    GIVEN {
-        FLAG_SET(FLAG_RESTRICTED_MODE);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(player, MOVE_HONE_CLAWS); }
-        TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
-    } THEN {
-        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(player->statStages[STAT_ACC], DEFAULT_STAT_STAGE + 1);
-    }
-}
-
 SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows up to two Evasion stages with Accuracy")
 {
     u32 evasion;
+    PARAMETRIZE { evasion = 0; }
     PARAMETRIZE { evasion = 1; }
     PARAMETRIZE { evasion = 2; }
 
@@ -124,8 +110,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass allows up to two Evasio
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_HONE_CLAWS); MOVE(opponent, MOVE_GROWL); }
-        TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
-        if (evasion == 2)
+        for (u32 i = 0; i < evasion; i++)
             TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
     } THEN {
@@ -204,11 +189,11 @@ SINGLE_BATTLE_TEST("Elastic-tests: Restricted Baton Pass forces Struggle when no
 {
     GIVEN {
         FLAG_SET(FLAG_RESTRICTED_MODE);
-        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_SWORDS_DANCE, 1}, {MOVE_BATON_PASS, 10}); }
+        PLAYER(SPECIES_WOBBUFFET) { MovesWithPP({MOVE_HONE_CLAWS, 1}, {MOVE_BATON_PASS, 10}); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_SWORDS_DANCE); }
+        TURN { MOVE(player, MOVE_HONE_CLAWS); }
         TURN { FORCED_MOVE(player); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);

@@ -1322,18 +1322,13 @@ bool32 IsBatonPassRestricted(enum BattlerId battler)
     if (!FlagGet(FLAG_RESTRICTED_MODE) || !IsOnPlayerSide(battler) || BattlerIsPartner(battler))
         return FALSE;
 
-    u32 boosts = 0;
     for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
     {
-        u32 stage = gBattleMons[battler].statStages[stat];
-        if (stage > DEFAULT_STAT_STAGE)
-            boosts += stage - DEFAULT_STAT_STAGE;
+        if (gBattleMons[battler].statStages[stat] > DEFAULT_STAT_STAGE)
+            return TRUE;
     }
-    u32 evasion = gBattleMons[battler].statStages[STAT_EVASION];
-    if (evasion > DEFAULT_STAT_STAGE)
-        return boosts > 0 || evasion > DEFAULT_STAT_STAGE + 2;
 
-    return boosts > 1;
+    return gBattleMons[battler].statStages[STAT_EVASION] > DEFAULT_STAT_STAGE + 2;
 }
 
 bool32 IsBelchPreventingMove(enum BattlerId battler, enum Move move)

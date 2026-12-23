@@ -26,7 +26,7 @@
 
 - **Restricted defense moves (`9d5923946b`)** — `IsDefenseMoveRestricted` uses the effective ability at move selection, including the AI move limitation mask. Later ability changes leave the selected move valid. Only the player's own Battle Armor and Shell Armor users lose Reflect, Light Screen, Acupressure, and guaranteed self-boosts to either defense. Check both primary stat changes and attacking move effects. Chance-based boosts remain legal.
 
-- **Restricted Baton Pass (`5289d4ccaa`, Evasion update `9d5923946b`)** — Accuracy is unrestricted. Up to two positive Evasion stages are allowed only without positive stages in the five main stats. `CheckMoveLimitations` uses the player's visible stat stages through `IsBatonPassRestricted`, matching selection and execution. Opponents and partner controllers remain exempt. Keep this check separate from `MOVE_LIMITATION_UNUSABLE`, which AI move caching excludes.
+- **Restricted Baton Pass (`5289d4ccaa`, Evasion update `9d5923946b`, Commit # pending)** — Any positive stage in the five main stats blocks Baton Pass. Accuracy is unrestricted and up to two positive Evasion stages are allowed. `CheckMoveLimitations` uses the player's visible stat stages through `IsBatonPassRestricted`, matching selection and execution. Opponents and partner controllers remain exempt. Keep this check separate from `MOVE_LIMITATION_UNUSABLE`, which AI move caching excludes.
 
 - **Committed in `5ea06f1594` (Heart Scale):** Attract and Captivate use the same gender eligibility predicate in runtime and AI scoring. The AI passes the move user's modeled effective hold effect. The target's item has no bearing on gender eligibility.
 
