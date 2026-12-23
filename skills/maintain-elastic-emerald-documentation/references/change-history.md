@@ -8,6 +8,7 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 
+- **Commit # pending** Added an optional playtesting flag to clear caught status on successful release.
 - **Commit # pending** Increased bite rates and doubled reel windows. Monotype fishing now respects each rod’s slots and reports unavailable catches while preserving Suction Cups rewards.
 - **Commit # pending** Moved Oldale and Mint flags into unused persistent slots, preserved existing Oldale progress on Continue, and cleared hatch and evolution compiler warnings.
 

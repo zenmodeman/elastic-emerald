@@ -69,7 +69,7 @@
 #define FLAG_BOUGHT_SERIOUS_MINTS                0x2E
 #define FLAG_BOUGHT_LAX_MINTS                    0x2F
 #define FLAG_BOUGHT_GENTLE_MINTS                 0x30
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
+#define FLAG_CLEAR_CAUGHT_ON_RELEASE             0x31 // Playtesting  flag that clears dex entries for released Pokemon.
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag
 #define FLAG_UNUSED_0x034    0x34 // Unused Flag

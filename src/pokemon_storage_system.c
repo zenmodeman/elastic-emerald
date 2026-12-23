@@ -24,7 +24,9 @@
 #include "overworld.h"
 #include "palette.h"
 #include "pc_screen_effect.h"
+#include "pokedex.h"
 #include "pokemon.h"
+#include "constants/pokedex.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
@@ -6715,6 +6717,14 @@ static void ReleaseMon(void)
 {
     u8 boxId;
     enum Item item = ITEM_NONE;
+
+    if (FlagGet(FLAG_CLEAR_CAUGHT_ON_RELEASE))
+    {
+        // InitCanReleaseMonVars saved the release candidate from the cursor, party, or box.
+        enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(GetMonData(&sStorage->tempMon, MON_DATA_SPECIES));
+        if (dexNum != 0 && dexNum <= NATIONAL_DEX_COUNT)
+            GetSetPokedexFlag(dexNum, FLAG_CLEAR_CAUGHT);
+    }
 
     DestroyReleaseMonIcon();
     if (sIsMonBeingMoved)

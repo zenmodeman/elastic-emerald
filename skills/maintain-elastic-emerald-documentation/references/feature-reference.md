@@ -140,6 +140,8 @@ See [NPC and trainer notes](../../modify-elastic-emerald-npcs/SKILL.md) and [tra
 
 At the battle command menu, SELECT opens read-only battle information after the player obtains the Pokédex. Debug Mode makes the full battle debug menu available even before obtaining the Pokédex.
 
+For playtesting, Set Flag XYZ… toggles `FLAG_CLEAR_CAUGHT_ON_RELEASE` (0049, 0x31). When enabled, a successful PC release clears the species’ National Dex caught bit even if another copy remains. Seen status is preserved.
+
 MenuFly, designated HM users, HM deletion, party nicknaming, Box Link, and Pokedex Plus extend navigation and menus. Oldale's Corviknight caller grants MenuFly. Early Fly travel from Route 109 preserves access to Briney's boat.
 
 The in-game clock supports time advancement, including eight-hour Pokemon Center rests. Egg hatching is faster and supports automatic boxing. Ordinary scripted gifts with unspecified IVs receive at least three perfect IVs.
