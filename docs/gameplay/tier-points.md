@@ -61,12 +61,13 @@ It's also worth noting that many of these Pokemon also have progression restrict
 	- If Toxic Debris: always 5 Points
 	- It not Toxic Debris: 3 points until 3 badges, then 2 points until 6 badges, and then 1 point
 
-### Gorilla Tactics
-- Darmanitan-Galar with Gorilla Tactics
-	- 6 points in non-Restricted Mode 
-	- 5 points in Restricted Mode (In Restricted Mode, Choice Band and Choice Scarf have no effect for the player’s Pokémon while Gorilla Tactics is active; AI Pokémon are unaffected)
-- Darmanitan-Galar without Gorilla Tactics and Darmanitan-Galar-Zen:
-	- 5 points
+### Darmanitan Abilities
+- Darmanitan-Galar
+	- With Gorilla Tactics, always 6 Points
+	- With Zen Mode, always 5 Points
+- Darmanitan
+	- With Sheer Force, always 5 Points
+	- With Zen Mode, always 4 Points
 
 ## Always 6 Points
 
@@ -92,8 +93,7 @@ It's also worth noting that many of these Pokemon also have progression restrict
 - **Hoenn Megas**: Sceptile-Mega, Swampert-Mega, Blaziken-Mega, Latias-Mega, Latios-Mega, Medicham-Mega, Aggron-Mega, Mawile-Mega, Sharpedo-Mega, Sableye-Mega, Gardevoir-Mega
 - **Sinnoh/Regionals**: Infernape, Garchomp, Tangrowth, Togekiss, Azelf, Heatran, Manaphy, Shaymin-Sky
 - **Sinnoh Megas**: Garchomp-Mega, Lopunny-Mega, Gallade-Mega
-- **Unova/Regionals**: Excadrill, Darmanitan, Amoonguss, Alomomola, Ferrothorn, Volcarona, Terrakion, Tornadus-Therian, Landorus-Incarnate, Landorus-Therian, Genesect
-	- Note: Darmanitan-Galar's points value is based on the Restricted Mode constraint that Choice Band and Choice Scarf have no effect for the player’s Pokémon while Gorilla Tactics is active; AI Pokémon are unaffected.
+- **Unova/Regionals**: Excadrill, Amoonguss, Alomomola, Ferrothorn, Volcarona, Terrakion, Tornadus-Therian, Landorus-Incarnate, Landorus-Therian, Genesect
 - **Kalos**: Greninja, Hawlucha, Florges, Zygarde
 - **Kalos Megas**: Diancie-Mega
 - **Alola**: Primarina, Toxapex, Golisopod, Mimikyu, Tapu-Koko, Tapu-Fini, Tapu-Lele, Nihilego, Buzzwole, Celesteela, Zeraora, Naganadel
@@ -139,7 +139,7 @@ It's also worth noting that many of these Pokemon also have progression restrict
 - **Sinnoh / Regionals:**  Luxray, Bastiodon, Wormadam-Trash, Gastrodon, Gastrodon-East, Drifblim, Toxicroak, Lickilicky, Spiritomb, Electivire, Magmortar, Dusknoir, Probopass, Froslass, Rotom-Heat, Rotom-Fan, Rotom-Mow, Rotom, Mesprit, Uxie, Regigigas, 
 - **Sinnoh Eviolite Mons:** Munchlax, Gabite
     
-- **Unova / Regionals:**  Serperior, Emboar, Stoutland, Musharna, Unfezant, Zebstrika, Seismitoad, Throh, Lilligant, Sigilyph, Cofagrigus, Carracosta, Sawsbuck, Jellicent, Gothitelle, Galvantula, Klinklang, Accelgor, Stunfisk, Stunfisk-Galar, Golurk, Braviary, Braviary-Hisui, Virizion, Darmanitan-Zen
+- **Unova / Regionals:**  Serperior, Emboar, Stoutland, Musharna, Unfezant, Zebstrika, Seismitoad, Throh, Lilligant, Sigilyph, Cofagrigus, Carracosta, Sawsbuck, Jellicent, Gothitelle, Galvantula, Klinklang, Accelgor, Stunfisk, Stunfisk-Galar, Golurk, Braviary, Braviary-Hisui, Virizion
 - **Unova Eviolite Mons:** Zweilous, Foongus, Ferroseed, Vullaby, Boldore, Gurdurr, Cottonee
     
 - **Kalos / Regionals:**  Vivillon, Pyroar, Gogoat, Pangoro, Furfrou, Meowstic, Meowstic-F, Aurorus, Tyrantrum, Aromatisse, Slurpuff, Barbaracle, Dragalge, Heliolisk, Carbink, Trevenant, Zygarde-10

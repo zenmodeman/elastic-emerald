@@ -22825,7 +22825,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Psych Guard"),
         .description = COMPOUND_STRING(
-            "Mixes Sp. Atk into both Atks.\n"
+            "Blends all offensive stats.\n"
             "Uses half HP for a decoy."),
         .effect = EFFECT_PSYCH_GUARD,
         .type = TYPE_PSYCHIC,

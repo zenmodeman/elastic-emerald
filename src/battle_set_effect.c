@@ -3537,6 +3537,7 @@ static void HandleSetEffectPsychGuard(struct BattleCalcValues *cv, struct SetEff
     struct BattlePokemon *target = &gBattleMons[se->effectBattler];
     user->attack = (user->attack + user->spAttack) / 2;
     target->attack = (target->attack + user->spAttack) / 2;
+    target->spAttack = (target->spAttack + user->spAttack) / 2;
     PrepareStringBattleWithWait(STRINGID_SHAREDITSPOWER, se->effectBattler);
     BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
 }

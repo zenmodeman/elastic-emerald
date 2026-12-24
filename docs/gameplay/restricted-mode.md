@@ -81,7 +81,6 @@ Some optional reward trainers such as Route Bosses will only fight the player in
 
 ### Gorilla Tactics
 - The effects of Choice Band or Choice Scarf are suppressed if the holder has the ability Gorilla Tactics.
-- Gorilla Tactics also has a special Tier Points adjustment because of the above condition: Galarian Darmanitan ultimately ends at being 5 points in Restricted Mode, but is 6 points in non-Restricted Mode due to the Choice potential.
 
 
 ### Box Link at the League

@@ -46,7 +46,7 @@ Use static verification only unless a build is explicitly requested. Re-read cha
 
 ## Current implementation and maintenance notes
 
-Keep badge thresholds in `GetTierPointsAtBadgeCount` behind `HasTierBadge`. Gameplay passes `TIER_BADGES_CURRENT` to check individual flags. The Pokédex and any schedule extraction should use ordered counts from zero through `NUM_BADGES` for each nonempty `GetSpeciesAbility` slot. Restricted Mode still comes from the active save. The highlighted column counts earned badges and assumes normal badge order.
+Keep badge thresholds in `GetTierPointsAtBadgeCount` behind `HasTierBadge`. Gameplay passes `TIER_BADGES_CURRENT` to check individual flags. The Pokédex and any schedule extraction should use ordered counts from zero through `NUM_BADGES` for each nonempty `GetSpeciesAbility` slot. Darmanitan costs depend only on region and ability in both modes. Check both standard and Zen form IDs for each region because both list the same ability slots. The highlighted column counts earned badges and assumes normal badge order.
 
 For Triumph Points, trace direct KO attribution through `TryMoveDamageUpdate` in `src/battle_move_resolution.c` and the victory award through `AwardBattleTriumphs` in `src/battle_main.c`. `TRIUMPH_CATCH_UP_THRESHOLDS` in `include/constants/pokemon.h` supplies the exclusive threshold pairs. See the [feature reference](../maintain-elastic-emerald-documentation/references/feature-reference.md#maps-trainers-and-story) for the award rules.
 

@@ -246,11 +246,13 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
                 return 2;
             return 3;
 
-        //Special Ability Logic: Gorilla Tactics
+        // Darmanitan keeps its ability-based cost across form changes.
         case SPECIES_DARMANITAN_GALAR:
-            if (ability == ABILITY_GORILLA_TACTICS && !FlagGet(FLAG_RESTRICTED_MODE))
-                return 6;
-            return 5;
+        case SPECIES_DARMANITAN_GALAR_ZEN:
+            return ability == ABILITY_GORILLA_TACTICS ? 6 : 5;
+        case SPECIES_DARMANITAN:
+        case SPECIES_DARMANITAN_ZEN:
+            return ability == ABILITY_ZEN_MODE ? 4 : 5;
 
         //6 Points Kanto
         case SPECIES_SLOWBRO_MEGA: case SPECIES_KANGASKHAN_MEGA:
@@ -319,7 +321,7 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
         case SPECIES_GARCHOMP_MEGA: case SPECIES_LOPUNNY_MEGA: case SPECIES_GALLADE_MEGA:
 
         //5 Points Unova / Regionals
-        case SPECIES_EXCADRILL: case SPECIES_DARMANITAN: case SPECIES_DARMANITAN_GALAR_ZEN: case SPECIES_AMOONGUSS: case SPECIES_ALOMOMOLA:
+        case SPECIES_EXCADRILL: case SPECIES_AMOONGUSS: case SPECIES_ALOMOMOLA:
         case SPECIES_FERROTHORN: case SPECIES_VOLCARONA:
         case SPECIES_TERRAKION: case SPECIES_TORNADUS_THERIAN: case SPECIES_LANDORUS_INCARNATE: case SPECIES_LANDORUS_THERIAN: case SPECIES_GENESECT:
 
@@ -472,7 +474,6 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
         case SPECIES_COFAGRIGUS: case SPECIES_CARRACOSTA: case SPECIES_SAWSBUCK: case SPECIES_JELLICENT: case SPECIES_GOTHITELLE:
         case SPECIES_GALVANTULA: case SPECIES_KLINKLANG: case SPECIES_ACCELGOR: case SPECIES_STUNFISK: case SPECIES_STUNFISK_GALAR:
         case SPECIES_GOLURK: case SPECIES_BRAVIARY: case SPECIES_BRAVIARY_HISUI: case SPECIES_VIRIZION:
-        case SPECIES_DARMANITAN_ZEN: //Zen Mode Unovan Darmanitan is lower points
         //3 Points Unova Eviolite
         case SPECIES_ZWEILOUS: case SPECIES_FOONGUS: case SPECIES_FERROSEED: case SPECIES_VULLABY:
         case SPECIES_BOLDORE: case SPECIES_GURDURR: case SPECIES_COTTONEE:

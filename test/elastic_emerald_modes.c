@@ -180,12 +180,27 @@ TEST("Elastic-tests: Tier Points preview keeps badge flags intact across ability
         EXPECT_EQ(FlagGet(gBadgeFlags[i]), gBadgeFlags[i] == FLAG_BADGE04_GET);
 }
 
-TEST("Elastic-tests: Tier Points preview follows the active Restricted Mode setting")
+TEST("Elastic-tests: Darmanitan Tier Points depend on region and ability across forms, modes and badges")
 {
-    FlagClear(FLAG_RESTRICTED_MODE);
-    EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR, ABILITY_GORILLA_TACTICS, 0), 6);
-    FlagSet(FLAG_RESTRICTED_MODE);
-    EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR, ABILITY_GORILLA_TACTICS, 0), 5);
+    for (u32 restricted = 0; restricted < 2; restricted++)
+    {
+        if (restricted)
+            FlagSet(FLAG_RESTRICTED_MODE);
+        else
+            FlagClear(FLAG_RESTRICTED_MODE);
+
+        for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+        {
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR, ABILITY_GORILLA_TACTICS, badges), 6);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR_ZEN, ABILITY_GORILLA_TACTICS, badges), 6);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR, ABILITY_ZEN_MODE, badges), 5);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR_ZEN, ABILITY_ZEN_MODE, badges), 5);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN, ABILITY_SHEER_FORCE, badges), 5);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_ZEN, ABILITY_SHEER_FORCE, badges), 5);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN, ABILITY_ZEN_MODE, badges), 4);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_ZEN, ABILITY_ZEN_MODE, badges), 4);
+        }
+    }
 }
 
 TEST("Elastic-tests: Merge guard: Tier Points preserve the default value for a null candidate")

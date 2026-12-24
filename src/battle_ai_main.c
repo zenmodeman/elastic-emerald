@@ -6535,10 +6535,16 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_PSYCH_GUARD:
-        if (gBattleMons[battlerDef].attack > gBattleMons[battlerAtk].spAttack
-         && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
+    {
+        u32 userSpAtk = gBattleMons[battlerAtk].spAttack;
+        bool32 weakensPhysical = gBattleMons[battlerDef].attack > userSpAtk
+            && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL);
+        bool32 weakensSpecial = gBattleMons[battlerDef].spAttack > userSpAtk
+            && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL);
+        if ((weakensPhysical || weakensSpecial) && !DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
+    }
     case EFFECT_COLD_SNAP:
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)
          || (HasMoveWithAdditionalEffect(battlerAtk, MOVE_EFFECT_FREEZE) && CanBeFrozen(battlerAtk, battlerDef, aiData->abilities[battlerDef])))
