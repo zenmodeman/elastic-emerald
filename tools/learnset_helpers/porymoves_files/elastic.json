@@ -2021,7 +2021,8 @@
     "TMMoves": [],
     "EggMoves": [],
     "TutorMoves": [
-      "MOVE_HEAL_BLOCK"
+      "MOVE_HEAL_BLOCK",
+      "MOVE_MUD_SPORT", 
     ]
   },
   "MASQUERAIN": {

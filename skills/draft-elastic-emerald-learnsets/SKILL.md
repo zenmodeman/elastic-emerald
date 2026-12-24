@@ -16,6 +16,7 @@ description: Draft or revise Elastic Emerald level-up learnsets across an evolut
 ## Plan the progression
 
 - Check evolution conditions and abilities in the species data. Start with the final evolution unless another stage is already settled. Place reliable attacks, coverage, utility and finishers with the actual move effects and abilities in mind. For example, Speed Boost makes Detect more valuable on Blaziken. Consider late or postgame placement for especially strong setup.
+- By default, give every evolved stage a level-zero Evo move, including middle stages and each branch. Prefer a move none of its pre-evolutions learn by level-up or on evolution.
 - Count a level-zero evolution move as a move gained at the expected evolution level. Blaziken’s Fire Punch at evolution fills the gap between levels 33 and 40. Keep earlier evolution moves available for relearning where appropriate. Check level-one entries for unintended early access.
 - Compare adjacent stages separately. Keep shared moves aligned until the expected evolution, then generally let the earlier stage learn them a little sooner. Vary the lead by move. It can widen later, disappear or reverse for balance or flavor. For branching or non-level evolutions, establish plausible evolution opportunities before choosing timing.
 

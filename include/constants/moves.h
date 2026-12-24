@@ -913,6 +913,7 @@ enum __attribute__((packed)) Move
     MOVE_OVERWHELM_BEAM,
     MOVE_MESMERIZE,
     MOVE_COLD_SNAP,
+    MOVE_CHI_STRIKE,
 
     MOVES_COUNT,
 

@@ -75,6 +75,7 @@ const u16 gPreGym3Tutor[] = {
 };
 
 const u16 gPreGym4Tutor[] = {
+    MOVE_DEFOG,
     MOVE_BULLDOZE,
     MOVE_LOW_SWEEP,
     MOVE_MUD_SHOT,
@@ -398,7 +399,6 @@ const u16 gTechTutor3Badge[] = {
     MOVE_AFTER_YOU,
     MOVE_QUASH,
     MOVE_SKILL_SWAP,
-    MOVE_DEFOG,
     MOVE_PAY_DAY,
     MOVE_SPIT_UP,
 
