@@ -1140,6 +1140,30 @@ SINGLE_BATTLE_TEST("Protect: Contact effects from certain protect moves do not a
     }
 }
 
+SINGLE_BATTLE_TEST("Elastic-tests: Mat Block gains one priority level for Fighting types")
+{
+    u32 species;
+    enum Move attack;
+    bool32 protected;
+
+    PARAMETRIZE { species = SPECIES_POLIWRATH; attack = MOVE_TACKLE; protected = TRUE; }
+    PARAMETRIZE { species = SPECIES_POLIWRATH; attack = MOVE_QUICK_ATTACK; protected = FALSE; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; attack = MOVE_TACKLE; protected = FALSE; }
+
+    GIVEN {
+        PLAYER(species) { Speed(5); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(10); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MAT_BLOCK); MOVE(opponent, attack); }
+    } SCENE {
+        if (protected) {
+            NOT HP_BAR(player);
+        } else {
+            HP_BAR(player);
+        }
+    }
+}
+
 SINGLE_BATTLE_TEST("Protect: Mat Block, King's Shield, Obstruct, Burning Bulwark and Silk Trap do not protect the user from status moves")
 {
     enum Move move;

@@ -4517,6 +4517,9 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
         return GetMovePriority(MOVE_MAX_GUARD);
 
+    if (move == MOVE_MAT_BLOCK && IS_BATTLER_OF_TYPE(battler, TYPE_FIGHTING))
+        priority++;
+
     if (gProtectStructs[battler].quash)
     {
         priority = -8;

@@ -2,6 +2,8 @@
 
 ## Documentation status
 
+- **Commit # pending (Mat Block)** — Battle order and AI speed comparisons use `GetBattleMovePriority`. Mat Block gains +1 priority when the user currently has the Fighting type, stacking with Prankster.
+
 - **Commit # pending (Cold Snap)** — Avoid blocked or duplicate Chill and curing a known physical attacker's burn. Give one viability bonus for known special offense or a direct freeze follow-up against a freezable target. Check simulated sun and Utility Umbrella when scoring application. Existing Chill halves estimated special damage in all weather.
 
 - **Commit # pending (Sand Veil)** — Ordinary Sandstorm uses the singles weather score once. Its additional effect grants no second setup bonus to Sand Veil users.
