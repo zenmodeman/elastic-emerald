@@ -246,13 +246,13 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
                 return 2;
             return 3;
 
-        // Darmanitan keeps its ability-based cost across form changes.
+        // Darmanitan's Tier Points depends on its baseline ability
         case SPECIES_DARMANITAN_GALAR:
         case SPECIES_DARMANITAN_GALAR_ZEN:
             return ability == ABILITY_GORILLA_TACTICS ? 6 : 5;
         case SPECIES_DARMANITAN:
         case SPECIES_DARMANITAN_ZEN:
-            return ability == ABILITY_ZEN_MODE ? 4 : 5;
+            return ability == ABILITY_ZEN_MODE ? 3 : 5;
 
         //6 Points Kanto
         case SPECIES_SLOWBRO_MEGA: case SPECIES_KANGASKHAN_MEGA:
