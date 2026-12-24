@@ -6,6 +6,72 @@ ASSUMPTIONS
     ASSUME(GetMoveEffect(MOVE_FOCUS_PUNCH) == EFFECT_FOCUS_PUNCH);
 }
 
+SINGLE_BATTLE_TEST("Elastic-tests: Inner Focus prevents Focus Punch from losing focus after damage")
+{
+    GIVEN {
+        PLAYER(SPECIES_LUCARIO) { Ability(ABILITY_INNER_FOCUS); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_SCRATCH); }
+    } SCENE {
+        HP_BAR(player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
+        HP_BAR(opponent);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Losing focus triggers Steadfast once even if the hit also flinches")
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_SCRATCH; }
+    PARAMETRIZE { move = MOVE_WATER_GUN; }
+    PARAMETRIZE { move = MOVE_FAKE_OUT; }
+
+    GIVEN {
+        PLAYER(SPECIES_LUCARIO) { Ability(ABILITY_STEADFAST); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, move); }
+    } SCENE {
+        HP_BAR(player);
+        MESSAGE("Lucario lost its focus and couldn't move!");
+        ABILITY_POPUP(player, ABILITY_STEADFAST);
+        MESSAGE("Lucario's Speed rose!");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
+    }
+}
+
+//This is likely not needed but just a sanity check test.
+SINGLE_BATTLE_TEST("Elastic-tests: With Covert Cloak, Inner Focus preserves Focus Punch and Steadfast still triggers on focus loss")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_INNER_FOCUS; }
+    PARAMETRIZE { ability = ABILITY_STEADFAST; }
+
+    GIVEN {
+        ASSUME(GetItemHoldEffect(ITEM_COVERT_CLOAK) == HOLD_EFFECT_COVERT_CLOAK);
+        ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100));
+        PLAYER(SPECIES_LUCARIO) { Ability(ability); Item(ITEM_COVERT_CLOAK); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_FAKE_OUT); }
+    } SCENE {
+        HP_BAR(player);
+        if (ability == ABILITY_INNER_FOCUS) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
+            HP_BAR(opponent);
+        } else {
+            MESSAGE("Lucario lost its focus and couldn't move!");
+            ABILITY_POPUP(player, ABILITY_STEADFAST);
+            NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
+        }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], ability == ABILITY_STEADFAST ? DEFAULT_STAT_STAGE + 1 : DEFAULT_STAT_STAGE);
+    }
+}
+
 SINGLE_BATTLE_TEST("Focus Punch activates only if not damaged")
 {
     enum Move move;

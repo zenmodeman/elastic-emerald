@@ -320,6 +320,22 @@ static enum CancelerResult CancelerTruant(struct BattleCalcValues *cv)
     return CANCELER_RESULT_SUCCESS;
 }
 
+static enum CancelerResult CancelForFlinch(struct BattleCalcValues *cv, bool32 lostFocus)
+{
+    CancelMultiTurnMoves(cv->battlerAtk);
+    if (cv->abilities[cv->battlerAtk] == ABILITY_STEADFAST)
+    {
+        SetStatChange(cv->battlerAtk, STAT_SPEED, 1);
+        gBattlerAbility = cv->battlerAtk;
+        gBattlescriptCurrInstr = lostFocus ? BattleScript_FocusPunchLostFocusAndSteadfast : BattleScript_MoveUsedFlinchedAndSteadfast;
+    }
+    else
+    {
+        gBattlescriptCurrInstr = lostFocus ? BattleScript_FocusPunchLostFocus : BattleScript_MoveUsedFlinched;
+    }
+    return CANCELER_RESULT_FAILURE;
+}
+
 static enum CancelerResult CancelerFocus(struct BattleCalcValues *cv)
 {
     u32 focusPunchFailureConfig = GetConfig(B_FOCUS_PUNCH_FAILURE);
@@ -333,9 +349,8 @@ static enum CancelerResult CancelerFocus(struct BattleCalcValues *cv)
      && !gProtectStructs[cv->battlerAtk].survivedOHKO
      && cv->abilities[cv->battlerAtk] != ABILITY_INNER_FOCUS)
     {
-        CancelMultiTurnMoves(cv->battlerAtk);
-        gBattlescriptCurrInstr = BattleScript_FocusPunchLostFocus;
-        return CANCELER_RESULT_FAILURE;
+        gBattleMons[cv->battlerAtk].volatiles.flinched = TRUE;
+        return CancelForFlinch(cv, TRUE);
     }
     return CANCELER_RESULT_SUCCESS;
 }
@@ -350,20 +365,7 @@ static enum CancelerResult CancelerFocusGen5(struct BattleCalcValues *cv)
 static enum CancelerResult CancelerFlinch(struct BattleCalcValues *cv)
 {
     if (gBattleMons[cv->battlerAtk].volatiles.flinched)
-    {
-        CancelMultiTurnMoves(cv->battlerAtk);
-        if (cv->abilities[cv->battlerAtk] == ABILITY_STEADFAST)
-        {
-            SetStatChange(cv->battlerAtk, STAT_SPEED, 1);
-            gBattlerAbility = cv->battlerAtk;
-            gBattlescriptCurrInstr = BattleScript_MoveUsedFlinchedAndSteadfast;
-        }
-        else
-        {
-            gBattlescriptCurrInstr = BattleScript_MoveUsedFlinched;
-        }
-        return CANCELER_RESULT_FAILURE;
-    }
+        return CancelForFlinch(cv, FALSE);
     return CANCELER_RESULT_SUCCESS;
 }
 

@@ -105,7 +105,7 @@ Egg Bomb has one additional critical-hit stage and a 50% chance to lower the tar
 - Dedicated extends field and protection effects. Merry provides Delibird with gifting and battle bonuses. Covered provides Shield Dust-style protection; Solar Core benefits from sun.
 - Anticipation reduces damage from super-effective threats on initial switch-in.
 - Illuminate, Cute Charm, and Frisk support illuminating, enticing, and item-interacting move categories. Frisk makes item-oriented moves bypass accuracy checks.
-- Damp heals in Rain or Water Sport. Limber prevents Speed reductions, and Inner Focus preserves Focus Punch.
+- Damp heals in Rain or Water Sport. Limber prevents Speed reductions, and Inner Focus preserves Focus Punch. Losing focus counts as a flinch and triggers Steadfast once.
 - Big Pecks protects screens and positive Defense stages from critical-hit and Chip Away bypasses.
 - Truant improves Slack Off healing and interacts with failed-action effects. Honey Gather and Suction Cups provide additional item and overworld benefits.
 

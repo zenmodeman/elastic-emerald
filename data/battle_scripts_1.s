@@ -2947,10 +2947,15 @@ BattleScript_MoveUsedFlinched::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
+BattleScript_FocusPunchLostFocusAndSteadfast::
+	printstring STRINGID_PKMNLOSTFOCUS
+	goto BattleScript_ActivateSteadfast
+
 BattleScript_MoveUsedFlinchedAndSteadfast::
 	printstring STRINGID_PKMNFLINCHED
+BattleScript_ActivateSteadfast:
 	waitmessage B_WAIT_TIME_LONG
-    call BattleScript_AbilityStatChange
+	call BattleScript_AbilityStatChange
 	goto BattleScript_MoveEnd
 
 BattleScript_PrintUproarOverTurns::
