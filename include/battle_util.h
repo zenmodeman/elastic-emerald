@@ -342,7 +342,7 @@ void SetValuesOnFaint(enum BattlerId battler);
 bool32 IsVictoryCatch(void);
 bool32 IsVictoryCatchGuaranteed(void);
 bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler);
-const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability);
+const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability, bool32 allowFullHp);
 bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability);
 u32 GetWeatherFromOverworldWeather(u32 owWeather);
 enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather);

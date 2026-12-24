@@ -1828,8 +1828,14 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     if (IsPowderMove(move) && !IsAffectedByPowderMove(battlerDef, aiData->abilities[battlerDef], aiData->holdEffects[battlerDef]))
         RETURN_SCORE_MINUS(10);
 
+    bool32 canRestIndependently = moveEffect == EFFECT_NAP_CHAIN && AI_CanRest(battlerAtk, abilityAtk);
+    bool32 canMakeDecoy = moveEffect == EFFECT_PSYCH_GUARD
+        && !gBattleMons[battlerAtk].volatiles.substitute
+        && gBattleMons[battlerAtk].hp > GetNonDynamaxMaxHP(battlerAtk) / 2;
+    bool32 canAffectSelf = canRestIndependently || canMakeDecoy;
+
     // Don't use moves that miss against already semi-invulnerable targets when we move first.
-    if (!CanBreakThroughSemiInvulnerablity(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move)
+    if (!canAffectSelf && !CanBreakThroughSemiInvulnerablity(battlerAtk, battlerDef, aiData->abilities[battlerAtk], aiData->abilities[battlerDef], move)
      && moveEffect != EFFECT_SEMI_INVULNERABLE && AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
      && abilityAtk != ABILITY_NO_GUARD && abilityDef != ABILITY_NO_GUARD)
     {
@@ -1889,7 +1895,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
     }
 
-    if (effectiveness == UQ_4_12(0.0))
+    if (!canAffectSelf && effectiveness == UQ_4_12(0.0))
         RETURN_SCORE_MINUS(20);
 
     if (DoesBattlerIgnoreAbilityChecks(battlerAtk, abilityAtk, move))
@@ -1921,7 +1927,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         ctx.holdEffects[ctx.battlerAtk] = aiData->holdEffects[battlerAtk];
         ctx.holdEffects[ctx.battlerDef] = aiData->holdEffects[battlerDef];
 
-        if (AI_CanMoveBeBlockedByTarget(&ctx))
+        if (!canAffectSelf && AI_CanMoveBeBlockedByTarget(&ctx))
             RETURN_SCORE_MINUS(20);
 
         switch (abilityDef)
@@ -3300,6 +3306,21 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;
             }*/
         }
+        break;
+    case EFFECT_CHEER:
+        if (gBattleStruct->cheerSetter[GetBattlerSide(battlerAtk)]
+         || (!hasPartner && CountUsablePartyMons(battlerAtk) == 0))
+            ADJUST_SCORE(-10);
+        break;
+    case EFFECT_PSYCH_GUARD:
+        if (!canMakeDecoy && DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
+            ADJUST_SCORE(-10);
+        break;
+    case EFFECT_NAP_CHAIN:
+        if (!canRestIndependently
+         && (gBattleMons[battlerDef].volatiles.yawn
+          || !AI_CanPutToSleep(battlerAtk, battlerDef, abilityDef, move, aiData->partnerMove)))
+            ADJUST_SCORE(-10);
         break;
     case EFFECT_COLD_SNAP:
         if (!CanBeChilled(battlerAtk, battlerDef, abilityAtk, abilityDef, aiData->holdEffects[battlerDef], weather)
@@ -6504,6 +6525,19 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 ADJUST_SCORE(GOOD_EFFECT);
             break;
         }*/
+        break;
+    case EFFECT_CHEER:
+        if (!gBattleStruct->cheerSetter[GetBattlerSide(battlerAtk)])
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_NAP_CHAIN:
+        if (AI_CanRest(battlerAtk, aiData->abilities[battlerAtk]) && ShouldRecover(battlerAtk, battlerDef, move, 100))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_PSYCH_GUARD:
+        if (gBattleMons[battlerDef].attack > gBattleMons[battlerAtk].spAttack
+         && HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL))
+            ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_COLD_SNAP:
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)

@@ -935,6 +935,10 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_CHEER] = { .battleTvScore = 5 },
+    [EFFECT_NAP_CHAIN] = { .battleTvScore = 5 },
+    [EFFECT_PSYCH_GUARD] = { .battleTvScore = 5 },
+
     [EFFECT_COLD_SNAP] =
     {
         .encourageEncore = TRUE,

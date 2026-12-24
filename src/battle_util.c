@@ -8072,6 +8072,9 @@ uq4_12_t GetOtherModifiers(struct DamageContext *ctx)
      && (gBattleMons[ctx->battlerAtk].species == SPECIES_SPOINK
       || gBattleMons[ctx->battlerAtk].species == SPECIES_GRUMPIG))
         DAMAGE_MULTIPLY_MODIFIER(UQ_4_12(2.0));
+    u32 setter = gBattleStruct->cheerSetter[GetBattlerSide(ctx->battlerAtk)];
+    if (setter && setter != gBattlerPartyIndexes[ctx->battlerAtk] + 1)
+        DAMAGE_MULTIPLY_MODIFIER(UQ_4_12(1.125));
     DAMAGE_MULTIPLY_MODIFIER(GetScreensModifier(ctx));
     DAMAGE_MULTIPLY_MODIFIER(GetCollisionCourseElectroDriftModifier(ctx->move, ctx->typeEffectivenessModifier));
 
@@ -11962,6 +11965,10 @@ struct PartyState *GetBattlerPartyState(enum BattlerId battler)
 
 void SetValuesOnFaint(enum BattlerId battler)
 {
+    enum BattleSide side = GetBattlerSide(battler);
+    if (gBattleStruct->cheerSetter[side] == gBattlerPartyIndexes[battler] + 1)
+        gBattleStruct->cheerSetter[side] = 0;
+
     gHitMarker |= HITMARKER_FAINTED(battler);
     gBattleStruct->eventState.faintedAction = 0;
     gBattlerFainted = battler;
@@ -12006,7 +12013,7 @@ bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler)
         || gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET;
 }
 
-const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
+const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability, bool32 allowFullHp)
 {
     if (IsAsleepOrComatose(battler, ability))
     {
@@ -12018,7 +12025,7 @@ const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
         return BattleScript_RestIsAlreadyAsleep;
     }
 
-    if (gBattleMons[battler].hp == gBattleMons[battler].maxHP)
+    if (!allowFullHp && IsBattlerAtMaxHp(battler))
         return BattleScript_AlreadyAtFullHp;
 
     if (ability == ABILITY_INSOMNIA

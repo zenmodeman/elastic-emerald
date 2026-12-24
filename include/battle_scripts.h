@@ -579,6 +579,7 @@ extern const u8 BattleScript_RecoilIfMiss[];
 extern const u8 BattleScript_EffectEvasionUp2[];
 extern const u8 BattleScript_MoveEffectRest[];
 extern const u8 BattleScript_MoveEffectTransform[];
+extern const u8 BattleScript_PsychGuardSubstitute[];
 extern const u8 BattleScript_MoveEffectSubstitute[];
 extern const u8 BattleScript_MoveEffectEncore[];
 extern const u8 BattleScript_MoveEffectPainSplit[];

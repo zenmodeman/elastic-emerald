@@ -798,6 +798,23 @@ static bool32 ShouldSwitchIfTrapperInParty(struct SwitchAiContext *switchContext
     return FALSE;
 }
 
+static bool32 CanFoeStallYawn(enum BattlerId foe)
+{
+    if (!IsBattlerAlive(foe) || (gBattleMons[foe].status1 & (STATUS1_SLEEP | STATUS1_FREEZE)))
+        return FALSE;
+
+    // Use recorded moves unless the AI knows the current foe's full moveset.
+    const enum Move *moves = GetMovesArray(foe);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (moves[i] != MOVE_NONE && moves[i] != MOVE_UNAVAILABLE
+         && GetMoveEffect(moves[i]) == EFFECT_PROTECT
+         && GetProtectType(GetMoveProtectMethod(moves[i])) == PROTECT_TYPE_SINGLE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 ShouldSwitchIfBadlyStatused(struct SwitchAiContext *switchContext)
 {
     bool32 switchMon = FALSE;
@@ -813,8 +830,10 @@ static bool32 ShouldSwitchIfBadlyStatused(struct SwitchAiContext *switchContext)
 
     if (gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING)
     {
-        //Yawn
-        if (gBattleMons[switchContext->battler].volatiles.yawn
+        // In singles, the current foe can stall the entire turn with Protect.
+        if (!IsDoubleBattle()
+            && gBattleMons[switchContext->battler].volatiles.yawn
+            && CanFoeStallYawn(switchContext->opposingBattler)
             && CanBeSlept(switchContext->battler, switchContext->battler, monAbility, BLOCKED_BY_SLEEP_CLAUSE)
             && gBattleMons[switchContext->battler].hp > gBattleMons[switchContext->battler].maxHP / 3
             && RandomPercentage(RNG_AI_SWITCH_YAWN, GetSwitchChance(SHOULD_SWITCH_YAWN)))
@@ -834,7 +853,7 @@ static bool32 ShouldSwitchIfBadlyStatused(struct SwitchAiContext *switchContext)
             if ((monAbility == ABILITY_NATURAL_CURE
                 || monAbility == ABILITY_SHED_SKIN
                 || monAbility == ABILITY_EARLY_BIRD)
-                || holdEffect == (HOLD_EFFECT_CURE_SLP | HOLD_EFFECT_CURE_STATUS)
+                || holdEffect == HOLD_EFFECT_CURE_SLP || holdEffect == HOLD_EFFECT_CURE_STATUS
                 || HasMoveWithEffect(switchContext->battler, EFFECT_SLEEP_TALK)
                 || (HasMoveWithEffect(switchContext->battler, EFFECT_SNORE) && gAiLogicData->effectiveness[switchContext->battler][switchContext->opposingBattler][GetBattlerMoveIndexWithEffect(switchContext->battler, EFFECT_SNORE)] >= UQ_4_12(1.0))
                 || (IsBattlerGrounded(switchContext->battler, monAbility, gAiLogicData->holdEffects[switchContext->battler])

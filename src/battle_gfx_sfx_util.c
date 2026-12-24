@@ -521,6 +521,9 @@ bool8 TryHandleLaunchBattleTableAnimation(u8 activeBattler, u8 atkBattler, u8 de
         return TRUE;
     }
 
+    if (tableId == B_ANIM_SUBSTITUTE_APPEAR)
+        gBattleSpritesDataPtr->battlerData[activeBattler].behindSubstitute = TRUE;
+
     if (tableId == B_ANIM_ILLUSION_OFF)
         gBattleStruct->illusion[activeBattler].state = ILLUSION_OFF;
 

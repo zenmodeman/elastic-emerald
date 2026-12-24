@@ -2,7 +2,10 @@
 
 ## Documentation status
 
-- **Commit # pending (Mat Block)** — Battle order and AI speed comparisons use `GetBattleMovePriority`. Mat Block gains +1 priority when the user currently has the Fighting type, stacking with Prankster.
+- **Commit # pending (Cheer, Nap Chain and Psych Guard)** — Cheer uses the setter’s party slot in the shared damage modifier. Avoid duplicate Cheer and setup without allies. Score Nap Chain recovery and Psych Guard against known physical attacks. A blocked foe can still leave a usable self effect.
+- **Commit # pending (Yawn switching)** — In singles, smart switching rolls `SHOULD_SWITCH_YAWN_PERCENTAGE` (50%) only when the current opponent is neither asleep nor frozen and has a known personal protection move. Use `GetMovesArray` so standard knowledge requires prior use and move omniscience includes unused moves. After an Eject Button switch, check the incoming Pokémon regardless of who caused drowsiness. Both checks use existing state as described in [Before adding AI state](../SKILL.md#before-adding-ai-state). Existing HP, sleep, matchup and replacement checks still apply. Other switching reasons remain independent.
+
+- **Commit # d126458bd8 (Mat Block)** — Battle order and AI speed comparisons use `GetBattleMovePriority`. Mat Block gains +1 priority when the user currently has the Fighting type, stacking with Prankster.
 
 - **Commit # pending (Cold Snap)** — Avoid blocked or duplicate Chill and curing a known physical attacker's burn. Give one viability bonus for known special offense or a direct freeze follow-up against a freezable target. Check simulated sun and Utility Umbrella when scoring application. Existing Chill halves estimated special damage in all weather.
 

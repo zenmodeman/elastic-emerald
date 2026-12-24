@@ -915,6 +915,9 @@ enum __attribute__((packed)) Move
     MOVE_COLD_SNAP,
     MOVE_CHI_STRIKE,
 
+    MOVE_CHEER,
+    MOVE_NAP_CHAIN,
+    MOVE_PSYCH_GUARD,
     MOVES_COUNT,
 
     // Z Moves

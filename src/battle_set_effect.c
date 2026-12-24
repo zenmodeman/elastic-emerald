@@ -2442,7 +2442,7 @@ static void TrySubstitute(struct BattleCalcValues *cv, struct SetEffect *se)
 
         if (se->moveEffect == MOVE_EFFECT_SUBSTITUTE)
         {
-            gBattleMons[se->effectBattler].volatiles.substituteHP = hp;
+            gBattleMons[se->effectBattler].volatiles.substituteHP = min(hp, UINT8_MAX);
         }
         else // Shed Tail
         {
@@ -2450,7 +2450,8 @@ static void TrySubstitute(struct BattleCalcValues *cv, struct SetEffect *se)
         }
 
         gBattleStruct->passiveHpUpdate[se->effectBattler] = hp;
-        BattleScriptPushAndSet(se->script, BattleScript_MoveEffectSubstitute);
+        BattleScriptPushAndSet(se->script, cv->moveEffect == EFFECT_PSYCH_GUARD
+            ? BattleScript_PsychGuardSubstitute : BattleScript_MoveEffectSubstitute);
     }
 }
 
@@ -2738,7 +2739,7 @@ static void HandleSetEffectRest(struct BattleCalcValues *cv, struct SetEffect *s
 {
     enum Ability ability = cv->abilities[se->effectBattler];
     enum HoldEffect holdEffect = cv->holdEffects[se->effectBattler];
-    const u8 *failScript = GetRestFailureScript(se->effectBattler, ability);
+    const u8 *failScript = GetRestFailureScript(se->effectBattler, ability, cv->moveEffect == EFFECT_NAP_CHAIN);
 
     if (failScript != NULL)
     {
@@ -3511,6 +3512,33 @@ void AverageBattlerStats(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
     u16 *defenderStat = GetBattlerStatPtr(&gBattleMons[battlerDef], stat);
     u16 avg = (*attackerStat + *defenderStat) / 2;
     *attackerStat = *defenderStat = avg;
+}
+
+static void HandleSetEffectCheer(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    enum BattleSide side = GetBattlerSide(cv->battlerAtk);
+    if (gBattleStruct->cheerSetter[side])
+    {
+        SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+    }
+    else if (!cv->onlyChecking)
+    {
+        gBattleStruct->cheerSetter[side] = gBattlerPartyIndexes[cv->battlerAtk] + 1;
+        PrepareStringBattleWithWait(STRINGID_CHEER, cv->battlerAtk);
+        BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
+    }
+}
+
+static void HandleSetEffectPsychGuard(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (cv->onlyChecking) return;
+
+    struct BattlePokemon *user = &gBattleMons[cv->battlerAtk];
+    struct BattlePokemon *target = &gBattleMons[se->effectBattler];
+    user->attack = (user->attack + user->spAttack) / 2;
+    target->attack = (target->attack + user->spAttack) / 2;
+    PrepareStringBattleWithWait(STRINGID_SHAREDITSPOWER, se->effectBattler);
+    BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
 }
 
 static void HandleSetEffectAverageStats(struct BattleCalcValues *cv, struct SetEffect *se)
@@ -4321,6 +4349,8 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_LASER_FOCUS] = HandleSetEffectLaserFocus,
     [MOVE_EFFECT_POWDER] = HandleSetEffectPowder,
     [MOVE_EFFECT_AQUA_RING] = HandleSetEffectAquaRing,
+    [MOVE_EFFECT_CHEER] = HandleSetEffectCheer,
+    [MOVE_EFFECT_PSYCH_GUARD] = HandleSetEffectPsychGuard,
     [MOVE_EFFECT_CHILL] = HandleSetEffectChill,
     [MOVE_EFFECT_EMBARGO] = HandleSetEffectEmbargo,
     [MOVE_EFFECT_MIRACLE_EYE] = HandleSetEffectMiracleEye,

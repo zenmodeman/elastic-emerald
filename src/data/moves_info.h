@@ -22776,6 +22776,76 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_HyperBeam,
     },
 
+    [MOVE_CHEER] =
+    {
+        .name = COMPOUND_STRING("Cheer"),
+        .description = COMPOUND_STRING(
+            "Boosts allies' damage until\n"
+            "the user faints."),
+        .effect = EFFECT_CHEER,
+        .type = TYPE_NORMAL,
+        .pp = 10,
+        .target = TARGET_USER,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .ignoresProtect = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CHEER,
+        }),
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .battleAnimScript = gBattleAnimMove_Celebrate,
+    },
+
+    [MOVE_NAP_CHAIN] =
+    {
+        .name = COMPOUND_STRING("Nap Chain"),
+        .description = COMPOUND_STRING(
+            "Makes the foe drowsy, then\n"
+            "uses Rest even at full HP."),
+        .effect = EFFECT_NAP_CHAIN,
+        .type = TYPE_NORMAL,
+        .pp = 10,
+        .target = TARGET_OPPONENT,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_YAWN,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_REST,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .battleAnimScript = gBattleAnimMove_Yawn,
+    },
+
+    [MOVE_PSYCH_GUARD] =
+    {
+        .name = COMPOUND_STRING("Psych Guard"),
+        .description = COMPOUND_STRING(
+            "Mixes Sp. Atk into both Atks.\n"
+            "Uses half HP for a decoy."),
+        .effect = EFFECT_PSYCH_GUARD,
+        .type = TYPE_PSYCHIC,
+        .pp = 10,
+        .target = TARGET_OPPONENT,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PSYCH_GUARD,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_SUBSTITUTE,
+            .argument.maxHpFraction = 2,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .battleAnimScript = gBattleAnimMove_PowerSplit,
+    },
+
     [MOVE_CHI_STRIKE] =
     {
         .name = COMPOUND_STRING("Chi Strike"),

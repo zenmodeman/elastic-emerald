@@ -1351,7 +1351,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         }
         break;
     case EFFECT_REST:
-        battleScript = GetRestFailureScript(cv->battlerAtk, cv->abilities[cv->battlerAtk]);
+        battleScript = GetRestFailureScript(cv->battlerAtk, cv->abilities[cv->battlerAtk], FALSE);
         break;
     case EFFECT_SNORE:
         if (!(gBattleMons[cv->battlerAtk].status1 & STATUS1_SLEEP)
@@ -2507,6 +2507,11 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
     return CANCELER_RESULT_SUCCESS;
 }
 
+static bool32 HasIndependentSelfEffect(const struct BattleCalcValues *cv)
+{
+    return cv->moveEffect == EFFECT_NAP_CHAIN || cv->moveEffect == EFFECT_PSYCH_GUARD;
+}
+
 static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
 {
     enum MoveTarget moveTarget = GetBattlerMoveTargetType(cv->battlerAtk, cv->move);
@@ -2527,7 +2532,7 @@ static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
             gBattleStruct->moveResultFlags[battler] = MOVE_RESULT_DOESNT_AFFECT_FOE;
     }
 
-    if (!IsAnyTargetAffected())
+    if (!IsAnyTargetAffected() && !HasIndependentSelfEffect(cv))
     {
         gBattlescriptCurrInstr = BattleScript_ButItFailed;
         gBattleStruct->eventState.atkCanceler = CANCELER_END;
@@ -2678,7 +2683,7 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
     cv->battlerDef = gBattlerTarget;
     gBattleStruct->eventState.atkCancelerBattler = 0;
 
-    if (!IsAnyTargetAffected())
+    if (!IsAnyTargetAffected() && !HasIndependentSelfEffect(cv))
     {
         gBattlescriptCurrInstr = BattleScript_MoveEnd;
         gBattleStruct->eventState.atkCanceler = CANCELER_END;
@@ -2758,6 +2763,44 @@ static enum CancelerResult CancelerStatusEffects(struct BattleCalcValues *cv)
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
 
     if (numAdditionalEffects == 0) return CANCELER_RESULT_SUCCESS;
+
+    // Check each half separately. A protected foe can still leave a valid user.
+    if (HasIndependentSelfEffect(cv))
+    {
+        cv->onlyChecking = TRUE;
+        for (u32 i = 0; i < numAdditionalEffects; i++)
+        {
+            const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(cv->move, i);
+            enum BattlerId recipient = effect->self ? cv->battlerAtk : gBattlerTarget;
+            if (!effect->self && IsBattlerMoveResultSet(recipient, MOVE_RESULT_INVALID_TARGET))
+                continue;
+
+            struct SetEffect se = {
+                .additionalEffect = effect,
+                .moveEffect = effect->moveEffect,
+                .effectBattler = recipient,
+                .primary = TRUE,
+                .certain = TRUE,
+            };
+            SetMoveEffect(cv, &se);
+            if (!se.effectFailed)
+            {
+                AddBattlerMoveResultFlag(recipient, MOVE_RESULT_VALID_STATUS_TARGET);
+                playMoveAnim = TRUE;
+            }
+            else
+            {
+                AddBattlerMoveResultFlag(recipient, MOVE_RESULT_DOESNT_AFFECT_FOE);
+            }
+        }
+        cv->onlyChecking = FALSE;
+        if (playMoveAnim)
+            return CANCELER_RESULT_SUCCESS;
+
+        gBattlescriptCurrInstr = BattleScript_ButItFailed;
+        gBattleStruct->eventState.atkCanceler = CANCELER_END;
+        return CANCELER_RESULT_END;
+    }
 
     cv->onlyChecking = TRUE;
 
@@ -4106,6 +4149,28 @@ static bool32 IsDamageMoveSelfStatChange(bool32 isSelf, enum MoveEffect moveEffe
 static enum MoveEndResult MoveEndAdditionalEffects(struct BattleCalcValues *cv)
 {
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
+
+    // These moves run once in declaration order, not in allied-side order.
+    if (HasIndependentSelfEffect(cv))
+    {
+        if (gBattleScripting.moveendState == MOVEEND_ADDITIONAL_EFFECTS_OPPOSING_SIDE)
+        {
+            while (gBattleStruct->additionalEffectsCounter < numAdditionalEffects)
+            {
+                const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(cv->move, gBattleStruct->additionalEffectsCounter);
+                enum BattlerId recipient = effect->self ? cv->battlerAtk : gBattlerTarget;
+                if (IsBattlerMoveResultSet(recipient, MOVE_RESULT_VALID_STATUS_TARGET))
+                {
+                    TryTriggerAdditionalEffect(cv, effect, recipient);
+                    return MOVEEND_RESULT_RUN_SCRIPT;
+                }
+                gBattleStruct->additionalEffectsCounter++;
+            }
+        }
+        gBattleStruct->additionalEffectsCounter = 0;
+        gBattleScripting.moveendState++;
+        return MOVEEND_RESULT_CONTINUE;
+    }
 
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {

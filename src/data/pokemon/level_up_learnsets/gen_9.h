@@ -1146,6 +1146,7 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
 static const struct LevelUpMove sWigglytuffLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_ALLURING_VOICE), // New level-up
 
+    LEVEL_UP_MOVE(1, MOVE_NAP_CHAIN), // New move
     LEVEL_UP_MOVE(1, MOVE_STOCKPILE),
     LEVEL_UP_MOVE(1, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE(1, MOVE_ROUND),
@@ -8636,6 +8637,7 @@ static const struct LevelUpMove sManectricLevelUpLearnset[] = {
 
 #if P_FAMILY_PLUSLE
 static const struct LevelUpMove sPlusleLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_CHEER), // New move
     LEVEL_UP_MOVE(1, MOVE_NUZZLE),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_PLAY_NICE),
@@ -8661,6 +8663,7 @@ static const struct LevelUpMove sPlusleLevelUpLearnset[] = {
 
 #if P_FAMILY_MINUN
 static const struct LevelUpMove sMinunLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_CHEER), // New move
     LEVEL_UP_MOVE(1, MOVE_NUZZLE),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_PLAY_NICE),
@@ -13247,6 +13250,7 @@ static const struct LevelUpMove sDarumakaLevelUpLearnset[] = {
 
 static const struct LevelUpMove sDarmanitanLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_HAMMER_ARM),
+    LEVEL_UP_MOVE(1, MOVE_PSYCH_GUARD), // New move
     LEVEL_UP_MOVE(1, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -13284,6 +13288,7 @@ static const struct LevelUpMove sDarumakaGalarLevelUpLearnset[] = {
 
 static const struct LevelUpMove sDarmanitanGalarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_ICICLE_CRASH),
+    LEVEL_UP_MOVE(1, MOVE_PSYCH_GUARD), // New move
     LEVEL_UP_MOVE(1, MOVE_ICICLE_CRASH),
     LEVEL_UP_MOVE(1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),

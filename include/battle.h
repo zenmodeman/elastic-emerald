@@ -615,6 +615,7 @@ struct EventStates
 // Cleared at the beginning of the battle. Fields need to be cleared when needed manually otherwise.
 struct BattleStruct
 {
+    u8 cheerSetter[NUM_BATTLE_SIDES]; // Party slot + 1, zero when inactive. Court Change leaves it here.
     struct BattlerState battlerState[MAX_BATTLERS_COUNT];
     struct PartyState partyState[MAX_BATTLE_TRAINERS][PARTY_SIZE];
     struct EventStates eventState;

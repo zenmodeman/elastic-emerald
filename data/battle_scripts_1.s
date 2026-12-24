@@ -541,6 +541,9 @@ BattleScript_PrintSavedMessage::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_PsychGuardSubstitute::
+	playanimation BS_ATTACKER, B_ANIM_SUBSTITUTE_APPEAR
+	waitanimation
 BattleScript_MoveEffectSubstitute::
 	healthbarupdate BS_EFFECT_BATTLER
 	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_IGNORE

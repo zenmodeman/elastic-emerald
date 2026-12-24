@@ -30,7 +30,7 @@
 
 // AI smart switching chances for bad statuses
 #define SHOULD_SWITCH_PERISH_SONG_PERCENTAGE                    100
-#define SHOULD_SWITCH_YAWN_PERCENTAGE                           100
+#define SHOULD_SWITCH_YAWN_PERCENTAGE                           50
 #define SHOULD_SWITCH_BADLY_POISONED_PERCENTAGE                 50
 #define SHOULD_SWITCH_BADLY_POISONED_STATS_RAISED_PERCENTAGE    20
 #define SHOULD_SWITCH_CURSED_PERCENTAGE                         50

@@ -20,6 +20,13 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 
 Before restoring older AI logic during an upgrade, check whether a newer commit deliberately removed or superseded it. Preserve the current design decision rather than reviving an abandoned heuristic merely because its old symbols still appear in history or tests. In particular, generalized clean-state/fast-KO switching is historical in this project; both generalized clean-state switching and weather-setter preservation have been superseded by matchup commitment. Read the current battle-AI notes and behavior summary before restoring any heuristic.
 
+## Before adding AI state
+
+- Identify whose options matter when the AI decides. For a threat the opponent can pose now, check the active opponent even if someone else applied the effect. Track the original setter only when the rule depends on ownership, such as Cheer ending when its setter faints.
+- Interpret a “revealed move” as a move known under the active AI flags by default. Use `GetMovesArray(battler)` or a helper backed by it. Standard knowledge normally requires prior use. Move omniscience and full omniscience can expose unused moves. Reserve a stricter observation check for rules that explicitly require actual use even under omniscience.
+- Before adding a field or recording hook, identify the fact that existing battle state, move knowledge and history cannot supply. Derive move properties from the known moveset at decision time whenever possible.
+- Test these distinctions independently. Change the active opponent between application and decision, then compare an unused move under standard and omniscient knowledge with a previously used move. Check singles and doubles scope separately.
+
 ## Status move scoring
 
 Keep ordinary status choices stochastic. The usual best damaging move gains +1, so a guaranteed +1 can already compete through tie-breaking. Check the combined score across effects and flags. Multiple guaranteed +1 bonuses can force the same choice as a guaranteed +2. Usually gate the second point behind a probability roll, with higher odds for a clear tactical advantage. Reserve deterministic preferences for explicit exceptions such as a trainer deliberately promoting a mechanic. Test the score distribution separately from the probability of selecting the move.
