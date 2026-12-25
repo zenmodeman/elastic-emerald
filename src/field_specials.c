@@ -4695,6 +4695,10 @@ static const struct TutorAbilityException sTutorAbilitySpeciesExceptions[] =
     // Add species/ability pairs here when an ability is only niche for a specific Pokemon.
     {SPECIES_PYROAR, ABILITY_MOXIE},
     {SPECIES_LITLEO, ABILITY_MOXIE},
+    {SPECIES_THROH, ABILITY_INNER_FOCUS},
+    {SPECIES_THROH, ABILITY_MOLD_BREAKER},
+    {SPECIES_MACHAMP, ABILITY_STEADFAST},
+    {SPECIES_CONKELDURR, ABILITY_SHEER_FORCE},
 
     {SPECIES_NONE, ABILITY_NONE},
 };

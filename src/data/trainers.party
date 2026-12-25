@@ -5231,41 +5231,77 @@ Class: Leader
 Pic: Leader Flannery
 Gender: Female
 Music: Female
-Items: Hyper Potion / Hyper Potion
 Battle Type: Singles
 AI: Smart Trainer
 
-Numel
-Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Take Down
-- Magnitude
-- Sunny Day
+Crocalor @ Eviolite  
+Ability: Unaware  
+Level: 31  
+EVs: 120 HP / 60 Atk / 16 Def / 48 SpD  
+Adamant Nature  
+IVs: 24 Atk / 18 SpA / 10 Spe  
+- Temper Flare  
+- Slack Off  
+- Protect  
+- Fire Spin  
 
-Slugma
-Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Smog
-- Light Screen
-- Sunny Day
+Pignite @ Assault Vest  
+Ability: Blaze  
+Level: 31  
+EVs: 100 HP / 120 Def / 20 SpD  
+Hardy Nature  
+IVs: 15 Atk / 12 SpA / 21 Spe  
+- Focus Punch  
+- Sucker Punch  
+- Temper Flare  
+- Trailblaze  
 
-Camerupt
-Level: 26
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Tackle
-- Sunny Day
-- Attract
+Scovillain @ Blunder Policy  
+Ability: Chlorophyll  
+Level: 32  
+EVs: 112 HP / 100 SpA / 24 SpD  
+Modest Nature  
+IVs: 24 HP / 22 Def / 25 SpA / 27 SpD / 24 Spe  
+- Temper Flare  
+- Will-O-Wisp  
+- Leech Seed  
+- Magical Leaf
 
-Torkoal @ White Herb
-Level: 29
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Sunny Day
-- Body Slam
-- Attract
+Granbull @ Custap Berry  
+Ability: Intimidate  
+Level: 32  
+Tera Type: Fire  
+EVs: 32 HP / 92 Def / 112 SpD  
+Bold Nature  
+IVs: 4 Atk  
+- Comeuppance  
+- Play Rough  
+- Temper Flare  
+- Thunder Punch  
+
+Turtonator @ Sitrus Berry  
+Ability: Shell Armor  
+Level: 32  
+EVs: 112 HP / 24 Def / 112 SpD  
+Careful Nature  
+IVs: 22 Atk / 15 Def / 14 SpA / 16 Spe  
+- Shell Trap  
+- Temper Flare  
+- Dragon Pulse  
+- Flash Cannon
+
+Torkoal @ Maranga Berry  
+Ability: Drought  
+Level: 33  
+EVs: 116 HP / 4 Atk / 32 Def / 92 SpD  
+Relaxed Nature  
+IVs: 20 Atk / 18 SpA / 16 Spe  
+- Temper Flare  
+- Stomping Tantrum  
+- Sleep Talk  
+- Rest  
+
+
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN

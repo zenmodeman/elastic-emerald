@@ -1,3 +1,3 @@
 - There may be an edge case with the Lucky Punch Chansey item locking in the case where another item is swapped onto it AND Chansey is also swapped to the PC with a caught wild mon. This is a bit lower priority since the swap feature isn't present in Tier Points mode to begin with.
 - The current decision for regenerating berries not yet seen will have issues for completely new berry patches. Since 0.3.0 intends to get to badge 5, it'll be a question of berry patch considerations past that point. 
-- Torchic v.s. Shinx: I see some cases of 106 points after the priority modifications that probably need to be re-evaluated. And based on Litleo switch chances, I'll probably need to use this opportunity to adjust resist switch logic. 
+- Union Room future ideas: the Zen Mode Darmanitan NPC within the Lavaridge Center.
