@@ -4,6 +4,9 @@
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
+#include "field_specials.h"
+#include "overworld.h"
+#include "constants/game_stat.h"
 #include "script_pokemon_util.h"
 #include "test/test.h"
 
@@ -261,4 +264,42 @@ TEST("Elastic-tests: Triumph rewards skip perfect IVs and preserve points until 
     EXPECT(GetMonData(mon, MON_DATA_MAX_HP) > oldMaxHP);
     for (u32 i = 0; i < NUM_STATS; i++)
         EXPECT_EQ(GetMonData(mon, MON_DATA_HP_IV + i), MAX_PER_STAT_IVS);
+}
+
+TEST("Elastic-tests: Triumph awards the Effort Ribbon at the cap and claiming preserves it")
+{
+    u32 points = MAX_TRIUMPH_COUNT - 1;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][1];
+
+    SetUpTriumphAward(MAX_TRIUMPH_COUNT - 2);
+    CreateMonWithIVs(mon, SPECIES_ZIGZAGOON, 20, 0, OTID_STRUCT_PLAYER_ID, 0);
+    SetMonData(mon, MON_DATA_TRIUMPH, &points);
+    gBattleTriumphPartyMask = 3;
+    u32 ribbons = GetGameStat(GAME_STAT_RECEIVED_RIBBONS);
+    AwardBattleTriumphs();
+
+    EXPECT_EQ(GetMonData(mon, MON_DATA_TRIUMPH), MAX_TRIUMPH_COUNT);
+    EXPECT_EQ(GetGameStat(GAME_STAT_RECEIVED_RIBBONS), ribbons + 1);
+    EXPECT(FlagGet(FLAG_SYS_RIBBON_GET));
+    gSpecialVar_0x8004 = 0;
+    EXPECT_EQ(ChosenMonHasEffortRibbon(), FALSE);
+    gSpecialVar_0x8004 = 1;
+    EXPECT_EQ(ChosenMonHasEffortRibbon(), TRUE);
+    EXPECT(Script_ClaimTriumphReward() > 0);
+    EXPECT_EQ(ChosenMonHasEffortRibbon(), TRUE);
+    gSpecialVar_0x8004 = PARTY_SIZE;
+    EXPECT_EQ(ChosenMonHasEffortRibbon(), FALSE);
+}
+
+TEST("Elastic-tests: Triumph does not count an existing Effort Ribbon twice")
+{
+    SetUpTriumphAward(MAX_TRIUMPH_COUNT - 1);
+    GiveMonEffortRibbon(&gParties[B_TRAINER_PLAYER][0]);
+    gSpecialVar_0x8004 = 0;
+    EXPECT_EQ(ChosenMonHasEffortRibbon(), TRUE);
+    u32 ribbons = GetGameStat(GAME_STAT_RECEIVED_RIBBONS);
+    AwardBattleTriumphs();
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), MAX_TRIUMPH_COUNT);
+    EXPECT_EQ(ChosenMonHasEffortRibbon(), TRUE);
+    EXPECT_EQ(GetGameStat(GAME_STAT_RECEIVED_RIBBONS), ribbons);
 }

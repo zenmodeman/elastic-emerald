@@ -46,3 +46,23 @@ script OldaleTown_PokemonCenter_2F_Furret {
     release
     end
 }
+
+script(global) OldaleTown_PokemonCenter_2F_EventScript_Machines {
+    lock
+    faceplayer
+    if (flag(FLAG_RESOURCE_MODE)) {
+        msgbox(format("I used my last TM on a Pokémon I ended up leaving in the PC…"))
+        msgbox(format("The Underdog Meister reimburses TM use for weaker Pokémon, those who have a Max Tier Points value less than 3."))
+        msgbox(format("So now, I check if I should give a TM to one of these Pokémon first."))
+    } else {
+        msgbox(format("When I was young, a TM broke after one use. We'd save one for months for fear we'd never find another!"))
+        msgbox(format("These new TMs can teach a move over and over without breaking. How convenient things are now!"))
+    }
+    release
+    end
+}
+
+script(global) OldaleTown_PokemonCenter_2F_EventScript_WonderTrade {
+    msgbox(format("We may be able to offer Wonder Trades here someday. Please check back later!"), MSGBOX_NPC)
+    end
+}

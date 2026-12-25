@@ -34,4 +34,4 @@ OldaleRuins_EventScript_Maniac_Text_1:
 	.string "Maybe they have something to do with\n"
 	.string "gems like these. Then again, there's\l"
 	.string "probably no truth behind any of this,\l"
-	.string "but it's fun to imagine!$"
+	.string "but I need to investigate more!$"

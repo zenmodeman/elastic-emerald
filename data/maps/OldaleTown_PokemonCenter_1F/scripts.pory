@@ -27,12 +27,35 @@ script(global) OldaleTown_PokemonCenter_1F_EventScript_Tutor {
 }
 
 script(global) OldaleTown_PokemonCenter_1F_EventScript_Gentleman {
-    msgbox(OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("Have you heard of the Underdog Meister? He's a wealthy fellow who thinks some Pokémon never get a fair chance."))
+    if (flag(FLAG_RESOURCE_MODE)) {
+        msgbox(format("If your Pokémon's Max Tier Points are 2 or less, he pays for lessons here and at the Move Relearner's. Even if you've run out of points!"))
+        msgbox(format("He'll even reimburse you for any TMs you use on them!"))
+        msgbox(format("Thinking of showing him a powerful Pokémon that hasn't evolved yet? You can't fool the Meister! He considers what it could become, too!"))
+    } else {
+        msgbox(format("Take a Pokémon with 30 Triumph Points to the service station here to claim its reward."))
+        msgbox(format("The lower its Max Tier Points, the more IVs you can have maximized! Quite the philanthropist, isn't he?"))
+    }
+    release
     end
 }
 
 script(global) OldaleTown_PokemonCenter_1F_EventScript_Boy {
-    msgbox(OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat, MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("This center's helper lady can teach tutor moves! The more badges you have, the better moves you can get."))
+
+    if (flag(FLAG_RESOURCE_MODE)) {
+        msgbox(format("I wanted to teach every Pokémon I caught a new move! Then I realized how quickly I'd run out of Tutor Points…"))
+        msgbox(format("Now I check what everyone can learn before I decide who gets a lesson."))
+        msgbox(format("You get more points for gaining gym badges, but I need those moves to make my team strong enough to begin with..."))
+    } else {
+        msgbox(format("I have her teach more tutor moves whenever I catch a new Pokémon, since the lessons are free!"))
+        msgbox(format("Some Pokémon can learn moves I'd never have expected. Sometimes one move is enough to earn a spot on my team!"))
+    }
+    release
     end
 }
 
@@ -43,9 +66,9 @@ script(global) OldaleTown_PokemonCenter_1F_EventScript_Girl {
     msgbox(format("There's a Trainer up there who's just crazy about Furret! I only went up to pet it, and we talked about Double Battles for an hour!"))
     msgbox(format("If you've battled tons with a Sentret or Furret, I'll bet you two would hit it off!"))
     if (flag(FLAG_SYS_POKEDEX_GET)) {
-        msgbox(format("Oh, have you been to the Union Room yet?"))
+        msgbox(format("Oh, have you been to the Union Room upstairs yet?"))
     } else {
-        msgbox(format("Once you get a Pokédex, you can visit the Union Room, too!"))
+        msgbox(format("Once you get a Pokédex, you can visit the Union Room upstairs, too!"))
     }
     msgbox(format("Trainers from other regions drop by. You might even trade for a Pokémon from halfway around the world!"))
     release
@@ -71,18 +94,4 @@ script(global) OldaleTown_PokemonCenter_1F_EventScript_FatMan {
     }
     release
     end
-}
-
-text(local) OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC {
-    "That PC in the corner there is\n"
-    "for any POKéMON TRAINER to use.\p"
-    "Naturally, that means you're welcome\n"
-    "to use it, too."
-}
-
-text(local) OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat {
-    "POKéMON CENTERS are great!\p"
-    "You can use their services as much\n"
-    "as you like, and it's all for free.\l"
-    "You never have to worry!"
 }

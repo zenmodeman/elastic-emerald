@@ -3636,7 +3636,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, enum PartySlot 
 
     // EV Mode unlocks EVs gradually: two capped stats plus six spare EVs.
     evCap = GetEVStatCap();
-    maxAllowedEVs = evCap == 0 ? 0 : evCap * 2 + 6;
+    maxAllowedEVs = TotalEVsForStatCap(evCap);
 
     // Get item hold effect
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
@@ -5105,7 +5105,7 @@ void MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
     u8 stat;
     u8 bonus;
     u32 evCap = GetEVStatCap();
-    u32 currentEVCap = evCap == 0 ? 0 : evCap * 2 + 6;
+    u32 currentEVCap = TotalEVsForStatCap(evCap);
 
     if (!FlagGet(FLAG_EV_MODE))
         return;

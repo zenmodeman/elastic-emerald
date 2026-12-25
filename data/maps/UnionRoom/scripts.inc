@@ -104,41 +104,50 @@ UnionRoom_Finn:
 # 65 "data/maps/UnionRoom/scripts.pory"
 	msgbox UnionRoom_Finn_Text_1
 # 66 "data/maps/UnionRoom/scripts.pory"
-	msgbox UnionRoom_Finn_Text_2, MSGBOX_YESNO
+	msgbox UnionRoom_Finn_Text_2
 # 67 "data/maps/UnionRoom/scripts.pory"
-	compare VAR_RESULT, NO
-	goto_if_eq UnionRoom_Finn_5
-# 70 "data/maps/UnionRoom/scripts.pory"
-	special ChoosePartyMon
+	msgbox UnionRoom_Finn_Text_3
+# 68 "data/maps/UnionRoom/scripts.pory"
+	goto_if_set FLAG_EV_MODE, UnionRoom_Finn_5
+UnionRoom_Finn_4:
 # 71 "data/maps/UnionRoom/scripts.pory"
-	compare VAR_0x8004, PARTY_SIZE
-	goto_if_ge UnionRoom_Finn_8
-# 74 "data/maps/UnionRoom/scripts.pory"
-	setvar VAR_0x8005, INGAME_TRADE_GALAR_ZIGZAGOON
-# 75 "data/maps/UnionRoom/scripts.pory"
-	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
-# 76 "data/maps/UnionRoom/scripts.pory"
-	copyvar VAR_0x8009, VAR_RESULT
-# 77 "data/maps/UnionRoom/scripts.pory"
-	specialvar VAR_RESULT, GetTradeSpecies
-# 78 "data/maps/UnionRoom/scripts.pory"
-	compare VAR_RESULT, VAR_0x8009
-	goto_if_ne UnionRoom_Finn_11
-# 82 "data/maps/UnionRoom/scripts.pory"
-	bufferpartymonnick STR_VAR_1, VAR_0x8004
-# 83 "data/maps/UnionRoom/scripts.pory"
-	msgbox UnionRoom_Finn_Text_4, MSGBOX_YESNO
-# 84 "data/maps/UnionRoom/scripts.pory"
+	msgbox UnionRoom_Finn_Text_5, MSGBOX_YESNO
+# 72 "data/maps/UnionRoom/scripts.pory"
 	compare VAR_RESULT, NO
-	goto_if_eq UnionRoom_Finn_14
+	goto_if_eq UnionRoom_Finn_8
+# 75 "data/maps/UnionRoom/scripts.pory"
+	special ChoosePartyMon
+# 76 "data/maps/UnionRoom/scripts.pory"
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge UnionRoom_Finn_11
+# 79 "data/maps/UnionRoom/scripts.pory"
+	setvar VAR_0x8005, INGAME_TRADE_GALAR_ZIGZAGOON
+# 80 "data/maps/UnionRoom/scripts.pory"
+	specialvar VAR_RESULT, GetTradeSpecies
+# 81 "data/maps/UnionRoom/scripts.pory"
+	compare VAR_RESULT, SPECIES_ZIGZAGOON
+	goto_if_ne UnionRoom_Finn_15
+UnionRoom_Finn_13:
+# 85 "data/maps/UnionRoom/scripts.pory"
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+# 86 "data/maps/UnionRoom/scripts.pory"
+	specialvar VAR_RESULT, ChosenMonHasEffortRibbon
 # 87 "data/maps/UnionRoom/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq UnionRoom_Finn_19
+# 91 "data/maps/UnionRoom/scripts.pory"
+	msgbox UnionRoom_Finn_Text_8, MSGBOX_YESNO
+# 92 "data/maps/UnionRoom/scripts.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq UnionRoom_Finn_22
+# 95 "data/maps/UnionRoom/scripts.pory"
 	special CreateInGameTradePokemon
-# 88 "data/maps/UnionRoom/scripts.pory"
+# 96 "data/maps/UnionRoom/scripts.pory"
 	special DoInGameTradeScene
-# 89 "data/maps/UnionRoom/scripts.pory"
+# 97 "data/maps/UnionRoom/scripts.pory"
 	setflag FLAG_OLDALE_ZIGZAGOON_TRADED
-# 90 "data/maps/UnionRoom/scripts.pory"
-	msgbox UnionRoom_Finn_Text_5
+# 98 "data/maps/UnionRoom/scripts.pory"
+	msgbox UnionRoom_Finn_Text_9
 	return
 
 UnionRoom_Finn_2:
@@ -147,29 +156,45 @@ UnionRoom_Finn_2:
 	return
 
 UnionRoom_Finn_5:
-	return
+# 69 "data/maps/UnionRoom/scripts.pory"
+	msgbox UnionRoom_Finn_Text_4
+	goto UnionRoom_Finn_4
 
 UnionRoom_Finn_8:
 	return
 
 UnionRoom_Finn_11:
-# 79 "data/maps/UnionRoom/scripts.pory"
-	msgbox UnionRoom_Finn_Text_3
 	return
 
 UnionRoom_Finn_14:
+# 82 "data/maps/UnionRoom/scripts.pory"
+	msgbox UnionRoom_Finn_Text_6
+	return
+
+UnionRoom_Finn_15:
+# 81 "data/maps/UnionRoom/scripts.pory"
+	compare VAR_RESULT, SPECIES_LINOONE
+	goto_if_ne UnionRoom_Finn_14
+	goto UnionRoom_Finn_13
+
+UnionRoom_Finn_19:
+# 88 "data/maps/UnionRoom/scripts.pory"
+	msgbox UnionRoom_Finn_Text_7
+	return
+
+UnionRoom_Finn_22:
 	return
 
 
 UnionRoom_Visitor2::
-# 94 "data/maps/UnionRoom/scripts.pory"
+# 102 "data/maps/UnionRoom/scripts.pory"
 	compare VAR_TEMP_0, MAP_OLDALE_TOWN_POKEMON_CENTER_2F
 	goto_if_eq UnionRoom_Visitor2_2
 UnionRoom_Visitor2_1:
 	end
 
 UnionRoom_Visitor2_2:
-# 95 "data/maps/UnionRoom/scripts.pory"
+# 103 "data/maps/UnionRoom/scripts.pory"
 	msgbox UnionRoom_Visitor2_Text_0, MSGBOX_NPC
 	goto UnionRoom_Visitor2_1
 
@@ -205,7 +230,7 @@ UnionRoom_EventScript_Attendant_Text_0:
 
 UnionRoom_Finn_Text_0:
 # 62 "data/maps/UnionRoom/scripts.pory"
-	.string "Your Zigzagoon's been digging through\n"
+	.string "Your old partner's been digging through\n"
 	.string "my rucksack. Found a biscuit I'd lost on\l"
 	.string "the train back in Galar!$"
 
@@ -218,26 +243,49 @@ UnionRoom_Finn_Text_1:
 
 UnionRoom_Finn_Text_2:
 # 66 "data/maps/UnionRoom/scripts.pory"
-	.string "Fancy trading a Hoenn Zigzagoon for my\n"
-	.string "Galarian Zigzagoon, Riff?$"
+	.string "I'm looking for a Hoenn Zigzagoon or\n"
+	.string "Linoone with an Effort Ribbon.$"
 
 UnionRoom_Finn_Text_3:
-# 79 "data/maps/UnionRoom/scripts.pory"
-	.string "I'm after the brown-striped Zigzagoon\n"
-	.string "from Hoenn.$"
+# 67 "data/maps/UnionRoom/scripts.pory"
+	.string "The league automatically gives these\n"
+	.string "ribbons out if you max out a Pokémon's\l"
+	.string "Triumph Points.$"
 
 UnionRoom_Finn_Text_4:
-# 83 "data/maps/UnionRoom/scripts.pory"
+# 69 "data/maps/UnionRoom/scripts.pory"
+	.string "But I hear someone gives them out for\n"
+	.string "maxing out a Pokémon's effort values\l"
+	.string "too.$"
+
+UnionRoom_Finn_Text_5:
+# 71 "data/maps/UnionRoom/scripts.pory"
+	.string "Fancy trading one for my Galarian\n"
+	.string "Zigzagoon, Riff?$"
+
+UnionRoom_Finn_Text_6:
+# 82 "data/maps/UnionRoom/scripts.pory"
+	.string "I'm after a Zigzagoon or Linoone from\n"
+	.string "Hoenn. The brown-striped kind!$"
+
+UnionRoom_Finn_Text_7:
+# 88 "data/maps/UnionRoom/scripts.pory"
+	.string "I don't see an Effort Ribbon on\n"
+	.string "{STR_VAR_1}. Come back when you've\l"
+	.string "earned one!$"
+
+UnionRoom_Finn_Text_8:
+# 91 "data/maps/UnionRoom/scripts.pory"
 	.string "Trade {STR_VAR_1} for Riff? Any\n"
 	.string "held item goes with your Pokémon.$"
 
-UnionRoom_Finn_Text_5:
-# 90 "data/maps/UnionRoom/scripts.pory"
+UnionRoom_Finn_Text_9:
+# 98 "data/maps/UnionRoom/scripts.pory"
 	.string "Cheers! Riff loves a good scrap. Take\n"
 	.string "care of him!$"
 
 UnionRoom_Visitor2_Text_0:
-# 95 "data/maps/UnionRoom/scripts.pory"
+# 103 "data/maps/UnionRoom/scripts.pory"
 	.string "I hike all over Sinnoh. On Mt. Coronet I\n"
 	.string "can follow my footprints back through\l"
 	.string "the snow. Here I took one wrong turn\l"

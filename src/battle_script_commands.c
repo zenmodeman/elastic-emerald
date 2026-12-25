@@ -5793,7 +5793,8 @@ static u32 GetBattleMonCatchRate(struct BattlePokemon *battleMon)
         species = battleMon->species;
     else
         species = battleMon->volatiles.transformedMonSpecies;
-    return gSpeciesInfo[species].catchRate;
+    u32 rate = gSpeciesInfo[species].catchRate;
+    return GetMonoType() != TYPE_NONE ? max(rate, 75u) : rate;
 }
 
 static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)

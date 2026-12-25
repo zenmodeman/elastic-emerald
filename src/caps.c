@@ -135,7 +135,7 @@ u32 GetCurrentEVCap(void)
     return MAX_TOTAL_EVS;
 }
 
-u32 GetEVStatCap(void)
+u16 GetEVStatCap(void)
 {
     if (!FlagGet(FLAG_EV_MODE))
         return 0;
@@ -155,4 +155,34 @@ u32 GetEVStatCap(void)
         return 48;
 
     return 36;
+}
+
+u16 GetTrainingEVTotal(void)
+{
+    return TotalEVsForStatCap(GetEVStatCap());
+}
+
+u16 GetTradeObedienceLevel(void)
+{
+    if (FlagGet(FLAG_BADGE08_GET))
+        return MAX_LEVEL;
+
+    u16 obedienceLevel = 15;
+
+    if (FlagGet(FLAG_BADGE01_GET)) // Stone Badge
+        obedienceLevel = 20;
+    if (FlagGet(FLAG_BADGE02_GET)) // Knuckle Badge
+        obedienceLevel = 30;
+    if (FlagGet(FLAG_BADGE03_GET)) // Dynamo Badge
+        obedienceLevel = 40;
+    if (FlagGet(FLAG_BADGE04_GET)) // Heat Badge
+        obedienceLevel = 50;
+    if (FlagGet(FLAG_BADGE05_GET)) // Balance Badge
+        obedienceLevel = 60;
+    if (FlagGet(FLAG_BADGE06_GET)) // Feather Badge
+        obedienceLevel = 70;
+    if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
+        obedienceLevel = 80;
+
+    return obedienceLevel;
 }

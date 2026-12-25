@@ -1,49 +1,56 @@
-# 1 "data/maps/OldaleTown_Mart/scripts.pory"
-
-# 2 "data/maps/OldaleTown_Mart/scripts.pory"
-
-# 3 "data/maps/OldaleTown_Mart/scripts.pory"
 OldaleTown_Mart_MapScripts::
-# 4 "data/maps/OldaleTown_Mart/scripts.pory"
 	.byte 0
-# 5 "data/maps/OldaleTown_Mart/scripts.pory"
 
-# 6 "data/maps/OldaleTown_Mart/scripts.pory"
 
-# 7 "data/maps/OldaleTown_Mart/scripts.pory"
 OldaleTown_Mart_EventScript_Woman::
+# 4 "data/maps/OldaleTown_Mart/scripts.pory"
+	lock
+# 5 "data/maps/OldaleTown_Mart/scripts.pory"
+	faceplayer
+# 6 "data/maps/OldaleTown_Mart/scripts.pory"
+	msgbox OldaleTown_Mart_EventScript_Woman_Text_0
+# 7 "data/maps/OldaleTown_Mart/scripts.pory"
+	msgbox OldaleTown_Mart_EventScript_Woman_Text_1
 # 8 "data/maps/OldaleTown_Mart/scripts.pory"
-	msgbox OldaleTown_Mart_Text_ImGoingToBuyPokeBalls, MSGBOX_NPC
+	msgbox OldaleTown_Mart_EventScript_Woman_Text_2
 # 9 "data/maps/OldaleTown_Mart/scripts.pory"
+	release
 	end
-# 10 "data/maps/OldaleTown_Mart/scripts.pory"
 
-# 11 "data/maps/OldaleTown_Mart/scripts.pory"
+
 OldaleTown_Mart_EventScript_Boy::
-# 12 "data/maps/OldaleTown_Mart/scripts.pory"
-	msgbox OldaleTown_Mart_Text_RestoreHPWithPotion, MSGBOX_NPC
-# 13 "data/maps/OldaleTown_Mart/scripts.pory"
-	end
 # 14 "data/maps/OldaleTown_Mart/scripts.pory"
-
+	lock
 # 15 "data/maps/OldaleTown_Mart/scripts.pory"
-OldaleTown_Mart_Text_ImGoingToBuyPokeBalls:
+	faceplayer
 # 16 "data/maps/OldaleTown_Mart/scripts.pory"
-	.string "I'm going to buy a bunch of POKé BALLS\n"
+	msgbox OldaleTown_Mart_EventScript_Boy_Text_0
 # 17 "data/maps/OldaleTown_Mart/scripts.pory"
-	.string "and catch a bunch of POKéMON!$"
-# 18 "data/maps/OldaleTown_Mart/scripts.pory"
-
+	compare VAR_MONOTYPE, TYPE_GHOST
+	goto_if_eq OldaleTown_Mart_EventScript_Boy_2
+# 17 "data/maps/OldaleTown_Mart/scripts.pory"
+	compare VAR_MONOTYPE, TYPE_DRAGON - 1
+	goto_if_eq OldaleTown_Mart_EventScript_Boy_2
 # 19 "data/maps/OldaleTown_Mart/scripts.pory"
-OldaleTown_Mart_Text_RestoreHPWithPotion:
-# 20 "data/maps/OldaleTown_Mart/scripts.pory"
-	.string "If a POKéMON gets hurt and loses its HP\n"
-# 21 "data/maps/OldaleTown_Mart/scripts.pory"
-	.string "and faints, it won't be able to battle.\p"
+	compare VAR_MONOTYPE, TYPE_NONE
+	goto_if_ne OldaleTown_Mart_EventScript_Boy_3
+OldaleTown_Mart_EventScript_Boy_1:
 # 22 "data/maps/OldaleTown_Mart/scripts.pory"
-	.string "To prevent your POKéMON from fainting,\n"
+	msgbox OldaleTown_Mart_EventScript_Boy_Text_3
 # 23 "data/maps/OldaleTown_Mart/scripts.pory"
-	.string "restore its HP with a POTION.$"
+	release
+	end
+
+OldaleTown_Mart_EventScript_Boy_2:
+# 18 "data/maps/OldaleTown_Mart/scripts.pory"
+	msgbox OldaleTown_Mart_EventScript_Boy_Text_1
+	goto OldaleTown_Mart_EventScript_Boy_1
+
+OldaleTown_Mart_EventScript_Boy_3:
+# 20 "data/maps/OldaleTown_Mart/scripts.pory"
+	msgbox OldaleTown_Mart_EventScript_Boy_Text_2
+	goto OldaleTown_Mart_EventScript_Boy_1
+
 
 OldaleTown_Mart_EventScript_Clerk::
 # 28 "data/maps/OldaleTown_Mart/scripts.pory"
@@ -212,6 +219,46 @@ Oldale_StockedMartItemsResourcefulEVs:
 # 95 "data/maps/OldaleTown_Mart/scripts.pory"
 	.2byte ITEM_GREPA_BERRY
 	.2byte ITEM_NONE
+
+OldaleTown_Mart_EventScript_Woman_Text_0:
+# 6 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "My daughter really wants to catch a\n"
+	.string "Hoppip or Rowlet from one of the trees\l"
+	.string "here in Oldale.$"
+
+OldaleTown_Mart_EventScript_Woman_Text_1:
+# 7 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "But the last time she went, she forgot\n"
+	.string "she had no Poké Balls, how silly.$"
+
+OldaleTown_Mart_EventScript_Woman_Text_2:
+# 8 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "I'm also getting some Potions in case\n"
+	.string "they get hard to catch for her.$"
+
+OldaleTown_Mart_EventScript_Boy_Text_0:
+# 16 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "Wild Pokémon below level 13 are easier\n"
+	.string "to catch! The lower their level, the\l"
+	.string "better your chances.$"
+
+OldaleTown_Mart_EventScript_Boy_Text_1:
+# 18 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "You specialize in one type? Even a\n"
+	.string "tricky Pokémon like Dreepy is easier for\l"
+	.string "specialists to catch!$"
+
+OldaleTown_Mart_EventScript_Boy_Text_2:
+# 20 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "Trainers who specialize in one type\n"
+	.string "even have an easier time catching some\l"
+	.string "of the toughest Pokémon!$"
+
+OldaleTown_Mart_EventScript_Boy_Text_3:
+# 22 "data/maps/OldaleTown_Mart/scripts.pory"
+	.string "I'm stocking up for Route 101. I saw a\n"
+	.string "Scorbunny in the grass there! They\l"
+	.string "used to only be in Galar!$"
 
 OldaleTown_Mart_EventScript_Clerk_Text_0:
 # 30 "data/maps/OldaleTown_Mart/scripts.pory"

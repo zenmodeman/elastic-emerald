@@ -267,3 +267,30 @@ WILD_BATTLE_TEST("Capture: ball data is properly set in captured pokemon")
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_POKEBALL), GetItemSecondaryId(item));
     }
 }
+
+WILD_BATTLE_TEST("Elastic-tests: Monotype floors base catch rates before low-level bonuses")
+{
+    u32 recordedOdds, expectedOdds, species, setting, level;
+
+    // At full HP a regular Poké Ball gives one third of the base rate.
+    PARAMETRIZE(species = SPECIES_DREEPY, setting = TYPE_NONE, level = 13, expectedOdds = 15);
+    PARAMETRIZE(species = SPECIES_DREEPY, setting = TYPE_GHOST, level = 13, expectedOdds = 25);
+    PARAMETRIZE(species = SPECIES_DREEPY, setting = TYPE_DRAGON - 1, level = 10, expectedOdds = 40);
+    PARAMETRIZE(species = SPECIES_DITTO, setting = TYPE_NORMAL, level = 13, expectedOdds = 25);
+    PARAMETRIZE(species = SPECIES_CLEFFA, setting = TYPE_FAIRY - 1, level = 13, expectedOdds = 50);
+
+    GIVEN {
+        ASSUME(gSpeciesInfo[SPECIES_DREEPY].catchRate == 45);
+        VarSet(VAR_MONOTYPE, setting);
+        WITH_CONFIG(B_LOW_LEVEL_CATCH_BONUS, GEN_9);
+        WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(species) { Level(level); }
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_POKE_BALL); }
+    } SCENE {
+        CATCHING_CHANCE(&recordedOdds);
+    } THEN {
+        EXPECT_EQ(recordedOdds, expectedOdds);
+    }
+}

@@ -10,6 +10,8 @@ extern u16 gScrollableMultichoice_ScrollOffset;
 struct Pokemon;
 s8 GetWeakSplitMaxStatForMon(struct Pokemon *mon);
 u8 GetLeadMonIndex(void);
+void GiveMonEffortRibbon(struct Pokemon *mon);
+u16 ChosenMonHasEffortRibbon(void);
 bool8 IsDestinationBoxFull(void);
 u16 GetPCBoxToSendMon(void);
 bool8 InMultiPartnerRoom(void);

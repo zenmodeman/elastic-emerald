@@ -63,7 +63,7 @@ OldaleTown_EventScript_TownSign::
 # 32 "data/maps/OldaleTown/scripts.pory"
 OldaleTown_EventScript_Girl::
 # 33 "data/maps/OldaleTown/scripts.pory"
-	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
+	msgbox OldaleTown_Text_CenterRest, MSGBOX_NPC
 # 34 "data/maps/OldaleTown/scripts.pory"
 	end
 # 35 "data/maps/OldaleTown/scripts.pory"
@@ -681,270 +681,282 @@ OldaleTown_Movement_ReturnToOriginalPosition:
 # 341 "data/maps/OldaleTown/scripts.pory"
 
 # 342 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_SavingMyProgress:
+OldaleTown_Text_CenterRest:
 # 343 "data/maps/OldaleTown/scripts.pory"
-	.string "I want to take a rest, so I'm saving my\n"
+	.string "I asked to take a little rest at the\n"
 # 344 "data/maps/OldaleTown/scripts.pory"
-	.string "progress.$"
+	.string "Pokémon Center.\p"
 # 345 "data/maps/OldaleTown/scripts.pory"
-
+	.string "When I woke up, eight whole hours\n"
 # 346 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_IWorkAtPokemonMart:
+	.string "had gone by! Some nap…$"
 # 347 "data/maps/OldaleTown/scripts.pory"
-	.string "Hi!\n"
+
 # 348 "data/maps/OldaleTown/scripts.pory"
-	.string "I work at a POKéMON MART.\p"
+OldaleTown_Text_IWorkAtPokemonMart:
 # 349 "data/maps/OldaleTown/scripts.pory"
-	.string "Can I get you to come with me?$"
+	.string "Hi!\n"
 # 350 "data/maps/OldaleTown/scripts.pory"
-
+	.string "I work at a POKéMON MART.\p"
 # 351 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_ThisIsAPokemonMart:
+	.string "Can I get you to come with me?$"
 # 352 "data/maps/OldaleTown/scripts.pory"
-	.string "This is a POKéMON MART.\n"
+
 # 353 "data/maps/OldaleTown/scripts.pory"
-	.string "Just look for our blue roof.\p"
+OldaleTown_Text_ThisIsAPokemonMart:
 # 354 "data/maps/OldaleTown/scripts.pory"
-	.string "We sell a variety of goods including\n"
+	.string "This is a POKéMON MART.\n"
 # 355 "data/maps/OldaleTown/scripts.pory"
-	.string "POKé BALLS for catching POKéMON.\p"
+	.string "Just look for our blue roof.\p"
 # 356 "data/maps/OldaleTown/scripts.pory"
-	.string "Here, I'd like you to have this as\n"
+	.string "We sell a variety of goods including\n"
 # 357 "data/maps/OldaleTown/scripts.pory"
-	.string "a promotional item.$"
+	.string "POKé BALLS for catching POKéMON.\p"
 # 358 "data/maps/OldaleTown/scripts.pory"
-
+	.string "Here, I'd like you to have this as\n"
 # 359 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_PotionExplanation:
+	.string "a promotional item.$"
 # 360 "data/maps/OldaleTown/scripts.pory"
-	.string "A POTION can be used anytime, so it's\n"
+
 # 361 "data/maps/OldaleTown/scripts.pory"
-	.string "even more useful than a POKéMON CENTER\l"
+OldaleTown_Text_PotionExplanation:
 # 362 "data/maps/OldaleTown/scripts.pory"
-	.string "in certain situations.$"
+	.string "A POTION can be used anytime, so it's\n"
 # 363 "data/maps/OldaleTown/scripts.pory"
-
+	.string "even more useful than a POKéMON CENTER\l"
 # 364 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_WaitDontComeInHere:
+	.string "in certain situations.$"
 # 365 "data/maps/OldaleTown/scripts.pory"
-	.string "Aaaaah! Wait!\n"
+
 # 366 "data/maps/OldaleTown/scripts.pory"
-	.string "Please don't come in here.\p"
+OldaleTown_Text_WaitDontComeInHere:
 # 367 "data/maps/OldaleTown/scripts.pory"
-	.string "I just discovered the footprints of\n"
+	.string "Aaaaah! Wait!\n"
 # 368 "data/maps/OldaleTown/scripts.pory"
-	.string "a rare POKéMON!\p"
+	.string "Please don't come in here.\p"
 # 369 "data/maps/OldaleTown/scripts.pory"
-	.string "Wait until I finish sketching\n"
-# 370 "data/maps/OldaleTown/scripts.pory"
-	.string "them, okay?$"
-# 371 "data/maps/OldaleTown/scripts.pory"
-
-# 372 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_DiscoveredFootprints:
-# 373 "data/maps/OldaleTown/scripts.pory"
 	.string "I just discovered the footprints of\n"
-# 374 "data/maps/OldaleTown/scripts.pory"
+# 370 "data/maps/OldaleTown/scripts.pory"
 	.string "a rare POKéMON!\p"
-# 375 "data/maps/OldaleTown/scripts.pory"
+# 371 "data/maps/OldaleTown/scripts.pory"
 	.string "Wait until I finish sketching\n"
-# 376 "data/maps/OldaleTown/scripts.pory"
+# 372 "data/maps/OldaleTown/scripts.pory"
 	.string "them, okay?$"
+# 373 "data/maps/OldaleTown/scripts.pory"
+
+# 374 "data/maps/OldaleTown/scripts.pory"
+OldaleTown_Text_DiscoveredFootprints:
+# 375 "data/maps/OldaleTown/scripts.pory"
+	.string "I just discovered the footprints of\n"
+# 376 "data/maps/OldaleTown/scripts.pory"
+	.string "a rare POKéMON!\p"
 # 377 "data/maps/OldaleTown/scripts.pory"
-
+	.string "Wait until I finish sketching\n"
 # 378 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_FinishedSketchingFootprints:
+	.string "them, okay?$"
 # 379 "data/maps/OldaleTown/scripts.pory"
-	.string "I finished sketching the footprints of\n"
+
 # 380 "data/maps/OldaleTown/scripts.pory"
-	.string "a rare POKéMON.\p"
+OldaleTown_Text_FinishedSketchingFootprints:
 # 381 "data/maps/OldaleTown/scripts.pory"
-	.string "But it turns out they were only my\n"
+	.string "I finished sketching the footprints of\n"
 # 382 "data/maps/OldaleTown/scripts.pory"
-	.string "own footprints…$"
+	.string "a rare POKéMON.\p"
 # 383 "data/maps/OldaleTown/scripts.pory"
-
+	.string "But it turns out they were only my\n"
 # 384 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_MayLetsGoBack:
+	.string "own footprints…\p"
 # 385 "data/maps/OldaleTown/scripts.pory"
-	.string "MAY: {PLAYER}{KUN}!\n"
+	.string "But west of here on Route 102, I saw\n"
 # 386 "data/maps/OldaleTown/scripts.pory"
-	.string "Over here!\l"
+	.string "tiny paw prints rimmed with frost!\p"
 # 387 "data/maps/OldaleTown/scripts.pory"
-	.string "Let's hurry home!$"
+	.string "Have you ever heard of a white Vulpix\n"
 # 388 "data/maps/OldaleTown/scripts.pory"
-
+	.string "living in Hoenn?$"
 # 389 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_BrendanLetsGoBack:
-# 390 "data/maps/OldaleTown/scripts.pory"
-	.string "BRENDAN: I'm heading back to my dad's\n"
-# 391 "data/maps/OldaleTown/scripts.pory"
-	.string "LAB now.\l"
-# 392 "data/maps/OldaleTown/scripts.pory"
-	.string "{PLAYER}, you should hustle back, too.$"
-# 393 "data/maps/OldaleTown/scripts.pory"
 
+# 390 "data/maps/OldaleTown/scripts.pory"
+OldaleTown_Text_MayLetsGoBack:
+# 391 "data/maps/OldaleTown/scripts.pory"
+	.string "MAY: {PLAYER}{KUN}!\n"
+# 392 "data/maps/OldaleTown/scripts.pory"
+	.string "Over here!\l"
+# 393 "data/maps/OldaleTown/scripts.pory"
+	.string "Let's hurry home!$"
 # 394 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Text_TownSign:
+
 # 395 "data/maps/OldaleTown/scripts.pory"
-	.string "OLDALE TOWN\n"
+OldaleTown_Text_BrendanLetsGoBack:
 # 396 "data/maps/OldaleTown/scripts.pory"
+	.string "BRENDAN: I'm heading back to my dad's\n"
+# 397 "data/maps/OldaleTown/scripts.pory"
+	.string "LAB now.\l"
+# 398 "data/maps/OldaleTown/scripts.pory"
+	.string "{PLAYER}, you should hustle back, too.$"
+# 399 "data/maps/OldaleTown/scripts.pory"
+
+# 400 "data/maps/OldaleTown/scripts.pory"
+OldaleTown_Text_TownSign:
+# 401 "data/maps/OldaleTown/scripts.pory"
+	.string "OLDALE TOWN\n"
+# 402 "data/maps/OldaleTown/scripts.pory"
 	.string "“Where things start off scarce.”$"
 
 OldaleTown_EventScript_Fisherman::
-# 412 "data/maps/OldaleTown/scripts.pory"
+# 418 "data/maps/OldaleTown/scripts.pory"
 	lock
-# 413 "data/maps/OldaleTown/scripts.pory"
+# 419 "data/maps/OldaleTown/scripts.pory"
 	faceplayer
-# 414 "data/maps/OldaleTown/scripts.pory"
+# 420 "data/maps/OldaleTown/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_OLD_ROD, OldaleTown_EventScript_Fisherman_2
-# 431 "data/maps/OldaleTown/scripts.pory"
+# 437 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_Fisherman_Text_3
 OldaleTown_EventScript_Fisherman_1:
-# 433 "data/maps/OldaleTown/scripts.pory"
+# 439 "data/maps/OldaleTown/scripts.pory"
 	release
 	end
 
 OldaleTown_EventScript_Fisherman_2:
-# 415 "data/maps/OldaleTown/scripts.pory"
+# 421 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_Fisherman_Text_0, MSGBOX_YESNO
-# 416 "data/maps/OldaleTown/scripts.pory"
+# 422 "data/maps/OldaleTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq OldaleTown_EventScript_Fisherman_5
-# 428 "data/maps/OldaleTown/scripts.pory"
+# 434 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_Fisherman_Text_2
 	goto OldaleTown_EventScript_Fisherman_1
 
 OldaleTown_EventScript_Fisherman_5:
-# 417 "data/maps/OldaleTown/scripts.pory"
+# 423 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_Fisherman_Text_1
-# 418 "data/maps/OldaleTown/scripts.pory"
+# 424 "data/maps/OldaleTown/scripts.pory"
 	giveitem ITEM_OLD_ROD
-# 419 "data/maps/OldaleTown/scripts.pory"
+# 425 "data/maps/OldaleTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq OldaleTown_EventScript_Fisherman_9
-# 424 "data/maps/OldaleTown/scripts.pory"
+# 430 "data/maps/OldaleTown/scripts.pory"
 	setflag FLAG_RECEIVED_OLD_ROD
-# 425 "data/maps/OldaleTown/scripts.pory"
+# 431 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_Text_ThrowInFishingAdvice
 	goto OldaleTown_EventScript_Fisherman_1
 
 OldaleTown_EventScript_Fisherman_9:
-# 420 "data/maps/OldaleTown/scripts.pory"
+# 426 "data/maps/OldaleTown/scripts.pory"
 	call Common_EventScript_ShowBagIsFull
-# 421 "data/maps/OldaleTown/scripts.pory"
+# 427 "data/maps/OldaleTown/scripts.pory"
 	release
 	end
 
 
 OldaleTown_EventScript_Taxi::
-# 438 "data/maps/OldaleTown/scripts.pory"
+# 444 "data/maps/OldaleTown/scripts.pory"
 	lock
-# 439 "data/maps/OldaleTown/scripts.pory"
+# 445 "data/maps/OldaleTown/scripts.pory"
 	faceplayer
-# 440 "data/maps/OldaleTown/scripts.pory"
+# 446 "data/maps/OldaleTown/scripts.pory"
 	call OldaleTown_EventScript_TaxiConversation
-# 441 "data/maps/OldaleTown/scripts.pory"
+# 447 "data/maps/OldaleTown/scripts.pory"
 	release
 	end
 
 
 OldaleTown_EventScript_TaxiConversation::
-# 446 "data/maps/OldaleTown/scripts.pory"
+# 452 "data/maps/OldaleTown/scripts.pory"
 	goto_if_unset FLAG_SYS_FLY_GET, OldaleTown_EventScript_TaxiConversation_2
-# 454 "data/maps/OldaleTown/scripts.pory"
+# 460 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_TaxiConversation_Text_3
 OldaleTown_EventScript_TaxiConversation_1:
 	return
 
 OldaleTown_EventScript_TaxiConversation_2:
-# 447 "data/maps/OldaleTown/scripts.pory"
+# 453 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_TaxiConversation_Text_0
-# 448 "data/maps/OldaleTown/scripts.pory"
+# 454 "data/maps/OldaleTown/scripts.pory"
 	playfanfare MUS_OBTAIN_ITEM
-# 449 "data/maps/OldaleTown/scripts.pory"
+# 455 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_TaxiConversation_Text_1
-# 450 "data/maps/OldaleTown/scripts.pory"
+# 456 "data/maps/OldaleTown/scripts.pory"
 	waitfanfare
-# 451 "data/maps/OldaleTown/scripts.pory"
+# 457 "data/maps/OldaleTown/scripts.pory"
 	setflag FLAG_SYS_FLY_GET
-# 452 "data/maps/OldaleTown/scripts.pory"
+# 458 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_TaxiConversation_Text_2
 	goto OldaleTown_EventScript_TaxiConversation_1
 
 
 OldaleTown_EventScript_TaxiTriggerU2::
-# 460 "data/maps/OldaleTown/scripts.pory"
-	call OldaleTown_EventScript_TaxiNoticePlayer
-# 461 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiU2
-# 462 "data/maps/OldaleTown/scripts.pory"
-	goto OldaleTown_EventScript_TaxiFinishApproach
-	return
-
-
-OldaleTown_EventScript_TaxiTriggerU2L::
 # 466 "data/maps/OldaleTown/scripts.pory"
 	call OldaleTown_EventScript_TaxiNoticePlayer
 # 467 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiU2L
+	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiU2
 # 468 "data/maps/OldaleTown/scripts.pory"
 	goto OldaleTown_EventScript_TaxiFinishApproach
 	return
 
 
-OldaleTown_EventScript_TaxiTriggerFromNorthLeft::
+OldaleTown_EventScript_TaxiTriggerU2L::
 # 472 "data/maps/OldaleTown/scripts.pory"
 	call OldaleTown_EventScript_TaxiNoticePlayer
 # 473 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiFromNorthLeft
+	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiU2L
 # 474 "data/maps/OldaleTown/scripts.pory"
 	goto OldaleTown_EventScript_TaxiFinishApproach
 	return
 
 
-OldaleTown_EventScript_TaxiTriggerU2R::
+OldaleTown_EventScript_TaxiTriggerFromNorthLeft::
 # 478 "data/maps/OldaleTown/scripts.pory"
 	call OldaleTown_EventScript_TaxiNoticePlayer
 # 479 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiU2R
+	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiFromNorthLeft
 # 480 "data/maps/OldaleTown/scripts.pory"
 	goto OldaleTown_EventScript_TaxiFinishApproach
 	return
 
 
-OldaleTown_EventScript_TaxiTriggerFromNorthRight::
+OldaleTown_EventScript_TaxiTriggerU2R::
 # 484 "data/maps/OldaleTown/scripts.pory"
 	call OldaleTown_EventScript_TaxiNoticePlayer
 # 485 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiFromNorthRight
+	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiU2R
 # 486 "data/maps/OldaleTown/scripts.pory"
 	goto OldaleTown_EventScript_TaxiFinishApproach
 	return
 
 
-OldaleTown_EventScript_TaxiNoticePlayer::
+OldaleTown_EventScript_TaxiTriggerFromNorthRight::
 # 490 "data/maps/OldaleTown/scripts.pory"
-	goto_if_set FLAG_SYS_FLY_GET, OldaleTown_EventScript_TaxiNoticePlayer_2
-# 493 "data/maps/OldaleTown/scripts.pory"
-	lockall
-# 494 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_OLDALE_RIDE_CALLER_MAN, OldaleTown_Movement_TaxiFaceUp
-# 495 "data/maps/OldaleTown/scripts.pory"
-	waitmovement 0
+	call OldaleTown_EventScript_TaxiNoticePlayer
+# 491 "data/maps/OldaleTown/scripts.pory"
+	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerApproachTaxiFromNorthRight
+# 492 "data/maps/OldaleTown/scripts.pory"
+	goto OldaleTown_EventScript_TaxiFinishApproach
+	return
+
+
+OldaleTown_EventScript_TaxiNoticePlayer::
 # 496 "data/maps/OldaleTown/scripts.pory"
-	playse SE_PIN
-# 497 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_OLDALE_RIDE_CALLER_MAN, Common_Movement_ExclamationMark
-# 498 "data/maps/OldaleTown/scripts.pory"
-	waitmovement 0
+	goto_if_set FLAG_SYS_FLY_GET, OldaleTown_EventScript_TaxiNoticePlayer_2
 # 499 "data/maps/OldaleTown/scripts.pory"
-	applymovement LOCALID_OLDALE_RIDE_CALLER_MAN, Common_Movement_Delay48
+	lockall
 # 500 "data/maps/OldaleTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_OLDALE_RIDE_CALLER_MAN, OldaleTown_Movement_TaxiFaceUp
 # 501 "data/maps/OldaleTown/scripts.pory"
-	msgbox OldaleTown_EventScript_TaxiNoticePlayer_Text_0
+	waitmovement 0
 # 502 "data/maps/OldaleTown/scripts.pory"
+	playse SE_PIN
+# 503 "data/maps/OldaleTown/scripts.pory"
+	applymovement LOCALID_OLDALE_RIDE_CALLER_MAN, Common_Movement_ExclamationMark
+# 504 "data/maps/OldaleTown/scripts.pory"
+	waitmovement 0
+# 505 "data/maps/OldaleTown/scripts.pory"
+	applymovement LOCALID_OLDALE_RIDE_CALLER_MAN, Common_Movement_Delay48
+# 506 "data/maps/OldaleTown/scripts.pory"
+	waitmovement 0
+# 507 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_TaxiNoticePlayer_Text_0
+# 508 "data/maps/OldaleTown/scripts.pory"
 	closemessage
 	return
 
@@ -953,251 +965,251 @@ OldaleTown_EventScript_TaxiNoticePlayer_2:
 
 
 OldaleTown_EventScript_TaxiFinishApproach::
-# 507 "data/maps/OldaleTown/scripts.pory"
+# 513 "data/maps/OldaleTown/scripts.pory"
 	waitmovement 0
-# 508 "data/maps/OldaleTown/scripts.pory"
+# 514 "data/maps/OldaleTown/scripts.pory"
 	call OldaleTown_EventScript_TaxiConversation
-# 509 "data/maps/OldaleTown/scripts.pory"
+# 515 "data/maps/OldaleTown/scripts.pory"
 	releaseall
 	end
 
 
-# 513 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Movement_TaxiFaceUp:
-# 514 "data/maps/OldaleTown/scripts.pory"
-	face_up
-# 515 "data/maps/OldaleTown/scripts.pory"
-	step_end
-
-# 518 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Movement_PlayerApproachTaxiU2:
 # 519 "data/maps/OldaleTown/scripts.pory"
-	walk_down
+OldaleTown_Movement_TaxiFaceUp:
 # 520 "data/maps/OldaleTown/scripts.pory"
+	face_up
+# 521 "data/maps/OldaleTown/scripts.pory"
 	step_end
 
-# 523 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Movement_PlayerApproachTaxiU2L:
 # 524 "data/maps/OldaleTown/scripts.pory"
-	walk_right
+OldaleTown_Movement_PlayerApproachTaxiU2:
 # 525 "data/maps/OldaleTown/scripts.pory"
 	walk_down
 # 526 "data/maps/OldaleTown/scripts.pory"
 	step_end
 
 # 529 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Movement_PlayerApproachTaxiFromNorthLeft:
+OldaleTown_Movement_PlayerApproachTaxiU2L:
 # 530 "data/maps/OldaleTown/scripts.pory"
 	walk_right
 # 531 "data/maps/OldaleTown/scripts.pory"
-	walk_right
-# 532 "data/maps/OldaleTown/scripts.pory"
 	walk_down
-# 533 "data/maps/OldaleTown/scripts.pory"
+# 532 "data/maps/OldaleTown/scripts.pory"
 	step_end
 
+# 535 "data/maps/OldaleTown/scripts.pory"
+OldaleTown_Movement_PlayerApproachTaxiFromNorthLeft:
 # 536 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Movement_PlayerApproachTaxiU2R:
+	walk_right
 # 537 "data/maps/OldaleTown/scripts.pory"
-	walk_left
+	walk_right
 # 538 "data/maps/OldaleTown/scripts.pory"
 	walk_down
 # 539 "data/maps/OldaleTown/scripts.pory"
 	step_end
 
 # 542 "data/maps/OldaleTown/scripts.pory"
-OldaleTown_Movement_PlayerApproachTaxiFromNorthRight:
+OldaleTown_Movement_PlayerApproachTaxiU2R:
 # 543 "data/maps/OldaleTown/scripts.pory"
 	walk_left
 # 544 "data/maps/OldaleTown/scripts.pory"
-	walk_left
-# 545 "data/maps/OldaleTown/scripts.pory"
 	walk_down
-# 546 "data/maps/OldaleTown/scripts.pory"
+# 545 "data/maps/OldaleTown/scripts.pory"
+	step_end
+
+# 548 "data/maps/OldaleTown/scripts.pory"
+OldaleTown_Movement_PlayerApproachTaxiFromNorthRight:
+# 549 "data/maps/OldaleTown/scripts.pory"
+	walk_left
+# 550 "data/maps/OldaleTown/scripts.pory"
+	walk_left
+# 551 "data/maps/OldaleTown/scripts.pory"
+	walk_down
+# 552 "data/maps/OldaleTown/scripts.pory"
 	step_end
 
 OldaleTown_EventScript_RuinsSign::
-# 550 "data/maps/OldaleTown/scripts.pory"
+# 556 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_RuinsSign_Text_0, MSGBOX_SIGN
 	return
 
 
 OldaleTown_EventScript_MintCollector::
-# 556 "data/maps/OldaleTown/scripts.pory"
-	lock
-# 557 "data/maps/OldaleTown/scripts.pory"
-	faceplayer
-# 558 "data/maps/OldaleTown/scripts.pory"
-	goto_if_unset FLAG_RESOURCE_MODE, OldaleTown_EventScript_MintCollector_2
 # 562 "data/maps/OldaleTown/scripts.pory"
-	goto_if_set FLAG_BOUGHT_SERIOUS_MINTS, OldaleTown_EventScript_MintCollector_3
-# 565 "data/maps/OldaleTown/scripts.pory"
-	msgbox OldaleTown_EventScript_MintCollector_Text_4
-# 566 "data/maps/OldaleTown/scripts.pory"
-	msgbox OldaleTown_EventScript_MintCollector_Text_5
-# 567 "data/maps/OldaleTown/scripts.pory"
-	showmoneybox 0, 0
+	lock
+# 563 "data/maps/OldaleTown/scripts.pory"
+	faceplayer
+# 564 "data/maps/OldaleTown/scripts.pory"
+	goto_if_unset FLAG_RESOURCE_MODE, OldaleTown_EventScript_MintCollector_2
 # 568 "data/maps/OldaleTown/scripts.pory"
+	goto_if_set FLAG_BOUGHT_SERIOUS_MINTS, OldaleTown_EventScript_MintCollector_3
+# 571 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_4
+# 572 "data/maps/OldaleTown/scripts.pory"
+	msgbox OldaleTown_EventScript_MintCollector_Text_5
+# 573 "data/maps/OldaleTown/scripts.pory"
+	showmoneybox 0, 0
+# 574 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_6, MSGBOX_YESNO
-# 569 "data/maps/OldaleTown/scripts.pory"
+# 575 "data/maps/OldaleTown/scripts.pory"
 	hidemoneybox
-# 570 "data/maps/OldaleTown/scripts.pory"
+# 576 "data/maps/OldaleTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq OldaleTown_EventScript_MintCollector_7
 OldaleTown_EventScript_MintCollector_1:
-# 587 "data/maps/OldaleTown/scripts.pory"
+# 593 "data/maps/OldaleTown/scripts.pory"
 	release
 	end
 
 OldaleTown_EventScript_MintCollector_2:
-# 559 "data/maps/OldaleTown/scripts.pory"
+# 565 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_0
-# 560 "data/maps/OldaleTown/scripts.pory"
+# 566 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_1
-# 561 "data/maps/OldaleTown/scripts.pory"
+# 567 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_2
 	goto OldaleTown_EventScript_MintCollector_1
 
 OldaleTown_EventScript_MintCollector_3:
-# 563 "data/maps/OldaleTown/scripts.pory"
+# 569 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_3
 	goto OldaleTown_EventScript_MintCollector_1
 
 OldaleTown_EventScript_MintCollector_7:
-# 571 "data/maps/OldaleTown/scripts.pory"
+# 577 "data/maps/OldaleTown/scripts.pory"
 	checkmoney 12000
-# 572 "data/maps/OldaleTown/scripts.pory"
+# 578 "data/maps/OldaleTown/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq OldaleTown_EventScript_MintCollector_9
-# 575 "data/maps/OldaleTown/scripts.pory"
+# 581 "data/maps/OldaleTown/scripts.pory"
 	giveitem ITEM_SERIOUS_MINT, 12
-# 576 "data/maps/OldaleTown/scripts.pory"
+# 582 "data/maps/OldaleTown/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq OldaleTown_EventScript_MintCollector_12
-# 582 "data/maps/OldaleTown/scripts.pory"
+# 588 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_9
 	goto OldaleTown_EventScript_MintCollector_1
 
 OldaleTown_EventScript_MintCollector_9:
-# 573 "data/maps/OldaleTown/scripts.pory"
+# 579 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_7
 	goto OldaleTown_EventScript_MintCollector_1
 
 OldaleTown_EventScript_MintCollector_12:
-# 577 "data/maps/OldaleTown/scripts.pory"
+# 583 "data/maps/OldaleTown/scripts.pory"
 	removemoney 12000
-# 578 "data/maps/OldaleTown/scripts.pory"
+# 584 "data/maps/OldaleTown/scripts.pory"
 	setflag FLAG_BOUGHT_SERIOUS_MINTS
-# 579 "data/maps/OldaleTown/scripts.pory"
+# 585 "data/maps/OldaleTown/scripts.pory"
 	playse SE_SHOP
-# 580 "data/maps/OldaleTown/scripts.pory"
+# 586 "data/maps/OldaleTown/scripts.pory"
 	msgbox OldaleTown_EventScript_MintCollector_Text_8
 	goto OldaleTown_EventScript_MintCollector_1
 
 
 OldaleTown_EventScript_Fisherman_Text_0:
-# 415 "data/maps/OldaleTown/scripts.pory"
+# 421 "data/maps/OldaleTown/scripts.pory"
 	.string "This is one of my favorite fishing\n"
 	.string "spots. Are you getting the itch to\l"
 	.string "fish?$"
 
 OldaleTown_EventScript_Fisherman_Text_1:
-# 417 "data/maps/OldaleTown/scripts.pory"
+# 423 "data/maps/OldaleTown/scripts.pory"
 	.string "I hear you, and I like what you're\n"
 	.string "saying! I'll give you one of my fishing\l"
 	.string "rods.$"
 
 OldaleTown_EventScript_Fisherman_Text_2:
-# 428 "data/maps/OldaleTown/scripts.pory"
+# 434 "data/maps/OldaleTown/scripts.pory"
 	.string "Oh, is that so?\n That's too bad, then.$"
 
 OldaleTown_EventScript_Fisherman_Text_3:
-# 431 "data/maps/OldaleTown/scripts.pory"
+# 437 "data/maps/OldaleTown/scripts.pory"
 	.string "Hope you're having a good time fishing!$"
 
 OldaleTown_EventScript_TaxiConversation_Text_0:
-# 447 "data/maps/OldaleTown/scripts.pory"
+# 453 "data/maps/OldaleTown/scripts.pory"
 	.string "Hello, I manage the Corviknight ride\n"
 	.string "system. I see you're missing out, so I'll\l"
 	.string "give you a ride caller free of charge.$"
 
 OldaleTown_EventScript_TaxiConversation_Text_1:
-# 449 "data/maps/OldaleTown/scripts.pory"
+# 455 "data/maps/OldaleTown/scripts.pory"
 	.string "{PLAYER} received the Corviknight\n"
 	.string "Ride Caller!$"
 
 OldaleTown_EventScript_TaxiConversation_Text_2:
-# 452 "data/maps/OldaleTown/scripts.pory"
+# 458 "data/maps/OldaleTown/scripts.pory"
 	.string "You should be able to Fly from your menu\n"
 	.string "when you're outdoors. Hope you enjoy!$"
 
 OldaleTown_EventScript_TaxiConversation_Text_3:
-# 454 "data/maps/OldaleTown/scripts.pory"
+# 460 "data/maps/OldaleTown/scripts.pory"
 	.string "Being able to fly is great isn't it? I'm\n"
 	.string "glad to offer my services in Hoenn.$"
 
 OldaleTown_EventScript_TaxiNoticePlayer_Text_0:
-# 501 "data/maps/OldaleTown/scripts.pory"
+# 507 "data/maps/OldaleTown/scripts.pory"
 	.string "Oh! You there! I haven't told you about\n"
 	.string "our Corviknight ride service yet. Come\l"
 	.string "here a moment, would you?$"
 
 OldaleTown_EventScript_RuinsSign_Text_0:
-# 550 "data/maps/OldaleTown/scripts.pory"
+# 556 "data/maps/OldaleTown/scripts.pory"
 	.string "Oldale Ruins\n"
 	.string "An Enigmatic Link to the Past.$"
 
 OldaleTown_EventScript_MintCollector_Text_0:
-# 559 "data/maps/OldaleTown/scripts.pory"
+# 565 "data/maps/OldaleTown/scripts.pory"
 	.string "I'm purchasing a bunch of Serious Mints\n"
 	.string "from this Mart!$"
 
 OldaleTown_EventScript_MintCollector_Text_1:
-# 560 "data/maps/OldaleTown/scripts.pory"
+# 566 "data/maps/OldaleTown/scripts.pory"
 	.string "Mints are very valuable for serious\n"
 	.string "trainers, and most Marts only sell\l"
 	.string "certain types of mints.$"
 
 OldaleTown_EventScript_MintCollector_Text_2:
-# 561 "data/maps/OldaleTown/scripts.pory"
+# 567 "data/maps/OldaleTown/scripts.pory"
 	.string "Once I got all the ones my team needs, I\n"
 	.string "might sell them in other towns for\l"
 	.string "profit.$"
 
 OldaleTown_EventScript_MintCollector_Text_3:
-# 563 "data/maps/OldaleTown/scripts.pory"
+# 569 "data/maps/OldaleTown/scripts.pory"
 	.string "I made a killing on those mints!$"
 
 OldaleTown_EventScript_MintCollector_Text_4:
-# 565 "data/maps/OldaleTown/scripts.pory"
+# 571 "data/maps/OldaleTown/scripts.pory"
 	.string "This mart ran out of Serious Mints and I\n"
 	.string "bought the last ones!$"
 
 OldaleTown_EventScript_MintCollector_Text_5:
-# 566 "data/maps/OldaleTown/scripts.pory"
+# 572 "data/maps/OldaleTown/scripts.pory"
 	.string "I can sell your a dozen if you'd like, but\n"
 	.string "at twice the usual price.$"
 
 OldaleTown_EventScript_MintCollector_Text_6:
-# 568 "data/maps/OldaleTown/scripts.pory"
+# 574 "data/maps/OldaleTown/scripts.pory"
 	.string "Buy 12 Serious Mints for ¥12,000?$"
 
 OldaleTown_EventScript_MintCollector_Text_7:
-# 573 "data/maps/OldaleTown/scripts.pory"
+# 579 "data/maps/OldaleTown/scripts.pory"
 	.string "You're a little short. Come back when\n"
 	.string "you've got enough!$"
 
 OldaleTown_EventScript_MintCollector_Text_8:
-# 580 "data/maps/OldaleTown/scripts.pory"
+# 586 "data/maps/OldaleTown/scripts.pory"
 	.string "Pleasure doing business with you!$"
 
 OldaleTown_EventScript_MintCollector_Text_9:
-# 582 "data/maps/OldaleTown/scripts.pory"
+# 588 "data/maps/OldaleTown/scripts.pory"
 	.string "Make room in your Bag or PC and come\n"
 	.string "back. I'll hold them for you!$"
 
 OldaleTown_Text_ThrowInFishingAdvice::
-# 398 "data/maps/OldaleTown/scripts.pory"
+# 404 "data/maps/OldaleTown/scripts.pory"
 	.string "And, as an added bonus, I'll even throw\n"
 	.string "in a little fishing advice!\p"
 	.string "First, you want to face the water,\n"

@@ -665,3 +665,7 @@ gSpecials::
 	def_special ChooseMonForFollowMeTutor, waitstate=1
 	def_special GetRecommendedLevel
 	def_special Script_ClaimTriumphReward
+	def_special GetTradeObedienceLevel
+	def_special GetEVStatCap
+	def_special GetTrainingEVTotal
+	def_special ChosenMonHasEffortRibbon

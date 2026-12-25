@@ -42,179 +42,282 @@ OldaleTown_PokemonCenter_1F_EventScript_Tutor::
 
 OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
 # 30 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
-	msgbox OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC
+	lock
+# 31 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	faceplayer
+# 32 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_0
+# 33 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	goto_if_set FLAG_RESOURCE_MODE, OldaleTown_PokemonCenter_1F_EventScript_Gentleman_2
+# 38 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_4
+# 39 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_5
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_1:
+# 41 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	release
 	end
+
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_2:
+# 34 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_1
+# 35 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_2
+# 36 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_3
+	goto OldaleTown_PokemonCenter_1F_EventScript_Gentleman_1
 
 
 OldaleTown_PokemonCenter_1F_EventScript_Boy::
-# 35 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
-	msgbox OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat, MSGBOX_NPC
+# 46 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	lock
+# 47 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	faceplayer
+# 48 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_0
+# 50 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	goto_if_set FLAG_RESOURCE_MODE, OldaleTown_PokemonCenter_1F_EventScript_Boy_2
+# 55 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_4
+# 56 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_5
+OldaleTown_PokemonCenter_1F_EventScript_Boy_1:
+# 58 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	release
 	end
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_2:
+# 51 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_1
+# 52 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_2
+# 53 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_3
+	goto OldaleTown_PokemonCenter_1F_EventScript_Boy_1
 
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl::
-# 40 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 63 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	lock
-# 41 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 64 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	faceplayer
-# 42 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 65 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_0
-# 43 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 66 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_1
-# 44 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 67 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_2
-# 45 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 68 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	goto_if_set FLAG_SYS_POKEDEX_GET, OldaleTown_PokemonCenter_1F_EventScript_Girl_2
-# 48 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 71 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_4
 OldaleTown_PokemonCenter_1F_EventScript_Girl_1:
-# 50 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 73 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_5
-# 51 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 74 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	release
 	end
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl_2:
-# 46 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 69 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_3
 	goto OldaleTown_PokemonCenter_1F_EventScript_Girl_1
 
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan::
-# 56 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 79 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	lock
-# 57 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 80 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	faceplayer
-# 58 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 81 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	specialvar VAR_RESULT, IsDebugModeEnabled
-# 59 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 82 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq OldaleTown_PokemonCenter_1F_EventScript_FatMan_2
-# 67 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 90 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_6
-# 68 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 91 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_7
-# 69 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 92 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_8
-# 70 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 93 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_9
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_1:
-# 72 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 95 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	release
 	end
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_2:
-# 60 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 83 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_0
-# 61 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 84 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_1
-# 62 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 85 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_2
-# 63 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 86 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_3
-# 64 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 87 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_4
-# 65 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 88 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	msgbox OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_5
 	goto OldaleTown_PokemonCenter_1F_EventScript_FatMan_1
 
 
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_0:
+# 32 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "Have you heard of the Underdog\n"
+	.string "Meister? He's a wealthy fellow who\l"
+	.string "thinks some Pokémon never get a fair\l"
+	.string "chance.$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_1:
+# 34 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "If your Pokémon's Max Tier Points are 2\n"
+	.string "or less, he pays for lessons here and at\l"
+	.string "the Move Relearner's. Even if you've run\l"
+	.string "out of points!$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_2:
+# 35 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "He'll even reimburse you for any TMs you\n"
+	.string "use on them!$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_3:
+# 36 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "Thinking of showing him a powerful\n"
+	.string "Pokémon that hasn't evolved yet? You\l"
+	.string "can't fool the Meister! He considers\l"
+	.string "what it could become, too!$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_4:
+# 38 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "Take a Pokémon with 30 Triumph Points\n"
+	.string "to the service station here to claim its\l"
+	.string "reward.$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Gentleman_Text_5:
+# 39 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "The lower its Max Tier Points, the more\n"
+	.string "IVs you can have maximized! Quite the\l"
+	.string "philanthropist, isn't he?$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_0:
+# 48 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "This center's helper lady can teach\n"
+	.string "tutor moves! The more badges you have,\l"
+	.string "the better moves you can get.$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_1:
+# 51 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "I wanted to teach every Pokémon I\n"
+	.string "caught a new move! Then I realized how\l"
+	.string "quickly I'd run out of Tutor Points…$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_2:
+# 52 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "Now I check what everyone can learn\n"
+	.string "before I decide who gets a lesson.$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_3:
+# 53 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "You get more points for gaining gym\n"
+	.string "badges, but I need those moves to make\l"
+	.string "my team strong enough to begin with...$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_4:
+# 55 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "I have her teach more tutor moves\n"
+	.string "whenever I catch a new Pokémon, since\l"
+	.string "the lessons are free!$"
+
+OldaleTown_PokemonCenter_1F_EventScript_Boy_Text_5:
+# 56 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+	.string "Some Pokémon can learn moves I'd never\n"
+	.string "have expected. Sometimes one move is\l"
+	.string "enough to earn a spot on my team!$"
+
 OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_0:
-# 42 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 65 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Real Pokémon enthusiasts gather\n"
 	.string "upstairs at Pokémon Centers!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_1:
-# 43 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 66 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "There's a Trainer up there who's just\n"
 	.string "crazy about Furret! I only went up to\l"
 	.string "pet it, and we talked about Double\l"
 	.string "Battles for an hour!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_2:
-# 44 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 67 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "If you've battled tons with a Sentret\n"
 	.string "or Furret, I'll bet you two would hit it\l"
 	.string "off!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_3:
-# 46 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 69 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Oh, have you been to the Union Room\n"
-	.string "yet?$"
+	.string "upstairs yet?$"
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_4:
-# 48 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 71 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Once you get a Pokédex, you can visit\n"
-	.string "the Union Room, too!$"
+	.string "the Union Room upstairs, too!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_Girl_Text_5:
-# 50 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 73 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Trainers from other regions drop by.\n"
 	.string "You might even trade for a Pokémon from\l"
 	.string "halfway around the world!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_0:
-# 60 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 83 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Ah, you're a special debug game player!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_1:
-# 61 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 84 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "During a fight, you can press SELECT to\n"
 	.string "open the battle debug menu.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_2:
-# 62 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 85 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "You can get hidden information like\n"
 	.string "even what the opponent will do.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_3:
-# 63 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 86 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Careful, though! You can actually\n"
 	.string "change a POKéMON's stats in there!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_4:
-# 64 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 87 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "If you want to play more honest, turn\n"
 	.string "debug mode off, and you still get some\l"
 	.string "more limited info from the battle menu,\l"
 	.string "so long as you have a Pokedex.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_5:
-# 65 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 88 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "You can also unlock the overworld debug\n"
 	.string "menu by pressing R + START!$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_6:
-# 67 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 90 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Calculating damage by yourself is too\n"
 	.string "difficult.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_7:
-# 68 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 91 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Luckily, if you have a Pokedex, you can\n"
 	.string "press SELECT during a battle to check\l"
 	.string "battle info.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_8:
-# 69 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 92 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "It tells you opponent information and\n"
 	.string "even possible damage they could do.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_FatMan_Text_9:
-# 70 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
+# 93 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
 	.string "Just remember the maximum range damage\n"
 	.string "includes critical hits.$"
-
-OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC:
-# 76 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
-	.string "That PC in the corner there is\n"
-	.string "for any POKéMON TRAINER to use.\p"
-	.string "Naturally, that means you're welcome\n"
-	.string "to use it, too.$"
-
-OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat:
-# 83 "data/maps/OldaleTown_PokemonCenter_1F/scripts.pory"
-	.string "POKéMON CENTERS are great!\p"
-	.string "You can use their services as much\n"
-	.string "as you like, and it's all for free.\l"
-	.string "You never have to worry!$"

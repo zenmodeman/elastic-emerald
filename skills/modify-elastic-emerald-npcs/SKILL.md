@@ -185,6 +185,8 @@ The middle desk in each Hoenn Center uses `UnionRoom_Entrance`. Keep the Pokéde
 
 For party trades, reject `VAR_0x8004 >= PARTY_SIZE` after `ChoosePartyMon`. Its cancel value is `PARTY_SLOT_CANCEL`. Keep the selected slot in `VAR_0x8004` and the trade ID in `VAR_0x8005` through creation and animation.
 
+Finn accepts a Hoenn Zigzagoon or Linoone with an Effort Ribbon. Use `ChosenMonHasEffortRibbon` after validating the party slot and species. The ribbon can come from Slateport or reaching the Triumph cap, and stays after claiming the IV reward.
+
 The Oldale Follow Me tutor uses a dedicated party action so the compatibility labels and teaching decision share the species and Triumph check. Only scores from 20 through `MAX_TRIUMPH_COUNT` qualify. The claimed-reward sentinel is outside that range. Teaching spends no points and leaves normal teachable lists unchanged. Below 20, selecting a Sentret or Furret returns `FOLLOW_ME_TUTOR_UNQUALIFIED` with its party slot in `VAR_0x8004`. Branch on that result before `Script_BufferChosenMonTriumph` replaces it with the point total.
 
 Pokémon followers are enabled globally. The offline Union Room uses normal indoor follower rules. Keep space for the first live party Pokémon during scripted movement. Use `FLAG_TEMP_HIDE_FOLLOWER` only on maps that need to suppress it. Indoor sprites larger than 32×32 are already excluded by `UpdateFollowingPokemon`.

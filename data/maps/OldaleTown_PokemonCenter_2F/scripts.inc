@@ -90,6 +90,38 @@ OldaleTown_PokemonCenter_2F_Furret::
 	end
 
 
+OldaleTown_PokemonCenter_2F_EventScript_Machines::
+# 51 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	lock
+# 52 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	faceplayer
+# 53 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	goto_if_set FLAG_RESOURCE_MODE, OldaleTown_PokemonCenter_2F_EventScript_Machines_2
+# 58 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_3
+# 59 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_4
+OldaleTown_PokemonCenter_2F_EventScript_Machines_1:
+# 61 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	release
+	end
+
+OldaleTown_PokemonCenter_2F_EventScript_Machines_2:
+# 54 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_0
+# 55 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_1
+# 56 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_2
+	goto OldaleTown_PokemonCenter_2F_EventScript_Machines_1
+
+
+OldaleTown_PokemonCenter_2F_EventScript_WonderTrade::
+# 66 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	msgbox OldaleTown_PokemonCenter_2F_EventScript_WonderTrade_Text_0, MSGBOX_NPC
+	end
+
+
 OldaleTown_PokemonCenter_2F_Tutor_Text_0:
 # 12 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
 	.string "Furret's my favorite Pokémon! People\n"
@@ -161,3 +193,36 @@ OldaleTown_PokemonCenter_2F_Furret_Text_0:
 # 44 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
 	.string "Furret stretched up on its hind legs.\n"
 	.string "Everyone turned to look!$"
+
+OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_0:
+# 54 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	.string "I used my last TM on a Pokémon I ended\n"
+	.string "up leaving in the PC…$"
+
+OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_1:
+# 55 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	.string "The Underdog Meister reimburses TM use\n"
+	.string "for weaker Pokémon, those who have a\l"
+	.string "Max Tier Points value less than 3.$"
+
+OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_2:
+# 56 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	.string "So now, I check if I should give a TM to\n"
+	.string "one of these Pokémon first.$"
+
+OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_3:
+# 58 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	.string "When I was young, a TM broke after one\n"
+	.string "use. We'd save one for months for fear\l"
+	.string "we'd never find another!$"
+
+OldaleTown_PokemonCenter_2F_EventScript_Machines_Text_4:
+# 59 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	.string "These new TMs can teach a move over\n"
+	.string "and over without breaking. How\l"
+	.string "convenient things are now!$"
+
+OldaleTown_PokemonCenter_2F_EventScript_WonderTrade_Text_0:
+# 66 "data/maps/OldaleTown_PokemonCenter_2F/scripts.pory"
+	.string "We may be able to offer Wonder Trades\n"
+	.string "here someday. Please check back later!$"

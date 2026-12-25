@@ -28,6 +28,7 @@
 #include "event_data.h"
 #include "evolution_scene.h"
 #include "frontier_util.h"
+#include "field_specials.h"
 #include "field_weather.h"
 #include "follower_npc.h"
 #include "graphics.h"
@@ -5251,6 +5252,8 @@ void AwardBattleTriumphs(void)
             u32 award = (sBattleTriumphBonusPartyMask & (1u << i)) ? 2 : 1;
             triumph = min(triumph + award, MAX_TRIUMPH_COUNT);
             SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_TRIUMPH, &triumph);
+            if (triumph == MAX_TRIUMPH_COUNT)
+                GiveMonEffortRibbon(&gParties[B_TRAINER_PLAYER][i]);
         }
     }
 

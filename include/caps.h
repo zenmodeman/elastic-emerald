@@ -24,6 +24,13 @@ u32 GetCurrentLevelCap(bool32 isHardCap);
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue);
 u32 GetSplitExpProgressionValue(u32 expValue, u32 participants, u32 badgeCount);
 u32 GetCurrentEVCap(void);
-u32 GetEVStatCap(void);
+u16 GetEVStatCap(void);
+u16 GetTradeObedienceLevel(void);
+u16 GetTrainingEVTotal(void);
+
+static inline u32 TotalEVsForStatCap(u32 cap)
+{
+    return cap == 0 ? 0 : cap * 2 + 6;
+}
 
 #endif /* GUARD_CAPS_H */

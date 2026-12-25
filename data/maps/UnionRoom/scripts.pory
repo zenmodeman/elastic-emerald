@@ -59,11 +59,16 @@ script UnionRoom_Visitor1 {
 
 script(local) UnionRoom_Finn {
     if (flag(FLAG_OLDALE_ZIGZAGOON_TRADED)) {
-        msgbox(format("Your Zigzagoon's been digging through my rucksack. Found a biscuit I'd lost on the train back in Galar!"))
+        msgbox(format("Your old partner's been digging through my rucksack. Found a biscuit I'd lost on the train back in Galar!"))
         return
     }
     msgbox(format("I'm Finn, from Galar! Back home, our Zigzagoon are black and white. First time I saw a brown one here, I thought it had rolled in mud!"))
-    msgbox(format("Fancy trading a Hoenn Zigzagoon for my Galarian Zigzagoon, Riff?"), MSGBOX_YESNO)
+    msgbox(format("I'm looking for a Hoenn Zigzagoon or Linoone with an Effort Ribbon."))
+    msgbox(format("The league automatically gives these ribbons out if you max out a Pokémon's Triumph Points."))
+    if (flag(FLAG_EV_MODE)) {
+        msgbox(format("But I hear someone gives them out for maxing out a Pokémon's effort values too."))
+    }
+    msgbox(format("Fancy trading one for my Galarian Zigzagoon, Riff?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         return
     }
@@ -72,14 +77,17 @@ script(local) UnionRoom_Finn {
         return
     }
     setvar(VAR_0x8005, INGAME_TRADE_GALAR_ZIGZAGOON)
-    specialvar(VAR_RESULT, GetInGameTradeSpeciesInfo)
-    copyvar(VAR_0x8009, VAR_RESULT)
     specialvar(VAR_RESULT, GetTradeSpecies)
-    if (var(VAR_RESULT) != VAR_0x8009) {
-        msgbox(format("I'm after the brown-striped Zigzagoon from Hoenn."))
+    if (var(VAR_RESULT) != SPECIES_ZIGZAGOON && var(VAR_RESULT) != SPECIES_LINOONE) {
+        msgbox(format("I'm after a Zigzagoon or Linoone from Hoenn. The brown-striped kind!"))
         return
     }
     bufferpartymonnick(STR_VAR_1, VAR_0x8004)
+    specialvar(VAR_RESULT, ChosenMonHasEffortRibbon)
+    if (var(VAR_RESULT) == FALSE) {
+        msgbox(format("I don't see an Effort Ribbon on {STR_VAR_1}. Come back when you've earned one!"))
+        return
+    }
     msgbox(format("Trade {STR_VAR_1} for Riff? Any held item goes with your Pokémon."), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         return

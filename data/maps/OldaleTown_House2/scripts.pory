@@ -1,0 +1,43 @@
+mapscripts OldaleTown_House2_MapScripts {}
+
+script(global) OldaleTown_House2_EventScript_Woman {
+    lock
+    faceplayer
+    msgbox(format("May I see your Trainer Card? I can tell you a few things from your Badges."))
+    if (flag(FLAG_BADGE08_GET)) {
+        msgbox(format("All eight! Even Pokémon you got in trades will obey you at any level."))
+    } else {
+        specialvar(VAR_RESULT, GetTradeObedienceLevel)
+        buffernumberstring(STR_VAR_1, VAR_RESULT)
+        msgbox(format("With your experience, traded Pokémon up to level {STR_VAR_1} will obey you. A new Badge will earn you a little more respect!"))
+    }
+    if (flag(FLAG_EV_MODE)) {
+        specialvar(VAR_RESULT, GetEVStatCap)
+        buffernumberstring(STR_VAR_1, VAR_RESULT)
+        specialvar(VAR_RESULT, GetTrainingEVTotal)
+        buffernumberstring(STR_VAR_2, VAR_RESULT)
+        msgbox(format("There's only so much a Pokémon can get out of training at your stage of the journey."))
+        msgbox(format("Right now, that's {STR_VAR_1} Effort Values per stat and {STR_VAR_2} in total."))
+        if (!flag(FLAG_BADGE07_GET)) {
+            msgbox(format("As you gain experience earning Badges, you'll be able to train them further."))
+            msgbox(format("As you get more badges, I can tell you how this changes."))
+        }
+    }
+    release
+    end
+}
+
+script(global) OldaleTown_House2_EventScript_Man {
+    lock
+    faceplayer
+    if (flag(FLAG_LEVEL_CAP)) {
+        msgbox(format("Oh, you've decided to stick to the recommended levels!"))
+        msgbox(format("As you progress through your journey, even outside of just getting gym badges, your recommended levels can change!"))
+        msgbox(format("Ask the helper at the Pokémon Center for the recommended level whenever you lose track."))
+    } else {
+        msgbox(format("Whenever I reach a new town, I ask the helper at the Pokémon Center for the recommended level."))
+        msgbox(format("I could train my Pokémon well beyond it… But where's the fun in knowing I'll win?"))
+    }
+    release
+    end
+}

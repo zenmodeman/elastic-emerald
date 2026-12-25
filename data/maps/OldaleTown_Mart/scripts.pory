@@ -1,28 +1,28 @@
-raw`
+mapscripts OldaleTown_Mart_MapScripts {}
 
-OldaleTown_Mart_MapScripts::
-	.byte 0
+script(global) OldaleTown_Mart_EventScript_Woman {
+    lock
+    faceplayer
+    msgbox(format("My daughter really wants to catch a Hoppip or Rowlet from one of the trees here in Oldale."))
+    msgbox(format("But the last time she went, she forgot she had no Poké Balls, how silly."))
+    msgbox(format("I'm also getting some Potions in case they get hard to catch for her."))
+    release
+    end
+}
 
-
-OldaleTown_Mart_EventScript_Woman::
-	msgbox OldaleTown_Mart_Text_ImGoingToBuyPokeBalls, MSGBOX_NPC
-	end
-
-OldaleTown_Mart_EventScript_Boy::
-	msgbox OldaleTown_Mart_Text_RestoreHPWithPotion, MSGBOX_NPC
-	end
-
-OldaleTown_Mart_Text_ImGoingToBuyPokeBalls:
-	.string "I'm going to buy a bunch of POKé BALLS\n"
-	.string "and catch a bunch of POKéMON!$"
-
-OldaleTown_Mart_Text_RestoreHPWithPotion:
-	.string "If a POKéMON gets hurt and loses its HP\n"
-	.string "and faints, it won't be able to battle.\p"
-	.string "To prevent your POKéMON from fainting,\n"
-	.string "restore its HP with a POTION.$"
-
-`
+script(global) OldaleTown_Mart_EventScript_Boy {
+    lock
+    faceplayer
+    msgbox(format("Wild Pokémon below level 13 are easier to catch! The lower their level, the better your chances."))
+    if (var(VAR_MONOTYPE) == TYPE_GHOST || var(VAR_MONOTYPE) == TYPE_DRAGON - 1) {
+        msgbox(format("You specialize in one type? Even a tricky Pokémon like Dreepy is easier for specialists to catch!"))
+    } elif (var(VAR_MONOTYPE) != TYPE_NONE) {
+        msgbox(format("Trainers who specialize in one type even have an easier time catching some of the toughest Pokémon!"))
+    }
+    msgbox(format("I'm stocking up for Route 101. I saw a Scorbunny in the grass there! They used to only be in Galar!"))
+    release
+    end
+}
 
 script OldaleTown_Mart_EventScript_Clerk{
     lock

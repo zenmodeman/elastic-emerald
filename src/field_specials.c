@@ -1487,17 +1487,29 @@ bool8 LeadMonHasEffortRibbon(void)
     return GetMonData(&gParties[B_TRAINER_PLAYER][GetLeadMonIndex()], MON_DATA_EFFORT_RIBBON);
 }
 
-void GiveLeadMonEffortRibbon(void)
+u16 ChosenMonHasEffortRibbon(void)
 {
-    bool8 ribbonSet;
-    struct Pokemon *leadMon;
+    return gSpecialVar_0x8004 < PARTY_SIZE
+        && GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_EFFORT_RIBBON);
+}
+
+void GiveMonEffortRibbon(struct Pokemon *mon)
+{
+    u8 ribbonSet = TRUE;
+
+    if (GetMonData(mon, MON_DATA_EFFORT_RIBBON))
+        return;
+
     IncrementGameStat(GAME_STAT_RECEIVED_RIBBONS);
     FlagSet(FLAG_SYS_RIBBON_GET);
-    ribbonSet = TRUE;
-    leadMon = &gParties[B_TRAINER_PLAYER][GetLeadMonIndex()];
-    SetMonData(leadMon, MON_DATA_EFFORT_RIBBON, &ribbonSet);
-    if (GetMonData(leadMon, MON_DATA_RIBBON_COUNT) > NUM_CUTIES_RIBBONS)
-        TryPutSpotTheCutiesOnAir(leadMon, MON_DATA_EFFORT_RIBBON);
+    SetMonData(mon, MON_DATA_EFFORT_RIBBON, &ribbonSet);
+    if (GetMonData(mon, MON_DATA_RIBBON_COUNT) > NUM_CUTIES_RIBBONS)
+        TryPutSpotTheCutiesOnAir(mon, MON_DATA_EFFORT_RIBBON);
+}
+
+void GiveLeadMonEffortRibbon(void)
+{
+    GiveMonEffortRibbon(&gParties[B_TRAINER_PLAYER][GetLeadMonIndex()]);
 }
 
 bool8 Special_AreLeadMonEVsMaxedOut(void)

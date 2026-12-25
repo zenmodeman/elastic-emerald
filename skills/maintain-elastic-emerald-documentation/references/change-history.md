@@ -7,6 +7,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 ## Newest changes
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
+- **Commit # pending** Restored the Monotype base catch rate minimum of 75 outside the Safari Zone. Oldale residents now explain training, capture, and move services for the player's settings.
+
 - **Commit # pending** Moved the Pokémon Center helper’s five choices above the welcome dialogue.
 
 - **Commit # pending** Darmanitan costs are independent of Restricted Mode and battle form. Galarian Gorilla Tactics costs 6 and Zen Mode costs 5. Unovan Sheer Force costs 5 and Zen Mode costs 4.

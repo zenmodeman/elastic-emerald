@@ -123,3 +123,7 @@ Move metadata no longer dispatches whole battle scripts. Register custom status 
 The 1.18.0 test configuration API expects bare config names in `WITH_CONFIG`. The macro resolves them to enum tags. Passing the expanded default values can silently change an unrelated setting.
 
 When reconciling species data, check Mega ability slots against the incoming release separately from local color and sprite edits. The 1.18.0 test for Fire Mane exposed Mega Pyroar still using its base form's ability slots after conflict resolution.
+
+## Monotype capture odds
+
+Preserve the minimum base catch rate of 75 from `4038c36be7` in `GetBattleMonCatchRate` after resolving Transform. `ComputeCaptureOdds` bypasses this helper for Safari battles and applies the low-level bonus separately. Check `test/battle/capture.c` after upstream capture refactors.

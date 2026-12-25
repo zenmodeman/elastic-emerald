@@ -30,7 +30,7 @@ OldaleTown_EventScript_TownSign::
 	end
 
 OldaleTown_EventScript_Girl::
-	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
+	msgbox OldaleTown_Text_CenterRest, MSGBOX_NPC
 	end
 
 OldaleTown_EventScript_MartEmployee::
@@ -339,9 +339,11 @@ OldaleTown_Movement_ReturnToOriginalPosition:
 	walk_left
 	step_end
 
-OldaleTown_Text_SavingMyProgress:
-	.string "I want to take a rest, so I'm saving my\n"
-	.string "progress.$"
+OldaleTown_Text_CenterRest:
+	.string "I asked to take a little rest at the\n"
+	.string "Pokémon Center.\p"
+	.string "When I woke up, eight whole hours\n"
+	.string "had gone by! Some nap…$"
 
 OldaleTown_Text_IWorkAtPokemonMart:
 	.string "Hi!\n"
@@ -379,7 +381,11 @@ OldaleTown_Text_FinishedSketchingFootprints:
 	.string "I finished sketching the footprints of\n"
 	.string "a rare POKéMON.\p"
 	.string "But it turns out they were only my\n"
-	.string "own footprints…$"
+	.string "own footprints…\p"
+	.string "But west of here on Route 102, I saw\n"
+	.string "tiny paw prints rimmed with frost!\p"
+	.string "Have you ever heard of a white Vulpix\n"
+	.string "living in Hoenn?$"
 
 OldaleTown_Text_MayLetsGoBack:
 	.string "MAY: {PLAYER}{KUN}!\n"

@@ -1,0 +1,44 @@
+mapscripts OldaleTown_House1_MapScripts {}
+
+script(global) OldaleTown_House1_EventScript_Woman {
+    lock
+    faceplayer
+    if (flag(FLAG_EV_MODE)) {
+        msgbox(format("Pokémon can improve their stats based on what they beat, by getting Effort Values."))
+        msgbox(format("But did you know you can redistribute these values? It's super convenient!"))
+        msgbox(format("Open a party Pokémon's Summary. On the stats page, press A until you see its EVs, then press START."))
+        msgbox(format("Take a few EVs out of one stat and put them into another. Once you've spent them all, press A to save!"))
+    } else {
+        msgbox(format("No matter how much a Pokémon battles, its stats only increase by levelling up."))
+        msgbox(format("Some Pokémon are born with more effective traits for battles than others in the same species, which hurts."))
+        msgbox(format("Fortunately, Nature Mints and Hyper Training can get around this problem!"))
+        msgbox(format("Devon Corp has a hyper trainer who takes bottle caps."))
+    }
+    release
+    end
+}
+
+script(global) OldaleTown_House1_EventScript_Cooltrainer {
+    lock
+    faceplayer
+    if (flag(FLAG_TIERED)) {
+        msgbox(format("Oh, you're taking part in the Tiered challenge too!"))
+        msgbox(format("The challenge was setup by the Underdog Meister, someone I really admire."))
+        msgbox(format("He honed his skills with any Pokémon strong or weak, and eventually became the Pokémon League chairman."))
+        msgbox(format("The Tier Points numbers you see on a Pokémon's summary screen,"))
+        msgbox(format("They came from his direct research to give equity to Pokémon of all kinds!"))
+        msgbox(format("The 20-point Tier Point limit for a team is fascinating."))
+        msgbox(format("If you want to use a 6-point Pokémon, the highest tier, and still want to run a full team,"))
+        msgbox(format("You'll need a Pokémon below the average of 3 points."))
+        msgbox(format("It's made me look for many synergies between stronger and weaker Pokémon!"))
+    } else {
+        msgbox(format("I really look up to the Underdog Meister."))
+        msgbox(format("He honed his skills with any Pokémon strong or weak, and eventually became the Pokémon League chairman."))
+        msgbox(format("The Tier Points numbers you see on a Pokémon's summary screen,"))
+        msgbox(format("They came from his direct research to give equity to Pokémon of all kinds!"))
+        msgbox(format("The Underground Meister also made recommended challenge to limit total Tier Points on a team, which I'm participating in."))
+        msgbox(format("It's been a blast to mind synergies between stronger and weaker Pokémon!"))
+    }
+    release
+    end
+}
