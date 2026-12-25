@@ -663,3 +663,5 @@ gSpecials::
 	def_special SetUnionRoomReturnWarp
 	def_special GetUnionRoomOrigin
 	def_special ChooseMonForFollowMeTutor, waitstate=1
+	def_special GetRecommendedLevel
+	def_special Script_ClaimTriumphReward

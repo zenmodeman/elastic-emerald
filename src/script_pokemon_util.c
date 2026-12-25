@@ -583,6 +583,47 @@ void Script_BufferChosenMonTriumph(void)
     }
 }
 
+u16 Script_ClaimTriumphReward(void)
+{
+    struct Pokemon *mon;
+    u8 eligible[NUM_STATS];
+    u32 count = 0;
+    u32 tier, reward, i;
+    u8 maxIV = MAX_PER_STAT_IVS;
+    u8 claimed = TRIUMPH_REWARD_CLAIMED;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return 0;
+
+    mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    if (GetMonData(mon, MON_DATA_TRIUMPH) != MAX_TRIUMPH_COUNT)
+        return 0;
+
+    tier = GetMonMaxTierPoints(mon);
+    if (tier == 0 || tier > NUM_STATS)
+        return 0;
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        if (GetMonData(mon, MON_DATA_HP_IV + i) < MAX_PER_STAT_IVS)
+            eligible[count++] = MON_DATA_HP_IV + i;
+    }
+    if (count == 0)
+        return 0;
+
+    reward = min(count, NUM_STATS + 1 - tier);
+    for (i = 0; i < reward; i++)
+    {
+        u32 index = RandomUniform(RNG_TRIUMPH_IV, 0, count - 1);
+        SetMonData(mon, eligible[index], &maxIV);
+        eligible[index] = eligible[--count];
+    }
+
+    SetMonData(mon, MON_DATA_TRIUMPH, &claimed);
+    CalculateMonStats(mon);
+    return reward;
+}
+
 void Script_SetStatus1(struct ScriptContext *ctx)
 {
     u32 status1 = VarGet(ScriptReadHalfword(ctx));

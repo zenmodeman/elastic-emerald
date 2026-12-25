@@ -18,6 +18,7 @@
 #error "Invalid choice for B_EV_CAP_TYPE, must be one of [EV_CAP_NONE, EV_CAP_FLAG_LIST, EV_CAP_VARIABLE, EV_CAP_NO_GAIN]"
 #endif
 
+u16 GetRecommendedLevel(void);
 u32 GetCurrentLevelCap(bool32 isHardCap);
 
 u32 GetSoftLevelCapExpValue(u32 level, u32 expValue);

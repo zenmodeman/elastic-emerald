@@ -481,7 +481,7 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
 
         //3 Points Kalos/Regionals
         case SPECIES_VIVILLON: case SPECIES_PYROAR: case SPECIES_GOGOAT: case SPECIES_PANGORO: case SPECIES_FURFROU:
-        case SPECIES_MEOWSTIC: case SPECIES_MEOWSTIC_F: case SPECIES_AURORUS: case SPECIES_TYRANTRUM: case SPECIES_AROMATISSE:
+        case SPECIES_MEOWSTIC: case SPECIES_MEOWSTIC_F: case SPECIES_AURORUS: case SPECIES_TYRANTRUM:
         case SPECIES_SLURPUFF: case SPECIES_BARBARACLE: case SPECIES_DRAGALGE: case SPECIES_HELIOLISK: case SPECIES_CARBINK:
         case SPECIES_TREVENANT: case SPECIES_ZYGARDE_10:
 
@@ -546,7 +546,7 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
             }
         }
 
-        //Terminal 3 Points after badge 5; Starting 4 points
+        //Terminal 3 Points after 5 badges; Starting 4 points
         case SPECIES_IVYSAUR:
         case SPECIES_MARSHTOMP: case SPECIES_COMBUSKEN:
         case SPECIES_GROTLE: case SPECIES_MONFERNO:
@@ -561,6 +561,12 @@ u8 GetTierPointsAtBadgeCount(u16 species, u32 ability, u32 badgeCount)
                 return 4;
             }
         }
+        
+        //Terminal 3 Points after 4 Badges; Starting 4 Points
+        case SPECIES_AROMATISSE:
+            if (HasTierBadge(badgeCount, FLAG_BADGE04_GET))
+                return 3;
+            return 4;
 
         //Terminal 2 Points after 4 Badges; starting 4 Points
         case SPECIES_BUTTERFREE:

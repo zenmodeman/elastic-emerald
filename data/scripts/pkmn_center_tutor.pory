@@ -2,14 +2,18 @@ script Common_EventScript_PkmnCenterTutor{
     lock
     faceplayer
     msgbox(format("Welcome, to the Pokemon Center Service Station. How May I help you?"))
-    dynmultichoice(0, 100, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, "Tutor Move", "Take a Rest", "Check Triumphs", "Cancel")
+    dynmultichoice(0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, "Tutor Move", "Take a Rest", "Claim Triumphs", "Recommended Level", "Cancel")
     if (var(VAR_RESULT) == 0){
         call(CenterMoveTutor)
     }elif(var(VAR_RESULT) == 1){
         call(TakeCenterNap)
     }elif(var(VAR_RESULT) == 2){
-        call(CheckTriumphs)
-    }elif(var(VAR_RESULT) == 3 || var(VAR_RESULT) ==  MULTI_B_PRESSED){
+        call(ClaimTriumphs)
+    }elif(var(VAR_RESULT) == 3){
+        specialvar(VAR_RESULT, GetRecommendedLevel)
+        buffernumberstring(STR_VAR_1, VAR_RESULT)
+        msgbox(format("I recommend training your Pokémon to level {STR_VAR_1}."))
+    }elif(var(VAR_RESULT) == 4 || var(VAR_RESULT) ==  MULTI_B_PRESSED){
         goto(CenterRejected)
     }
     release
@@ -65,13 +69,32 @@ script TakeCenterNap{
     }
 }
 
-script CheckTriumphs{
-    msgbox(format("Whose triumphs would you like to check?"))
+script ClaimTriumphs{
+    msgbox(format("As per the Pokemon League, if a Pokémon earns 30 Triumph Points, it can receive a reward!"))
+    msgbox(format("It will get some of its IVs maximized. The lower its Max Tier Points, the more IVs can be raised!"))
+    msgbox(format("Would you like to show me a Pokémon to claim its reward?"), MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO){
+        return
+    }
     special(ChoosePartyMon)
 
-    if (var(VAR_0x8004) != PARTY_NOTHING_CHOSEN){
+    if (var(VAR_0x8004) < PARTY_SIZE){
         special(Script_BufferChosenMonTriumph)
-        msgbox(gStringVar4)
+        if (var(VAR_RESULT) == TRIUMPH_REWARD_CLAIMED){
+            msgbox(gStringVar4)
+        }elif(var(VAR_RESULT) == MAX_TRIUMPH_COUNT){
+            specialvar(VAR_RESULT, Script_ClaimTriumphReward)
+            if (var(VAR_RESULT) == 0){
+                msgbox(format("All of {STR_VAR_1}'s IVs are already perfect!"))
+            }elif(var(VAR_RESULT) == 1){
+                msgbox(format("I maximized one of {STR_VAR_1}'s IVs!"))
+            }else{
+                buffernumberstring(STR_VAR_2, VAR_RESULT)
+                msgbox(format("I maximized {STR_VAR_2} of {STR_VAR_1}'s IVs!"))
+            }
+        }else{
+            msgbox(format("{STR_VAR_1} has {STR_VAR_2} of the 30 Triumph Points needed for a reward."))
+        }
     }
 }
 

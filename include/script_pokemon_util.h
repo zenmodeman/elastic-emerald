@@ -13,6 +13,7 @@ void Script_GetChosenMonDefensiveEVs(void);
 void Script_GetChosenMonOffensiveIVs(void);
 void Script_GetChosenMonDefensiveIVs(void);
 void Script_BufferChosenMonTriumph(void);
+u16 Script_ClaimTriumphReward(void);
 u32 ScriptGiveMonParameterized(u8 side, u8 slot, struct PokemonTemplate *monTemplate);
 u8 HasEnoughMonsForDoubleBattle2(void);
 

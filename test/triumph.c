@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
+#include "script_pokemon_util.h"
 #include "test/test.h"
 
 static void SetUpTriumphBattle(u8 playerLevel, u8 opponentLevel)
@@ -190,4 +191,74 @@ TEST("Elastic-tests: Triumph catch-up requires both exclusive thresholds and awa
             EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), before + 2);
         }
     }
+}
+
+TEST("Elastic-tests: Triumph rewards maximize distinct IVs once according to Max Tier Points")
+{
+    u16 species;
+    u32 expected;
+    bool32 fifthBadge = FALSE;
+    PARAMETRIZE { species = SPECIES_DELIBIRD; fifthBadge = TRUE; expected = 6; }
+    PARAMETRIZE { species = SPECIES_DELIBIRD; expected = 5; }
+    PARAMETRIZE { species = SPECIES_NINCADA; expected = 4; }
+    PARAMETRIZE { species = SPECIES_EEVEE; expected = 3; }
+    PARAMETRIZE { species = SPECIES_DRAGONITE; expected = 2; }
+    PARAMETRIZE { species = SPECIES_SHEDINJA; expected = 1; }
+
+    SetUpTriumphAward(MAX_TRIUMPH_COUNT);
+    FlagSet(FLAG_BADGE04_GET);
+    if (fifthBadge)
+        FlagSet(FLAG_BADGE05_GET);
+    else
+        FlagClear(FLAG_BADGE05_GET);
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][1];
+    u8 points = MAX_TRIUMPH_COUNT;
+    CreateMonWithIVs(mon, species, 50, 0, OTID_STRUCT_PLAYER_ID, 0);
+    SetMonData(mon, MON_DATA_TRIUMPH, &points);
+    gSpecialVar_0x8004 = 1;
+
+    EXPECT_EQ(Script_ClaimTriumphReward(), expected);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_TRIUMPH), TRIUMPH_REWARD_CLAIMED);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), MAX_TRIUMPH_COUNT);
+    EXPECT_EQ(Script_ClaimTriumphReward(), 0);
+
+    u32 maxed = 0;
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        u32 iv = GetMonData(mon, MON_DATA_HP_IV + i);
+        EXPECT(iv == 0 || iv == MAX_PER_STAT_IVS);
+        if (iv == MAX_PER_STAT_IVS)
+            maxed++;
+    }
+    EXPECT_EQ(maxed, expected);
+}
+
+TEST("Elastic-tests: Triumph rewards skip perfect IVs and preserve points until an IV improves")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+    u8 points = MAX_TRIUMPH_COUNT - 1;
+    u8 perfect = MAX_PER_STAT_IVS;
+    u8 imperfect = 1;
+    CreateMonWithIVs(mon, SPECIES_EEVEE, 50, 0, OTID_STRUCT_PLAYER_ID, MAX_PER_STAT_IVS);
+    gSpecialVar_0x8004 = 0;
+    SetMonData(mon, MON_DATA_HP_IV, &imperfect);
+    SetMonData(mon, MON_DATA_TRIUMPH, &points);
+    EXPECT_EQ(Script_ClaimTriumphReward(), 0);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_HP_IV), imperfect);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_TRIUMPH), points);
+
+    points = MAX_TRIUMPH_COUNT;
+    SetMonData(mon, MON_DATA_TRIUMPH, &points);
+    SetMonData(mon, MON_DATA_HP_IV, &perfect);
+    EXPECT_EQ(Script_ClaimTriumphReward(), 0);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_TRIUMPH), points);
+
+    SetMonData(mon, MON_DATA_HP_IV, &imperfect);
+    CalculateMonStats(mon);
+    u32 oldMaxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    EXPECT_EQ(Script_ClaimTriumphReward(), 1);
+    EXPECT(GetMonData(mon, MON_DATA_MAX_HP) > oldMaxHP);
+    for (u32 i = 0; i < NUM_STATS; i++)
+        EXPECT_EQ(GetMonData(mon, MON_DATA_HP_IV + i), MAX_PER_STAT_IVS);
 }

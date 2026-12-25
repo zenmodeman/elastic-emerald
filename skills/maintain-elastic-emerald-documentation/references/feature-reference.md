@@ -6,7 +6,7 @@ This reference describes current functional features and player-visible rules. K
 
 Players choose Restricted, Resource, EV, Monotype, Tiered, and curated Tera options early in the game. These choices affect encounters, gifts, shops, move services, evolutions, and party eligibility. Monotype and Tiered modes are mutually exclusive.
 
-Level caps follow progression, including rival and Champion milestones. EV Mode uses progression-based per-stat and total EV limits and allows EV redistribution through the Summary Screen. On the EV page, Start opens the editor. A or Start saves a valid spread and B cancels.
+Level caps follow progression, including rival and Champion milestones. The Pokémon Center helper shows the recommended level for current progress even when caps are disabled. EV Mode uses progression-based per-stat and total EV limits and allows EV redistribution through the Summary Screen. On the EV page, Start opens the editor. A or Start saves a valid spread and B cancels.
 
 ## Monotype
 
@@ -128,7 +128,7 @@ Custom areas and events include Petalburg Grove, Oldale Ruins, Sandfront, Rustbo
 
 Route 109's Cassia requires defeating the beach and Seashore House trainers, heals the party, and offers mode-dependent Power Herb rewards. Her encounter closes after badge three only in Restricted Mode. Rival 110 completion raises beach trainer levels by three. Edmond awards mode-dependent Water Gems after a paired battle.
 
-In singles and doubles, a Pokémon earns Triumph Points after a first-time trainer victory if it directly KOs an opponent no more than five levels below it. Each qualifying Pokémon earns one point per victory, or two if any qualifying KO exceeds the opponent level threshold while the Pokémon's current Triumph total is below the corresponding threshold. The level and Triumph pairs are (35, 4), (40, 8), (45, 12), (50, 16), and (55, 20). The cap is 30 and thus reaching it from zero takes at least 20 qualifying victories. Rematches and special battle formats remain ineligible.
+In singles and doubles, a Pokémon earns Triumph Points after a first-time trainer victory if it directly KOs an opponent no more than five levels below it. Each qualifying Pokémon earns one point per victory, or two if any qualifying KO exceeds the opponent level threshold while the Pokémon's current Triumph total is below the corresponding threshold. The level and Triumph pairs are (35, 4), (40, 8), (45, 12), (50, 16), and (55, 20). The cap is 30 and thus reaching it from zero takes at least 20 qualifying victories. Rematches and special battle formats remain ineligible. At 30 points, the Pokémon Center helper maximizes up to 7 minus the Pokémon’s Max Tier Points in distinct, randomly chosen imperfect IVs. A successful claim marks the reward as claimed permanently. A Pokémon with six perfect IVs keeps its points.
 
 The Trainer School includes an AI-versus-AI demonstration and a one-time, Monotype-aware egg gift. The standard egg pool rolls Igglybuff, Toxel, Smoochum, or Bonsly with equal odds. Mono Rock receives Bonsly, and Mono Flying receives Gligar. 
 

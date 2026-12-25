@@ -17,6 +17,21 @@ static void SetTwoBadgePreRivalLevelCap(void)
     FlagSet(FLAG_BADGE02_GET);
 }
 
+TEST("Elastic-tests: Recommended level follows progression with level caps disabled")
+{
+    SetTwoBadgePreRivalLevelCap();
+    FlagClear(FLAG_RIVAL_110_DEFEATED);
+    u32 recommended = GetCurrentLevelCap(HARD_CAP);
+
+    FlagClear(FLAG_LEVEL_CAP);
+    EXPECT_EQ(GetRecommendedLevel(), recommended);
+    EXPECT_EQ(GetCurrentLevelCap(HARD_CAP), MAX_LEVEL);
+
+    FlagSet(FLAG_RIVAL_110_DEFEATED);
+    EXPECT(GetRecommendedLevel() > recommended);
+    EXPECT_EQ(GetCurrentLevelCap(HARD_CAP), MAX_LEVEL);
+}
+
 TEST("Elastic-tests: Level caps: candies are rejected at the active runtime cap")
 {
     SetTwoBadgePreRivalLevelCap();

@@ -6,6 +6,12 @@
 
 u32 GetCurrentLevelCap(bool32 isHardCap)
 {
+    (void)isHardCap;
+    return FlagGet(FLAG_LEVEL_CAP) ? GetRecommendedLevel() : MAX_LEVEL;
+}
+
+u16 GetRecommendedLevel(void)
+{
     static const u32 sLevelCapFlagMap[][2] =
     {   
         {TRAINER_FLAGS_START + TRAINER_TIANA, 8},
@@ -24,11 +30,6 @@ u32 GetCurrentLevelCap(bool32 isHardCap)
     };
 
     u32 i;
-
-    (void)isHardCap;
-
-    if (!FlagGet(FLAG_LEVEL_CAP))
-        return MAX_LEVEL;
 
     for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
     {
