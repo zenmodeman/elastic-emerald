@@ -2,6 +2,7 @@
   "name": "elastic-emerald-calc",
   "private": true,
   "scripts": {
+    "test": "node calculator.test.js",
     "start": "node server.js"
   },
   "dependencies": {

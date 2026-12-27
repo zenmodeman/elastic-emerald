@@ -18899,60 +18899,63 @@ static const struct LevelUpMove sScorbunnyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
     LEVEL_UP_MOVE(6, MOVE_LEER), // New move
-    LEVEL_UP_MOVE(9, MOVE_DOUBLE_KICK),
+    LEVEL_UP_MOVE(9, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_AGILITY),
-    LEVEL_UP_MOVE(12, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE(15, MOVE_COUNTER),
-    LEVEL_UP_MOVE(19, MOVE_FLAME_CHARGE),
-    LEVEL_UP_MOVE(23, MOVE_HEADBUTT),
-    LEVEL_UP_MOVE(28, MOVE_FEINT), // New move
-    LEVEL_UP_MOVE(33, MOVE_BOUNCE),
-    LEVEL_UP_MOVE(39, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(15, MOVE_DOUBLE_KICK),
+    LEVEL_UP_MOVE(18, MOVE_FLAME_CHARGE),
+    LEVEL_UP_MOVE(21, MOVE_FEINT),
+    LEVEL_UP_MOVE(24, MOVE_LOW_SWEEP), //Level-up addition (teachable move)
+    LEVEL_UP_MOVE(27, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(30, MOVE_COUNTER),
+    LEVEL_UP_MOVE(33, MOVE_BOUNCE), //Unlike its evolutions, this is before Jump Kick so this can be delayed for Norman but Jump Kick cannot
+    LEVEL_UP_MOVE(37, MOVE_JUMP_KICK), //New move
+    LEVEL_UP_MOVE(40, MOVE_DOUBLE_EDGE),
 
-    // First pass pending adjustment
+    // Modified full learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sRabootLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_LOW_SWEEP), // Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
     LEVEL_UP_MOVE(6, MOVE_LEER), // New move
-    LEVEL_UP_MOVE(9, MOVE_DOUBLE_KICK),
+    LEVEL_UP_MOVE(9, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_AGILITY),
-    LEVEL_UP_MOVE(12, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE(15, MOVE_COUNTER),
+    LEVEL_UP_MOVE(15, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(19, MOVE_FLAME_CHARGE),
-    LEVEL_UP_MOVE(23, MOVE_JUMP_KICK), // New move
-    LEVEL_UP_MOVE(26, MOVE_HEADBUTT),
-    LEVEL_UP_MOVE(31, MOVE_FEINT), // New move
-    LEVEL_UP_MOVE(38, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(22, MOVE_FEINT),
+    LEVEL_UP_MOVE(25, MOVE_LOW_SWEEP), //Level-up addition (teachable move)
+    LEVEL_UP_MOVE(28, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(32, MOVE_COUNTER),
+    LEVEL_UP_MOVE(37, MOVE_JUMP_KICK), // New move
+    LEVEL_UP_MOVE(41, MOVE_BOUNCE),
     LEVEL_UP_MOVE(45, MOVE_DOUBLE_EDGE),
 
-    // First pass pending adjustment
+    // Modified Full Learnset
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCinderaceLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PYRO_BALL),
-    LEVEL_UP_MOVE(1, MOVE_LOW_SWEEP), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_COURT_CHANGE),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
     LEVEL_UP_MOVE(6, MOVE_LEER), // New move
-    LEVEL_UP_MOVE(9, MOVE_DOUBLE_KICK),
+    LEVEL_UP_MOVE(9, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(12, MOVE_AGILITY),
-    LEVEL_UP_MOVE(12, MOVE_QUICK_ATTACK),
-    LEVEL_UP_MOVE(15, MOVE_COUNTER),
+    LEVEL_UP_MOVE(15, MOVE_DOUBLE_KICK),
     LEVEL_UP_MOVE(19, MOVE_FLAME_CHARGE),
-    LEVEL_UP_MOVE(23, MOVE_JUMP_KICK), // New move
-    LEVEL_UP_MOVE(26, MOVE_HEADBUTT),
-    LEVEL_UP_MOVE(31, MOVE_FEINT),
-    LEVEL_UP_MOVE(41, MOVE_BOUNCE),
-    LEVEL_UP_MOVE(48, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE(54, MOVE_HIGH_JUMP_KICK), // Level-up addition (egg move)
-    LEVEL_UP_MOVE(60, MOVE_COURT_CHANGE),
+    LEVEL_UP_MOVE(22, MOVE_FEINT),
+    LEVEL_UP_MOVE(25, MOVE_LOW_SWEEP), //Level-up addition (teachable move)
+    LEVEL_UP_MOVE(28, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(32, MOVE_COUNTER),
+    LEVEL_UP_MOVE(39, MOVE_JUMP_KICK), // New move
+    LEVEL_UP_MOVE(43, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(47, MOVE_PYRO_BALL),
+    LEVEL_UP_MOVE(51, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(55, MOVE_HIGH_JUMP_KICK), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(61, MOVE_SUCKER_PUNCH), // Level-up addition (egg move)
 
-    // First pass pending adjustment
+    // Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_SCORBUNNY
 

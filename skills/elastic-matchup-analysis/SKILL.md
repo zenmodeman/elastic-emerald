@@ -9,7 +9,9 @@ Read [AGENTS.md](../../AGENTS.md) first. Keep analysis separate from gameplay ch
 
 ## Choose the method
 
-For interactive single-attack estimates see [the in-repo calculator](../../tools/calc/README.md). Restart it after source edits. It overlays local data on Smogon Gen 9 mechanics. Check Elastic-specific effects independently before using its output for guarantees.
+The calculator displays the Boxer’s Guard multiplier only when a punching move or active Punching Glove boosts Defense against the selected attack, including Psyshock.
+
+For interactive single-attack estimates see [the in-repo calculator](../../tools/calc/README.md). Restart it after source edits. It overlays local records and selected damage rules on Smogon Gen 9. Check the manual state controls and all four move slots for Boxer’s Guard. The trainer presets use authored levels and Hidden Power treats entered information as known. Check Elastic-specific effects independently before using its output for guarantees.
 
 - For a single breakpoint, enumerate the relevant rolls and turn orders directly. Report the smallest stat change that crosses the boundary and verify its neighbor.
 - For a duel, compare fixed plans and adaptive choices according to the question. For a switch-in, include entry hazards, switch effects and incoming actions before the next choice.

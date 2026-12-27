@@ -39,6 +39,8 @@ Read `AGENTS.md` for repository conventions. Maintain this skill’s technical g
 
 ## Trainers and route bosses
 
+The [damage calculator](../../tools/calc/README.md) reads trainer presets from `trainers.party` at startup. Fully omitted movesets follow the configured level-up table. Verify runtime ability rolls, level scaling, evolutions and mode substitutions separately.
+
 - Before adding a trainer ID, inspect `include/constants/opponents.h`, rematch tables, Match Call data, and `src/data/trainers.party`. Reuse an explicitly unneeded trainer slot when the fixed trainer count should not grow.
 - When repurposing a rematch slot, update the old trainer's rematch table so it no longer resolves to the reused ID. Give the reused constant a descriptive name when practical, while preserving its numeric value.
 - Define parties in `src/data/trainers.party` and regenerate `src/data/trainers.h` using the current Makefile's targeted trainerproc generation rule. Treat `trainers.h` as generated.

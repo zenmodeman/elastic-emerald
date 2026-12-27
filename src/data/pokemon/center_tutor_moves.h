@@ -91,6 +91,8 @@ const u16 gPreGym4Tutor[] = {
     MOVE_BREAKING_SWIPE,
     MOVE_ENDEAVOR,
     MOVE_VENOSHOCK,
+    MOVE_CAPTIVATE,
+
 };
 
 const u16 gPreGym4TutorSetup[] = {
@@ -104,7 +106,6 @@ const u16 gPreGym5Tutor[] = {
     MOVE_SMART_STRIKE,
     MOVE_UPROAR,
     MOVE_BRINE,
-    MOVE_TELEPORT,
     MOVE_MEGA_PUNCH,
     MOVE_HEAL_BELL,
     MOVE_BEAT_UP,
@@ -113,10 +114,8 @@ const u16 gPreGym5Tutor[] = {
     MOVE_RECYCLE,
     MOVE_LASH_OUT,
     MOVE_BURNING_JEALOUSY,
-    MOVE_COUNTER,
-    MOVE_COACHING,
     MOVE_PAYBACK,
-    MOVE_STRING_SHOT,
+    MOVE_PAIN_SPLIT,
 };
 
 const u16 gPreGym5TutorSetup[] = {
@@ -143,6 +142,7 @@ const u16 gPreGym5TutorSetup[] = {
 const u16 gPreGym6Tutor[] = {
     MOVE_TRICK,
     MOVE_SWITCHEROO,
+    MOVE_ROOST,
     MOVE_SYNTHESIS,
     MOVE_SIGNAL_BEAM,
     MOVE_RAZOR_SHELL,
@@ -161,6 +161,8 @@ const u16 gPreGym6Tutor[] = {
     MOVE_SCORCHING_SANDS,
     MOVE_GIGA_DRAIN,
     MOVE_NATURAL_GIFT,
+    MOVE_COUNTER,
+
 };
 
 const u16 gPreGym6TutorSetup[] = {
@@ -306,6 +308,8 @@ const u16 gEliteFourTutor[] = {
     MOVE_LEAF_STORM,
     MOVE_KNOCK_OFF,
     MOVE_FACADE,
+    MOVE_TELEPORT,
+
 };
 
 const u16 gLegacyTutor[] = {
@@ -334,7 +338,6 @@ MOVE_BLOCK,
 MOVE_CAMOUFLAGE,
 MOVE_CHARGE,
 MOVE_CORROSIVE_GAS,
-MOVE_DISABLE,
 MOVE_DRAGON_CHEER,
 MOVE_EMBARGO,
 MOVE_ENTRAINMENT,
@@ -387,11 +390,6 @@ const u16 gTechTutor2Badge[] = {
     MOVE_POWER_SHIFT,
     MOVE_POWER_TRICK,
     MOVE_ATTRACT,
-    MOVE_GROWL,
-    MOVE_CONFIDE,
-    MOVE_LEER,
-    MOVE_TAIL_WHIP,
-    MOVE_PLAY_NICE,
 };
 
 const u16 gTechTutor3Badge[] = {
@@ -405,20 +403,13 @@ const u16 gTechTutor3Badge[] = {
 };
 
 const u16 gTechTutor5Badge[] = {
-    MOVE_SYNCHRONOISE,
     MOVE_SNORE,
     MOVE_SLEEP_TALK,
     MOVE_DREAM_EATER,
+    MOVE_INCINERATE,
     MOVE_FOCUS_PUNCH,
     MOVE_DYNAMIC_PUNCH,
-    MOVE_CHARM,
-    MOVE_FAKE_TEARS,
-    MOVE_SCARY_FACE,
-    MOVE_EERIE_IMPULSE,
-    MOVE_SPEED_SWAP,
-    MOVE_CAPTIVATE,
-    MOVE_FEATHER_DANCE,
-    MOVE_INCINERATE,
+    MOVE_SYNCHRONOISE,
 };
 
 const u16 gTechTutor6Badge[] = {

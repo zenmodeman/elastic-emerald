@@ -4876,7 +4876,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Used asleep; may flinch.\n"
             "1.5x Dmg with Snorlax."),
         .effect = EFFECT_SNORE,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 50 : 40,
+        .power = 80,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 15,
