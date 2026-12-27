@@ -87,3 +87,88 @@ does not matter. The optional population CSV makes the denominator auditable.
 The report includes all 171 mono/dual combinations of the 18 conventional types.
 Stellar, Mystery, and Typeless are always excluded. Abilities, actual move availability,
 items, and temporary battle effects do not affect this type-only analysis.
+
+## OHKO thresholds
+
+Run from the repository root with Python 3.10+ and GNU `cpp`. On a fresh checkout,
+generate the teachable header with `make src/data/pokemon/teachable_learnsets.h`.
+Refresh that header after changing teachable compatibility.
+
+```sh
+python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking
+python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking --moves "Hard Press" "Ice Punch" --ivs 31 --profiles evless --items none type --output /tmp/coverage
+python3 -m unittest tools.elastic_emerald_helpers.test_analyze_ohko
+```
+
+The first command writes `slaking_ohko.md` and `slaking_ohko.json` in the current
+directory. The Markdown lists physical and special attacks separately for each EV profile
+and nature effect. By default it compares boosted, neutral and lowered stats.
+Use `--natures negative` for a lowered attacking stat in each category. For a
+Modest encounter, read negative Attack and positive Sp. Atk. Body Press uses
+Defense instead.
+
+The helper checks every attacking IV from 0 through 31 by default. For
+example, if no item guarantees a KO at 30+ IVs and a booster lowers the
+minimum to 14, the booster lists 14–29 IVs. Use `--ivs 31 15 0` for a
+sampled comparison. With a filter, + refers only to higher tested IVs.
+
+The default evaluates fully evolved forms across all type matchups. Each
+species counts once per distinct combination of base stats, types, abilities
+and shield state. Weight also matters when a selected move uses it.
+JSON lists collapsed names under `metadata.equivalent_forms`. For each move and condition,
+Markdown shows each guaranteed KO at the first item step that achieves it
+for that target, ability and tested IV. The steps are no item, type booster
+or Expert Belt, Life Orb or Gem, Choice item, Iron Ball, Wide Lens and
+Zoom Lens. Filtering items skips steps. Items at the same step share a
+list for common gains and separate lists for exceptions. Counts refer to
+the names on each line. A bare name covers all abilities. Parentheses
+list the abilities required for a particular result. A form can reappear at lower IVs or with another
+ability.
+
+Focused reports show the first damage range and later guaranteed KO gains.
+Rung reports keep improved ceilings.
+JSON retains separate thresholds. Gems boost base power once by 30%.
+Life Orb and Expert Belt modify final damage, so rounding can differ.
+Expert Belt results only include hits that remain super effective after
+applying both defender types and modeled abilities.
+
+Recoil, self-inflicted stat drops and conditional attacks are listed separately.
+Use `--no-pre-status` to exclude pre-burned and pre-poisoned Facade while
+keeping the healthy version.
+
+Sand Stream gives Rock types 1.5× Sp. Def. Snow Warning sets hail, which
+gives Ice types the same 1.5× Defense boost as snow. Weather damage is
+excluded. Form activation, full turn order and survival are outside the model.
+
+Only attacks certain to hit contribute to KO counts. Accuracy abilities apply
+before the held item. The default tries Wide Lens (`--items wide`) from 90%
+and Zoom Lens (`--items zoom`) from 80% when an accuracy boost is needed.
+A lens occupies the item slot. Zoom Lens requires a strictly faster target
+at neutral Speed, 31 IVs and 0 EVs against the user's minimum Speed at 0 IVs,
+0 EVs and a Speed-lowering nature. This separate check assumes equal priority
+and a target that acted without switching. It does not apply to `--rungs`.
+The actual encounter's Speed and nature may differ. Target-specific accuracy
+exceptions such as No Guard appear separately.
+
+For individual damage ranges or the historical ladder, run
+
+```sh
+python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking --moves "Fire Punch" "Ice Beam" --defenders Abomasnow Tyranitar --profiles evless --output /tmp/matchups
+python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking --rungs --output /tmp/ladder
+```
+
+In the default JSON, scenario `required_stat[i]` is the minimum attacking
+stat before item and ability multipliers for `metadata.targets[i]`. A null
+entry means blocked or not certain to hit. The `accurate_targets` indices
+identify eligible cases, with null indicating universal accuracy. Compare
+the threshold with each result's `attack`.
+Each move records effectiveness in the same order and weight-based moves
+record target power by attacking ability. Named defenders add exact damage
+ranges under `results[].actual`. See the [skill](../../skills/elastic-ohko-thresholds/SKILL.md)
+for the separate ladder format and assumptions.
+
+Use `--help` for filters. The move pool uses the form's level-up, teachable
+and egg arrays. The cutoff affects level-up moves only. Check JSON exclusions
+for unsupported effects and abilities. Each AI heading assumes unrevealed moves with `AI_FLAG_ASSUME_STAB`, no move
+omniscience and no charge skip. Hidden STAB informs damage estimates without
+revealing the move.

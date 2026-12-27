@@ -73,6 +73,14 @@ function adapt(file, source) {
       }`);
   }
   if (file !== 'calc/mechanics/gen789.js') return source;
+  edit("field.hasWeather('Snow') && defender.hasType('Ice')",
+    "(field.hasWeather('Snow') || (gen.num === 9 && field.hasWeather('Hail'))) && defender.hasType('Ice')");
+  after("case 'Hard Press':", `
+            if (gen.num === 9) {
+                basePower = Math.max(1, Math.floor(move.bp * defender.curHP() / defender.maxHP()));
+                desc.moveBP = basePower;
+                break;
+            }`);
 
   edit("'Fur Coat', 'Good as Gold'", `"Boxer's Guard", 'Fur Coat', 'Good as Gold'`);
   after('move.type = type;', `

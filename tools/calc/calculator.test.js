@@ -124,3 +124,23 @@ test('Elastic-tests: trainer defaults skip evolution moves and retain the last f
   assert.deepEqual(automatic.moves, ['Growl','Tail Whip','Charm','Thunderbolt']);
   assert.deepEqual(explicit.moves, ['Tackle']);
 });
+
+test('Elastic-tests: Hard Press scales its 110 BP cap by current target HP', () => {
+  const full = hit('Hard Press');
+  assert.equal(full.rawDesc.moveBP, 110);
+  const hp = Math.floor(full.defender.maxHP() / 2);
+  assert.equal(hit('Hard Press', {}, {curHP: hp}).rawDesc.moveBP,
+    Math.floor(110 * hp / full.defender.maxHP()));
+  assert.equal(hit('Hard Press', {}, {curHP: 1}).rawDesc.moveBP, 1);
+});
+
+test('Elastic-tests: hail boosts Ice Defense like snow, including against Psyshock', () => {
+  const ice = {name: 'Glalie', ability: 'Inner Focus'};
+  for (const move of ['Tackle', 'Psyshock']) {
+    const hail = max(move, {}, ice, {weather: 'Hail'});
+    assert.equal(hail, max(move, {}, ice, {weather: 'Snow'}));
+    assert.ok(hail < max(move, {}, ice));
+  }
+  assert.equal(max('Psychic', {}, ice, {weather: 'Hail'}), max('Psychic', {}, ice));
+  assert.equal(max('Tackle', {}, {}, {weather: 'Hail'}), max('Tackle'));
+});

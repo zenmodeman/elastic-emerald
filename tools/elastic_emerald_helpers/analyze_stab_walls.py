@@ -41,26 +41,31 @@ def preprocess(source: str) -> str:
     ).stdout
 
 
-def load_species() -> dict[str, Species]:
+def species_entries():
     paths = sorted((ROOT / 'src/data/pokemon/species_info').glob('gen_*_families.h'))
     if not paths:
         raise ValueError('No species headers found')
     source = preprocess('\n'.join(f'#include "{path}"' for path in paths))
     # Match only top-level species entries. Fields can contain nested braces.
     entries = list(re.finditer(r'\[(SPECIES_\w+)\]\s*=\s*\{', source))
-    result = {}
     for index, entry in enumerate(entries):
         body = source[entry.end():entries[index + 1].start() if index + 1 < len(entries) else len(source)]
+        yield entry[1], body
+
+
+def load_species() -> dict[str, Species]:
+    result = {}
+    for name, body in species_entries():
         typing = re.search(r'\.types\s*=\s*(?:MON_TYPES\(|\{)([^)}]+)[)}]', body)
         dex = re.search(r'\.natDexNum\s*=\s*(NATIONAL_DEX_\w+)', body)
         if not typing or not dex:
-            raise ValueError(f'Missing types or dex number: {entry[1]}')
+            raise ValueError(f'Missing types or dex number: {name}')
         types = tuple(sorted(set(re.findall(r'TYPE_\w+', typing[1]))))
         if not types or len(types) > 2:
-            raise ValueError(f'Invalid types for {entry[1]}: {typing[1]}')
-        result[entry[1]] = Species(entry[1], dex[1], types,
-                                  bool(re.search(r'\.evolutions\s*=', body)),
-                                  bool(re.search(r'\.isMegaEvolution\s*=\s*1\b', body)))
+            raise ValueError(f'Invalid types for {name}: {typing[1]}')
+        result[name] = Species(name, dex[1], types,
+                               bool(re.search(r'\.evolutions\s*=', body)),
+                               bool(re.search(r'\.isMegaEvolution\s*=\s*1\b', body)))
     if not result:
         raise ValueError('No species parsed')
     return result

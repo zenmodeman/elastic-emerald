@@ -116,6 +116,8 @@ Key commits: `ac7f19cbd6`, `ece86112ff`, `3c07dac5ed`, `1f6633f157`, `6cf60d5e69
 
 ## 2. Move scoring and damage-line comparison
 
+The shared `CalcDefenseStat` path gives Ice types 1.5× Defense in both hail and snow when damage uses Defense, including Psyshock. AI damage estimates inherit the same weather check as battle damage.
+
 The shared base power calculation applies a 1.15× multiplier to punching moves when the modeled attacker has an effective Punching Glove. The separate Boxer’s Guard bonus remains 10 percentage points of Defense for the glove. Shell Bell heals 1/6 of accumulated damage at runtime. The switching heuristic in `src/battle_ai_switch.c` still omits its conditional healing.
 
 ### Effect viability before best-damage preference

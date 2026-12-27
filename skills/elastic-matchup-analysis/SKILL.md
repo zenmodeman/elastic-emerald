@@ -9,6 +9,8 @@ Read [AGENTS.md](../../AGENTS.md) first. Keep analysis separate from gameplay ch
 
 ## Choose the method
 
+For single-hit bulk ladders and real 4× weaknesses, use the [OHKO thresholds skill](../elastic-ohko-thresholds/SKILL.md).
+
 The calculator displays the Boxer’s Guard multiplier only when a punching move or active Punching Glove boosts Defense against the selected attack, including Psyshock.
 
 For interactive single-attack estimates see [the in-repo calculator](../../tools/calc/README.md). Restart it after source edits. It overlays local records and selected damage rules on Smogon Gen 9. Check the manual state controls and all four move slots for Boxer’s Guard. The trainer presets use authored levels and Hidden Power treats entered information as known. Check Elastic-specific effects independently before using its output for guarantees.

@@ -2,6 +2,10 @@
 
 Use the [custom feature reference](../../maintain-elastic-emerald-documentation/references/feature-reference.md) to locate local behavior and the [change history](../../maintain-elastic-emerald-documentation/references/change-history.md) to distinguish introductions, redesigns, and repairs.
 
+## Ice weather
+
+Preserve `B_WEATHER_ICY_ANY` in the Ice Defense check in `CalcDefenseStat`. A snow-only upstream check loses the Elastic hail bonus from `572b2f744f`. Keep the weather distinct for end-turn damage.
+
 ## Pokédex exit
 
 Keep the view lifetime check after `RunTasks()` in `CB2_Pokedex`. Switching the main callback takes effect next frame. `Task_ClosePokedex` clears `sPokedexView` immediately, and the HGSS stat bar callbacks still need it during `AnimateSprites()`. The regression in `test/pokedex.c` uses the search exit to compare sprite updates before and during the shared close task.

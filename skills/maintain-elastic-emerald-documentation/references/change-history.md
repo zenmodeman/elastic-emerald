@@ -7,14 +7,20 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 ## Newest changes
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
-- **Commit # pending** Raised base HP to 60 for all Tyrogue evolutions, Punching Glove power to 1.15× and Shell Bell recovery to 1/6 of damage dealt. Updated the duel model and generalized matchup guidance.
-- **Commit # pending** Registered the matchup analysis skill and separated project and historical duel presets. EVless analysis now clears both sides.
-- **Commit # pending** Restored the Monotype base catch rate minimum of 75 outside the Safari Zone. Oldale residents now explain training, capture, and move services for the player's settings.
+- **Commit # pending** Limited Expert Belt OHKO results to super-effective matchups.
+- **Commit # pending** Corrected Knock Off thresholds for forms that require a held item.
+- **Commit # pending** Restored the configured 30% Gem boost. OHKO reports group equivalent forms and compare Gems and Expert Belt with other boosters.
+- **Commit # pending** Restored the Ice Defense boost in hail and added actual form, ability and weather thresholds to the OHKO helper.
+- **Commit # pending** OHKO reports now rank physical and special attacks separately across boosted, neutral and lowered stats.
+- **Commit # pending** Added the OHKO threshold helper, raised Hard Press to 110 BP at full HP in battle and the calculator, and repaired malformed Elastic tutor JSON.
+- **Commit # c5f16f6010** Raised base HP to 60 for all Tyrogue evolutions, Punching Glove power to 1.15× and Shell Bell recovery to 1/6 of damage dealt. Updated the duel model and generalized matchup guidance.
+- **Commit # c5f16f6010** Registered the matchup analysis skill and separated project and historical duel presets. EVless analysis now clears both sides.
+- **Commit # 1096cf8d40** Restored the Monotype base catch rate minimum of 75 outside the Safari Zone. Oldale residents now explain training, capture, and move services for the player's settings.
 
-- **Commit # pending** Moved the Pokémon Center helper’s five choices above the welcome dialogue.
+- **Commit # c53c26880f** Moved the Pokémon Center helper’s five choices above the welcome dialogue.
 
-- **Commit # pending** Darmanitan costs are independent of Restricted Mode and battle form. Galarian Gorilla Tactics costs 6 and Zen Mode costs 5. Unovan Sheer Force costs 5 and Zen Mode costs 4.
-- **Commit # pending** Psych Guard now also averages the foe’s Special Attack with the user’s Special Attack.
+- **Commit # 343cdd31c1** Darmanitan costs are independent of Restricted Mode and battle form. Galarian Gorilla Tactics costs 6 and Zen Mode costs 5. Unovan Sheer Force costs 5 and Zen Mode costs 4.
+- **Commit # 343cdd31c1** Psych Guard now also averages the foe’s Special Attack with the user’s Special Attack.
 - **Commit # a34f83b76a** Added Cheer, Nap Chain and Psych Guard. Smart switching against Yawn is singles-only and requires known personal protection on the current awake, unfrozen opponent.
 - **Commit # 31a483653c** Focus Punch interruptions now count as flinches for Steadfast. Inner Focus still prevents interruption.
 - **Commit # pending** Added an optional playtesting flag to clear caught status on successful release.

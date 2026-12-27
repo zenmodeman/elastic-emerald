@@ -7663,8 +7663,8 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ROCK)
 	 && !usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
-    // snow def boost for ice types
-    if (attackerWeather  & B_WEATHER_SNOW
+    // Elastic gives Ice types the same Defense boost in hail and snow.
+    if (attackerWeather & B_WEATHER_ICY_ANY
 	 && IS_BATTLER_OF_TYPE(battlerDef, TYPE_ICE)
 	 && usesDefStat)
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
