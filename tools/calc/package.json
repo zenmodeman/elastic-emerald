@@ -1,0 +1,10 @@
+{
+  "name": "elastic-emerald-calc",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@smogon/calc": "0.12.0"
+  }
+}

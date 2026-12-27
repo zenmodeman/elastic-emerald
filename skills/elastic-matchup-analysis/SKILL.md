@@ -9,6 +9,8 @@ Read [AGENTS.md](../../AGENTS.md) first. Keep analysis separate from gameplay ch
 
 ## Choose the method
 
+For interactive single-attack estimates see [the in-repo calculator](../../tools/calc/README.md). Restart it after source edits. It overlays local data on Smogon Gen 9 mechanics. Check Elastic-specific effects independently before using its output for guarantees.
+
 - For a single breakpoint, enumerate the relevant rolls and turn orders directly. Report the smallest stat change that crosses the boundary and verify its neighbor.
 - For a duel, compare fixed plans and adaptive choices according to the question. For a switch-in, include entry hazards, switch effects and incoming actions before the next choice.
 - For doubles or a party battle, track active slots, targets, partner actions, forced replacements, switch options, shared resources and field timers. For a route, carry forward losses, HP, PP and consumables between legal recovery points. Separate individual duel results cannot establish whole-team survival.
