@@ -7071,7 +7071,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     case HOLD_EFFECT_PUNCHING_GLOVE:
         if (IsPunchingMove(move))
-           modifier = uq4_12_multiply(modifier, UQ_4_12(1.1));
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.15));
         break;
     case HOLD_EFFECT_OGERPON_MASK:
         if (GetBaseSpecies(gBattleMons[battlerAtk].species) == SPECIES_OGERPON)

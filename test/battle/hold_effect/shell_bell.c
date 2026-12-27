@@ -7,7 +7,7 @@ ASSUMPTIONS
 }
 
 #define HITS 5
-SINGLE_BATTLE_TEST("Shell Bell recovers 1/8 of HP from after the last hit from all hits of a multi hit move")
+SINGLE_BATTLE_TEST("Elastic-tests: Shell Bell heals 1/6 of total damage after the last hit")
 {
     s16 multiHitDamage[HITS];
     s16 totalDamage = 0;
@@ -26,7 +26,7 @@ SINGLE_BATTLE_TEST("Shell Bell recovers 1/8 of HP from after the last hit from a
         }
         HP_BAR(player, captureDamage: &shellBellRecovery);
     } THEN {
-        EXPECT_EQ(totalDamage / 8, -1 * shellBellRecovery);
+        EXPECT_EQ(totalDamage / 6, -1 * shellBellRecovery);
     }
 }
 #undef HITS
@@ -116,17 +116,17 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
     }
 }
 
-SINGLE_BATTLE_TEST("Shell Bell restores 1/8 HP of damage dealt")
+SINGLE_BATTLE_TEST("Elastic-tests: Shell Bell restores 1/6 HP of damage dealt")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Level(16); Item(ITEM_SHELL_BELL); HP(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Level(16); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(23); Item(ITEM_SHELL_BELL); HP(10); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(23); }
     } WHEN {
         TURN { MOVE(player, MOVE_SEISMIC_TOSS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SEISMIC_TOSS, player);
         HP_BAR(opponent);
-        HP_BAR(player, damage: -2);
+        HP_BAR(player, damage: -3);
     }
 }
 
@@ -172,7 +172,7 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
 }
 
 
-SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original user is on the field")
+SINGLE_BATTLE_TEST("Elastic-tests: Shell Bell excludes Future Sight damage from the next attack")
 {
     s16 damage = 0;
     s16 healed = 0;
@@ -194,11 +194,11 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         HP_BAR(player, captureDamage: &healed);
     } THEN {
-        EXPECT_MUL_EQ(damage, Q_4_12(-0.25), healed);
+        EXPECT_EQ(damage / 6, -healed);
     }
 }
 
-DOUBLE_BATTLE_TEST("Shell Bell heals accumulated damage for spread moves")
+DOUBLE_BATTLE_TEST("Elastic-tests: Shell Bell heals accumulated damage for spread moves")
 {
     s16 opponentLeftDamage;
     s16 opponentRightDamage;
@@ -227,12 +227,12 @@ DOUBLE_BATTLE_TEST("Shell Bell heals accumulated damage for spread moves")
     } THEN {
         const s16 totalDamage = opponentLeftDamage
             + playerRightDamage + opponentRightDamage;
-        EXPECT_EQ(shellBellHeal, -totalDamage / 8);
-        EXPECT_EQ(playerLeft->hp, initHp + (totalDamage / 8));
+        EXPECT_EQ(shellBellHeal, -totalDamage / 6);
+        EXPECT_EQ(playerLeft->hp, initHp + (totalDamage / 6));
     }
 }
 
-SINGLE_BATTLE_TEST("Shell Bell restores 1/8 HP at move end, one strike")
+SINGLE_BATTLE_TEST("Elastic-tests: Shell Bell restores 1/6 HP at move end, one strike")
 {
     const u16 maxHp = 200;
     u16 hp, opponentHp;
@@ -241,14 +241,14 @@ SINGLE_BATTLE_TEST("Shell Bell restores 1/8 HP at move end, one strike")
     PARAMETRIZE { hp = maxHp; opponentHp = maxHp; }
     PARAMETRIZE { hp = maxHp - 1; opponentHp = maxHp; }
     PARAMETRIZE { hp = maxHp / 2; opponentHp = maxHp; }
-    PARAMETRIZE { hp = maxHp; opponentHp = 24; }        // dragon rage only does 24 dmg, only heal 3 HP instead of 5
-    PARAMETRIZE { hp = maxHp - 1; opponentHp = 24; }    // dragon rage only does 24 dmg, only heal 3 HP instead of 5
-    PARAMETRIZE { hp = maxHp / 2; opponentHp = 24; }    // dragon rage only does 24 dmg, only heal 3 HP instead of 5
+    PARAMETRIZE { hp = maxHp; opponentHp = 24; }
+    PARAMETRIZE { hp = maxHp - 1; opponentHp = 24; }
+    PARAMETRIZE { hp = maxHp / 2; opponentHp = 24; }
     PARAMETRIZE { hp = maxHp; opponentHp = 1; }
     PARAMETRIZE { hp = maxHp - 1; opponentHp = 1; }
     PARAMETRIZE { hp = maxHp / 2; opponentHp = 1; }
 
-    hpGainFromDamage = max(1, min(40, opponentHp) / 8);
+    hpGainFromDamage = max(1, min(40, opponentHp) / 6);
     hpGainActual = min(maxHp - hp, hpGainFromDamage);
 
     GIVEN {
@@ -289,7 +289,7 @@ SINGLE_BATTLE_TEST("Shell Bell recovers only 1 damage if the move only did 1 dam
     }
 }
 
-SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Thief or Covet recovers HP for that move", s16 damage, s16 recovery)
+SINGLE_BATTLE_TEST("Elastic-tests: A Pokémon that steals a Shell Bell with Thief or Covet recovers HP for that move", s16 damage, s16 recovery)
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_THIEF; }
@@ -310,11 +310,11 @@ SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Thief or Covet reco
     } THEN {
         EXPECT_EQ(player->item, ITEM_SHELL_BELL);
         EXPECT_EQ(opponent->item, ITEM_NONE);
-        EXPECT_EQ(results[i].damage / 8, -results[i].recovery);
+        EXPECT_EQ(results[i].damage / 6, -results[i].recovery);
     }
 }
 
-SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Magician recovers HP for that move")
+SINGLE_BATTLE_TEST("Elastic-tests: A Pokémon that steals a Shell Bell with Magician recovers HP for that move")
 {
     s16 damage;
     s16 recovery;
@@ -334,6 +334,6 @@ SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Magician recovers H
     } THEN {
         EXPECT_EQ(player->item, ITEM_SHELL_BELL);
         EXPECT_EQ(opponent->item, ITEM_NONE);
-        EXPECT_EQ(damage / 8, -recovery);
+        EXPECT_EQ(damage / 6, -recovery);
     }
 }

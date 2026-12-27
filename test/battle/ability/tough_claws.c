@@ -3,7 +3,7 @@
 
 TO_DO_BATTLE_TEST("TODO: Write Tough Claws (Ability) test titles")
 
-SINGLE_BATTLE_TEST("Tough Claws boosts contact moves when user has Protective Pads, but not with Punching Glove", s16 damage)
+SINGLE_BATTLE_TEST("Elastic-tests: Tough Claws boosts contact moves when user has Protective Pads, but not with Punching Glove", s16 damage)
 {
     enum Item item;
 
@@ -23,6 +23,6 @@ SINGLE_BATTLE_TEST("Tough Claws boosts contact moves when user has Protective Pa
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MACH_PUNCH, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[1].damage, UQ_4_12(1.18), results[0].damage); // 1.3 / 1.1 ~= 1.18
+        EXPECT_MUL_EQ(results[1].damage, UQ_4_12(1.13), results[0].damage); // 1.3 / 1.15 ~= 1.13
     }
 }

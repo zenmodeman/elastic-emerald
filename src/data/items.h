@@ -10089,7 +10089,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 200,
     #endif
         .holdEffect = HOLD_EFFECT_SHELL_BELL,
-        .holdEffectParam = 8,
+        .holdEffectParam = 6,
         .description = COMPOUND_STRING(
             "A held item that\n"
             "restores HP upon\n"

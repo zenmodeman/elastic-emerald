@@ -14,6 +14,7 @@ Read and follow the matching repository skill before acting, and announce its us
 
 | Work | Skill |
 | --- | --- |
+| Nuzlocke matchup analysis, survival guarantees, move policies, EV or item optimization, and standalone battle enumeration | [elastic-matchup-analysis](skills/elastic-matchup-analysis/SKILL.md) |
 | Battle-AI scoring, targeting, switching, knowledge, simulation, trainer items, doubles, or matching AI support for mechanics | [modify-elastic-emerald-ai-logic](skills/modify-elastic-emerald-ai-logic/SKILL.md) |
 | NPCs, dialogue-informed party suggestions, map objects/scripts, trainers, route bosses, rewards, progression gates, or scaling | [modify-elastic-emerald-npcs](skills/modify-elastic-emerald-npcs/SKILL.md) |
 | Encounter availability audits, progression policy, encounter row mappings, or encounter spreadsheet automation | [manage-elastic-emerald-encounters](skills/manage-elastic-emerald-encounters/SKILL.md) |

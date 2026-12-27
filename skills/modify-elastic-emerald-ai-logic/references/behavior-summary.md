@@ -116,6 +116,8 @@ Key commits: `ac7f19cbd6`, `ece86112ff`, `3c07dac5ed`, `1f6633f157`, `6cf60d5e69
 
 ## 2. Move scoring and damage-line comparison
 
+The shared base power calculation applies a 1.15× multiplier to punching moves when the modeled attacker has an effective Punching Glove. The separate Boxer’s Guard bonus remains 10 percentage points of Defense for the glove. Shell Bell heals 1/6 of accumulated damage at runtime. The switching heuristic in `src/battle_ai_switch.c` still omits its conditional healing.
+
 ### Effect viability before best-damage preference
 
 The scoring order was reworked so move-effect viability is established before the best-damaging-move bonus is awarded. A move that is invalid, strategically poor, or scored below the default should not become desirable merely because it has the largest raw damage number.

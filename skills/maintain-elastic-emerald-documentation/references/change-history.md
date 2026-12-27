@@ -7,6 +7,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 ## Newest changes
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
+- **Commit # pending** Raised base HP to 60 for all Tyrogue evolutions, Punching Glove power to 1.15× and Shell Bell recovery to 1/6 of damage dealt. Updated the duel model and generalized matchup guidance.
+- **Commit # pending** Registered the matchup analysis skill and separated project and historical duel presets. EVless analysis now clears both sides.
 - **Commit # pending** Restored the Monotype base catch rate minimum of 75 outside the Safari Zone. Oldale residents now explain training, capture, and move services for the player's settings.
 
 - **Commit # pending** Moved the Pokémon Center helper’s five choices above the welcome dialogue.

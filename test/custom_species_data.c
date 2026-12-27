@@ -172,3 +172,12 @@ TEST("Elastic-tests: Beautifly retains its custom Mud-Slap tutor compatibility")
 {
     EXPECT(CanLearnTeachableMove(SPECIES_BEAUTIFLY, MOVE_MUD_SLAP));
 }
+
+TEST("Elastic-tests: Every Tyrogue evolution has 60 base HP")
+{
+    const struct Evolution *evo = GetSpeciesEvolutions(SPECIES_TYROGUE);
+    EXPECT_EQ(GetSpeciesBaseHP(SPECIES_TYROGUE), 35);
+    EXPECT(evo != NULL && evo->method != EVOLUTIONS_END);
+    for (; evo != NULL && evo->method != EVOLUTIONS_END; evo++)
+        EXPECT_EQ(GetSpeciesBaseHP(evo->targetSpecies), 60);
+}

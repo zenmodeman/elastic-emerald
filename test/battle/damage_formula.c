@@ -259,25 +259,25 @@ SINGLE_BATTLE_TEST("Elastic-tests: Punching Glove vs Muscle Band Damage calculat
 {
     s16 dmgPlayer, dmgOpponent;
     s16 expectedDamagePlayer, expectedDamageOpponent;
-    PARAMETRIZE { expectedDamagePlayer = 204, expectedDamageOpponent = 201; }
-    PARAMETRIZE { expectedDamagePlayer = 201, expectedDamageOpponent = 198; }
-    PARAMETRIZE { expectedDamagePlayer = 199, expectedDamageOpponent = 196; }
-    PARAMETRIZE { expectedDamagePlayer = 196, expectedDamageOpponent = 193; }
-    PARAMETRIZE { expectedDamagePlayer = 195, expectedDamageOpponent = 192; }
-    PARAMETRIZE { expectedDamagePlayer = 193, expectedDamageOpponent = 190; }
-    PARAMETRIZE { expectedDamagePlayer = 190, expectedDamageOpponent = 187; }
-    PARAMETRIZE { expectedDamagePlayer = 189, expectedDamageOpponent = 186; }
-    PARAMETRIZE { expectedDamagePlayer = 187, expectedDamageOpponent = 184; }
-    PARAMETRIZE { expectedDamagePlayer = 184, expectedDamageOpponent = 181; }
-    PARAMETRIZE { expectedDamagePlayer = 183, expectedDamageOpponent = 180; }
-    PARAMETRIZE { expectedDamagePlayer = 181, expectedDamageOpponent = 178; }
-    PARAMETRIZE { expectedDamagePlayer = 178, expectedDamageOpponent = 175; }
-    PARAMETRIZE { expectedDamagePlayer = 177, expectedDamageOpponent = 174; }
-    PARAMETRIZE { expectedDamagePlayer = 174, expectedDamageOpponent = 172; }
-    PARAMETRIZE { expectedDamagePlayer = 172, expectedDamageOpponent = 169; }
+    PARAMETRIZE { expectedDamagePlayer = 210, expectedDamageOpponent = 201; }
+    PARAMETRIZE { expectedDamagePlayer = 207, expectedDamageOpponent = 198; }
+    PARAMETRIZE { expectedDamagePlayer = 205, expectedDamageOpponent = 196; }
+    PARAMETRIZE { expectedDamagePlayer = 202, expectedDamageOpponent = 193; }
+    PARAMETRIZE { expectedDamagePlayer = 201, expectedDamageOpponent = 192; }
+    PARAMETRIZE { expectedDamagePlayer = 199, expectedDamageOpponent = 190; }
+    PARAMETRIZE { expectedDamagePlayer = 196, expectedDamageOpponent = 187; }
+    PARAMETRIZE { expectedDamagePlayer = 195, expectedDamageOpponent = 186; }
+    PARAMETRIZE { expectedDamagePlayer = 192, expectedDamageOpponent = 184; }
+    PARAMETRIZE { expectedDamagePlayer = 190, expectedDamageOpponent = 181; }
+    PARAMETRIZE { expectedDamagePlayer = 189, expectedDamageOpponent = 180; }
+    PARAMETRIZE { expectedDamagePlayer = 186, expectedDamageOpponent = 178; }
+    PARAMETRIZE { expectedDamagePlayer = 184, expectedDamageOpponent = 175; }
+    PARAMETRIZE { expectedDamagePlayer = 181, expectedDamageOpponent = 174; }
+    PARAMETRIZE { expectedDamagePlayer = 180, expectedDamageOpponent = 172; }
+    PARAMETRIZE { expectedDamagePlayer = 178, expectedDamageOpponent = 169; }
     GIVEN {
-        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_PUNCHING_GLOVE); Defense(65); }
-        OPPONENT(SPECIES_MAKUHITA) { Item(ITEM_MUSCLE_BAND); Defense(65); }
+        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_PUNCHING_GLOVE); Level(100); Attack(125); Defense(65); }
+        OPPONENT(SPECIES_MAKUHITA) { Item(ITEM_MUSCLE_BAND); Level(100); Attack(125); Defense(65); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_DRAIN_PUNCH, WITH_RNG(RNG_DAMAGE_MODIFIER, i));

@@ -1,6 +1,6 @@
 ---
 name: modify-elastic-emerald-npcs
-description: Add, change, diagnose, review, suggest, or document Elastic Emerald overworld NPCs, ordinary trainers, optional encounters, and route bosses. Use for NPC dialogue-informed team design, map object placement, NPC or trainer scripts, Poryscript conversion, trainer-party or trainer-slot changes, route-boss prerequisites and rewards, Restricted/Resource/progression gates, runtime trainer-level scaling, pre-battle healing, item-gift storage behavior, and related trainer documentation.
+description: Add, change, diagnose, review, suggest, or document Elastic Emerald overworld NPCs, ordinary trainers, optional encounters, and route bosses. Use for NPC team design suggestions based on their dialogue, map object placement, NPC or trainer scripts, Poryscript conversion, trainer-party or trainer-slot changes, route-boss prerequisites and rewards, Restricted/Resource/progression gates, runtime trainer-level scaling, pre-battle healing, item-gift storage behavior, and related trainer documentation.
 ---
 
 Read `AGENTS.md` for repository conventions. Maintain this skill’s technical guidance when changes affect it.
@@ -151,7 +151,7 @@ python3 tools/elastic_emerald_helpers/sync_trainer_docs.py --check
 - For common item balls, set the Resource Mode quantity in `movement_range_x`. `GetItemBallAmountFromTemplate` awards one TM outside Resource Mode.
 - Give the intended Resource Mode TM quantity in every mode. A request such as “six in Resource Mode” means `giveItem(ITEM_TM_LUCKY_CHANT, 6)` unconditionally, unless the user explicitly requests different stored quantities.
 - Do not branch on `FLAG_RESOURCE_MODE` just to change a TM reward's quantity. Outside Resource Mode, TMs are reusable, their Bag quantities are hidden, and the shared obtain-item display presents a single TM. Resource Mode displays the actual quantity.
-- Rely on shared obtain-item messaging for the displayed quantity. Keep custom reward dialogue quantity-neutral unless a mode-specific quantity is necessary to the dialogue.
+- The developer keeps dialogue involving variable items or TMs often independent of the quantity, because the quantity varies based on mode, and the amount displayed already varies based on mode options.
 - The shared implementation is in `src/item.c`: `GetItemImportance` determines mode-dependent TM importance, and `GetItemDisplayQuantity` / `NormalizeObtainedItemQuantityForDisplay` normalize obtain-item display. These rules apply to TMs; do not infer the same quantity policy for other consumable rewards or HMs.
 
 
@@ -159,7 +159,7 @@ The active machine set is 77 TMs and three HMs: the 77 priority entries in `tool
 
 ## Secondary attacking IV service
 
-The Tech House expert uses exact-species lists in `src/data/weak_split_max.h`. `GetWeakSplitMaxStat` rejects invalid party slots and Eggs, sets `VAR_TEMP_1` to `STAT_ATK` or `STAT_SPATK`, and buffers the stat name in `gStringVar2`. Eligibility is independent of current IVs; after confirmation, `TrainMaxIV` raises only that IV and recalculates stats, or returns false for the already-maximized dialogue. Keep the lists disjoint; Attack takes precedence if they overlap. Evolutions and alternate forms need explicit entries.
+The Tech House expert uses exact-species lists in `src/data/weak_split_max.h`. `GetWeakSplitMaxStat` rejects invalid party slots and Eggs, sets `VAR_TEMP_1` to `STAT_ATK` or `STAT_SPATK`, and buffers the stat name in `gStringVar2`. Eligibility is independent of current IVs; after confirmation, `TrainMaxIV` raises only that IV and recalculates stats, or returns false for the already-maximized text. Keep the lists disjoint; Attack takes precedence if they overlap. Evolutions and alternate forms need explicit entries.
 
 Follow the configuration-driven testing guidance in [AGENTS.md](../../AGENTS.md). `test/weak_split_max.c` includes the eligibility configuration directly: parameterize eligible-species checks from both arrays and derive unlisted fixtures from their complement. Assert stat selection, labels, Egg and invalid-slot rejection, chosen party member, stat recalculation, and preservation of other IVs independently of list membership. Routine eligibility edits should not require copying species or counts into tests.
 
@@ -181,7 +181,7 @@ For every new patch or conversion of empty soil, decide explicitly how older sav
 
 ## Hoenn Union Room and specialist tutors
 
-The middle desk in each Hoenn Center uses `UnionRoom_Entrance`. Keep the Pokédex gate there. The dynamic warp stores the return position and origin map. In `data/maps/UnionRoom/scripts.pory`, configure both visitor graphics in `UnionRoom_SetVisitors` and route their interactions by the same origin in `VAR_TEMP_0`. Unconfigured origins hide both visitors with `FLAG_TEMP_1`. Keep the other six wireless local IDs hidden with `FLAG_TEMP_2` while the avatar code references them. Check visitor graphics against the Emerald entries in `src/data/object_events/object_event_graphics_info_pointers.h`. The shared enum includes FRLG-only sprites. Emerald uses `OBJ_EVENT_GFX_MAN_3` for male Cooltrainers. The shared first-visit dialogue lives in `data/text/cable_club.inc`.
+The middle desk in each Hoenn Center uses `UnionRoom_Entrance`. Keep the Pokédex gate there. The dynamic warp stores the return position and origin map. In `data/maps/UnionRoom/scripts.pory`, configure both visitor graphics in `UnionRoom_SetVisitors` and route their interactions by the same origin in `VAR_TEMP_0`. Unconfigured origins hide both visitors with `FLAG_TEMP_1`. Keep the other six wireless local IDs hidden with `FLAG_TEMP_2` while the avatar code references them. Check visitor graphics against the Emerald entries in `src/data/object_events/object_event_graphics_info_pointers.h`. The shared enum includes FRLG-only sprites. Emerald uses `OBJ_EVENT_GFX_MAN_3` for male Cooltrainers. `data/text/cable_club.inc` has shared first-visit dialogue.
 
 For party trades, reject `VAR_0x8004 >= PARTY_SIZE` after `ChoosePartyMon`. Its cancel value is `PARTY_SLOT_CANCEL`. Keep the selected slot in `VAR_0x8004` and the trade ID in `VAR_0x8005` through creation and animation.
 
