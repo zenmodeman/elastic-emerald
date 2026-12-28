@@ -2,6 +2,15 @@
 #define GUARD_CONFIG_POKEMON_H
 
 // Species data settings
+#ifndef P_ELASTIC_STATS
+#define P_ELASTIC_STATS             TRUE        // Use Elastic base stats instead of Expansion's.
+#endif
+#if P_ELASTIC_STATS
+#define ELASTIC_STAT(elastic, vanilla) elastic
+#else
+#define ELASTIC_STAT(elastic, vanilla) vanilla
+#endif
+
 #define P_UPDATED_TYPES             GEN_LATEST  // Some Pokémon have received type updates after their introduction.
 #define P_UPDATED_STATS             GEN_LATEST  // Some Pokémon have received base stat updates after their introduction.
 #define P_UPDATED_ABILITIES         GEN_LATEST  // Since Gen 4, certain Pokémon have had their abilities changed.

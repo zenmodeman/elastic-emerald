@@ -16,6 +16,17 @@ class ThresholdTests(unittest.TestCase):
         cls.moves = ohko.records("moves_info.h", "MOVE")
         cls.press = ohko.parse_move("HARD_PRESS", cls.moves["HARD_PRESS"])
 
+    def test_stat_modes(self):
+        """Elastic-tests: Switching base stats preserves all other species properties."""
+        vanilla = ohko.species_data("vanilla")
+        self.assertEqual(self.mons, ohko.species_data("elastic"))
+        self.assertEqual(self.mons.keys(), vanilla.keys())
+        self.assertTrue(any(mon[key] != vanilla[name][key]
+                            for name, mon in self.mons.items() for key in ohko.BASE_STATS))
+        for name, mon in self.mons.items():
+            for key in mon.keys() - set(ohko.BASE_STATS) - {"body"}:
+                self.assertEqual(mon[key], vanilla[name][key], (name, key))
+
     def test_equivalent_forms(self):
         """Elastic-tests: Collapse cosmetic forms while retaining matchup differences."""
         names = ["FURFROU_NATURAL", "FURFROU_HEART", "ARCEUS_FIRE", "ARCEUS_WATER",
@@ -132,7 +143,7 @@ class ThresholdTests(unittest.TestCase):
             self.assertNotIn("|", report)
             self.assertNotIn("Access", report)
             self.assertNotRegex(report, r"</?(?:details|summary)\b")
-            self.assertIn("**0+ IVs**", report)
+            self.assertIn("**No item**\n- 0+ IVs:", report)
             self.assertNotIn("31, 15 or 0 IVs", report)
             self.assertNotIn("All modeled abilities", report)
             self.assertNotIn("Ability-dependent", report)
@@ -146,7 +157,7 @@ class ThresholdTests(unittest.TestCase):
             ordinary = {row["move"] for row in data["scenarios"] if row["standard"]}
             self.assertEqual(ordinary, {"EARTHQUAKE", "STOMPING_TANTRUM", "FACADE"})
             for key in ordinary:
-                self.assertIn("- **" + data["metadata"]["moves"][key]["name"] + "**", report)
+                self.assertIn("##### Slaking " + data["metadata"]["moves"][key]["name"] + " (", report)
             subprocess.run(command + ["--no-pre-status"], check=True, capture_output=True)
             healthy = json.loads(stem.with_suffix(".json").read_text())["scenarios"]
             self.assertEqual(healthy, [row for row in data["scenarios"] if not row["condition"].startswith("pre-")])
@@ -226,11 +237,18 @@ class ThresholdTests(unittest.TestCase):
         self.assertIn("no item", lines[0])
         self.assertIn("Life Orb", lines[1])
 
+    def test_item_minimums(self):
+        """Elastic-tests: Group gains by minimum IV even when earlier items catch up."""
+        groups = {(False, (30, 29)): ["Gamma"], (True, (28,)): ["Beta (One)"],
+                  (False, (31, 30, 29, 28)): ["Alpha"]}
+        self.assertEqual(list(ohko.target_bullets(groups, range(32))),
+                         ["- 28+ IVs: Alpha, Beta (One)", "- 29+ IVs: Gamma"])
+
     def test_ability_labels(self):
         """Elastic-tests: Only differing results need ability names within one IV group."""
         groups = {(False, (31,)): ["Beta"], (True, (31,)): ["Alpha (One or Two)"]}
         self.assertEqual(list(ohko.target_bullets(groups)),
-                         ["  - **31 IVs** (2) — Alpha (One or Two), Beta."])
+                         ["- 31 IVs: Alpha (One or Two), Beta"])
         cases = [dict(species="ALPHA", ability="NONE", unmodeled=["ONE", "TWO"]),
                  dict(species="ALPHA", ability="THREE")]
         hit = dict(accurate=True, minimum=100, maximum=120, hp=100, success=True, required_stat=100)

@@ -802,12 +802,12 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
 #if P_FAMILY_SKWOVET
     [SPECIES_SKWOVET] =
     {
-        .baseHP        = 80,
+        .baseHP        = ELASTIC_STAT(80, 70),
         .baseAttack    = 55,
         .baseDefense   = 55,
         .baseSpeed     = 25,
         .baseSpAttack  = 35,
-        .baseSpDefense = 45,
+        .baseSpDefense = ELASTIC_STAT(45, 35),
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
         .expYield = 55,
@@ -2205,7 +2205,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
     {
         .baseHP        = 30,
         .baseAttack    = 40,
-        .baseDefense   = 60,
+        .baseDefense   = ELASTIC_STAT(60, 50),
         .baseSpeed     = 30,
         .baseSpAttack  = 40,
         .baseSpDefense = 50,
@@ -3437,10 +3437,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
     [SPECIES_TOXEL] =
     {
         .baseHP        = 40,
-        .baseAttack    = 48,
+        .baseAttack    = ELASTIC_STAT(48, 38),
         .baseDefense   = 35,
         .baseSpeed     = 40,
-        .baseSpAttack  = 64,
+        .baseSpAttack  = ELASTIC_STAT(64, 54),
         .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_POISON),
         .catchRate = 75,
@@ -3743,12 +3743,12 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
 #if P_FAMILY_SIZZLIPEDE
     [SPECIES_SIZZLIPEDE] =
     {
-        .baseHP        = 60,
+        .baseHP        = ELASTIC_STAT(60, 50),
         .baseAttack    = 65,
         .baseDefense   = 45,
         .baseSpeed     = 45,
         .baseSpAttack  = 50,
-        .baseSpDefense = 60,
+        .baseSpDefense = ELASTIC_STAT(60, 50),
         .types = MON_TYPES(TYPE_FIRE, TYPE_BUG),
         .catchRate = 190,
         .expYield = 61,
@@ -4839,10 +4839,10 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
     {
         .baseHP        = 45,
         .baseAttack    = 40,
-        .baseDefense   = 45,
+        .baseDefense   = ELASTIC_STAT(45, 40),
         .baseSpeed     = 34,
-        .baseSpAttack  = 65,
-        .baseSpDefense = 71,
+        .baseSpAttack  = ELASTIC_STAT(65, 50),
+        .baseSpDefense = ELASTIC_STAT(71, 61),
         .types = MON_TYPES(TYPE_FAIRY),
         .catchRate = 200,
         .expYield = 54,

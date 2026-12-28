@@ -94,6 +94,11 @@ Run from the repository root with Python 3.10+ and GNU `cpp`. On a fresh checkou
 generate the teachable header with `make src/data/pokemon/teachable_learnsets.h`.
 Refresh that header after changing teachable compatibility.
 
+Use `--stats vanilla` to apply Expansion base stats to the attacker and all real
+defenders. The default is `--stats elastic`. Both modes use Elastic moves,
+abilities, types, battle rules and the same synthetic bulk rungs. The Markdown
+heading and JSON `metadata.stats` identify the selected mode.
+
 ```sh
 python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking
 python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking --moves "Hard Press" "Ice Punch" --ivs 31 --profiles evless --items none type --output /tmp/coverage
@@ -109,19 +114,19 @@ Defense instead.
 
 The helper checks every attacking IV from 0 through 31 by default. For
 example, if no item guarantees a KO at 30+ IVs and a booster lowers the
-minimum to 14, the booster lists 14–29 IVs. Use `--ivs 31 15 0` for a
+minimum to 14, the booster lists 14+ IVs. Use `--ivs 31 15 0` for a
 sampled comparison. With a filter, + refers only to higher tested IVs.
 
 The default evaluates fully evolved forms across all type matchups. Each
 species counts once per distinct combination of base stats, types, abilities
 and shield state. Weight also matters when a selected move uses it.
 JSON lists collapsed names under `metadata.equivalent_forms`. For each move and condition,
-Markdown shows each guaranteed KO at the first item step that achieves it
-for that target, ability and tested IV. The steps are no item, type booster
+copy the move heading and its item lists as a standalone Markdown block.
+Each item lists new KOs and lower minimum IVs for each target and ability. The steps are no item, type booster
 or Expert Belt, Life Orb or Gem, Choice item, Iron Ball, Wide Lens and
 Zoom Lens. Filtering items skips steps. Items at the same step share a
-list for common gains and separate lists for exceptions. Counts refer to
-the names on each line. A bare name covers all abilities. Parentheses
+minimum that works for either item. Each improvements list shows where
+that item works earlier or is the only one of the pair that works. A bare name covers all abilities. Parentheses
 list the abilities required for a particular result. A form can reappear at lower IVs or with another
 ability.
 

@@ -1601,7 +1601,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     [SPECIES_CRANIDOS] =
     {
         //Stat Buffed
-        .baseHP        = 72, //+5
+        .baseHP        = ELASTIC_STAT(72, 67), //+5
         .baseAttack    = 125,
         .baseDefense   = 40,
         .baseSpeed     = 58,
@@ -1741,7 +1741,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
     [SPECIES_SHIELDON] =
     {
         //Stat buffed
-        .baseHP        = 35, //+5 HP
+        .baseHP        = ELASTIC_STAT(35, 30), //+5 HP
         .baseAttack    = 42,
         .baseDefense   = 118,
         .baseSpeed     = 30,

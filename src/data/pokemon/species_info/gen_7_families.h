@@ -2414,7 +2414,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
 #if P_FAMILY_WISHIWASHI
     [SPECIES_WISHIWASHI_SOLO] =
     {
-        .baseHP        = 55,
+        .baseHP        = ELASTIC_STAT(55, 45),
         .baseAttack    = 20,
         .baseDefense   = 20,
         .baseSpeed     = 40,
@@ -3718,10 +3718,10 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
     {
         .baseHP        = 42,
         .baseAttack    = 30,
-        .baseDefense   = 48,
+        .baseDefense   = ELASTIC_STAT(48, 38),
         .baseSpeed     = 32,
         .baseSpAttack  = 30,
-        .baseSpDefense = 48,
+        .baseSpDefense = ELASTIC_STAT(48, 38),
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 235,
         .expYield = 42,
@@ -3786,11 +3786,11 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
     [SPECIES_STEENEE] =
     {
         .baseHP        = 52,
-        .baseAttack    = 60,
-        .baseDefense   = 58,
+        .baseAttack    = ELASTIC_STAT(60, 40),
+        .baseDefense   = ELASTIC_STAT(58, 48),
         .baseSpeed     = 62,
         .baseSpAttack  = 40,
-        .baseSpDefense = 58,
+        .baseSpDefense = ELASTIC_STAT(58, 48),
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 120,
         .expYield = 102,

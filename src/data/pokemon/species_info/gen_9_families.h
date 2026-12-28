@@ -783,8 +783,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
 #if P_FAMILY_TAROUNTULA
     [SPECIES_TAROUNTULA] =
     {
-        .baseHP        = 40,
-        .baseAttack    = 46,
+        .baseHP        = ELASTIC_STAT(40, 35),
+        .baseAttack    = ELASTIC_STAT(46, 41),
         .baseDefense   = 45,
         .baseSpeed     = 20,
         .baseSpAttack  = 29,
@@ -848,8 +848,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
 
     [SPECIES_SPIDOPS] =
     {
-        .baseHP        = 65,
-        .baseAttack    = 84,
+        .baseHP        = ELASTIC_STAT(65, 60),
+        .baseAttack    = ELASTIC_STAT(84, 79),
         .baseDefense   = 92,
         .baseSpeed     = 35,
         .baseSpAttack  = 52,
@@ -3912,12 +3912,12 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
 #if P_FAMILY_WIGLETT
     [SPECIES_WIGLETT] =
     {
-        .baseHP        = 15,
+        .baseHP        = ELASTIC_STAT(15, 10),
         .baseAttack    = 55,
         .baseDefense   = 25,
         .baseSpeed     = 95,
         .baseSpAttack  = 35,
-        .baseSpDefense = 45,
+        .baseSpDefense = ELASTIC_STAT(45, 25),
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 255,
         .expYield = 49,

@@ -29,23 +29,25 @@ class Species:
     mega: bool
 
 
-def preprocess(source: str) -> str:
+def preprocess(source: str, *, elastic_stats: bool | None = None) -> str:
     prefix = '\n'.join([
         '#define TRUE 1', '#define FALSE 0',
         '#include "config/general.h"', '#include "config/pokemon.h"',
         '#include "config/battle.h"',
     ])
+    if elastic_stats is not None:
+        prefix = f'#define P_ELASTIC_STATS {int(elastic_stats)}\n' + prefix
     return subprocess.run(
         ['cpp', '-E', '-P', '-I', str(ROOT / 'include'), '-x', 'c', '-'],
         input=prefix + '\n' + source, text=True, capture_output=True, check=True,
     ).stdout
 
 
-def species_entries():
+def species_entries(*, elastic_stats: bool | None = None):
     paths = sorted((ROOT / 'src/data/pokemon/species_info').glob('gen_*_families.h'))
     if not paths:
         raise ValueError('No species headers found')
-    source = preprocess('\n'.join(f'#include "{path}"' for path in paths))
+    source = preprocess('\n'.join(f'#include "{path}"' for path in paths), elastic_stats=elastic_stats)
     # Match only top-level species entries. Fields can contain nested braces.
     entries = list(re.finditer(r'\[(SPECIES_\w+)\]\s*=\s*\{', source))
     for index, entry in enumerate(entries):

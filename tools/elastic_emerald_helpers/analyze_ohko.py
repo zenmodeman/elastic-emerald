@@ -115,8 +115,8 @@ def item_locked_forms():
     return locked | {name + "_TERA" for name in locked if name.startswith("OGERPON_")}
 
 
-def species_data():
-    entries = dict(species_entries())
+def species_data(stats_mode="elastic"):
+    entries = dict(species_entries(elastic_stats=stats_mode == "elastic"))
     bodies = resolve_conditions("\n@@\n".join(entries.values())).split("\n@@\n")
     mons = {}
     for name, body in zip(entries, bodies, strict=True):
@@ -811,9 +811,9 @@ def real_report(args, prefix, meta, report, attacker, defenders, items):
     elif not sections:
         report.append("No minimum-roll KO is available against targets that guarantee a hit.\n")
     elif not args.defenders:
-        report.append(f"Across {total:,} forms, each move lists only new KOs by IV and ability. "
+        report.append(f"Across {total:,} forms, each move lists minimum IVs for new KOs or lower requirements. "
                       "Order is no item, type booster or Expert Belt, Life Orb or Gem, Choice, Iron Ball, Wide Lens, then Zoom Lens. "
-                      "Paired items share a step. Each item is used alone. No Guard or Snow Warning can guarantee hits without a lens. JSON includes all results.\n")
+                      "Either paired item works at the shared minimum. Improvements apply to the named item. Each item is used alone. No Guard or Snow Warning can guarantee hits without a lens. JSON includes all results.\n")
     elif count:
         report.append("Each target shows its first damage range and later items that newly guarantee a KO. "
                       "JSON includes every range.\n")
@@ -824,7 +824,11 @@ def real_report(args, prefix, meta, report, attacker, defenders, items):
             if prof != profile:
                 continue
             report.append(attack_heading(category, nature, ev, offense, ability))
-            report.extend(real_bullets(lines, cases))
+            spread = "EVless" if profile == "evless" else f"{ev} {offense} EVs vs {hp_ev} HP / {def_ev} defensive EVs"
+            nature_name = "neutral nature" if nature == "Neutral" else nature
+            context = f"{spread}, {nature_name}, {args.stats} stats, Lv. {args.level}"
+            context += ", no ability modifier" if ability == "NONE" else f", {label(ability)}"
+            report.extend(real_bullets(lines, cases, label(meta["species"]), context))
     prefix.with_suffix(".md").write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(report)) + "\n")
     print(f"Wrote {count} loadouts across {total} forms ({len(cases)} ability cases) to {prefix}.json and {prefix}.md")
 
@@ -862,16 +866,18 @@ def ko_lists(forms, thresholds, results, exclude=None):
     return groups
 
 
-def target_bullets(groups, tested=(), indent="  "):
-    by_iv = defaultdict(list)
+def target_bullets(groups, tested=()):
+    """An item still works above the IV where a cheaper option catches up."""
+    by_iv = defaultdict(set)
     for (_, ivs), names in groups.items():
-        by_iv[ivs].extend(names)
-    for ivs in sorted(by_iv, key=lambda ivs: (-len(ivs), -max(ivs))):
-        names = sorted(by_iv[ivs])
-        yield f"{indent}- **{iv_label(ivs, tested)}** ({len(names)}) — {', '.join(names)}."
+        minimum = min(ivs)
+        qualifying = tuple(sorted(iv for iv in tested if iv >= minimum))
+        by_iv[qualifying or tuple(sorted(ivs))].update(names)
+    for ivs, names in sorted(by_iv.items()):
+        yield f"- {iv_label(ivs, tested)}: {', '.join(sorted(names))}"
 
 
-def real_bullets(lines, cases):
+def real_bullets(lines, cases, attacker, context):
     forms = target_groups(cases)
     previous = None
     by_move = defaultdict(lambda: defaultdict(list))
@@ -884,23 +890,25 @@ def real_bullets(lines, cases):
             title = f"{name} · {condition}" if conditional else "Standard attacks"
             yield f"\n#### {title} · {knowledge}\n"
             previous = section
-        subject = move_label(name, bp, "full HP target" if conditional else condition)
         rows = {kind: (item, values) for (kind, item), values in options.items()}
         first = next(iter(rows.values()))[1][0][0]
         if "actual" in first:
+            subject = move_label(name, bp, "full HP target" if conditional else condition)
             yield from focused_bullets(subject, rows, cases)
             continue
         results = [result for result, _ in next(iter(rows.values()))[1]]
         tested = [result["iv"] for result in results]
         thresholds = {kind: (item, values[0][1]) for kind, (item, values) in rows.items()}
         gains = list(item_gains(forms, thresholds, results))
+        power = f"{bp} BP" if isinstance(bp, int) else "weight-based"
+        prerequisite = f", {condition}" if condition not in ("ordinary hit", "full HP target") else ""
+        yield f"\n##### {attacker} {name} ({power}){prerequisite}, {context} · {knowledge}\n"
         if not gains:
-            yield f"- {subject} has no guaranteed KOs."
-            continue
-        yield f"- {subject}"
+            yield "No guaranteed KOs."
         for item, groups in gains:
-            yield f"  - **{item}**"
-            yield from target_bullets(groups, tested, indent="    ")
+            title = item.replace("no item", "No item").replace(" only", " (improvements)")
+            yield f"\n**{title}**"
+            yield from target_bullets(groups, tested)
 
 
 # Alternatives in a step compete against the same earlier items.
@@ -1004,7 +1012,7 @@ snow
     args.icy_weather = "snow" if "snow" in config.split() else "hail"
     if "unsupported" in config:
         raise ValueError("Generation settings have changed. Review learnsets and damage modifiers.")
-    mons = species_data()
+    mons = species_data(args.stats)
     name = resolve(args.species, mons)
     attacker = mons[name]
     args.min_speed = stat(attacker["Speed"], 0, 0, args.level, "negative")
@@ -1069,15 +1077,15 @@ snow
                    "estimates before use without revealing move effects. Unrevealed coverage and "
                    "excluded STAB stay out of that estimate until known. This assumes no Tera, "
                    "prospective Mega, type conversion or charge skip. It does not predict a switch.")
-    meta = dict(species=name, equivalent_forms=equivalent, minimum_speed=args.min_speed, bulk_rungs=BULK_RUNGS, revision=revision, command=sys.argv, assumptions=assumptions,
+    meta = dict(species=name, stats=args.stats, equivalent_forms=equivalent, minimum_speed=args.min_speed, bulk_rungs=BULK_RUNGS, revision=revision, command=sys.argv, assumptions=assumptions,
                 attacker={k: v for k, v in attacker.items() if k != "body"},
                 moves=moves, excluded=excluded, skipped_abilities=skipped, abilities=abilities)
-    report = [f"# {label(name)} OHKO thresholds · Level {args.level}\n",
+    report = [f"# {label(name)} OHKO thresholds · Level {args.level} · {args.stats.title()} base stats\n",
               f"Minimum noncritical rolls against full-HP targets. {accuracy_note} "
               "Hidden STAB can inform AI damage estimates before reveal.\n"]
     if set(args.ivs) == set(range(32)):
         report.append("All attacking IVs from 0 to 31 are tested. A + includes every higher IV. "
-                      "Bounded ranges show where an item adds a KO.\n")
+                      "A single IV applies to that value alone.\n")
     elif len(set(args.ivs)) > 1 and 31 in args.ivs:
         values = join_words([str(iv) for iv in sorted(set(args.ivs))])
         report.append(f"Tested IVs are {values}. A + includes all higher tested IVs.\n")
@@ -1140,6 +1148,8 @@ snow
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("species")
+    parser.add_argument("--stats", choices=("elastic", "vanilla"), default="elastic",
+                        help="Base stats for attacker and defenders (default elastic, vanilla uses Expansion)")
     parser.add_argument("--moves", nargs="+", help="Quote multiword names. Defaults to all compatible moves.")
     parser.add_argument("--ability", help="Use none to disable ability modifiers.")
     parser.add_argument("--level", type=int, choices=range(1, 101), metavar="LEVEL", default=50)

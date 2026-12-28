@@ -3416,10 +3416,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         .baseHP        = 101,
         .baseAttack    = 72,
-        .baseDefense   = 83, //+11
+        .baseDefense   = ELASTIC_STAT(83, 72), //+11
         .baseSpeed     = 29,
         .baseSpAttack  = 99,
-        .baseSpDefense = 96, //+7
+        .baseSpDefense = ELASTIC_STAT(96, 89), //+7
         .types = MON_TYPES(TYPE_FAIRY),
         .catchRate = 140,
         .expYield = 162,
@@ -6193,9 +6193,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 
     [SPECIES_BERGMITE] =
     {
-        .baseHP        = 65,
+        .baseHP        = ELASTIC_STAT(65, 55),
         .baseAttack    = 69,
-        .baseDefense   = 95,
+        .baseDefense   = ELASTIC_STAT(95, 85),
         .baseSpeed     = 28,
         .baseSpAttack  = 32,
         .baseSpDefense = 35,
@@ -6409,11 +6409,11 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_NOIBAT] =
     {
         //StatBuffed
-        .baseHP        = 45, //40
+        .baseHP        = ELASTIC_STAT(45, 40), //40
         .baseAttack    = 30,
-        .baseDefense   = 40, //35
-        .baseSpeed     = 65, //55
-        .baseSpAttack  = 55, //45
+        .baseDefense   = ELASTIC_STAT(40, 35), //35
+        .baseSpeed     = ELASTIC_STAT(65, 55), //55
+        .baseSpAttack  = ELASTIC_STAT(55, 45), //45
         .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_FLYING, TYPE_DRAGON),
         .catchRate = 190,
