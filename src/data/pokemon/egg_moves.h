@@ -313,6 +313,7 @@ static const u16 sVulpixAlolaEggMoveLearnset[] = {
 #if P_GEN_2_CROSS_EVOS
 static const u16 sIgglybuffEggMoveLearnset[] = {
     MOVE_PERISH_SONG,
+    MOVE_PROTECT, //Egg Move addition
     MOVE_PRESENT,
     MOVE_FEINT_ATTACK,
     MOVE_WISH,

@@ -124,9 +124,11 @@ JSON lists collapsed names under `metadata.equivalent_forms`. For each move and 
 copy the move heading and its item lists as a standalone Markdown block.
 Each item lists new KOs and lower minimum IVs for each target and ability. The steps are no item, type booster
 or Expert Belt, Life Orb or Gem, Choice item, Iron Ball, Wide Lens and
-Zoom Lens. Filtering items skips steps. Items at the same step share a
-minimum that works for either item. Each improvements list shows where
-that item works earlier or is the only one of the pair that works. A bare name covers all abilities. Parentheses
+Zoom Lens. Filtering items skips steps. Paired items share one heading.
+`14+ IVs (Life Orb 12+)` means either item works from 14 IVs and Life Orb
+also works from 12. A note after a name applies to that target unless it
+specifies a trailing group. “Only” means the other item has no qualifying
+tested IV. A bare name covers all abilities. Parentheses
 list the abilities required for a particular result. A form can reappear at lower IVs or with another
 ability.
 

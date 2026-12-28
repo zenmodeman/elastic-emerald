@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from . import analyze_ohko as ohko
 
@@ -55,6 +56,17 @@ class ThresholdTests(unittest.TestCase):
             self.assertEqual(list(ohko.combine_items(entries)), [("A or B", (1, "X"))])
             entries[1] = (b, "B", (1, "Y"))
             self.assertEqual(len(list(ohko.combine_items(entries))), 2)
+
+    def test_mega_stone_labels(self):
+        """Elastic-tests: Stone-based Megas show their held item, including X and Y forms."""
+        items = ohko.records("items.h", "ITEM")
+        for species, stone in ohko.mega_stones().items():
+            with self.subTest(species=species):
+                name = ohko.baseline_item(species, items)
+                self.assertIn(f'"{name}"', ohko.field(items[stone], "name"))
+        self.assertEqual(ohko.baseline_item("DELPHOX_MEGA", items), "Delphoxite")
+        self.assertEqual(ohko.baseline_item("RAYQUAZA_MEGA", items), "no item")
+        self.assertEqual(ohko.baseline_item("DELPHOX", items), "no item")
 
     def test_knock_off_locked_forms(self):
         """Elastic-tests: Item-dependent forms take ordinary Knock Off damage in both scenarios."""
@@ -179,8 +191,9 @@ class ThresholdTests(unittest.TestCase):
         results = [dict(iv=i, attack=ohko.stat(160, i, 0, 50)) for i in tested]
         options = {"none": ("no item", [180]), "type": ("Booster", [172]), "life": ("Life Orb", [165])}
         gains = ohko.item_gains([("Target", [(0, "None")])], options, results)
-        labels = [(item, ohko.iv_label(ivs, tested)) for item, groups in gains for _, ivs in groups]
-        self.assertEqual(labels, [("no item", "30+ IVs"), ("Booster", "14–29 IVs"), ("Life Orb", "0–13 IVs")])
+        self.assertEqual(list(gains), [("No item", ["- 30+ IVs: Target"]),
+                                      ("Booster", ["- 14+ IVs: Target"]),
+                                      ("Life Orb", ["- 0+ IVs: Target"])])
         self.assertEqual(ohko.iv_label([0, 1, 4, 5, 6], tested), "0–1 or 4–6 IVs")
 
     def test_shared_item_targets(self):
@@ -191,11 +204,28 @@ class ThresholdTests(unittest.TestCase):
         paired = {"type": ("Booster", [172, None, 172]),
                   "belt": ("Expert Belt", [180, 172, 172])}
         gains = dict(ohko.item_gains(forms, paired, results))
-        self.assertEqual(gains, {
-            "Booster or Expert Belt": {(True, (31,)): ["Alpha (One)"], (False, (31, 15)): ["Beta"]},
-            "Booster only": {(True, (15,)): ["Alpha (One)"]},
-            "Expert Belt only": {(True, (31, 15)): ["Alpha (Two)"]},
-        })
+        self.assertEqual(gains, {"Booster/Expert Belt": [
+            "- 15+ IVs: Beta",
+            "- 15+ IVs (Expert Belt only): Alpha (Two)",
+            "- 31 IVs (Booster 15+): Alpha (One)",
+        ]})
+
+    def test_paired_minima(self):
+        """Elastic-tests: Give shared minima once with line, individual and trailing exceptions."""
+        targets = ["Emolga", "Raticate", "Swoobat", "Houndoom", "Barraskewda", "Dedenne",
+                   "Ribombee", "Spinda", "Swellow", "Zoroark", "Sunflora", "Already covered"]
+        forms = [(n, [(i, "None")]) for i, n in enumerate(targets)]
+        results = [dict(iv=i, attack=i + 100) for i in range(32)]
+        options = {"none": ("no item", [None] * 11 + [100]),
+                   "life": ("Life Orb", [100,100,108,108,118,116,118,118,118,118,132,112]),
+                   "gem": ("Normal Gem", [102,102,108,104,118,118,112,112,112,112,128,110])}
+        gains = dict(ohko.item_gains(forms, options, results))
+        self.assertEqual(gains["Life Orb/Normal Gem"], [
+            "- 2+ IVs (Life Orb 0+): Emolga, Raticate",
+            "- 8+ IVs: Swoobat, Houndoom (Normal Gem 4+)",
+            "- 18+ IVs: Barraskewda, Dedenne (Life Orb 16+), Ribombee, Spinda, Swellow, Zoroark (last 4 Normal Gem 12+)",
+            "- 28+ IVs (Normal Gem only): Sunflora",
+        ])
 
     def test_incremental_items(self):
         """Elastic-tests: Skip redundant items and retain IV and ability gains across all earlier steps."""
@@ -207,10 +237,9 @@ class ThresholdTests(unittest.TestCase):
                    "type": ("Booster", [180, None, 180]),
                    "none": ("no item", [180, None, 165])}
         self.assertEqual(list(ohko.item_gains(forms, options, results)), [
-            ("no item", {(True, (31,)): ["Alpha (One)"], (False, (31, 15, 0)): ["Beta"]}),
-            ("Life Orb or Gem", {(True, (15,)): ["Alpha (One)"], (True, (31,)): ["Alpha (Two)"]}),
-            ("Life Orb only", {(True, (15,)): ["Alpha (Two)"]}),
-            ("Choice Band", {(False, (0,)): ["Alpha"]}),
+            ("No item", ["- 0+ IVs: Beta", "- 31 IVs: Alpha (One)"]),
+            ("Life Orb/Gem", ["- 15+ IVs: Alpha (One)", "- 31 IVs (Life Orb 15+): Alpha (Two)"]),
+            ("Choice Band", ["- 0+ IVs: Alpha"]),
         ])
 
     def test_incremental_rungs(self):
@@ -260,6 +289,38 @@ class ThresholdTests(unittest.TestCase):
         lines = list(ohko.focused_bullets("Attack", rows, cases))
         self.assertIn("Alpha (One or Two)", lines[0])
         self.assertIn("Alpha (Three)", lines[1])
+
+    def test_ability_headings(self):
+        """Elastic-tests: Group matching modifiers and hide unaffected attacking stats."""
+        args = SimpleNamespace(items=["none"], min_speed=0, no_pre_status=False, rungs=False)
+        items = {"IRON_BALL": ".flingPower = 130,"}
+        abilities = ["LEVITATE", "STATIC", "HUGE_POWER", "PURE_POWER"]
+        attacker = dict(types=["NORMAL"], abilities=abilities)
+        moves = {name: dict(ohko.parse_move(name, self.moves[name]), two_turn=False, recharge=False)
+                 for name in ("TACKLE", "SWIFT")}
+        meta = dict(abilities=abilities, moves=moves)
+        headings = ohko.ability_headings(args, meta, attacker, items, [])
+        self.assertEqual(headings, {("Attack", "LEVITATE"): "Levitate / Static",
+                                    ("Attack", "HUGE_POWER"): "Huge Power / Pure Power",
+                                    ("SpAttack", "LEVITATE"): ""})
+        meta["abilities"] = ["STATIC"]
+        self.assertEqual(ohko.ability_headings(args, meta, attacker, items, [])[("Attack", "STATIC")],
+                         "Static")
+
+    def test_base_increase_window(self):
+        """Elastic-tests: Alternate moves, blocked branches and IV filters preserve real minima."""
+        forms = [("Target", [(0, "First"), (1, "Second")]), ("Blocked", [(2, "Other")])]
+        options = [("A", [132, 132, None]), ("B", [None, 131, None])]
+        def gains(ivs):
+            return list(ohko.gain_entries(forms, options, range(100, 132), range(102, 134), ivs))
+
+        reduction, new = gains([30])
+        self.assertEqual((reduction["kind"], reduction["before_iv"], reduction["after_iv"],
+                          reduction["targets"]), ("reduction", 31, 29, ["Target (Second)"]))
+        self.assertEqual((new["kind"], new["before_iv"], new["after_iv"], new["targets"]),
+                         ("new", None, 30, ["Target (First)"]))
+        self.assertEqual([entry["kind"] for entry in gains([31])], ["new"])
+        self.assertEqual(gains([28]), [])
 
     def test_named_ko_groups(self):
         """Elastic-tests: list KOs by exact IV and ability, including partial-to-full transitions."""

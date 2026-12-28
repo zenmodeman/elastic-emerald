@@ -1,11 +1,38 @@
 #!/usr/bin/env python3
-"""Minimum-roll singles benchmarks. Run with a species name and optionally --moves."""
+"""Find guaranteed minimum-roll OHKOs in singles at level 50 by default.
+
+Examples from the repository root
+
+  # Check all supported moves against fully evolved forms.
+  python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking
+
+  # Show damage ranges for one matchup at 31 attacking IVs.
+  python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking --moves "Ice Punch" --defenders Dragonite --ivs 31 --items none
+
+  # Compare Mega Delphox at base 159 and 160 Sp. Atk with Delphoxite.
+  python3 tools/elastic_emerald_helpers/analyze_ohko.py DelphoxMega --stats vanilla --items none --base-increase SpAttack 1 --output fox
+
+Reading a base stat comparison
+
+  --stats selects the starting stats for both sides. Elastic is the default.
+  --base-increase changes only the attacker. Use a positive whole number
+  with Attack, SpAttack or Defense (Body Press). Requires real targets and
+  cannot be combined with --rungs. Use --items none for stone-based Megas.
+  Reports display the required Mega Stone for that item choice.
+
+  For each item, compare the best selected moves using the boosted stat.
+  New OHKOs were impossible even at 31 IVs. Reductions show the old and
+  new minimum IVs. Use --moves to isolate one move. The --ivs filter
+  selects gains while minimum requirements always use the full IV range.
+
+  --output fox writes fox.md and fox.json in the current directory.
+"""
 import argparse
 import json
 import re
 import subprocess
 import sys
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from functools import cache
 from itertools import product
@@ -68,6 +95,10 @@ INTIMIDATE STURDY PRESSURE INNER_FOCUS IMMUNITY THICK_FAT WATER_ABSORB
 """.split())
 
 
+def profile_label(profile):
+    return "No bulk Investment" if profile == "competitive" else profile.title()
+
+
 def label(key):
     return key.replace("_", " ").title()
 
@@ -105,9 +136,28 @@ BASE_STATS = ("HP", "Attack", "Defense", "SpAttack", "SpDefense", "Speed")
 
 
 @cache
+def form_changes():
+    return preprocess(f'#include "{DATA}/pokemon/form_change_tables.h"')
+
+
+@cache
+def mega_stones():
+    return dict(re.findall(
+        r"\{\s*FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,\s*SPECIES_(\w+),\s*ITEM_(\w+)",
+        form_changes()))
+
+
+def baseline_item(species, items):
+    stone = mega_stones().get(species)
+    if not stone:
+        return "no item"
+    return re.search(r'\.name\s*=\s*\w+\("([^"]+)"', items[stone])[1]
+
+
+@cache
 def item_locked_forms():
     """Only destination forms requiring an item are locked, not their base forms."""
-    source = preprocess(f'#include "{DATA}/pokemon/form_change_tables.h"')
+    source = form_changes()
     locked = set(re.findall(
         r"\{FORM_CHANGE_(?:ITEM_HOLD|BEGIN_BATTLE|BATTLE_MEGA_EVOLUTION_ITEM|"
         r"BATTLE_PRIMAL_REVERSION|BATTLE_ULTRA_BURST),\s*SPECIES_(\w+),\s*ITEM_(?!NONE\b)\w+",
@@ -403,7 +453,7 @@ def attack_setup(args, attacker, move, ability, items, cases=()):
         offense = "Defense"
     defense = "Defense" if physical or move["effect"] == "PSYSHOCK" else "SpDefense"
     stab = move["type"] in attacker["types"]
-    choices = dict(none="no item", belt="Expert Belt", life="Life Orb", choice="Choice Band" if physical else "Choice Specs")
+    choices = dict(none=getattr(args, "baseline_item", "no item"), belt="Expert Belt", life="Life Orb", choice="Choice Band" if physical else "Choice Specs")
     for key, body in items.items():
         if field(body, "holdEffect") == "HOLD_EFFECT_TYPE_POWER" and field(body, "secondaryId") == "TYPE_" + move["type"]:
             choices["type"] = re.search(r'\.name\s*=\s*\w+\("([^"]+)"', body)[1]
@@ -767,10 +817,140 @@ def real_matchups(args, attacker, move, ability, items, cases):
                        required_stat=thresholds, results=results)
 
 
+def ability_headings(args, meta, attacker, items, targets):
+    """Keep one Markdown heading per distinct set of modeled offensive effects."""
+    cases = () if args.rungs else targets
+    selected = meta["abilities"]
+    candidates = set(attacker["abilities"]) & ABILITIES | set(selected) | {"NONE"}
+    effects = defaultdict(lambda: defaultdict(list))
+    for move, ability in product(meta["moves"].values(), sorted(candidates)):
+        offense, _, stab, plans = attack_setup(args, attacker, move, ability, items, cases)
+        signature = effects[offense][ability]
+        if not plans:
+            continue
+        variants = list(attack_variants(args, attacker, move, items))
+        if move["effect"] in ("HEAT_CRASH", "LOW_KICK"):
+            powers = tuple(weight_power(move["effect"], attacker, target, ability) for target in targets)
+            signature.append(powers)
+            if not args.rungs:
+                variants = [(bp, variants[0][1]) for bp in sorted(set(powers))]
+        # A fixed-point unit exposes the attack multiplier without stat rounding.
+        mods = [modifiers(move, bp, condition, ability, item, 4096, stab)
+                for (bp, condition), item in product(variants, plans)]
+        signature.append((move["move"], plans, mods))
+
+    headings = {}
+    for offense, signatures in effects.items():
+        changed = any(value != signatures["NONE"] for value in signatures.values())
+        remaining = list(selected)
+        while remaining:
+            first = remaining[0]
+            same = [a for a in remaining if signatures[a] == signatures[first]]
+            remaining = [a for a in remaining if a not in same]
+            if first == "NONE":
+                title = "No ability modifier"
+            else:
+                title = " / ".join(map(label, same)) if changed else ""
+            headings[offense, first] = title
+    return headings
+
+
 def attack_heading(category, nature, ev, offense, ability):
     stat_name = "Sp. Atk" if offense == "SpAttack" else offense
     display = "Neutral Nature" if nature == "Neutral" else nature
-    return f"\n### {category.title()} attacks · {display} · {ev} {stat_name} EVs · {label(ability)}\n"
+    suffix = f" · {ability}" if ability else ""
+    return f"\n### {category.title()} attacks · {display} · {ev} {stat_name} EVs{suffix}\n"
+
+
+def gain_entries(forms, options, baseline, boosted, tested):
+    """Compare the best reachable thresholds for one item across all 32 IVs."""
+    groups = defaultdict(list)
+    for name, branches in forms:
+        by_result = defaultdict(list)
+        for index, ability in branches:
+            possible = [(thresholds[index], title) for title, thresholds in options
+                        if thresholds[index] is not None]
+            if not possible:
+                continue
+            needed = min(value for value, _ in possible)
+            old = bisect_left(baseline, needed)
+            new = bisect_left(boosted, needed)
+            ivs = tuple(iv for iv in tested if new <= iv < old)
+            if not ivs:
+                continue
+            moves = tuple(title for value, title in possible if value <= boosted[new])
+            by_result[old, new, ivs, moves].append(ability)
+        for key, abilities in by_result.items():
+            suffix = "" if len(abilities) == len(branches) else f" ({' or '.join(abilities)})"
+            groups[key].append(name + suffix)
+    for (old, new, ivs, moves), names in sorted(groups.items(), key=lambda pair: pair[0][1]):
+        yield dict(kind="new" if old == 32 else "reduction", before_iv=None if old == 32 else old,
+                   after_iv=new, ivs=ivs, moves=moves, targets=names)
+
+
+def gain_report(args, prefix, meta, report, attacker, items, cases):
+    offense, amount = args.base_increase
+    before = attacker[offense]
+    after = before + int(amount)
+    forms = target_groups(cases)
+    meta.pop("threshold_unit")
+    meta.update(increase=dict(stat=offense, before=before, after=after), tested_ivs=args.ivs)
+    report.append(f"Base {offense} {before} → {after} across {len(forms)} forms. "
+                  f"Each item uses the best selected attack using {offense}, including conditional moves. "
+                  "Listed moves work at the new minimum. Parentheses on targets identify ability branches. "
+                  "Unmodeled abilities use baseline defenses. "
+                  f"Source revision `{meta['revision']}` using local files.\n")
+    options = defaultdict(list)
+    for move, ability in product(meta["moves"].values(), meta["abilities"]):
+        for row in real_matchups(args, attacker, move, ability, items, cases):
+            if row["offense"] == offense:
+                title = move_label(move["name"], row["bp"], row["condition"])
+                options[row["profile"], ability, row["item"]].append((title, row["required_stat"]))
+
+    gains = []
+    tested = sorted(set(args.ivs))
+    for (profile, ability, item), attacks in options.items():
+        ev = PROFILES[profile][0]
+        for effect in args.natures:
+            nature = NATURE_NAMES[offense].get(effect, "Neutral")
+            baseline = [stat(before, iv, ev, args.level, effect) for iv in range(32)]
+            boosted = [stat(after, iv, ev, args.level, effect) for iv in range(32)]
+            entries = list(gain_entries(forms, attacks, baseline, boosted, tested))
+            if entries:
+                gains.append(dict(profile=profile, ability=ability, item=item, nature=nature, gains=entries))
+
+    headings = ability_headings(args, meta, attacker, items, cases)
+    for kind, heading, note in (
+            ("new", "Completely new OHKOs", "The original build fell short even at 31 IVs. Each bullet gives the new minimum."),
+            ("reduction", "IV requirement reductions", "The original build could already guarantee the KO. Minimum IVs are shown before → after.")):
+        report.append(f"\n## {heading}\n\n{note}\n")
+        found = False
+        for profile in args.profiles:
+            ev, hp, defense = PROFILES[profile]
+            rows = [(row, entry) for row in gains
+                    if row["profile"] == profile and (offense, row["ability"]) in headings
+                    for entry in row["gains"] if entry["kind"] == kind]
+            if not rows:
+                continue
+            found = True
+            report.append(f"\n### {profile_label(profile)} · {ev} {offense} EVs vs {hp} HP / {defense} defensive EVs\n")
+            previous = None
+            for row, entry in rows:
+                setup = (row["nature"], row["ability"], row["item"])
+                if setup != previous:
+                    title = " · ".join(filter(None, (row["nature"], headings[offense, row["ability"]], row["item"])))
+                    report.append(f"\n#### {title}\n")
+                    previous = setup
+                minimum = iv_label([entry["after_iv"]])
+                if kind == "reduction":
+                    minimum = f"{entry['before_iv']} → {minimum}"
+                moves = " or ".join(entry["moves"])
+                report.append(f"- {minimum} · {moves} — {', '.join(entry['targets'])}")
+        if not found:
+            report.append("No qualifying gains at the selected IVs.")
+    prefix.with_suffix(".json").write_text(json.dumps(dict(metadata=meta, scenarios=gains)) + "\n")
+    prefix.with_suffix(".md").write_text("\n".join(report) + "\n")
+    print(f"Wrote {len(gains)} improved scenarios to {prefix}.json and {prefix}.md")
 
 
 def real_report(args, prefix, meta, report, attacker, defenders, items):
@@ -784,6 +964,8 @@ def real_report(args, prefix, meta, report, attacker, defenders, items):
                                            for case in cases] for ability in meta["abilities"]}
     meta.update(targets=cases, modeled_defenses=sorted(DEFENSIVE), profiles=PROFILES,
                 level=args.level, threshold_unit="Minimum pre-modifier attacking stat, indexed by metadata.targets. Null means blocked, inapplicable or not certain to hit.")
+    if getattr(args, "base_increase", None):
+        return gain_report(args, prefix, meta, report, attacker, items, cases)
     sections = defaultdict(list)
     count = 0
     with prefix.with_suffix(".json").open("w") as out:
@@ -812,22 +994,25 @@ def real_report(args, prefix, meta, report, attacker, defenders, items):
         report.append("No minimum-roll KO is available against targets that guarantee a hit.\n")
     elif not args.defenders:
         report.append(f"Across {total:,} forms, each move lists minimum IVs for new KOs or lower requirements. "
-                      "Order is no item, type booster or Expert Belt, Life Orb or Gem, Choice, Iron Ball, Wide Lens, then Zoom Lens. "
-                      "Either paired item works at the shared minimum. Improvements apply to the named item. Each item is used alone. No Guard or Snow Warning can guarantee hits without a lens. JSON includes all results.\n")
+                      f"Order is {args.baseline_item}, type booster or Expert Belt, Life Orb or Gem, Choice, Iron Ball, Wide Lens, then Zoom Lens. "
+                      "A paired heading gives the shared minimum. Parentheses show a lower minimum or the only qualifying item. Each item is used alone. No Guard or Snow Warning can guarantee hits without a lens. JSON includes all results.\n")
     elif count:
         report.append("Each target shows its first damage range and later items that newly guarantee a KO. "
                       "JSON includes every range.\n")
+    headings = ability_headings(args, meta, attacker, items, cases)
     for profile in args.profiles:
         ev, hp_ev, def_ev = PROFILES[profile]
-        report.append(f"\n## {profile.title()} targets · {hp_ev} HP and {def_ev} defensive EVs\n")
+        report.append(f"\n## {profile_label(profile)} targets · {hp_ev} HP and {def_ev} defensive EVs\n")
         for (prof, category, offense, nature, ability), lines in sorted(sections.items()):
-            if prof != profile:
+            if prof != profile or (offense, ability) not in headings:
                 continue
-            report.append(attack_heading(category, nature, ev, offense, ability))
+            title = headings[offense, ability]
+            report.append(attack_heading(category, nature, ev, offense, title))
             spread = "EVless" if profile == "evless" else f"{ev} {offense} EVs vs {hp_ev} HP / {def_ev} defensive EVs"
             nature_name = "neutral nature" if nature == "Neutral" else nature
             context = f"{spread}, {nature_name}, {args.stats} stats, Lv. {args.level}"
-            context += ", no ability modifier" if ability == "NONE" else f", {label(ability)}"
+            if title:
+                context += f", {title}"
             report.extend(real_bullets(lines, cases, label(meta["species"]), context))
     prefix.with_suffix(".md").write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(report)) + "\n")
     print(f"Wrote {count} loadouts across {total} forms ({len(cases)} ability cases) to {prefix}.json and {prefix}.md")
@@ -839,7 +1024,12 @@ def target_groups(cases):
     for index, case in enumerate(cases):
         abilities = case.get("unmodeled") or [case["ability"]]
         names = " or ".join(label(a) for a in abilities)
-        forms[label(case["species"])].append((index, names))
+        name = label(case["species"])
+        if name.endswith(" Mega"):
+            name = "M-" + name.removesuffix(" Mega")
+        if name.endswith(" Alola"):
+            name = name.removesuffix(" Alola") + "-A"
+        forms[name].append((index, names))
     return sorted(forms.items())
 
 
@@ -897,7 +1087,6 @@ def real_bullets(lines, cases, attacker, context):
             yield from focused_bullets(subject, rows, cases)
             continue
         results = [result for result, _ in next(iter(rows.values()))[1]]
-        tested = [result["iv"] for result in results]
         thresholds = {kind: (item, values[0][1]) for kind, (item, values) in rows.items()}
         gains = list(item_gains(forms, thresholds, results))
         power = f"{bp} BP" if isinstance(bp, int) else "weight-based"
@@ -905,10 +1094,9 @@ def real_bullets(lines, cases, attacker, context):
         yield f"\n##### {attacker} {name} ({power}){prerequisite}, {context} · {knowledge}\n"
         if not gains:
             yield "No guaranteed KOs."
-        for item, groups in gains:
-            title = item.replace("no item", "No item").replace(" only", " (improvements)")
-            yield f"\n**{title}**"
-            yield from target_bullets(groups, tested)
+        for item, bullets in gains:
+            yield f"\n**{item}**"
+            yield from bullets
 
 
 # Alternatives in a step compete against the same earlier items.
@@ -921,32 +1109,84 @@ def best_thresholds(left, right):
             for a, b in zip(left, right, strict=True)]
 
 
+def paired_targets(forms, entries, previous, results):
+    """Group branches by both item minima before collapsing ability names."""
+    (left, a), (right, b) = entries
+    ordered = sorted((r["attack"], r["iv"]) for r in results)
+    attacks, ivs = zip(*ordered)
+
+    def minimum(needed):
+        index = bisect_left(attacks, needed) if needed is not None else len(ivs)
+        return ivs[index] if index < len(ivs) else None
+
+    groups = defaultdict(lambda: defaultdict(list))
+    for name, branches in forms:
+        matching = defaultdict(list)
+        for i, ability in branches:
+            x, y = minimum(a[i]), minimum(b[i])
+            earlier = minimum(previous[i])
+            if not any(v is not None and (earlier is None or v < earlier) for v in (x, y)):
+                continue
+            matching[x, y].append(ability)
+        for (x, y), abilities in matching.items():
+            target = name
+            if len(abilities) < len(branches):
+                target += " (" + "/".join(abilities).replace(" or ", "/") + ")"
+            if x is None or y is None:
+                bound = y if x is None else x
+                note = (right if x is None else left) + " only"
+            else:
+                bound = max(x, y)
+                note = "" if x == y else f"{left if x < y else right} {min(x, y)}+"
+            groups[bound][note].append(target)
+    return groups
+
+
+def paired_bullets(groups, tested):
+    for bound, notes in sorted(groups.items()):
+        heading = iv_label([iv for iv in tested if iv >= bound], tested)
+        # A single qualification applies to the entire line. Keep exclusive
+        # targets separate so they cannot be mistaken for shared KOs.
+        if "" not in notes:
+            for note, names in sorted(notes.items()):
+                yield f"- {heading} ({note}): {', '.join(sorted(names))}"
+            continue
+        names = sorted(notes[""])
+        exceptions = sorted((len(values), note, sorted(values)) for note, values in notes.items()
+                            if note and not note.endswith(" only"))
+        for index, (count, note, values) in enumerate(exceptions):
+            if count > 1 and index == len(exceptions) - 1:
+                names.extend(values)
+                names[-1] += f" (last {count} {note})"
+            else:
+                names.extend(f"{value} ({note})" for value in values)
+        yield f"- {heading}: {', '.join(names)}"
+        for note, values in sorted(notes.items()):
+            if note.endswith(" only"):
+                yield f"- {heading} ({note}): {', '.join(sorted(values))}"
+
+
 def item_gains(forms, options, results):
-    """Report each (target, ability, IV) at the first step that can KO it."""
+    """List a target when a step lowers its minimum tested IV."""
     previous = [None] * len(next(iter(options.values()))[1])
+    tested = [r["iv"] for r in results]
     for step in ITEM_STEPS:
         entries = [options[k] for k in step if k in options]
         if not entries:
             continue
-        name, a = entries[0]
         if len(entries) == 1:
-            groups = ko_lists(forms, a, results, exclude=previous)
-            if groups:
-                yield name, groups
-            previous = best_thresholds(previous, a)
-            continue
-        other, b = entries[1]
-        common = [max(x, y) if x is not None and y is not None else None
-                  for x, y in zip(a, b, strict=True)]
-        with_a = best_thresholds(previous, a)
-        with_b = best_thresholds(previous, b)
-        for title, threshold, exclude in ((f"{name} or {other}", common, previous),
-                                          (name + " only", a, with_b),
-                                          (other + " only", b, with_a)):
-            groups = ko_lists(forms, threshold, results, exclude=exclude)
-            if groups:
-                yield title, groups
-        previous = best_thresholds(with_a, b)
+            name, thresholds = entries[0]
+            groups = ko_lists(forms, thresholds, results, exclude=previous)
+            bullets = list(target_bullets(groups, tested))
+            title = "No item" if name == "no item" else name
+        else:
+            groups = paired_targets(forms, entries, previous, results)
+            bullets = list(paired_bullets(groups, tested))
+            title = "/".join(name for name, _ in entries)
+        if bullets:
+            yield title, bullets
+        for _, thresholds in entries:
+            previous = best_thresholds(previous, thresholds)
 
 
 def focused_bullets(subject, options, cases):
@@ -1033,6 +1273,7 @@ snow
     types, chart = load_chart()
     source = records("moves_info.h", "MOVE")
     items = records("items.h", "ITEM")
+    args.baseline_item = baseline_item(name, items)
     effects = records("battle_move_effects.h", "EFFECT")
     gems = {field(body, "secondaryId"): body for body in items.values()
             if field(body, "holdEffect") == "HOLD_EFFECT_GEMS"}
@@ -1080,10 +1321,12 @@ snow
     meta = dict(species=name, stats=args.stats, equivalent_forms=equivalent, minimum_speed=args.min_speed, bulk_rungs=BULK_RUNGS, revision=revision, command=sys.argv, assumptions=assumptions,
                 attacker={k: v for k, v in attacker.items() if k != "body"},
                 moves=moves, excluded=excluded, skipped_abilities=skipped, abilities=abilities)
+    ai_note = "" if args.base_increase else " Hidden STAB can inform AI damage estimates before reveal."
     report = [f"# {label(name)} OHKO thresholds · Level {args.level} · {args.stats.title()} base stats\n",
-              f"Minimum noncritical rolls against full-HP targets. {accuracy_note} "
-              "Hidden STAB can inform AI damage estimates before reveal.\n"]
-    if set(args.ivs) == set(range(32)):
+              f"Minimum noncritical rolls against full-HP targets. {accuracy_note}{ai_note}\n"]
+    if args.base_increase:
+        report.append(f"Showing improvements at {iv_label(args.ivs)}. Minimum requirements use all 32 IVs.\n")
+    elif set(args.ivs) == set(range(32)):
         report.append("All attacking IVs from 0 to 31 are tested. A + includes every higher IV. "
                       "A single IV applies to that value alone.\n")
     elif len(set(args.ivs)) > 1 and 31 in args.ivs:
@@ -1127,13 +1370,15 @@ snow
     if not count:
         report.append("No guaranteed-hit scenarios for these filters. Check item filters or use --neutral.\n")
     report.append("Only improved ceilings are listed after the first item step. Each ceiling covers every pair through that rung. Defender abilities and weather are excluded.\n")
+    headings = ability_headings(args, meta, attacker, items, defenders.values())
     for profile in args.profiles:
         ev, hp, defense = PROFILES[profile]
-        report.append(f"\n## {profile.title()} targets · {hp} HP and {defense} defensive EVs\n")
+        report.append(f"\n## {profile_label(profile)} targets · {hp} HP and {defense} defensive EVs\n")
         for (prof, category, offense, nature, ability), groups in sorted(sections.items()):
-            if prof != profile:
+            if prof != profile or (offense, ability) not in headings:
                 continue
-            report.append(attack_heading(category, nature, ev, offense, ability))
+            title = headings[offense, ability]
+            report.append(attack_heading(category, nature, ev, offense, title))
             groups = incremental_rungs(groups)
             for ceiling in [*reversed(BULK_RUNGS), None]:
                 if ceiling not in groups:
@@ -1146,8 +1391,10 @@ snow
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("species")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("species", help="Attacking species or form, e.g. Slaking or DelphoxMega")
+    parser.add_argument("--base-increase", nargs=2, metavar=("STAT", "POINTS"),
+                        help="Report only new real-target OHKOs after increasing attacker Attack, SpAttack or Defense")
     parser.add_argument("--stats", choices=("elastic", "vanilla"), default="elastic",
                         help="Base stats for attacker and defenders (default elastic, vanilla uses Expansion)")
     parser.add_argument("--moves", nargs="+", help="Quote multiword names. Defaults to all compatible moves.")
@@ -1158,7 +1405,8 @@ if __name__ == "__main__":
                         help="Restrict the attacking stat IVs (default: every IV from 0 to 31)")
     parser.add_argument("--natures", nargs="+", choices=NATURE_PERCENT, default=list(NATURE_PERCENT),
                         help="Nature effects on the stat used by each attack (default: all three)")
-    parser.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES))
+    parser.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES),
+                        help="EV profiles to test (competitive = No bulk Investment, 4 HP and 0 defensive EVs)")
     items = [kind for step in ITEM_STEPS for kind in step]
     parser.add_argument("--items", nargs="+", choices=items, default=items)
     parser.add_argument("--rungs", action="store_true", help="Use the original type-only bulk ladder instead of real thresholds")
@@ -1169,6 +1417,13 @@ if __name__ == "__main__":
     parser.add_argument("--neutral", action="store_true", help="In --rungs mode, include neutral non-STAB")
     parser.add_argument("--output", type=Path, help="Output path stem for JSON and Markdown")
     try:
-        run(parser.parse_args())
+        args = parser.parse_args()
+        if args.base_increase:
+            key, amount = args.base_increase
+            if key not in ("Attack", "SpAttack", "Defense") or int(amount) <= 0 or args.rungs:
+                parser.error("--base-increase requires Attack, SpAttack or Defense and positive points in real mode")
+            if not args.output:
+                args.output = Path(normalize(args.species) + "_gains")
+        run(args)
     except ValueError as error:
         parser.error(str(error))

@@ -1316,18 +1316,18 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Move omniscience allows Yawn switching bef
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Smart switching ignores hidden Protect and a sleeping Nap Chain user")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Smart switching ignores hidden Protect and a sleeping Sleep Pact user")
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_YAWN; }
-    PARAMETRIZE { move = MOVE_NAP_CHAIN; }
+    PARAMETRIZE { move = MOVE_SLEEP_PACT; }
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_SMART_SWITCHING);
         PLAYER(SPECIES_WIGGLYTUFF) { Moves(MOVE_PROTECT, MOVE_SCRATCH, move); }
         OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_SCRATCH); }
         OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_HEADBUTT); }
     } WHEN {
-        if (move == MOVE_NAP_CHAIN)
+        if (move == MOVE_SLEEP_PACT)
             TURN { MOVE(player, MOVE_PROTECT); }
         TURN { MOVE(player, move); }
         TURN { MOVE(player, MOVE_SCRATCH); EXPECT_MOVE(opponent, MOVE_SCRATCH); }

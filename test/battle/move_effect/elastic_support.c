@@ -46,7 +46,29 @@ DOUBLE_BATTLE_TEST("Elastic-tests: Cheer cannot be replaced by a second setter")
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Nap Chain uses Rest at full HP and through Protect")
+SINGLE_BATTLE_TEST("Elastic-tests: Psycho Burst lowers both special stats on hit and Contrary reverses the drops")
+{
+    bool32 contrary, protect;
+    PARAMETRIZE { contrary = FALSE; protect = FALSE; }
+    PARAMETRIZE { contrary = TRUE; protect = FALSE; }
+    PARAMETRIZE { contrary = FALSE; protect = TRUE; }
+
+    GIVEN {
+        PLAYER(SPECIES_MALAMAR) { Ability(contrary ? ABILITY_CONTRARY : ABILITY_SUCTION_CUPS); }
+        OPPONENT(SPECIES_ZIGZAGOON) { MaxHP(1000); HP(1000); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_PSYCHO_BURST); MOVE(opponent, protect ? MOVE_PROTECT : MOVE_CELEBRATE); }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + (protect ? 0 : contrary ? 1 : -1));
+        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + (protect ? 0 : contrary ? 1 : -1));
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Sleep Pact uses Rest at full HP and through Protect")
 {
     bool32 protect;
     PARAMETRIZE { protect = FALSE; }
@@ -56,7 +78,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Nap Chain uses Rest at full HP and through Pr
         PLAYER(SPECIES_WIGGLYTUFF) { MaxHP(200); HP(protect ? 50 : 200); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_NAP_CHAIN); MOVE(opponent, protect ? MOVE_PROTECT : MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_SLEEP_PACT); MOVE(opponent, protect ? MOVE_PROTECT : MOVE_CELEBRATE); }
     } THEN {
         EXPECT_EQ((u32)opponent->volatiles.yawn, protect ? 0 : 1);
         EXPECT(player->status1 & STATUS1_SLEEP);
@@ -64,13 +86,13 @@ SINGLE_BATTLE_TEST("Elastic-tests: Nap Chain uses Rest at full HP and through Pr
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Nap Chain still rests when the foe cannot sleep")
+SINGLE_BATTLE_TEST("Elastic-tests: Sleep Pact still rests when the foe cannot sleep")
 {
     GIVEN {
         PLAYER(SPECIES_WIGGLYTUFF);
         OPPONENT(SPECIES_HOOTHOOT) { Ability(ABILITY_INSOMNIA); }
     } WHEN {
-        TURN { MOVE(player, MOVE_NAP_CHAIN); }
+        TURN { MOVE(player, MOVE_SLEEP_PACT); }
     } THEN {
         EXPECT_EQ((u32)opponent->volatiles.yawn, 0);
         EXPECT(player->status1 & STATUS1_SLEEP);

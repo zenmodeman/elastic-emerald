@@ -7,6 +7,7 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 ## Newest changes
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
+- **Commit # pending** Move analysis resolves family type macros for the Jigglypuff and Clefairy lines and base Rotom.
 - **Commit # pending** NPC trades protect Monotype lines and box over-cap arrivals in Tiered Mode. Corrected the Rustboro and Cinnabar trade arguments.
 - **Commit # pending** Limited Expert Belt OHKO results to super-effective matchups.
 - **Commit # pending** Corrected Knock Off thresholds for forms that require a held item.

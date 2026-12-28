@@ -97,10 +97,15 @@ def load_species_info(species_dir: Path) -> dict[str, SpeciesInfo]:
     if not paths:
         raise FileNotFoundError(f"no species-info headers found in {species_dir}")
     result: dict[str, SpeciesInfo] = {}
-    type_pattern = re.compile(r"\.types\s*=\s*MON_TYPES\(([^)]*)\)")
+    type_pattern = re.compile(r"\.types\s*=\s*(?:MON_TYPES\(([^)]*)\)|(\w+_FAMILY_TYPES)\b)")
+    family_pattern = re.compile(r"^\s*#define\s+(\w+_FAMILY_TYPES)\s*\{([^}]+)\}", re.MULTILINE)
     name_pattern = re.compile(r'\.speciesName\s*=\s*_\("([^"]+)"\)')
     for path in paths:
         content = path.read_text(encoding="utf-8")
+        family_types = {}
+        for name, values in family_pattern.findall(content):
+            # The GEN_LATEST definitions precede their legacy #else fallbacks.
+            family_types.setdefault(name, values)
         type_aliases = {
             name: type_name
             for name, type_name in re.findall(
@@ -113,7 +118,8 @@ def load_species_info(species_dir: Path) -> dict[str, SpeciesInfo]:
             type_match = type_pattern.search(body)
             if not type_match:
                 continue
-            raw_types = (item.strip() for item in type_match.group(1).split(","))
+            values = type_match.group(1) or family_types[type_match.group(2)]
+            raw_types = (item.strip() for item in values.split(","))
             types = tuple(
                 normalize_constant(type_aliases.get(item, item), "TYPE_")
                 for item in raw_types

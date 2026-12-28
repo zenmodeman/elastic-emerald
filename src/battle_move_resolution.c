@@ -2509,7 +2509,7 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
 
 static bool32 HasIndependentSelfEffect(const struct BattleCalcValues *cv)
 {
-    return cv->moveEffect == EFFECT_NAP_CHAIN || cv->moveEffect == EFFECT_PSYCH_GUARD;
+    return cv->moveEffect == EFFECT_SLEEP_PACT || cv->moveEffect == EFFECT_PSYCH_GUARD;
 }
 
 static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)

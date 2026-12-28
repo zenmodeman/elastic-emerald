@@ -80,5 +80,9 @@ tools/learnset_helpers/off_type_moves.md
 /tools/elastic_emerald_helpers/trainer_set_analysis.md
 *_ohko.json
 *_ohko.md
+*_gains.json
+*_gains.md
+/analysis/*-gains.json
+/analysis/*-gains.md
 tools/learnset_helpers/move_comparison_output_instance.md
 memory

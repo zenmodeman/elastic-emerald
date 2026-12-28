@@ -2739,7 +2739,7 @@ static void HandleSetEffectRest(struct BattleCalcValues *cv, struct SetEffect *s
 {
     enum Ability ability = cv->abilities[se->effectBattler];
     enum HoldEffect holdEffect = cv->holdEffects[se->effectBattler];
-    const u8 *failScript = GetRestFailureScript(se->effectBattler, ability, cv->moveEffect == EFFECT_NAP_CHAIN);
+    const u8 *failScript = GetRestFailureScript(se->effectBattler, ability, cv->moveEffect == EFFECT_SLEEP_PACT);
 
     if (failScript != NULL)
     {

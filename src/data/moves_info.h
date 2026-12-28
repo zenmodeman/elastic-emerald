@@ -13485,7 +13485,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A shock wave that hurts all\n"
             "Pokémon of the user's type."),
         .effect = EFFECT_SYNCHRONOISE,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 120 : 70,
+        .power = 140,
         .type = TYPE_PSYCHIC,
         .accuracy = 100,
         .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 10 : 15,
@@ -22797,13 +22797,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Celebrate,
     },
 
-    [MOVE_NAP_CHAIN] =
+    [MOVE_SLEEP_PACT] =
     {
-        .name = COMPOUND_STRING("Nap Chain"),
+        .name = COMPOUND_STRING("Sleep Pact"),
         .description = COMPOUND_STRING(
             "Makes the foe drowsy, then\n"
             "uses Rest even at full HP."),
-        .effect = EFFECT_NAP_CHAIN,
+        .effect = EFFECT_SLEEP_PACT,
         .type = TYPE_NORMAL,
         .pp = 10,
         .target = TARGET_OPPONENT,
@@ -22819,6 +22819,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
         .contestCategory = CONTEST_CATEGORY_CUTE,
         .battleAnimScript = gBattleAnimMove_Yawn,
+    },
+
+    [MOVE_PSYCHO_BURST] =
+    {
+        .name = COMPOUND_STRING("Psycho Burst"),
+        .description = COMPOUND_STRING(
+            "A blast that cuts the user's\n"
+            "Sp. Atk and Sp. Def."),
+        .effect = EFFECT_HIT,
+        .power = 120,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .spAtk = 1,
+            .spDef = 1,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {COMBO_STARTER_LOCK_ON, COMBO_STARTER_MIND_READER},
+        .battleAnimScript = gBattleAnimMove_PsychoBoost,
+        .validApprenticeMove = TRUE,
     },
 
     [MOVE_PSYCH_GUARD] =
