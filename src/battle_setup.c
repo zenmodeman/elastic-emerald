@@ -2710,8 +2710,7 @@ static void ApplyMonotypeTrainerMoves(struct Pokemon *party, u16 trainerNum)
         enum Move replacementMove;
         u32 monotypeMask;
     } replacements[] = {
-        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_REST, MOVE_LEECH_SEED, (1u << TYPE_STEEL) | (1u << TYPE_ROCK) | (1u << TYPE_GHOST)},
-        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_RAGE, MOVE_ABSORB, 1u << TYPE_GHOST},
+        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_RAGE, MOVE_LEECH_SEED, 1u << TYPE_GHOST},
         {TRAINER_DARREN, SPECIES_SEEL, MOVE_SKULL_BASH, MOVE_CHILLING_WATER, (1u << TYPE_GHOST) | (1u << TYPE_STEEL)},
     };
     u32 monotypeMask = 1u << GetMonoType();

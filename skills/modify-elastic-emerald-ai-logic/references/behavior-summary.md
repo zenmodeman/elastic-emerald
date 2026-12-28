@@ -2,6 +2,8 @@
 
 ## Documentation status
 
+- **Commit # pending (Tiana)** — Defensive Rage now supports Absorb and counts completed battle turns.
+
 - **Commit # pending (Psych Guard)** — Give one viability bonus when averaging would weaken a known physical or special attack through its corresponding stat. A mixed attacker qualifies only once. A blocking Substitute prevents the bonus.
 - **Commit # a34f83b76a (Cheer, Nap Chain and Psych Guard)** — Cheer uses the setter’s party slot in the shared damage modifier. Avoid duplicate Cheer and setup without allies. Score Nap Chain recovery. A blocked foe can still leave a usable self effect.
 - **Commit # a34f83b76a (Yawn switching)** — In singles, smart switching rolls `SHOULD_SWITCH_YAWN_PERCENTAGE` (50%) only when the current opponent is neither asleep nor frozen and has a known personal protection move. Use `GetMovesArray` so standard knowledge requires prior use and move omniscience includes unused moves. After an Eject Button switch, check the incoming Pokémon regardless of who caused drowsiness. Both checks use existing state as described in [Before adding AI state](../SKILL.md#before-adding-ai-state). Existing HP, sleep, matchup and replacement checks still apply. Other switching reasons remain independent.
@@ -347,7 +349,11 @@ Generic recovery uses survival, turn order, incoming damage and a low-HP roll in
 
 ### Defensive Rage
 
-In singles, the intact Rage, Amnesia, Synthesis and Rest set has dedicated effect scoring. Monotype substitutions fall back to ordinary move scoring. Against weak pressure with reserves, the first Amnesia is strongly preferred. A second speculative boost gets a bonus 65% of the time with a contact advantage and 35% otherwise. Defense drops and Heal Block stop speculative setup. Immediate special pressure is evaluated separately using turn order and the remaining Special Defense stages.
+In singles, Rage, Amnesia and Synthesis with either Absorb or Rest have dedicated effect scoring. Tiana always carries Absorb. Mono Ghost replaces Rage with Leech Seed and uses ordinary scoring.
+
+Through battle turn 10, usable Rage takes precedence over nonlethal Absorb even against resists. Rage immunity or unavailability releases that restriction. A faster drain can also save Tangela against lethal physical damage when Synthesis is unavailable and Rage cannot KO. From turn 11, stronger Absorb damage removes the Rage bonus and normal damage and drain scores decide between attacks.
+
+Against weak pressure with reserves, the first Amnesia is strongly preferred. A second speculative boost gets a bonus 65% of the time with a contact advantage and 35% otherwise. Defense drops and Heal Block stop speculative setup. Immediate special pressure is evaluated separately using turn order and the remaining Special Defense stages.
 
 Physical damage inferred by `GetDamageMoves` defaults to contact for Rocky Helmet. Only recorded attacks supply move-specific contact exceptions. Modeled Long Reach, Magic Guard and Protective Pads remove the Helmet advantage. Unpunished physical damage of at least a quarter of max HP removes the extra setup margin. Established Rage can outrank optional healing. Safe Synthesis can tie the usual finishing hit with reserves. Rest favors status removal or depleted Synthesis when three projected hits after healing are survivable.
 

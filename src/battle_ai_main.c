@@ -1778,7 +1778,8 @@ static bool32 HasDefensiveRageSet(enum BattlerId battler)
         && GetMoveSlot(moves, MOVE_RAGE) < MAX_MON_MOVES
         && GetMoveSlot(moves, MOVE_AMNESIA) < MAX_MON_MOVES
         && GetMoveSlot(moves, MOVE_SYNTHESIS) < MAX_MON_MOVES
-        && GetMoveSlot(moves, MOVE_REST) < MAX_MON_MOVES;
+        && (GetMoveSlot(moves, MOVE_REST) < MAX_MON_MOVES
+         || GetMoveSlot(moves, MOVE_ABSORB) < MAX_MON_MOVES);
 }
 
 static bool32 AI_CanRest(enum BattlerId user, enum Ability ability)
@@ -5183,11 +5184,36 @@ static s32 ScoreDefensiveRageSet(enum BattlerId user, enum BattlerId foe, enum M
     bool32 safe = hp > 2 * damage;
     bool32 canBuildRage = (mon->volatiles.rage || faster) && damage && mon->statStages[STAT_ATK] < MAX_STAT_STAGE;
     u32 rage = GetMoveSlot(mon->moves, MOVE_RAGE);
-    bool32 canFinish = !IsMoveUnusable(rage, MOVE_RAGE, ai->moveLimitations[user])
-        && CanIndexMoveFaintTarget(user, foe, rage, AI_ATTACKING);
+    u32 absorb = GetMoveSlot(mon->moves, MOVE_ABSORB);
+    bool32 rageUsable = !IsMoveUnusable(rage, MOVE_RAGE, ai->moveLimitations[user]);
+    bool32 rageKO = rageUsable && CanIndexMoveFaintTarget(user, foe, rage, AI_ATTACKING);
+    bool32 absorbUsable = absorb < MAX_MON_MOVES && !IsMoveUnusable(absorb, MOVE_ABSORB, ai->moveLimitations[user]);
+    bool32 absorbKO = absorbUsable && CanIndexMoveFaintTarget(user, foe, absorb, AI_ATTACKING);
+    bool32 canFinish = rageKO || absorbKO;
+    bool32 opening = absorb < MAX_MON_MOVES && gBattleResults.battleTurnCounter < 10;
 
     switch (move)
     {
+    case MOVE_ABSORB:
+    {
+        // Count the whole battle, including turns before this battler entered.
+        if (!opening || absorbKO || !rageUsable
+         || AI_GetDamage(user, foe, rage, AI_ATTACKING, ai) == 0)
+            return NO_INCREASE;
+
+        // Amnesia cannot save us from a lethal physical hit. Drain only if it buys a turn.
+        u32 synthesis = GetMoveSlot(mon->moves, MOVE_SYNTHESIS);
+        bool32 noSynthesis = IsMoveUnusable(synthesis, MOVE_SYNTHESIS, ai->moveLimitations[user]);
+        if (!rageKO && faster && physical >= hp && noSynthesis && !blocked && ai->abilities[foe] != ABILITY_LIQUID_OOZE)
+        {
+            u32 dealt = AI_GetDamage(user, foe, absorb, AI_ATTACKING, ai);
+            u32 drain = max(1u, min(dealt, gBattleMons[foe].hp) / 2);
+            if (dealt && min(maxHP, hp + drain) > damage)
+                return BEST_EFFECT;
+        }
+        // Outweigh both the ordinary drain bonus and the best attack point.
+        return -BEST_EFFECT - DECENT_EFFECT;
+    }
     case MOVE_AMNESIA:
     {
         u32 stage = mon->statStages[STAT_SPDEF];
@@ -5252,9 +5278,13 @@ static s32 ScoreDefensiveRageSet(enum BattlerId user, enum BattlerId foe, enum M
     case MOVE_RAGE:
         if (canFinish)
             return NO_INCREASE;
+        // Let normal damage and drain scoring decide once Absorb outdamages Rage late.
+        if (!opening && absorbUsable
+         && AI_GetDamage(user, foe, absorb, AI_ATTACKING, ai) > AI_GetDamage(user, foe, rage, AI_ATTACKING, ai))
+            return NO_INCREASE;
         if (canBuildRage && safe && 2 * hp > maxHP && mon->volatiles.rage)
             return GOOD_EFFECT;
-        if (blocked || defenseDropped || (canBuildRage && safe))
+        if (opening || blocked || defenseDropped || (canBuildRage && safe))
             return WEAK_EFFECT;
         return NO_INCREASE;
     default:

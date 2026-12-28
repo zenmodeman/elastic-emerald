@@ -17,7 +17,7 @@ START_RE = re.compile(r"<!-- trainer-party:start ids?=(TRAINER_[A-Z0-9_]+(?:,TRA
 END_MARKER = "<!-- trainer-party:end -->"
 STAT_NAMES = ("HP", "Atk", "Def", "SpA", "SpD", "Spe")
 CONDITIONAL_MOVES = {
-    "TRAINER_TIANA": {"SPECIES_TANGELA": {"Rage", "Rest"}},
+    "TRAINER_TIANA": {"SPECIES_TANGELA": {"Rage"}},
     "TRAINER_DARREN": {"SPECIES_SEEL": {"Skull Bash"}},
 }
 

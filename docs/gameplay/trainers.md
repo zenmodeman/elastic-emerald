@@ -241,14 +241,14 @@ Entrainment:
 - **IVs:** 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe
 - **Moves:**
   - Rage\* (**PP Maxed**)
-  - Rest\*
+  - Absorb
   - Synthesis (**PP Maxed**)
   - Amnesia
 <!-- trainer-party:end -->
 
 **Monotype Move Changes**:
-  - Rage is replaced with Absorb in Mono Ghost (so that Tangela can touch Ghost types).
-  - Rest is replaced with Leech Seed in Mono Ghost, Rock, and Steel.
+  - Rage is replaced with Leech Seed in Mono Ghost (to avoid a categorically dead moveslot).
+
 
 **AI notes:**  
 - **Camouflage** context:
@@ -258,6 +258,9 @@ Entrainment:
 - **Tangela / Amnesia**:
   - Because Tangela has 3 status moves and Rocky Helmet, **Amnesia** gets **+2 score** when Tangela's Sp.Def stage is less than 2.  
   - If the target has revealed a **-2 Sp.Def** move, there's a **50% chance** to ignore all Amnesia incentives and also get **-1 score**.
+- **Tangela / Absorb**:
+  - Because this Tangela set is special in its attempts at defensive play with Amnesia, Rage, and Synthesis; if Tangela is up against an opponent that is not immune to Rage, and it does not see an Absorb KO, apart from exceptional cases, Tangela will not use Absorb until its 11th turn, even against Rock types which are weak to Absorb and resist Rage.
+    - An example of an exceptional case is if Tangela is in a situation where it cannot Synthesis (e.g. because of Disable, PP depletion through Spite, or being Taunted) and it sees that it needs the Absorb recovery to survive another turn. 
 
 ---
 

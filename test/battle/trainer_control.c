@@ -36,9 +36,9 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
     CreateNPCTrainerPartyFromTrainer(baseParty, GetTrainerStructFromId(trainerId));
     Test_CreateNPCTrainerParty(opponentParty, trainerId);
 
-    bool32 replaceRest = trainerId == TRAINER_TIANA && (type == TYPE_STEEL || type == TYPE_ROCK || type == TYPE_GHOST);
     bool32 replaceRage = trainerId == TRAINER_TIANA && type == TYPE_GHOST;
     bool32 replaceSkullBash = trainerId == TRAINER_DARREN && (type == TYPE_STEEL || type == TYPE_GHOST);
+    bool32 hasAbsorb = FALSE;
     bool32 maxedRage = FALSE;
     bool32 maxedSynthesis = FALSE;
     u32 replacementCount = 0;
@@ -56,6 +56,8 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
         for (enum MoveSlot slot = 0; slot < MAX_MON_MOVES; slot++)
         {
             enum Move original = GetMonData(baseMon, MON_DATA_MOVE1 + slot);
+            if (species == SPECIES_TANGELA && original == MOVE_ABSORB)
+                hasAbsorb = TRUE;
             if (trainerId == TRAINER_TIANA && species == SPECIES_TANGELA
              && (original == MOVE_RAGE || original == MOVE_SYNTHESIS))
             {
@@ -65,10 +67,8 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
                 maxedSynthesis |= original == MOVE_SYNTHESIS;
             }
             enum Move expected = original;
-            if (species == SPECIES_TANGELA && original == MOVE_REST && replaceRest)
+            if (species == SPECIES_TANGELA && original == MOVE_RAGE && replaceRage)
                 expected = MOVE_LEECH_SEED;
-            else if (species == SPECIES_TANGELA && original == MOVE_RAGE && replaceRage)
-                expected = MOVE_ABSORB;
             else if (species == SPECIES_SEEL && original == MOVE_SKULL_BASH && replaceSkullBash)
                 expected = MOVE_CHILLING_WATER;
 
@@ -82,9 +82,10 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
             EXPECT_EQ(GetMonData(opponentMon, MON_DATA_PP1 + slot), expectedPP);
         }
     }
+    EXPECT_EQ(hasAbsorb, trainerId == TRAINER_TIANA);
     EXPECT_EQ(maxedRage, trainerId == TRAINER_TIANA);
     EXPECT_EQ(maxedSynthesis, trainerId == TRAINER_TIANA);
-    EXPECT_EQ(replacementCount, replaceRest + replaceRage + replaceSkullBash);
+    EXPECT_EQ(replacementCount, replaceRage + replaceSkullBash);
 
     Free(opponentParty);
     Free(baseParty);
