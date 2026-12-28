@@ -817,7 +817,7 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 # 409 "data/maps/DewfordTown_Gym/scripts.pory"
 	.string "trades, obey without question.\p"
 # 410 "data/maps/DewfordTown_Gym/scripts.pory"
-	.string "And, you'll be able to use the HM move\n"
+	.string "And, you'll be able to use the move\n"
 # 411 "data/maps/DewfordTown_Gym/scripts.pory"
 	.string "FLASH outside of battle.\p"
 # 412 "data/maps/DewfordTown_Gym/scripts.pory"

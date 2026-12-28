@@ -19,7 +19,7 @@ TAG_COLUMN = 6  # F
 ITEM_COLUMN = 3  # C
 TAG_HEADER = "Automation Tag"
 ITEM_DISPLAY_OVERRIDES = {
-    "ITEM_HM_CUT": ("HM01 Cut", "HM01 Cut"),
+    "ITEM_TM_CUT": ("TM78 Cut", "TM78 Cut"),
     "ITEM_TM_HELPING_HAND": ("TM09 Helping Hand", "TM09 Helping Hand"),
     "ITEM_TM_ROCK_TOMB": ("TM39 Rock Tomb", "TM39 Rock Tomb"),
 }

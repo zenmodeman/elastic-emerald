@@ -80,12 +80,12 @@
     F(TEMPER_FLARE) \
     F(POWER_GEM) \
     F(LUCKY_CHANT) \
-    F(TORMENT)
-
-#define FOREACH_HM(F) \
+    F(TORMENT) \
     F(CUT) \
     F(FLASH) \
     F(ROCK_SMASH)
+
+#define FOREACH_HM(F)
 
 #define FOREACH_TMHM(F) \
     FOREACH_TM(F) \

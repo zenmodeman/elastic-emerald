@@ -425,7 +425,7 @@ RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
 # 213 "data/maps/RustboroCity_Gym/scripts.pory"
 	.string "power of your POKéMON.\p"
 # 214 "data/maps/RustboroCity_Gym/scripts.pory"
-	.string "It also enables them to use the HM move\n"
+	.string "It also enables them to use the move\n"
 # 215 "data/maps/RustboroCity_Gym/scripts.pory"
 	.string "CUT outside of battle.\p"
 # 216 "data/maps/RustboroCity_Gym/scripts.pory"

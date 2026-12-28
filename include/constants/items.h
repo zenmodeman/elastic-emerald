@@ -801,9 +801,10 @@ enum __attribute__((packed)) Item
     ITEM_TM75 = 656,
     ITEM_TM76 = 657,
     ITEM_TM77 = 658,
-    ITEM_TM78 = 659,
-    ITEM_TM79 = 660,
-    ITEM_TM80 = 661,
+    // Preserve the former HM item IDs for existing saves. IDs 659-661 are reserved.
+    ITEM_TM78 = 682,
+    ITEM_TM79 = 686,
+    ITEM_TM80 = 687,
     ITEM_TM81 = 662,
     ITEM_TM82 = 663,
     ITEM_TM83 = 664,
@@ -825,20 +826,11 @@ enum __attribute__((packed)) Item
     ITEM_TM99 = 680,
     ITEM_TM100 = 681,
 
-    ITEM_HM01 = 682,
     ITEM_HM02 = 683,
     ITEM_HM03 = 684,
     ITEM_HM04 = 685,
-    ITEM_HM05 = 686,
-    ITEM_HM06 = 687,
     ITEM_HM07 = 688,
     ITEM_HM08 = 689,
-
-    // These released or planned HMs keep their established item IDs. The
-    // only other supported former HM is Surf, using an ordinary TM item ID.
-    ITEM_HM_CUT = ITEM_HM01,
-    ITEM_HM_FLASH = ITEM_HM05,
-    ITEM_HM_ROCK_SMASH = ITEM_HM06,
 
     // Charms
     ITEM_OVAL_CHARM = 690,

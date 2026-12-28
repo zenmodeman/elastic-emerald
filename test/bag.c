@@ -31,20 +31,25 @@ TEST("Elastic-tests: Resource mode stores and consumes multi-copy TM rewards")
     EXPECT(CheckBagHasItem(ITEM_TM_TERA_BLAST, 5));
 }
 
-TEST("Elastic-tests: Surf is a TM while Rock Smash remains an HM")
+TEST("Elastic-tests: Former HMs follow ordinary TM rules")
 {
-    FlagSet(FLAG_RESOURCE_MODE);
-
-    EXPECT(!GetItemImportance(ITEM_TM_SURF));
-    EXPECT(AddBagItem(ITEM_TM_SURF, 2));
-    EXPECT(CheckBagHasItem(ITEM_TM_SURF, 2));
-
-    EXPECT(GetItemImportance(ITEM_HM_ROCK_SMASH));
-    EXPECT(AddBagItem(ITEM_HM_ROCK_SMASH, 2));
-    EXPECT(CheckBagHasItem(ITEM_HM_ROCK_SMASH, 2));
+    static const enum Move moves[] = {MOVE_SURF, MOVE_CUT, MOVE_FLASH, MOVE_ROCK_SMASH};
+    for (u32 i = 0; i < ARRAY_COUNT(moves); i++)
+    {
+        enum Item item = GetTMHMItemIdFromMoveId(moves[i]);
+        EXPECT(!IsMoveHM(moves[i]));
+        EXPECT(GetItemImportance(item));
+        FlagSet(FLAG_RESOURCE_MODE);
+        EXPECT(!GetItemImportance(item));
+        EXPECT(AddBagItem(item, 2));
+        EXPECT(RemoveBagItem(item, 1));
+        EXPECT(CheckBagHasItem(item, 1));
+        EXPECT(!CheckBagHasItem(item, 2));
+        FlagClear(FLAG_RESOURCE_MODE);
+    }
 }
 
-TEST("Elastic-tests: TMs and HMs are sorted correctly in the bag")
+TEST("Elastic-tests: TMs are sorted correctly in the bag")
 {
     struct BagPocket *pocket = &gBagPockets[POCKET_TM_HM];
 
@@ -52,7 +57,7 @@ TEST("Elastic-tests: TMs and HMs are sorted correctly in the bag")
     ASSUME(GetItemPocket(ITEM_TM_HELPING_HAND) == POCKET_TM_HM);
     ASSUME(GetItemPocket(ITEM_TM_LOW_KICK) == POCKET_TM_HM);
     ASSUME(GetItemPocket(ITEM_TM_ICE_BEAM) == POCKET_TM_HM);
-    ASSUME(GetItemPocket(ITEM_HM_FLASH) == POCKET_TM_HM);
+    ASSUME(GetItemPocket(ITEM_TM_FLASH) == POCKET_TM_HM);
     ASSUME(GetItemPocket(ITEM_TM_CHILLING_WATER) == POCKET_TM_HM);
     ASSUME(GetItemPocket(ITEM_TM_DRAGON_CLAW) == POCKET_TM_HM);
     ASSUME(GetItemPocket(ITEM_TM_LIGHT_SCREEN) == POCKET_TM_HM);
@@ -67,7 +72,7 @@ TEST("Elastic-tests: TMs and HMs are sorted correctly in the bag")
         additem ITEM_TM_HELPING_HAND;
         additem ITEM_TM_LOW_KICK;
         additem ITEM_TM_ICE_BEAM;
-        additem ITEM_HM_FLASH;
+        additem ITEM_TM_FLASH;
         additem ITEM_TM_CHILLING_WATER;
         additem ITEM_TM_DRAGON_CLAW;
         additem ITEM_TM_LIGHT_SCREEN;
@@ -82,7 +87,7 @@ TEST("Elastic-tests: TMs and HMs are sorted correctly in the bag")
     EXPECT_EQ(pocket->itemSlots[4].itemId, ITEM_TM_ICE_BEAM);
     EXPECT_EQ(pocket->itemSlots[5].itemId, ITEM_TM_LIGHT_SCREEN);
     EXPECT_EQ(pocket->itemSlots[6].itemId, ITEM_TM_RETURN);
-    EXPECT_EQ(pocket->itemSlots[7].itemId, ITEM_HM_FLASH);
+    EXPECT_EQ(pocket->itemSlots[7].itemId, ITEM_TM_FLASH);
     EXPECT_EQ(pocket->itemSlots[8].itemId, ITEM_NONE);
 }
 
