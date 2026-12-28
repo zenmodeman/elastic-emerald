@@ -382,8 +382,9 @@ MOVE_WHIRLWIND,
 };
 
 const u16 gTechTutor1Badge[] = {
-MOVE_UPPER_HAND,
 MOVE_TWISTER,
+MOVE_PAY_DAY,
+
 };
 
 const u16 gTechTutor2Badge[] = {
@@ -397,8 +398,9 @@ const u16 gTechTutor3Badge[] = {
     MOVE_AFTER_YOU,
     MOVE_QUASH,
     MOVE_SKILL_SWAP,
-    MOVE_PAY_DAY,
     MOVE_SPIT_UP,
+    MOVE_UPPER_HAND,
+
 
 };
 

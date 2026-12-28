@@ -34,7 +34,7 @@ static const struct LevelUpMove sBulbasaurLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sIvysaurLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_INGRAIN), //From egg move to Evo move
+    LEVEL_UP_MOVE(0, MOVE_INGRAIN), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_WORRY_SEED),    
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -119,7 +119,7 @@ static const struct LevelUpMove sCharmanderLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCharmeleonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COUNTER),
+    LEVEL_UP_MOVE(0, MOVE_COUNTER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_COUNTER),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
@@ -203,7 +203,7 @@ static const struct LevelUpMove sSquirtleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWartortleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_LIFE_DEW),
+    LEVEL_UP_MOVE(0, MOVE_LIFE_DEW), // New evo move
 
     LEVEL_UP_MOVE(1, MOVE_AQUA_RING),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -393,7 +393,7 @@ static const struct LevelUpMove sPidgeyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPidgeottoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_UPROAR), //New level-up move and Evo move
+    LEVEL_UP_MOVE(0, MOVE_UPROAR), // New evo move. Level-up addition
     LEVEL_UP_MOVE(1, MOVE_WING_ATTACK), //Redundant level-up move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
@@ -418,7 +418,7 @@ static const struct LevelUpMove sPidgeottoLevelUpLearnset[] = {
 //Future note: probably have some trainer that gives additional power herbs for earning enough tier points
 //on Pidgeot; to incentive Sky Attack
 static const struct LevelUpMove sPidgeotLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SKY_ATTACK), //Newly Evo move
+    LEVEL_UP_MOVE(0, MOVE_SKY_ATTACK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_UPROAR), //New level-up move and Pidgeotto Evo move
     LEVEL_UP_MOVE(1, MOVE_HEAT_WAVE), 
     LEVEL_UP_MOVE(1, MOVE_HURRICANE), //Keep level 1 option as per some game
@@ -562,7 +562,7 @@ static const struct LevelUpMove sSpearowLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFearowLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PLUCK),
+    LEVEL_UP_MOVE(0, MOVE_PLUCK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
@@ -681,7 +681,7 @@ static const struct LevelUpMove sPichuLevelUpLearnset[] = {
 #endif // P_GEN_2_CROSS_EVOS
 
 static const struct LevelUpMove sPikachuLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ELECTRO_BALL),
+    LEVEL_UP_MOVE(0, MOVE_ELECTRO_BALL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_THUNDER_WAVE),
@@ -806,7 +806,7 @@ static const struct LevelUpMove sSandshrewLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSandslashLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PIN_MISSILE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_PIN_MISSILE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
@@ -922,7 +922,7 @@ static const struct LevelUpMove sNidoranFLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sNidorinaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POISON_FANG),
+    LEVEL_UP_MOVE(0, MOVE_POISON_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -944,7 +944,7 @@ static const struct LevelUpMove sNidorinaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sNidoqueenLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY),
+    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POISON_FANG), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
@@ -996,7 +996,7 @@ static const struct LevelUpMove sNidoranMLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sNidorinoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POISON_TAIL), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_POISON_TAIL), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -1022,7 +1022,7 @@ static const struct LevelUpMove sNidorinoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sNidokingLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY),
+    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POISON_TAIL), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
@@ -1080,7 +1080,7 @@ static const struct LevelUpMove sCleffaLevelUpLearnset[] = {
 #endif // P_GEN_2_CROSS_EVOS
 
 static const struct LevelUpMove sClefairyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STORED_POWER),
+    LEVEL_UP_MOVE(0, MOVE_STORED_POWER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
@@ -1126,7 +1126,7 @@ static const struct LevelUpMove sClefairyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sClefableLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(0, MOVE_AIR_SLASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_STORED_POWER),
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -1202,7 +1202,7 @@ static const struct LevelUpMove sVulpixLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sNinetalesLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLAME_CHARGE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FLAME_CHARGE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_HYPNOSIS),
@@ -1331,7 +1331,7 @@ static const struct LevelUpMove sIgglybuffLevelUpLearnset[] = {
 #endif // P_GEN_2_CROSS_EVOS
 
 static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROUND),
+    LEVEL_UP_MOVE(0, MOVE_ROUND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_SLAP),
     LEVEL_UP_MOVE(1, MOVE_SWEET_KISS),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
@@ -1373,7 +1373,7 @@ static const struct LevelUpMove sJigglypuffLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWigglytuffLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SLEEP_PACT), // Custom move as Evo move
+    LEVEL_UP_MOVE(0, MOVE_SLEEP_PACT), // New evo move. Custom move
     LEVEL_UP_MOVE(1, MOVE_MINIMIZE), //Moved to level 1 move for space, though its pre-evolutions get it at progression levels.
     LEVEL_UP_MOVE(1, MOVE_REST),
     LEVEL_UP_MOVE(1, MOVE_SNORE), //Level-up addition (Teachable move)
@@ -1444,7 +1444,7 @@ static const struct LevelUpMove sZubatLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGolbatLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SCREECH),
+    LEVEL_UP_MOVE(0, MOVE_SCREECH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(5, MOVE_ASTONISH),
@@ -1475,7 +1475,7 @@ static const struct LevelUpMove sGolbatLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sCrobatLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SCREECH),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
@@ -1532,7 +1532,7 @@ static const struct LevelUpMove sOddishLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGloomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_GROWTH),
     LEVEL_UP_MOVE(4, MOVE_ACID),
@@ -1557,7 +1557,7 @@ static const struct LevelUpMove sGloomLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVileplumeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_VENOSHOCK), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_VENOSHOCK), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MAGICAL_LEAF), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_GROWTH),
@@ -1583,7 +1583,7 @@ static const struct LevelUpMove sVileplumeLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sBellossomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_GROWTH),
@@ -1636,7 +1636,7 @@ static const struct LevelUpMove sParasLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sParasectLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CROSS_POISON),
+    LEVEL_UP_MOVE(0, MOVE_CROSS_POISON), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(1, MOVE_SCREECH),
@@ -2025,7 +2025,7 @@ static const struct LevelUpMove sPsyduckLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGolduckLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AQUA_JET),
+    LEVEL_UP_MOVE(0, MOVE_AQUA_JET), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
@@ -2206,7 +2206,7 @@ static const struct LevelUpMove sGrowlitheLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sArcanineLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(0, MOVE_THUNDER_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_ODOR_SLEUTH),
@@ -2258,7 +2258,7 @@ static const struct LevelUpMove sGrowlitheHisuiLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sArcanineHisuiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_THROW),
+    LEVEL_UP_MOVE(0, MOVE_ROCK_THROW), // New evo move
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -2310,7 +2310,7 @@ static const struct LevelUpMove sPoliwagLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPoliwhirlLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WATER_PULSE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_WATER_PULSE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
@@ -2334,7 +2334,7 @@ static const struct LevelUpMove sPoliwhirlLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPoliwrathLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CIRCLE_THROW),
+    LEVEL_UP_MOVE(0, MOVE_CIRCLE_THROW), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WATER_PULSE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_HYPNOSIS),
@@ -2394,7 +2394,7 @@ static const struct LevelUpMove sAbraLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKadabraLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PSYCHO_CUT),
+    LEVEL_UP_MOVE(0, MOVE_PSYCHO_CUT), // New evo move
     LEVEL_UP_MOVE(1, MOVE_KINESIS), // Secondary Evo move
     LEVEL_UP_MOVE(1, MOVE_DISABLE),
     LEVEL_UP_MOVE(1, MOVE_TELEPORT),
@@ -2422,7 +2422,7 @@ static const struct LevelUpMove sKadabraLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAlakazamLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TELEKINESIS),
+    LEVEL_UP_MOVE(0, MOVE_TELEKINESIS), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PSYCHO_CUT),
     LEVEL_UP_MOVE(1, MOVE_KINESIS),
     LEVEL_UP_MOVE(1, MOVE_DISABLE),
@@ -2488,7 +2488,7 @@ static const struct LevelUpMove sMachopLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMachokeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STRENGTH), //Machamp's evo move in gen 7, but gen 8 onwards, all 3 learned it by level-up
+    LEVEL_UP_MOVE(0, MOVE_STRENGTH), // New evo move. Machamp's evo move in gen 7, but gen 8 onwards, all 3 learned it by level-up
     LEVEL_UP_MOVE(1, MOVE_TACKLE), 
     LEVEL_UP_MOVE(1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -2522,7 +2522,7 @@ static const struct LevelUpMove sMachokeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMachampLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COUNTER), //Evo move
+    LEVEL_UP_MOVE(0, MOVE_COUNTER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SEISMIC_TOSS),
     LEVEL_UP_MOVE(1, MOVE_BRICK_BREAK),
     LEVEL_UP_MOVE(1, MOVE_BULLDOZE),
@@ -2597,7 +2597,7 @@ static const struct LevelUpMove sBellsproutLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWeepinbellLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BUG_BITE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_BUG_BITE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_GASTRO_ACID),
     LEVEL_UP_MOVE(1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(1, MOVE_ACID),
@@ -2692,7 +2692,7 @@ static const struct LevelUpMove sTentacoolLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTentacruelLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MUDDY_WATER), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_MUDDY_WATER), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_REFLECT_TYPE), // Probably make this the evo move
@@ -2754,7 +2754,7 @@ static const struct LevelUpMove sGeodudeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGravelerLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(0, MOVE_TAKE_DOWN), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(4, MOVE_ROLLOUT),
@@ -2783,7 +2783,7 @@ static const struct LevelUpMove sGravelerLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGolemLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MEGA_PUNCH),
+    LEVEL_UP_MOVE(0, MOVE_MEGA_PUNCH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
@@ -2844,7 +2844,7 @@ static const struct LevelUpMove sGeodudeAlolaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGravelerAlolaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SPARK),
+    LEVEL_UP_MOVE(0, MOVE_SPARK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(4, MOVE_ROLLOUT),
@@ -2872,7 +2872,7 @@ static const struct LevelUpMove sGravelerAlolaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGolemAlolaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STEAMROLLER),
+    LEVEL_UP_MOVE(0, MOVE_STEAMROLLER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SPARK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
@@ -2931,7 +2931,7 @@ static const struct LevelUpMove sPonytaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sRapidashLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POISON_JAB),
+    LEVEL_UP_MOVE(0, MOVE_POISON_JAB), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_HORN_DRILL),
@@ -3043,7 +3043,7 @@ static const struct LevelUpMove sSlowpokeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSlowbroLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STOMP),
+    LEVEL_UP_MOVE(0, MOVE_STOMP), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_DISABLE),
@@ -3073,7 +3073,7 @@ static const struct LevelUpMove sSlowbroLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sSlowkingLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_EERIE_SPELL), // New move
+    LEVEL_UP_MOVE(0, MOVE_EERIE_SPELL), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_CHILLY_RECEPTION),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_SWAGGER),
@@ -3243,7 +3243,7 @@ static const struct LevelUpMove sMagnetonLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sMagnezoneLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ELECTROWEB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ELECTROWEB), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TRI_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_ELECTRIC_TERRAIN),
     LEVEL_UP_MOVE(1, MOVE_MIRROR_COAT),
@@ -3334,7 +3334,7 @@ static const struct LevelUpMove sFarfetchdGalarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSirfetchdLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE),
+    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FIRST_IMPRESSION),
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
@@ -3509,7 +3509,7 @@ static const struct LevelUpMove sGrimerLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMukLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POISON_JAB), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_POISON_JAB), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(1, MOVE_HAZE),
@@ -3562,7 +3562,7 @@ static const struct LevelUpMove sGrimerAlolaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMukAlolaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ASSURANCE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ASSURANCE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(1, MOVE_HAZE),
@@ -3710,7 +3710,7 @@ static const struct LevelUpMove sHaunterLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGengarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_OMINOUS_WIND), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_OMINOUS_WIND), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(1, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE(1, MOVE_REFLECT_TYPE),
@@ -3784,7 +3784,7 @@ static const struct LevelUpMove sOnixLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sSteelixLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_BIND),
@@ -3851,7 +3851,7 @@ static const struct LevelUpMove sDrowzeeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHypnoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PSYCHO_CUT), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_PSYCHO_CUT), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_NIGHTMARE),
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_HYPNOSIS),
@@ -3911,7 +3911,7 @@ static const struct LevelUpMove sKrabbyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKinglerLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WATER_PULSE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_WATER_PULSE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -3967,7 +3967,7 @@ static const struct LevelUpMove sVoltorbLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sElectrodeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SUPERCELL_SLAM), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SUPERCELL_SLAM), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_CHARGE),
     LEVEL_UP_MOVE(1, MOVE_MAGNETIC_FLUX),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -4023,7 +4023,7 @@ static const struct LevelUpMove sVoltorbHisuiLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sElectrodeHisuiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_CHARGE),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_THUNDER_SHOCK),
@@ -4172,7 +4172,7 @@ static const struct LevelUpMove sCuboneLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMarowakLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_SCREECH),
@@ -4384,7 +4384,7 @@ static const struct LevelUpMove sLickitungLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sLickilickyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SMELLING_SALTS), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SMELLING_SALTS), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_LICK),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -4561,7 +4561,7 @@ static const struct LevelUpMove sRhydonLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sRhyperiorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POISON_JAB),
+    LEVEL_UP_MOVE(0, MOVE_POISON_JAB), // New evo move
     LEVEL_UP_MOVE(1, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -4617,7 +4617,7 @@ static const struct LevelUpMove sHappinyLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sChanseyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ECHOED_VOICE),
+    LEVEL_UP_MOVE(0, MOVE_ECHOED_VOICE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_COPYCAT),
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_MINIMIZE),
@@ -4654,7 +4654,7 @@ static const struct LevelUpMove sChanseyLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sBlisseyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_RETALIATE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_RETALIATE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE(1, MOVE_COPYCAT),
     LEVEL_UP_MOVE(1, MOVE_POUND),
@@ -4725,7 +4725,7 @@ static const struct LevelUpMove sTangelaLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sTangrowthLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_BLOCK),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_BIND),
@@ -4812,7 +4812,7 @@ static const struct LevelUpMove sHorseaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSeadraLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CLEAR_SMOG),
+    LEVEL_UP_MOVE(0, MOVE_CLEAR_SMOG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_DISABLE),
@@ -4837,7 +4837,7 @@ static const struct LevelUpMove sSeadraLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sKingdraLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_OCTAZOOKA), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_OCTAZOOKA), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_CLEAR_SMOG), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -4888,7 +4888,7 @@ static const struct LevelUpMove sGoldeenLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSeakingLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WATERFALL),
+    LEVEL_UP_MOVE(0, MOVE_WATERFALL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
@@ -4942,7 +4942,7 @@ static const struct LevelUpMove sStaryuLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sStarmieLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLIP_TURN), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLIP_TURN), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_SPOTLIGHT),
@@ -5006,7 +5006,7 @@ static const struct LevelUpMove sMimeJrLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sMrMimeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // New evo move
     LEVEL_UP_MOVE(1, MOVE_QUICK_GUARD),
     LEVEL_UP_MOVE(1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE(1, MOVE_POWER_SWAP),
@@ -5045,7 +5045,7 @@ static const struct LevelUpMove sMrMimeLevelUpLearnset[] = {
 
 #if P_GALARIAN_FORMS
 static const struct LevelUpMove sMrMimeGalarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FREEZE_DRY),
+    LEVEL_UP_MOVE(0, MOVE_FREEZE_DRY), // New evo move
     LEVEL_UP_MOVE(1, MOVE_COPYCAT),
     LEVEL_UP_MOVE(1, MOVE_MISTY_TERRAIN),
     LEVEL_UP_MOVE(1, MOVE_POUND),
@@ -5076,7 +5076,7 @@ static const struct LevelUpMove sMrMimeGalarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMrRimeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_FREEZE_DRY),
     LEVEL_UP_MOVE(1, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE(1, MOVE_SLACK_OFF),
@@ -5243,7 +5243,7 @@ static const struct LevelUpMove sSmoochumLevelUpLearnset[] = {
 #endif // P_GEN_2_CROSS_EVOS
 
 static const struct LevelUpMove sJynxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WAKE_UP_SLAP),
+    LEVEL_UP_MOVE(0, MOVE_WAKE_UP_SLAP), // New evo move
     LEVEL_UP_MOVE(1, MOVE_LICK),
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_COPYCAT),
@@ -5298,7 +5298,7 @@ static const struct LevelUpMove sElekidLevelUpLearnset[] = {
 #endif // P_GEN_2_CROSS_EVOS
 
 static const struct LevelUpMove sElectabuzzLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_RISING_VOLTAGE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_RISING_VOLTAGE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(4, MOVE_THUNDER_SHOCK),
@@ -5322,7 +5322,7 @@ static const struct LevelUpMove sElectabuzzLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sElectivireLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_RISING_VOLTAGE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
@@ -5378,7 +5378,7 @@ static const struct LevelUpMove sMagbyLevelUpLearnset[] = {
 #endif // P_GEN_2_CROSS_EVOS
 
 static const struct LevelUpMove sMagmarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BURNING_JEALOUSY), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_BURNING_JEALOUSY), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_SMOG),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
@@ -5405,7 +5405,7 @@ static const struct LevelUpMove sMagmarLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sMagmortarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE(0, MOVE_THUNDER_PUNCH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_BURNING_JEALOUSY), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_SMOG),
@@ -5566,7 +5566,7 @@ static const struct LevelUpMove sMagikarpLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGyaradosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_HYPER_BEAM),
+    LEVEL_UP_MOVE(0, MOVE_HYPER_BEAM), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_SPLASH),
@@ -5989,7 +5989,7 @@ static const struct LevelUpMove sPorygonLevelUpLearnset[] = {
 
 #if P_GEN_2_CROSS_EVOS
 static const struct LevelUpMove sPorygon2LevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CONVERSION_2),
+    LEVEL_UP_MOVE(0, MOVE_CONVERSION_2), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(1, MOVE_CONVERSION),
@@ -6020,7 +6020,7 @@ static const struct LevelUpMove sPorygon2LevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sPorygonZLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TRICK_ROOM),
+    LEVEL_UP_MOVE(0, MOVE_TRICK_ROOM), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CONVERSION_2),
     LEVEL_UP_MOVE(1, MOVE_CONVERSION),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
@@ -6137,7 +6137,7 @@ static const struct LevelUpMove sKabutoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKabutopsLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH),
+    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FEINT),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
@@ -6234,7 +6234,7 @@ static const struct LevelUpMove sMunchlaxLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sSnorlaxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(0, MOVE_HEADBUTT), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LICK),
     LEVEL_UP_MOVE(1, MOVE_BLOCK),
@@ -6456,7 +6456,7 @@ static const struct LevelUpMove sDratiniLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDragonairLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DRAGON_BREATH), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_DRAGON_BREATH), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_WRAP),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -6605,7 +6605,7 @@ static const struct LevelUpMove sChikoritaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBayleefLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TRAILBLAZE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_TRAILBLAZE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -6633,7 +6633,7 @@ static const struct LevelUpMove sBayleefLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMeganiumLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PETAL_BLIZZARD),
+    LEVEL_UP_MOVE(0, MOVE_PETAL_BLIZZARD), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TRAILBLAZE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -6689,7 +6689,7 @@ static const struct LevelUpMove sCyndaquilLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sQuilavaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLAME_WHEEL),
+    LEVEL_UP_MOVE(0, MOVE_FLAME_WHEEL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(4, MOVE_SMOKESCREEN),
@@ -6714,7 +6714,7 @@ static const struct LevelUpMove sQuilavaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTyphlosionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_FLAME_WHEEL),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -6796,7 +6796,7 @@ static const struct LevelUpMove sTotodileLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCroconawLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -6825,7 +6825,7 @@ static const struct LevelUpMove sCroconawLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFeraligatrLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(0, MOVE_AQUA_TAIL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_BREAKING_SWIPE),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -6887,7 +6887,7 @@ static const struct LevelUpMove sSentretLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFurretLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ME_FIRST), //Evo move adjustment
+    LEVEL_UP_MOVE(0, MOVE_ME_FIRST), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
@@ -6922,6 +6922,7 @@ static const struct LevelUpMove sFurretLevelUpLearnset[] = {
 static const struct LevelUpMove sHoothootLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_PECK),
+    LEVEL_UP_MOVE(1, MOVE_LEER), // New move
     LEVEL_UP_MOVE(4, MOVE_TACKLE),
     LEVEL_UP_MOVE(7, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE(10, MOVE_FORESIGHT),
@@ -6944,7 +6945,7 @@ static const struct LevelUpMove sHoothootLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sNoctowlLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PSYCHIC_NOISE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_PSYCHIC_NOISE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(4, MOVE_TACKLE),
@@ -6999,7 +7000,7 @@ static const struct LevelUpMove sLedybaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLedianLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ENCORE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ENCORE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_MACH_PUNCH),
@@ -7058,7 +7059,7 @@ static const struct LevelUpMove sSpinarakLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAriadosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BUG_BITE),
+    LEVEL_UP_MOVE(0, MOVE_BUG_BITE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_FELL_STINGER),
     LEVEL_UP_MOVE(1, MOVE_STRING_SHOT),
@@ -7206,7 +7207,7 @@ static const struct LevelUpMove sTogeticLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sTogekissLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AURA_SPHERE),
+    LEVEL_UP_MOVE(0, MOVE_AURA_SPHERE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_AIR_CUTTER),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_POUND),
@@ -7316,7 +7317,7 @@ static const struct LevelUpMove sMareepLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFlaaffyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLASH), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLASH), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_THUNDER_SHOCK),
@@ -7394,7 +7395,7 @@ static const struct LevelUpMove sAzurillLevelUpLearnset[] = {
 #endif // P_GEN_3_CROSS_EVOS
 
 static const struct LevelUpMove sMarillLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AQUA_JET), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_AQUA_JET), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -7423,7 +7424,7 @@ static const struct LevelUpMove sMarillLevelUpLearnset[] = {
 
 // Many Azu choices are with the intent of lowering the value of Huge Power compared to Thick Fat until Post-Flannery
 static const struct LevelUpMove sAzumarillLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WHIRLPOOL), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_WHIRLPOOL), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_AQUA_JET), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -7481,7 +7482,7 @@ static const struct LevelUpMove sBonslyLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sSudowoodoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New move
+    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_BLOCK),
     LEVEL_UP_MOVE(1, MOVE_COPYCAT),
     LEVEL_UP_MOVE(1, MOVE_ROLLOUT),
@@ -7538,7 +7539,7 @@ static const struct LevelUpMove sHoppipLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSkiploomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COTTON_GUARD), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_COTTON_GUARD), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SPLASH),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_TAIL_WHIP),
@@ -7565,7 +7566,7 @@ static const struct LevelUpMove sSkiploomLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sJumpluffLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_COTTON_GUARD), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_SPLASH),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -7620,7 +7621,7 @@ static const struct LevelUpMove sAipomLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sAmbipomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DUAL_CHOP),
+    LEVEL_UP_MOVE(0, MOVE_DUAL_CHOP), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -7670,7 +7671,7 @@ static const struct LevelUpMove sSunkernLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSunfloraLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PETAL_BLIZZARD),
+    LEVEL_UP_MOVE(0, MOVE_PETAL_BLIZZARD), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWTH),
@@ -7731,7 +7732,7 @@ static const struct LevelUpMove sYanmaLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sYanmegaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH),
+    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_FORESIGHT),
     LEVEL_UP_MOVE(6, MOVE_QUICK_ATTACK),
@@ -7789,7 +7790,7 @@ static const struct LevelUpMove sWooperLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sQuagsireLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MUD_BOMB),
+    LEVEL_UP_MOVE(0, MOVE_MUD_BOMB), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(5, MOVE_MUD_SPORT),
@@ -7835,7 +7836,7 @@ static const struct LevelUpMove sWooperPaldeaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sClodsireLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TOXIC_SPIKES),
+    LEVEL_UP_MOVE(0, MOVE_TOXIC_SPIKES), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_TACKLE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
@@ -7890,7 +7891,7 @@ static const struct LevelUpMove sMurkrowLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sHonchkrowLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PUNISHMENT), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_PUNISHMENT), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(5, MOVE_GUST),
@@ -7949,7 +7950,7 @@ static const struct LevelUpMove sMisdreavusLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sMismagiusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_LUCKY_CHANT),
     LEVEL_UP_MOVE(1, MOVE_PSYWAVE),
@@ -8045,7 +8046,7 @@ static const struct LevelUpMove sGirafarigLevelUpLearnset[] = {
 
 #if P_GEN_9_CROSS_EVOS
 static const struct LevelUpMove sFarigirafLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STORED_POWER), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_STORED_POWER), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
@@ -8151,7 +8152,7 @@ static const struct LevelUpMove sDunsparceLevelUpLearnset[] = {
 
 #if P_GEN_9_CROSS_EVOS
 static const struct LevelUpMove sDudunsparceLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DRAGON_RUSH),
+    LEVEL_UP_MOVE(0, MOVE_DRAGON_RUSH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(1, MOVE_FLAIL),
     LEVEL_UP_MOVE(4, MOVE_MUD_SLAP),
@@ -8206,7 +8207,7 @@ static const struct LevelUpMove sGligarLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sGliscorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH),
+    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(4, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(7, MOVE_HARDEN),
@@ -8265,7 +8266,7 @@ static const struct LevelUpMove sSnubbullLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGranbullLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COVET), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_COVET), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -8360,7 +8361,7 @@ static const struct LevelUpMove sQwilfishHisuiLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sOverqwilLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FELL_STINGER),
+    LEVEL_UP_MOVE(0, MOVE_FELL_STINGER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(4, MOVE_HARDEN),
@@ -8485,7 +8486,7 @@ static const struct LevelUpMove sSneaselLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sWeavileLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ASSURANCE),
+    LEVEL_UP_MOVE(0, MOVE_ASSURANCE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_EMBARGO),
@@ -8591,7 +8592,7 @@ static const struct LevelUpMove sTeddiursaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sUrsaringLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_LICK),
@@ -8622,7 +8623,7 @@ static const struct LevelUpMove sUrsaringLevelUpLearnset[] = {
 
 #if P_GEN_8_CROSS_EVOS
 static const struct LevelUpMove sUrsalunaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_CHIP_AWAY), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -8651,7 +8652,7 @@ static const struct LevelUpMove sUrsalunaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sUrsalunaBloodmoonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MUDDY_WATER), // New move
+    LEVEL_UP_MOVE(0, MOVE_MUDDY_WATER), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_CHIP_AWAY), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
@@ -8678,7 +8679,7 @@ static const struct LevelUpMove sUrsalunaBloodmoonLevelUpLearnset[] = {
 
 #if P_FAMILY_SLUGMA
 static const struct LevelUpMove sSlugmaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WILL_O_WISP), //Evo move, formerly only a TM/Tutor move
+    LEVEL_UP_MOVE(0, MOVE_WILL_O_WISP), // New evo move. Formerly only a TM/tutor move
     LEVEL_UP_MOVE(3, MOVE_SMOG),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_ROCK_THROW),
@@ -8699,7 +8700,7 @@ static const struct LevelUpMove sSlugmaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMagcargoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WILL_O_WISP), //Evo move, formerly only a TM/Tutor move
+    LEVEL_UP_MOVE(0, MOVE_WILL_O_WISP), // New evo move. Formerly only a TM/tutor move
     LEVEL_UP_MOVE(3, MOVE_SMOG),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_ROCK_THROW),
@@ -8731,6 +8732,7 @@ static const struct LevelUpMove sSwinubLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE(1, MOVE_LEER), // New move
     LEVEL_UP_MOVE(4, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(7, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE(11, MOVE_ICE_SHARD),
@@ -8867,7 +8869,7 @@ static const struct LevelUpMove sCorsolaGalarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCursolaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_BALL), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_BALL), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_PERISH_SONG),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
@@ -8994,7 +8996,7 @@ static const struct LevelUpMove sMantykeLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sMantineLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SIGNAL_BEAM),
+    LEVEL_UP_MOVE(0, MOVE_SIGNAL_BEAM), // New evo move
     LEVEL_UP_MOVE(1, MOVE_BULLET_SEED),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -9087,7 +9089,7 @@ static const struct LevelUpMove sHoundourLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHoundoomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_THUNDER_FANG),
+    LEVEL_UP_MOVE(0, MOVE_THUNDER_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(4, MOVE_HOWL),
@@ -9381,7 +9383,7 @@ static const struct LevelUpMove sLarvitarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPupitarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ANCIENT_POWER), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ANCIENT_POWER), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(4, MOVE_ROCK_THROW),
@@ -9408,7 +9410,7 @@ static const struct LevelUpMove sPupitarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTyranitarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_ANCIENT_POWER), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -9622,6 +9624,7 @@ static const struct LevelUpMove sTorchicLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(1, MOVE_LEER), //New move
     LEVEL_UP_MOVE(3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_PECK),
@@ -9649,6 +9652,7 @@ static const struct LevelUpMove sCombuskenLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(1, MOVE_LEER), //New move
     LEVEL_UP_MOVE(3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_PECK),
@@ -9676,13 +9680,14 @@ static const struct LevelUpMove sCombuskenLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBlazikenLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), //Swapped Evo move from Blaze Kick, for the power curve
+    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // New evo move. Replaces Blaze Kick for the power curve
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_KICK), //Combusken evo move
 
     //Torchic level-up move begins here.
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(1, MOVE_LEER), //New move
     LEVEL_UP_MOVE(3, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(6, MOVE_EMBER),
     LEVEL_UP_MOVE(9, MOVE_PECK),
@@ -9716,6 +9721,7 @@ static const struct LevelUpMove sMudkipLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_MUD_SPORT),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP), // New move
     LEVEL_UP_MOVE(4, MOVE_BIDE),
     LEVEL_UP_MOVE(7, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(10, MOVE_MUD_SLAP),
@@ -9774,7 +9780,7 @@ static const struct LevelUpMove sMarshtompLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSwampertLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STOMPING_TANTRUM), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_STOMPING_TANTRUM), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -9969,7 +9975,7 @@ static const struct LevelUpMove sLinooneGalarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sObstagoonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SUBMISSION),
+    LEVEL_UP_MOVE(0, MOVE_SUBMISSION), // New evo move
     LEVEL_UP_MOVE(1, MOVE_NIGHT_SLASH),
     LEVEL_UP_MOVE(1, MOVE_OBSTRUCT),
     LEVEL_UP_MOVE(1, MOVE_SWITCHEROO),
@@ -10059,7 +10065,7 @@ static const struct LevelUpMove sCascoonLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDustoxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POISON_POWDER),
+    LEVEL_UP_MOVE(0, MOVE_POISON_POWDER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_STRING_SHOT),
@@ -10112,7 +10118,7 @@ static const struct LevelUpMove sLotadLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLombreLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_THIEF),
+    LEVEL_UP_MOVE(0, MOVE_THIEF), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(1, MOVE_MIST),
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
@@ -10143,7 +10149,7 @@ static const struct LevelUpMove sLombreLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLudicoloLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TEETER_DANCE),
+    LEVEL_UP_MOVE(0, MOVE_TEETER_DANCE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_THIEF), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_MIST),
@@ -10276,7 +10282,7 @@ static const struct LevelUpMove sTaillowLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSwellowLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE),
+    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(5, MOVE_FOCUS_ENERGY),
@@ -10316,7 +10322,7 @@ static const struct LevelUpMove sWingullLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPelipperLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRINE),
+    LEVEL_UP_MOVE(0, MOVE_BRINE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -10373,7 +10379,7 @@ static const struct LevelUpMove sRaltsLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKirliaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_HEAL_PULSE),
+    LEVEL_UP_MOVE(0, MOVE_HEAL_PULSE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(4, MOVE_DOUBLE_TEAM),
@@ -10480,6 +10486,7 @@ static const struct LevelUpMove sGalladeLevelUpLearnset[] = {
 static const struct LevelUpMove sSurskitLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE(1, MOVE_BUBBLE),
+    LEVEL_UP_MOVE(1, MOVE_LEER), // New move
     LEVEL_UP_MOVE(4, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(7, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(10, MOVE_WATER_GUN),
@@ -10498,7 +10505,7 @@ static const struct LevelUpMove sSurskitLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMasquerainLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AIR_CUTTER),
+    LEVEL_UP_MOVE(0, MOVE_AIR_CUTTER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GUST),
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
@@ -10604,7 +10611,7 @@ static const struct LevelUpMove sSlakothLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVigorothLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FURY_SWIPES),
+    LEVEL_UP_MOVE(0, MOVE_FURY_SWIPES), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_YAWN),
     LEVEL_UP_MOVE(1, MOVE_FOCUS_ENERGY),
@@ -10711,7 +10718,7 @@ static const struct LevelUpMove sNinjaskLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sShedinjaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_SNEAK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GRUDGE),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
@@ -10759,7 +10766,7 @@ static const struct LevelUpMove sWhismurLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLoudredLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SNORE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SNORE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(4, MOVE_DISARMING_VOICE), // Level-up addition (pre-evolution)
@@ -10839,7 +10846,7 @@ static const struct LevelUpMove sMakuhitaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHariyamaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BODY_SLAM), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_BODY_SLAM), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_FOCUS_ENERGY),
@@ -10960,7 +10967,7 @@ static const struct LevelUpMove sSkittyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDelcattyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ME_FIRST), // New move
+    LEVEL_UP_MOVE(0, MOVE_ME_FIRST), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -11087,7 +11094,7 @@ static const struct LevelUpMove sAronLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLaironLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_IRON_DEFENSE),
+    LEVEL_UP_MOVE(0, MOVE_IRON_DEFENSE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_SCREECH),
@@ -11112,7 +11119,7 @@ static const struct LevelUpMove sLaironLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAggronLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
@@ -11173,7 +11180,7 @@ static const struct LevelUpMove sMedititeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMedichamLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_BIDE),
     LEVEL_UP_MOVE(1, MOVE_POUND),
@@ -11237,7 +11244,7 @@ static const struct LevelUpMove sElectrikeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sManectricLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_THUNDER_WAVE),
     LEVEL_UP_MOVE(4, MOVE_LEER),
@@ -11404,7 +11411,7 @@ static const struct LevelUpMove sBudewLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sRoseliaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF),
+    LEVEL_UP_MOVE(0, MOVE_MAGICAL_LEAF), // New evo move
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_GROWTH),
     LEVEL_UP_MOVE(1, MOVE_STUN_SPORE),
@@ -11437,7 +11444,7 @@ static const struct LevelUpMove sRoseliaLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sRoseradeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_MAGICAL_LEAF),
     LEVEL_UP_MOVE(1, MOVE_GRASSY_TERRAIN),
     LEVEL_UP_MOVE(1, MOVE_VENOM_DRENCH),
@@ -11567,7 +11574,7 @@ static const struct LevelUpMove sCarvanhaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSharpedoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH),
+    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SLASH),
     LEVEL_UP_MOVE(1, MOVE_AQUA_JET),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -11621,7 +11628,7 @@ static const struct LevelUpMove sWailmerLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWailordLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SOAK),
+    LEVEL_UP_MOVE(0, MOVE_SOAK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_NOBLE_ROAR),
     LEVEL_UP_MOVE(1, MOVE_SPLASH),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
@@ -11652,58 +11659,61 @@ static const struct LevelUpMove sWailordLevelUpLearnset[] = {
 static const struct LevelUpMove sNumelLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(4, MOVE_EMBER),
-    LEVEL_UP_MOVE(7, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE(10, MOVE_BULLDOZE),
-    LEVEL_UP_MOVE(13, MOVE_MAGNITUDE),
-    LEVEL_UP_MOVE(13, MOVE_FLAME_WHEEL),
-    LEVEL_UP_MOVE(16, MOVE_INCINERATE),
+    LEVEL_UP_MOVE(3, MOVE_EMBER),
+    LEVEL_UP_MOVE(6, MOVE_ROCK_SMASH), //Level-up addition (teachable move)
+    LEVEL_UP_MOVE(10, MOVE_FOCUS_ENERGY),
+    LEVEL_UP_MOVE(10, MOVE_INCINERATE),
+    LEVEL_UP_MOVE(14, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(17, MOVE_FLAME_WHEEL),
     LEVEL_UP_MOVE(19, MOVE_STOCKPILE), // Level-up addition (egg move)
     LEVEL_UP_MOVE(19, MOVE_SWALLOW), // Level-up addition (egg move)
     LEVEL_UP_MOVE(19, MOVE_SPIT_UP), // Level-up addition (egg move)
-    LEVEL_UP_MOVE(22, MOVE_AMNESIA),
-    LEVEL_UP_MOVE(22, MOVE_FLAME_BURST),
-    LEVEL_UP_MOVE(25, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE(25, MOVE_LAVA_PLUME),
-    LEVEL_UP_MOVE(28, MOVE_EARTH_POWER),
-    LEVEL_UP_MOVE(28, MOVE_CURSE),
+    LEVEL_UP_MOVE(22, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(25, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(28, MOVE_AMNESIA),
     LEVEL_UP_MOVE(31, MOVE_YAWN),
-    LEVEL_UP_MOVE(34, MOVE_EARTHQUAKE),
-    LEVEL_UP_MOVE(34, MOVE_FLAMETHROWER),
-    LEVEL_UP_MOVE(38, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE(38, MOVE_HEAT_CRASH),
+    LEVEL_UP_MOVE(34, MOVE_MAGNITUDE),
+    LEVEL_UP_MOVE(34, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(38, MOVE_LAVA_PLUME),
+    LEVEL_UP_MOVE(41, MOVE_CURSE),
+    LEVEL_UP_MOVE(44, MOVE_EARTHQUAKE),
+    LEVEL_UP_MOVE(47, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(50, MOVE_HEAT_CRASH),
+    LEVEL_UP_MOVE(53, MOVE_DOUBLE_EDGE),
 
-    // Programmatic Learnset Attempt
+    // Modified full learnset 
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCameruptLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(4, MOVE_EMBER),
-    LEVEL_UP_MOVE(7, MOVE_FOCUS_ENERGY),
-    LEVEL_UP_MOVE(10, MOVE_BULLDOZE),
-    LEVEL_UP_MOVE(13, MOVE_MAGNITUDE),
-    LEVEL_UP_MOVE(13, MOVE_FLAME_WHEEL),
-    LEVEL_UP_MOVE(16, MOVE_INCINERATE),
-    LEVEL_UP_MOVE(16, MOVE_MUD_BOMB), // Level-up addition (egg move)
-    LEVEL_UP_MOVE(19, MOVE_STOCKPILE), // Level-up addition (pre-evolution)
-    LEVEL_UP_MOVE(19, MOVE_SPIT_UP), // Level-up addition (pre-evolution)
-    LEVEL_UP_MOVE(19, MOVE_SWALLOW), // Level-up addition (pre-evolution)
-    LEVEL_UP_MOVE(22, MOVE_AMNESIA),
-    LEVEL_UP_MOVE(22, MOVE_FLAME_BURST),
-    LEVEL_UP_MOVE(25, MOVE_TAKE_DOWN),
-    LEVEL_UP_MOVE(28, MOVE_LAVA_PLUME),
-    LEVEL_UP_MOVE(31, MOVE_EARTH_POWER),
-    LEVEL_UP_MOVE(36, MOVE_HEAT_WAVE), // Level-up addition (egg move)
-    LEVEL_UP_MOVE(39, MOVE_CURSE),
-    LEVEL_UP_MOVE(42, MOVE_YAWN),
+    LEVEL_UP_MOVE(3, MOVE_EMBER),
+    LEVEL_UP_MOVE(6, MOVE_ROCK_SMASH), //Level-up addition (teachable move)
+    LEVEL_UP_MOVE(10, MOVE_FOCUS_ENERGY),
+    LEVEL_UP_MOVE(10, MOVE_INCINERATE),
+    LEVEL_UP_MOVE(14, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(14, MOVE_MUD_BOMB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(17, MOVE_FLAME_WHEEL),
+    LEVEL_UP_MOVE(19, MOVE_STOCKPILE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(19, MOVE_SWALLOW), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(19, MOVE_SPIT_UP), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(22, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(25, MOVE_FLAME_BURST),
+    LEVEL_UP_MOVE(28, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(31, MOVE_YAWN),
+    LEVEL_UP_MOVE(35, MOVE_MAGNITUDE),
+    LEVEL_UP_MOVE(35, MOVE_EARTH_POWER),
+    LEVEL_UP_MOVE(39, MOVE_LAVA_PLUME),
+    LEVEL_UP_MOVE(39, MOVE_HEAT_WAVE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(42, MOVE_CURSE),
     LEVEL_UP_MOVE(45, MOVE_EARTHQUAKE),
-    LEVEL_UP_MOVE(48, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(49, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(49, MOVE_OVERHEAT), //Level-up addition (teachable move)
     LEVEL_UP_MOVE(53, MOVE_DOUBLE_EDGE),
-    LEVEL_UP_MOVE(57, MOVE_HEAT_CRASH),
-    LEVEL_UP_MOVE(63, MOVE_ERUPTION),
-    LEVEL_UP_MOVE(68, MOVE_FISSURE),
+    LEVEL_UP_MOVE(56, MOVE_HEAT_CRASH),
+    LEVEL_UP_MOVE(59, MOVE_ERUPTION),
+    LEVEL_UP_MOVE(62, MOVE_FISSURE),
 
     // Programmatic Learnset Attempt
     LEVEL_UP_END};
@@ -12296,7 +12306,7 @@ static const struct LevelUpMove sBaltoyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sClaydolLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TELEPORT),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
@@ -12349,7 +12359,7 @@ static const struct LevelUpMove sLileepLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCradilyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_LEECH_SEED),
     LEVEL_UP_MOVE(1, MOVE_WRAP),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
@@ -12398,7 +12408,7 @@ static const struct LevelUpMove sAnorithLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sArmaldoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
@@ -12640,7 +12650,7 @@ static const struct LevelUpMove sDusclopsLevelUpLearnset[] = {
 
 #if P_GEN_4_CROSS_EVOS
 static const struct LevelUpMove sDusknoirLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_OMINOUS_WIND), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_OMINOUS_WIND), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SHADOW_PUNCH),
     LEVEL_UP_MOVE(1, MOVE_BIND),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -12734,7 +12744,7 @@ static const struct LevelUpMove sChinglingLevelUpLearnset[] = {
 #endif // P_GEN_4_CROSS_EVOS
 
 static const struct LevelUpMove sChimechoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_HEAL_BELL), // Changed to Evo Move
+    LEVEL_UP_MOVE(0, MOVE_HEAL_BELL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_HEALING_WISH),
     LEVEL_UP_MOVE(1, MOVE_WRAP),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -12929,7 +12939,7 @@ static const struct LevelUpMove sSphealLevelUpLearnset[] = {
 
 static const struct LevelUpMove sSealeoLevelUpLearnset[] = {
     LEVEL_UP_MOVE(0, MOVE_SWAGGER),
-    LEVEL_UP_MOVE(0, MOVE_ICE_BALL),
+    LEVEL_UP_MOVE(0, MOVE_ICE_BALL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(4, MOVE_GROWL),
@@ -12996,7 +13006,7 @@ static const struct LevelUpMove sClamperlLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHuntailLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRINE),
+    LEVEL_UP_MOVE(0, MOVE_BRINE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WHIRLPOOL),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(5, MOVE_SCREECH),
@@ -13021,7 +13031,7 @@ static const struct LevelUpMove sHuntailLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGorebyssLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DIVE),
+    LEVEL_UP_MOVE(0, MOVE_DIVE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WHIRLPOOL),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -13606,7 +13616,7 @@ static const struct LevelUpMove sTurtwigLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGrotleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BULLDOZE),
+    LEVEL_UP_MOVE(0, MOVE_BULLDOZE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(5, MOVE_TICKLE), // Level-up addition (pre-evolution)
@@ -13711,7 +13721,7 @@ static const struct LevelUpMove sMonfernoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sInfernapeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ACROBATICS),
+    LEVEL_UP_MOVE(0, MOVE_ACROBATICS), // New evo move
     LEVEL_UP_MOVE(1, MOVE_MACH_PUNCH),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -13855,7 +13865,7 @@ static const struct LevelUpMove sStarlyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sStaraviaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PLUCK), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_PLUCK), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_PECK),
@@ -13881,7 +13891,7 @@ static const struct LevelUpMove sStaraviaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sStaraptorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DUAL_WINGBEAT), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_DUAL_WINGBEAT), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_PLUCK), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -13912,6 +13922,7 @@ static const struct LevelUpMove sStaraptorLevelUpLearnset[] = {
 static const struct LevelUpMove sBidoofLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP), // New move
     LEVEL_UP_MOVE(5, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(8, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(11, MOVE_YAWN),
@@ -14034,7 +14045,7 @@ static const struct LevelUpMove sShinxLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLuxioLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DOUBLE_KICK), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_DOUBLE_KICK), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
@@ -14059,7 +14070,7 @@ static const struct LevelUpMove sLuxioLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLuxrayLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHOCK_WAVE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SHOCK_WAVE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_KICK), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -14169,7 +14180,7 @@ static const struct LevelUpMove sShieldonLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBastiodonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WIDE_GUARD), // Wide Guard as Evo move, instead of Block
+    LEVEL_UP_MOVE(0, MOVE_WIDE_GUARD), // New evo move. Replaces Block
     LEVEL_UP_MOVE(1, MOVE_BLOCK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
@@ -14207,7 +14218,7 @@ static const struct LevelUpMove sBurmyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWormadamPlantLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND),
+    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
     LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(6, MOVE_GUST),
@@ -14236,7 +14247,7 @@ static const struct LevelUpMove sWormadamPlantLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWormadamSandyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND),
+    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
     LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(6, MOVE_GUST),
@@ -14266,7 +14277,7 @@ static const struct LevelUpMove sWormadamSandyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWormadamTrashLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND),
+    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
     LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(6, MOVE_GUST),
@@ -14294,7 +14305,7 @@ static const struct LevelUpMove sWormadamTrashLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMothimLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND),
+    LEVEL_UP_MOVE(0, MOVE_SILVER_WIND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
     LEVEL_UP_MOVE(1, MOVE_STRUGGLE_BUG),
     LEVEL_UP_MOVE(7, MOVE_AIR_CUTTER), // Level-up addition (teachable move)
@@ -14424,7 +14435,7 @@ static const struct LevelUpMove sBuizelLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFloatzelLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ICE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_ICE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SONIC_BOOM),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_GROWL),
@@ -14480,7 +14491,7 @@ static const struct LevelUpMove sCherubiLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCherrimLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_FLOWER_SHIELD),
     LEVEL_UP_MOVE(1, MOVE_MORNING_SUN),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -14531,7 +14542,7 @@ static const struct LevelUpMove sShellosLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGastrodonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRINE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_BRINE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(4, MOVE_MUD_SPORT),
@@ -14656,7 +14667,7 @@ static const struct LevelUpMove sBunearyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLopunnyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_POWER_UP_PUNCH),
+    LEVEL_UP_MOVE(0, MOVE_POWER_UP_PUNCH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_MIRROR_COAT),
     LEVEL_UP_MOVE(1, MOVE_MAGIC_COAT),
     LEVEL_UP_MOVE(1, MOVE_SPLASH),
@@ -14727,7 +14738,7 @@ static const struct LevelUpMove sGlameowLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPuruglyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(0, MOVE_BODY_SLAM), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SWAGGER),
     LEVEL_UP_MOVE(1, MOVE_FAKE_OUT),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -14761,13 +14772,13 @@ static const struct LevelUpMove sPuruglyLevelUpLearnset[] = {
 #if P_FAMILY_STUNKY
 static const struct LevelUpMove sStunkyLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
-    LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_POISON_GAS),
     LEVEL_UP_MOVE(1, MOVE_SMOG), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(1, MOVE_SCRATCH),
+    LEVEL_UP_MOVE(1, MOVE_LEER), // Level-up addition (egg move)
     LEVEL_UP_MOVE(4, MOVE_FEINT),
     LEVEL_UP_MOVE(7, MOVE_FURY_SWIPES),
     LEVEL_UP_MOVE(7, MOVE_SMOKESCREEN),
-    LEVEL_UP_MOVE(10, MOVE_LEER), // Level-up addition (egg move)
     LEVEL_UP_MOVE(13, MOVE_ACID_SPRAY),
     LEVEL_UP_MOVE(16, MOVE_BITE),
     LEVEL_UP_MOVE(19, MOVE_FOCUS_ENERGY),
@@ -15038,7 +15049,7 @@ static const struct LevelUpMove sRioluLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLucarioLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(0, MOVE_DARK_PULSE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_LIFE_DEW),
     LEVEL_UP_MOVE(1, MOVE_FORESIGHT),
@@ -15110,7 +15121,7 @@ static const struct LevelUpMove sHippopotasLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHippowdonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_BITE),
@@ -15164,7 +15175,7 @@ static const struct LevelUpMove sSkorupiLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDrapionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(4, MOVE_HONE_CLAWS),
@@ -15221,7 +15232,7 @@ static const struct LevelUpMove sCroagunkLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sToxicroakLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WAKE_UP_SLAP), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_WAKE_UP_SLAP), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(4, MOVE_ASTONISH),
@@ -15307,7 +15318,7 @@ static const struct LevelUpMove sFinneonLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLumineonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRINE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_BRINE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_BUBBLE),
     LEVEL_UP_MOVE(6, MOVE_WATER_GUN),
@@ -15906,7 +15917,7 @@ static const struct LevelUpMove sSnivyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sServineLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_LEER),
     LEVEL_UP_MOVE(7, MOVE_VINE_WHIP),
@@ -15928,7 +15939,7 @@ static const struct LevelUpMove sServineLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSerperiorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GLARE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_GLARE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_GRASSY_GLIDE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_LEER),
@@ -16006,7 +16017,7 @@ static const struct LevelUpMove sPigniteLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sEmboarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRICK_BREAK), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_BRICK_BREAK), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ARM_THRUST),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_TAIL_WHIP),
@@ -16062,7 +16073,7 @@ static const struct LevelUpMove sOshawottLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDewottLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRINE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_BRINE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(5, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(8, MOVE_WATER_GUN),
@@ -16086,7 +16097,7 @@ static const struct LevelUpMove sDewottLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSamurottLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AQUA_CUTTER), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_AQUA_CUTTER), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_BRINE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(5, MOVE_TAIL_WHIP),
@@ -16220,7 +16231,7 @@ static const struct LevelUpMove sLillipupLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHerdierLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New move
+    LEVEL_UP_MOVE(0, MOVE_CHIP_AWAY), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(4, MOVE_WORK_UP),
@@ -16243,7 +16254,7 @@ static const struct LevelUpMove sHerdierLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sStoutlandLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG),
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CHIP_AWAY), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -16299,7 +16310,7 @@ static const struct LevelUpMove sPurrloinLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLiepardLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FEINT_ATTACK), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FEINT_ATTACK), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
@@ -16363,7 +16374,7 @@ static const struct LevelUpMove sPansageLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSimisageLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GIGA_DRAIN), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_GIGA_DRAIN), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_VINE_WHIP),
@@ -16417,7 +16428,7 @@ static const struct LevelUpMove sPansearLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSimisearLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FIRE_PUNCH), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(7, MOVE_LICK),
@@ -16472,7 +16483,7 @@ static const struct LevelUpMove sPanpourLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSimipourLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLIP_TURN), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLIP_TURN), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_WATER_GUN),
@@ -16524,7 +16535,7 @@ static const struct LevelUpMove sMunnaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMusharnaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PSYCHIC_TERRAIN),
+    LEVEL_UP_MOVE(0, MOVE_PSYCHIC_TERRAIN), // New evo move
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(4, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(7, MOVE_LUCKY_CHANT),
@@ -16571,7 +16582,7 @@ static const struct LevelUpMove sPidoveLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTranquillLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_AERIAL_ACE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_GUST),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_LEER),
@@ -16592,7 +16603,7 @@ static const struct LevelUpMove sTranquillLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sUnfezantLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DUAL_WINGBEAT), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_DUAL_WINGBEAT), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_AERIAL_ACE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_GUST),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -16635,7 +16646,7 @@ static const struct LevelUpMove sBlitzleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sZebstrikaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_VOLT_SWITCH), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_VOLT_SWITCH), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(4, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(8, MOVE_CHARGE),
@@ -16677,7 +16688,7 @@ static const struct LevelUpMove sRoggenrolaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBoldoreLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_TOMB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_ROCK_TOMB), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
@@ -16697,7 +16708,7 @@ static const struct LevelUpMove sBoldoreLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGigalithLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE),
+    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_ROCK_TOMB), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -16740,7 +16751,7 @@ static const struct LevelUpMove sWoobatLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSwoobatLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLATTER), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FLATTER), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_GUST),
     LEVEL_UP_MOVE(1, MOVE_ATTRACT),
     LEVEL_UP_MOVE(4, MOVE_CONFUSION),
@@ -16884,7 +16895,7 @@ static const struct LevelUpMove sTimburrLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGurdurrLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_UPPER_HAND), //Gurdurr Evo Move
+    LEVEL_UP_MOVE(0, MOVE_UPPER_HAND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_BIDE),
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -16909,7 +16920,7 @@ static const struct LevelUpMove sGurdurrLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sConkeldurrLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_HARD_PRESS), //Evo Move (formerly only a TM move)
+    LEVEL_UP_MOVE(0, MOVE_HARD_PRESS), // New evo move. Formerly only a TM move
     LEVEL_UP_MOVE(1, MOVE_UPPER_HAND), //Gurdurr Evo Move (formerly only a TM move)
     LEVEL_UP_MOVE(1, MOVE_BIDE),
     LEVEL_UP_MOVE(1, MOVE_POUND),
@@ -16958,7 +16969,7 @@ static const struct LevelUpMove sTympoleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPalpitoadLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MUD_BOMB), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_MUD_BOMB), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
     LEVEL_UP_MOVE(1, MOVE_BUBBLE),
@@ -17153,7 +17164,7 @@ static const struct LevelUpMove sVenipedeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWhirlipedeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SKITTER_SMACK), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SKITTER_SMACK), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -17180,7 +17191,7 @@ static const struct LevelUpMove sWhirlipedeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sScolipedeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(0, MOVE_X_SCISSOR), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SKITTER_SMACK), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_BATON_PASS),
     LEVEL_UP_MOVE(1, MOVE_POISON_STING),
@@ -17236,7 +17247,7 @@ static const struct LevelUpMove sCottoneeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWhimsicottLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TAILWIND),
+    LEVEL_UP_MOVE(0, MOVE_TAILWIND), // New evo move
     LEVEL_UP_MOVE(1, MOVE_HELPING_HAND),
     LEVEL_UP_MOVE(1, MOVE_MEMENTO),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
@@ -17290,7 +17301,7 @@ static const struct LevelUpMove sPetililLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLilligantLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TEETER_DANCE),
     LEVEL_UP_MOVE(1, MOVE_GROWTH),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
@@ -17406,7 +17417,7 @@ static const struct LevelUpMove sBasculinWhiteStripedLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBasculegionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_BALL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(4, MOVE_TACKLE),
@@ -17463,7 +17474,7 @@ static const struct LevelUpMove sSandileLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKrokorokLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_POWER_TRIP),
     LEVEL_UP_MOVE(1, MOVE_RAGE),
@@ -17492,7 +17503,7 @@ static const struct LevelUpMove sKrokorokLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKrookodileLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_JAW_LOCK), // New move
+    LEVEL_UP_MOVE(0, MOVE_JAW_LOCK), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_SCORCHING_SANDS), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_POWER_TRIP),
@@ -17548,7 +17559,7 @@ static const struct LevelUpMove sDarumakaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDarmanitanLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLAME_WHEEL), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FLAME_WHEEL), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_PSYCH_GUARD), // New move
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -17595,7 +17606,7 @@ static const struct LevelUpMove sDarumakaGalarLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDarmanitanGalarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FREEZE_DRY), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FREEZE_DRY), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_PSYCH_GUARD), // New move
     LEVEL_UP_MOVE(1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -17672,7 +17683,7 @@ static const struct LevelUpMove sDwebbleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCrustleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_TOMB), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_ROCK_TOMB), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(8, MOVE_SMACK_DOWN),
@@ -17729,7 +17740,7 @@ static const struct LevelUpMove sScraggyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sScraftyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DRAIN_PUNCH), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_DRAIN_PUNCH), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
@@ -17937,7 +17948,7 @@ static const struct LevelUpMove sTirtougaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCarracostaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_LIQUIDATION), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_LIQUIDATION), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_WITHDRAW),
     LEVEL_UP_MOVE(1, MOVE_BIDE),
@@ -17989,7 +18000,7 @@ static const struct LevelUpMove sArchenLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sArcheopsLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AIR_SLASH), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_AIR_SLASH), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(4, MOVE_ROCK_THROW),
@@ -18046,7 +18057,7 @@ static const struct LevelUpMove sTrubbishLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGarbodorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(0, MOVE_BODY_SLAM), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(1, MOVE_POISON_GAS),
@@ -18249,7 +18260,7 @@ static const struct LevelUpMove sGothitaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGothoritaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FAKE_OUT), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FAKE_OUT), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_EMBARGO),
@@ -18274,7 +18285,7 @@ static const struct LevelUpMove sGothoritaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGothitelleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_FAKE_OUT), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
@@ -18328,7 +18339,7 @@ static const struct LevelUpMove sSolosisLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDuosionLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_PROTECT),
     LEVEL_UP_MOVE(1, MOVE_PSYWAVE),
@@ -18405,7 +18416,7 @@ static const struct LevelUpMove sDucklettLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSwannaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRINE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_BRINE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT),
     LEVEL_UP_MOVE(4, MOVE_DEFOG),
@@ -18456,7 +18467,7 @@ static const struct LevelUpMove sVanilliteLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVanillishLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FROST_BREATH), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FROST_BREATH), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_MIST),
@@ -18481,7 +18492,7 @@ static const struct LevelUpMove sVanillishLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVanilluxeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FREEZE_DRY),
+    LEVEL_UP_MOVE(0, MOVE_FREEZE_DRY), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FROST_BREATH), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_WEATHER_BALL),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
@@ -18611,7 +18622,7 @@ static const struct LevelUpMove sKarrablastLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sEscavalierLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FELL_STINGER),
+    LEVEL_UP_MOVE(0, MOVE_FELL_STINGER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_QUICK_GUARD),
@@ -18670,7 +18681,7 @@ static const struct LevelUpMove sFoongusLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAmoongussLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(4, MOVE_GROWTH),
@@ -18722,7 +18733,7 @@ static const struct LevelUpMove sFrillishLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sJellicentLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DIVE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_DIVE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ACID_ARMOR),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -18780,6 +18791,7 @@ static const struct LevelUpMove sJoltikLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_SPIDER_WEB),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_FURY_CUTTER),
+    LEVEL_UP_MOVE(4, MOVE_SCREECH),
     LEVEL_UP_MOVE(8, MOVE_ELECTROWEB),
     LEVEL_UP_MOVE(11, MOVE_BUG_BITE),
     LEVEL_UP_MOVE(14, MOVE_STRING_SHOT),
@@ -18791,7 +18803,6 @@ static const struct LevelUpMove sJoltikLevelUpLearnset[] = {
     LEVEL_UP_MOVE(27, MOVE_SLASH),
     LEVEL_UP_MOVE(30, MOVE_SIGNAL_BEAM),
     LEVEL_UP_MOVE(33, MOVE_DISCHARGE),
-    LEVEL_UP_MOVE(36, MOVE_SCREECH),
     LEVEL_UP_MOVE(36, MOVE_GASTRO_ACID),
     LEVEL_UP_MOVE(39, MOVE_BUG_BUZZ),
 
@@ -18848,7 +18859,7 @@ static const struct LevelUpMove sFerroseedLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFerrothornLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SPIKES), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_SPIKES), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(4, MOVE_METAL_CLAW),
@@ -18894,7 +18905,7 @@ static const struct LevelUpMove sKlinkLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKlangLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(4, MOVE_BIND),
     LEVEL_UP_MOVE(8, MOVE_CHARGE),
@@ -18915,7 +18926,7 @@ static const struct LevelUpMove sKlangLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sKlinklangLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GEAR_UP),
+    LEVEL_UP_MOVE(0, MOVE_GEAR_UP), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FLASH_CANNON), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_MAGNETIC_FLUX),
     LEVEL_UP_MOVE(1, MOVE_THUNDER_SHOCK),
@@ -18980,7 +18991,7 @@ static const struct LevelUpMove sEelektrikLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sEelektrossLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CRUSH_CLAW),
+    LEVEL_UP_MOVE(0, MOVE_CRUSH_CLAW), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CRUNCH),
     LEVEL_UP_MOVE(1, MOVE_ION_DELUGE),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -19034,7 +19045,7 @@ static const struct LevelUpMove sElgyemLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBeheeyemLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_EXPANDING_FORCE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_PSYCHIC_TERRAIN),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -19092,7 +19103,7 @@ static const struct LevelUpMove sLitwickLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sLampentLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MYSTICAL_FIRE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_MYSTICAL_FIRE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SMOG),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_SMOKESCREEN),
@@ -19121,7 +19132,7 @@ static const struct LevelUpMove sLampentLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sChandelureLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_INCINERATE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_INCINERATE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MYSTICAL_FIRE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_SMOG),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
@@ -19179,7 +19190,7 @@ static const struct LevelUpMove sAxewLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFraxureLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DRAGON_TAIL), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_DRAGON_TAIL), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(6, MOVE_FALSE_SWIPE),
@@ -19206,7 +19217,7 @@ static const struct LevelUpMove sFraxureLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHaxorusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_DRAGON_TAIL), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -19342,7 +19353,7 @@ static const struct LevelUpMove sShelmetLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAccelgorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_U_TURN),
+    LEVEL_UP_MOVE(0, MOVE_U_TURN), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WATER_SHURIKEN),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_TEAM),
@@ -19456,7 +19467,7 @@ static const struct LevelUpMove sMienfooLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMienshaoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_VITAL_THROW), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_VITAL_THROW), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_DETECT),
     LEVEL_UP_MOVE(5, MOVE_FAKE_OUT),
@@ -19538,7 +19549,7 @@ static const struct LevelUpMove sGolettLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGolurkLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DIG), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_DIG), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -19593,7 +19604,7 @@ static const struct LevelUpMove sPawniardLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBisharpLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(0, MOVE_IRON_HEAD), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_METAL_BURST),
@@ -19901,7 +19912,7 @@ static const struct LevelUpMove sDeinoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sZweilousLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DOUBLE_HIT),
+    LEVEL_UP_MOVE(0, MOVE_DOUBLE_HIT), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_FOCUS_ENERGY),
     LEVEL_UP_MOVE(1, MOVE_DRAGON_RAGE),
@@ -19925,7 +19936,7 @@ static const struct LevelUpMove sZweilousLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHydreigonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TRI_ATTACK),
+    LEVEL_UP_MOVE(0, MOVE_TRI_ATTACK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_FOCUS_ENERGY),
@@ -19973,7 +19984,7 @@ static const struct LevelUpMove sLarvestaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVolcaronaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIERY_DANCE),
+    LEVEL_UP_MOVE(0, MOVE_FIERY_DANCE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE(1, MOVE_GUST),
     LEVEL_UP_MOVE(1, MOVE_EMBER),
@@ -20489,7 +20500,7 @@ static const struct LevelUpMove sFennekinLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBraixenLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COPYCAT), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_COPYCAT), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -20546,7 +20557,7 @@ static const struct LevelUpMove sDelphoxLevelUpLearnset[] = {
 
 #if P_FAMILY_FROAKIE
 static const struct LevelUpMove sFroakieLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_SNEAK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_BUBBLE),
@@ -20569,7 +20580,7 @@ static const struct LevelUpMove sFroakieLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFrogadierLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_SNEAK),
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_SNEAK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_BUBBLE),
@@ -20651,7 +20662,7 @@ static const struct LevelUpMove sBunnelbyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDiggersbyLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DIG),
+    LEVEL_UP_MOVE(0, MOVE_DIG), // New evo move
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_ROTOTILLER),
@@ -20735,7 +20746,7 @@ static const struct LevelUpMove sFletchinderLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTalonflameLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(0, MOVE_WING_ATTACK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_FLAME_CHARGE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_PECK),
@@ -20839,7 +20850,7 @@ static const struct LevelUpMove sLitleoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPyroarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_TEMPER_FLARE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_TEMPER_FLARE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(5, MOVE_EMBER),
@@ -20887,7 +20898,7 @@ static const struct LevelUpMove sFlabebeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFloetteLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_CAMOUFLAGE), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_CAMOUFLAGE), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_VINE_WHIP),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(6, MOVE_FAIRY_WIND),
@@ -20936,7 +20947,7 @@ static const struct LevelUpMove sFloetteEternalLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFlorgesLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE(0, MOVE_DISARMING_VOICE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CAMOUFLAGE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_GRASS_KNOT),
     LEVEL_UP_MOVE(1, MOVE_FLOWER_SHIELD),
@@ -21120,7 +21131,7 @@ static const struct LevelUpMove sEspurrLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMeowsticMLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SUCKER_PUNCH),
+    LEVEL_UP_MOVE(0, MOVE_SUCKER_PUNCH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_MEAN_LOOK),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -21147,7 +21158,7 @@ static const struct LevelUpMove sMeowsticMLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMeowsticFLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STORED_POWER),
+    LEVEL_UP_MOVE(0, MOVE_STORED_POWER), // New evo move
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_ME_FIRST),
@@ -21200,7 +21211,7 @@ static const struct LevelUpMove sHonedgeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDoubladeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DUAL_CHOP), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_DUAL_CHOP), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_FURY_CUTTER),
     LEVEL_UP_MOVE(1, MOVE_SCREECH),
@@ -21224,7 +21235,7 @@ static const struct LevelUpMove sDoubladeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAegislashLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_DUAL_CHOP), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_KINGS_SHIELD),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -21283,7 +21294,7 @@ static const struct LevelUpMove sSpritzeeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAromatisseLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AROMATIC_MIST), //Evo Move
+    LEVEL_UP_MOVE(0, MOVE_AROMATIC_MIST), // New evo move
     LEVEL_UP_MOVE(1, MOVE_HEAL_PULSE),
     LEVEL_UP_MOVE(1, MOVE_HYPNOSIS),
     LEVEL_UP_MOVE(1, MOVE_HEAL_BLOCK),
@@ -21346,7 +21357,7 @@ static const struct LevelUpMove sSwirlixLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSlurpuffLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COVET), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_COVET), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(1, MOVE_CHARM),
@@ -21403,7 +21414,7 @@ static const struct LevelUpMove sInkayLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMalamarLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_LASH_OUT), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_LASH_OUT), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_REVERSAL),
@@ -21472,7 +21483,7 @@ static const struct LevelUpMove sBinacleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBarbaracleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(0, MOVE_BRICK_BREAK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_LEER), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
@@ -21534,7 +21545,7 @@ static const struct LevelUpMove sSkrelpLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDragalgeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DRAGON_TAIL),
+    LEVEL_UP_MOVE(0, MOVE_DRAGON_TAIL), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE(5, MOVE_ACID),
@@ -21643,7 +21654,7 @@ static const struct LevelUpMove sHelioptileLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHelioliskLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHOCK_WAVE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SHOCK_WAVE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_EERIE_IMPULSE),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -21694,7 +21705,7 @@ static const struct LevelUpMove sTyruntLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTyrantrumLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(4, MOVE_ROAR),
@@ -21749,7 +21760,7 @@ static const struct LevelUpMove sAmauraLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAurorusLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_ROCK_SLIDE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -21956,7 +21967,7 @@ static const struct LevelUpMove sGoodraLevelUpLearnset[] = {
 
 #if P_HISUIAN_FORMS
 static const struct LevelUpMove sSliggooHisuiLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE(0, MOVE_IRON_HEAD), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_BUBBLE),
@@ -22108,7 +22119,7 @@ static const struct LevelUpMove sPumpkabooLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGourgeistLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PHANTOM_FORCE),
+    LEVEL_UP_MOVE(0, MOVE_PHANTOM_FORCE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(4, MOVE_SHADOW_SNEAK),
@@ -22471,6 +22482,7 @@ static const struct LevelUpMove sRowletLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_GUST),
+    LEVEL_UP_MOVE(1, MOVE_LEER), // New move
     LEVEL_UP_MOVE(4, MOVE_LEAFAGE),
     LEVEL_UP_MOVE(7, MOVE_PECK),
     LEVEL_UP_MOVE(10, MOVE_ASTONISH),
@@ -22498,7 +22510,7 @@ static const struct LevelUpMove sRowletLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDartrixLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DEFOG), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_DEFOG), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_GUST),
@@ -22611,7 +22623,7 @@ static const struct LevelUpMove sLittenLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTorracatLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLAME_CHARGE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLAME_CHARGE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
@@ -22682,7 +22694,7 @@ static const struct LevelUpMove sPopplioLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBrionneLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLIP_TURN), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLIP_TURN), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_WATER_GUN),
@@ -22731,12 +22743,11 @@ static const struct LevelUpMove sPrimarinaLevelUpLearnset[] = {
 static const struct LevelUpMove sPikipekLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(4, MOVE_LEER), // New move
-    LEVEL_UP_MOVE(7, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(4, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(7, MOVE_SCREECH),
     LEVEL_UP_MOVE(10, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE(13, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(16, MOVE_PLUCK),
-    LEVEL_UP_MOVE(19, MOVE_SCREECH),
     LEVEL_UP_MOVE(22, MOVE_ROOST),
     LEVEL_UP_MOVE(25, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(28, MOVE_DRILL_PECK),
@@ -22748,11 +22759,11 @@ static const struct LevelUpMove sPikipekLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTrumbeakLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FURY_ATTACK),
+    LEVEL_UP_MOVE(0, MOVE_FURY_ATTACK), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(4, MOVE_LEER), // Level-up addition (pre-evolution)
-    LEVEL_UP_MOVE(7, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(4, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(7, MOVE_SCREECH),
     LEVEL_UP_MOVE(10, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE(13, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(19, MOVE_PLUCK),
@@ -22772,8 +22783,8 @@ static const struct LevelUpMove sToucannonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_FURY_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
-    LEVEL_UP_MOVE(4, MOVE_LEER), // Level-up addition (pre-evolution)
-    LEVEL_UP_MOVE(7, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(4, MOVE_SUPERSONIC),
+    LEVEL_UP_MOVE(7, MOVE_SCREECH),
     LEVEL_UP_MOVE(10, MOVE_ECHOED_VOICE),
     LEVEL_UP_MOVE(13, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(16, MOVE_TEMPER_FLARE), // Level-up addition (teachable move)
@@ -22819,7 +22830,7 @@ static const struct LevelUpMove sYungoosLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGumshoosLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_ODOR_SLEUTH),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
@@ -22885,7 +22896,7 @@ static const struct LevelUpMove sCharjabugLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sVikavoltLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AIR_SLASH),
+    LEVEL_UP_MOVE(0, MOVE_AIR_SLASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CHARGE),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(5, MOVE_STRING_SHOT),
@@ -23231,7 +23242,7 @@ static const struct LevelUpMove sMudbrayLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMudsdaleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STOMPING_TANTRUM), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_STOMPING_TANTRUM), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_ROCK_SMASH),
     LEVEL_UP_MOVE(4, MOVE_MUD_SPORT),
@@ -23277,7 +23288,7 @@ static const struct LevelUpMove sDewpiderLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sAraquanidLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WIDE_GUARD),
+    LEVEL_UP_MOVE(0, MOVE_WIDE_GUARD), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WATER_SPORT), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_INFESTATION),
@@ -23365,7 +23376,7 @@ static const struct LevelUpMove sMorelullLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sShiinoticLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(4, MOVE_CONFUSE_RAY),
@@ -23463,7 +23474,7 @@ static const struct LevelUpMove sStuffulLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBewearLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STOMP), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_STOMP), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_BIND),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
@@ -23504,7 +23515,7 @@ static const struct LevelUpMove sBounsweetLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSteeneeLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BOUNCE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_BOUNCE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SPLASH),
     LEVEL_UP_MOVE(1, MOVE_RAPID_SPIN),
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_SLAP),
@@ -23695,7 +23706,7 @@ static const struct LevelUpMove sSandygastLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sPalossandLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_ABSORB),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
@@ -24653,7 +24664,7 @@ static const struct LevelUpMove sMeltanLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMelmetalLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_DOUBLE_IRON_BASH),
+    LEVEL_UP_MOVE(0, MOVE_DOUBLE_IRON_BASH), // New evo move
     LEVEL_UP_MOVE(1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE(1, MOVE_HARDEN),
     LEVEL_UP_MOVE(8, MOVE_TAIL_WHIP),
@@ -24713,7 +24724,7 @@ static const struct LevelUpMove sThwackeyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sRillaboomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BOOMBURST),
+    LEVEL_UP_MOVE(0, MOVE_BOOMBURST), // New evo move
     LEVEL_UP_MOVE(1, MOVE_DOUBLE_HIT),
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -24777,7 +24788,7 @@ static const struct LevelUpMove sRabootLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCinderaceLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_COURT_CHANGE),
+    LEVEL_UP_MOVE(0, MOVE_COURT_CHANGE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_EMBER),
@@ -24821,7 +24832,7 @@ static const struct LevelUpMove sSobbleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDrizzileLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AQUA_JET), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_AQUA_JET), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_WATER_GUN),
@@ -24841,7 +24852,7 @@ static const struct LevelUpMove sDrizzileLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sInteleonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FOCUS_ENERGY), // Level-up addition (pre-evolution)
+    LEVEL_UP_MOVE(0, MOVE_FOCUS_ENERGY), // New evo move. Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_AQUA_JET), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -24933,8 +24944,8 @@ static const struct LevelUpMove sRookideeLevelUpLearnset[] = {
 
 static const struct LevelUpMove sCorvisquireLevelUpLearnset[] = {
 
-    LEVEL_UP_MOVE(0, MOVE_NASTY_PLOT), //Level-up addition; funny application and technically has power trip synergy
-    LEVEL_UP_MOVE(0, MOVE_GUST), //New evo move, to pair with Nasty Plot
+    LEVEL_UP_MOVE(0, MOVE_NASTY_PLOT), // New evo move. Level-up addition; funny application and technically has power trip synergy
+    LEVEL_UP_MOVE(0, MOVE_GUST), // New evo move. Paired with Nasty Plot
 
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(3, MOVE_PECK),
@@ -25024,7 +25035,7 @@ static const struct LevelUpMove sDottlerLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sOrbeetleLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(0, MOVE_PSYBEAM), // New evo move
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_REFLECT),
     LEVEL_UP_MOVE(1, MOVE_LIGHT_SCREEN),
@@ -25119,7 +25130,7 @@ static const struct LevelUpMove sGossifleurLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sEldegossLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SEED_BOMB), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_COTTON_SPORE),
     LEVEL_UP_MOVE(1, MOVE_LEAFAGE),
     LEVEL_UP_MOVE(1, MOVE_SING),
@@ -25161,7 +25172,7 @@ static const struct LevelUpMove sWoolooLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDubwoolLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STOMP), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_STOMP), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_DEFENSE_CURL),
@@ -25235,7 +25246,7 @@ static const struct LevelUpMove sYamperLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBoltundLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ELECTRIFY),
+    LEVEL_UP_MOVE(0, MOVE_ELECTRIFY), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(4, MOVE_NUZZLE),
@@ -25445,7 +25456,7 @@ static const struct LevelUpMove sSilicobraLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sSandacondaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SCORCHING_SANDS), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_WRAP),
     LEVEL_UP_MOVE(5, MOVE_MINIMIZE),
@@ -25506,7 +25517,7 @@ static const struct LevelUpMove sArrokudaLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBarraskewdaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_THROAT_CHOP),
+    LEVEL_UP_MOVE(0, MOVE_THROAT_CHOP), // New evo move
     LEVEL_UP_MOVE(1, MOVE_PECK),
     LEVEL_UP_MOVE(1, MOVE_AQUA_JET),
     LEVEL_UP_MOVE(6, MOVE_FURY_ATTACK),
@@ -25621,7 +25632,7 @@ static const struct LevelUpMove sSizzlipedeLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCentiskorchLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FIRE_FANG), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_EMBER),
     LEVEL_UP_MOVE(1, MOVE_SMOKESCREEN),
     LEVEL_UP_MOVE(4, MOVE_WRAP),
@@ -26244,7 +26255,7 @@ static const struct LevelUpMove sDuraludonLevelUpLearnset[] = {
 
 #if P_GEN_9_CROSS_EVOS
 static const struct LevelUpMove sArchaludonLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_NIGHT_SLASH), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(6, MOVE_ROCK_SMASH),
@@ -26723,7 +26734,7 @@ static const struct LevelUpMove sSprigatitoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sFloragatoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_GRASSY_GLIDE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SCRATCH),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
     LEVEL_UP_MOVE(1, MOVE_LEAFAGE),
@@ -26789,7 +26800,7 @@ static const struct LevelUpMove sFuecocoLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCrocalorLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ECHOED_VOICE), // New move
+    LEVEL_UP_MOVE(0, MOVE_ECHOED_VOICE), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(1, MOVE_EMBER),
@@ -26855,7 +26866,7 @@ static const struct LevelUpMove sQuaxlyLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sQuaxwellLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(0, MOVE_WATER_PULSE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
@@ -26924,7 +26935,7 @@ static const struct LevelUpMove sLechonkLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sOinkologneMLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STUFF_CHEEKS), // New move
+    LEVEL_UP_MOVE(0, MOVE_STUFF_CHEEKS), // New evo move. New move for this species
     LEVEL_UP_MOVE(1, MOVE_ODOR_SLEUTH), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -26949,7 +26960,7 @@ static const struct LevelUpMove sOinkologneMLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sOinkologneFLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_STUFF_CHEEKS), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_STUFF_CHEEKS), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_ODOR_SLEUTH), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -27155,7 +27166,7 @@ static const struct LevelUpMove sTandemausLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sMausholdLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FOLLOW_ME),
+    LEVEL_UP_MOVE(0, MOVE_FOLLOW_ME), // New evo move
     LEVEL_UP_MOVE(1, MOVE_POUND),
     LEVEL_UP_MOVE(1, MOVE_BABY_DOLL_EYES),
     LEVEL_UP_MOVE(1, MOVE_TIDY_UP),
@@ -27203,7 +27214,7 @@ static const struct LevelUpMove sFidoughLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDachsbunLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ALLURING_VOICE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_ALLURING_VOICE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(4, MOVE_LICK),
@@ -27250,7 +27261,7 @@ static const struct LevelUpMove sSmolivLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sDollivLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_GIGA_DRAIN), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_GIGA_DRAIN), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(5, MOVE_ABSORB),
@@ -27269,7 +27280,7 @@ static const struct LevelUpMove sDollivLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sArbolivaLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_PETAL_BLIZZARD),
+    LEVEL_UP_MOVE(0, MOVE_PETAL_BLIZZARD), // New evo move
     LEVEL_UP_MOVE(1, MOVE_GIGA_DRAIN), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_SWEET_SCENT),
     LEVEL_UP_MOVE(1, MOVE_MIRROR_COAT),
@@ -27488,7 +27499,7 @@ static const struct LevelUpMove sTadbulbLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBelliboltLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SLACK_OFF), // Swapped from Lv.1 to Evo
+    LEVEL_UP_MOVE(0, MOVE_SLACK_OFF), // New evo move. Moved from level 1
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(4, MOVE_CHARGE),
@@ -27674,7 +27685,7 @@ static const struct LevelUpMove sBramblinLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBrambleghastLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_BALL), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_BALL), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_DEFENSE_CURL),
     LEVEL_UP_MOVE(1, MOVE_ROLLOUT),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
@@ -27720,7 +27731,7 @@ static const struct LevelUpMove sToedscoolLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sToedscruelLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_REFLECT_TYPE),
+    LEVEL_UP_MOVE(0, MOVE_REFLECT_TYPE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_WRAP),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE(1, MOVE_SUPERSONIC),
@@ -27932,7 +27943,7 @@ static const struct LevelUpMove sTinkatinkLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sTinkatuffLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FEINT), // Level-up addition (egg move)
+    LEVEL_UP_MOVE(0, MOVE_FEINT), // New evo move. Level-up addition (egg move)
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_FAIRY_WIND),
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
@@ -28006,7 +28017,7 @@ static const struct LevelUpMove sWiglettLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sWugtrioLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_MUDDY_WATER), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_MUDDY_WATER), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_SAND_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
@@ -28114,7 +28125,7 @@ static const struct LevelUpMove sVaroomLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sRevavroomLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_MAGNET_RISE),
     LEVEL_UP_MOVE(1, MOVE_LICK),
     LEVEL_UP_MOVE(1, MOVE_POISON_GAS),
@@ -28258,7 +28269,7 @@ static const struct LevelUpMove sGreavardLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sHoundstoneLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_SHADOW_CLAW), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_SHADOW_CLAW), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),
@@ -28336,7 +28347,7 @@ static const struct LevelUpMove sCetoddleLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sCetitanLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_ICE_FANG), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_ICE_FANG), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE(1, MOVE_GROWL),
@@ -28748,7 +28759,7 @@ static const struct LevelUpMove sFrigibaxLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sArctibaxLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_AVALANCHE), // Level-up addition (teachable move)
+    LEVEL_UP_MOVE(0, MOVE_AVALANCHE), // New evo move. Level-up addition (teachable move)
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_LEER),
     LEVEL_UP_MOVE(6, MOVE_ICY_WIND),
@@ -28769,7 +28780,7 @@ static const struct LevelUpMove sArctibaxLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sBaxcaliburLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE),
+    LEVEL_UP_MOVE(0, MOVE_BREAKING_SWIPE), // New evo move
     LEVEL_UP_MOVE(1, MOVE_AVALANCHE), // Level-up addition (pre-evolution)
     LEVEL_UP_MOVE(1, MOVE_HAIL), // New move
     LEVEL_UP_MOVE(1, MOVE_ICE_SHARD),
@@ -28806,7 +28817,7 @@ static const struct LevelUpMove sGimmighoulLevelUpLearnset[] = {
     LEVEL_UP_END};
 
 static const struct LevelUpMove sGholdengoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE(0, MOVE_FLASH_CANNON), // New evo move
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
     LEVEL_UP_MOVE(1, MOVE_ASTONISH),
     LEVEL_UP_MOVE(1, MOVE_CONFUSE_RAY),

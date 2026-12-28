@@ -17,6 +17,7 @@ description: Draft or revise Elastic Emerald level-up learnsets across an evolut
 
 ## Plan the progression
 
+- Mark a level-zero entry with `// New evo move` when no bundled vanilla dataset records that move at level zero for the same species or form. Resolve move aliases, exclude `elastic.json`, and retain source notes alongside the marker. A regular level-up appearance or another stage's evolution move does not count.
 - Check evolution conditions and abilities in the species data. Start with the final evolution unless another stage is already settled. Place reliable attacks, coverage, utility and finishers with the actual move effects and abilities in mind. For example, Speed Boost makes Detect more valuable on Blaziken. Consider late or postgame placement for especially strong setup.
 - By default, give every evolved stage a level-zero Evo move, including middle stages and each branch. Prefer a move none of its pre-evolutions learn by level-up or on evolution.
 - Count a level-zero evolution move as a move gained at the expected evolution level. Blaziken’s Fire Punch at evolution fills the gap between levels 33 and 40. Keep earlier evolution moves available for relearning where appropriate. Check level-one entries for unintended early access.
@@ -44,6 +45,8 @@ Offer fewer reasons to delay in the first split after evolution. A small shift a
 - Combusken can learn Reversal at 50 and evolve into Blaziken for Tate and Liza. Blaziken normally learns it at 55.
 
 ## Verify the draft
+
+For moves intended to be known on acquisition, check every relevant wild level in `src/data/wild_encounters.json` and the scripted gift level. Follow `GiveBoxMonInitialMoveset` in `src/pokemon.c`. It skips level zero and currently known moves, then drops the oldest move when a fifth is added. Order within a level matters.
 
 Check per-stage historical coverage, valid move constants, ascending levels allowing ties, spacing between distinct learn levels, evolution and relearner entries, and adjacent-stage timing. Review the diff for unrelated edits. Explain consequential cap crossings and intentional exceptions. Preserve existing completion markers and leave new drafts unmarked pending review unless asked to mark them complete.
 
