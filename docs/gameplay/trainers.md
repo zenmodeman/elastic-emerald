@@ -781,8 +781,8 @@ Entrainment:
 <!-- trainer-party:end -->
 
 
-**Monotype Move changes**
-- In Mono Ghost and Steel, Skull Bash is replaced with Chilling Water.
+**Conditional Move changes**
+- If the user has a Ghost-type in their party, or the user is playing Mono Steel, Skull Bash is replaced with Chilling Water.
 
 **Mechanics Notes:**  
 - Swallow heals by **1/3 × number of stockpiles**, and it doesn't use up more stockpiles than necessary to heal to full (e.g. if only healing 60% HP and having 3 stockpiles up, only 2 are used).

@@ -33,7 +33,7 @@ Keep ordinary status choices stochastic. The usual best damaging move gains +1, 
 
 ## Moveset-specific scoring
 
-When a strategy depends on a complete moveset, check the active battler’s moves after [Monotype substitutions](../modify-elastic-emerald-npcs/SKILL.md#monotype-move-swaps). Distinguish a missing move from one with exhausted PP. A replacement can invalidate the strategy while depleted PP can trigger its fallback. Check both bad-move penalties and effect bonuses, including which generic checks still run before an early return. Compare the intact set with a substituted set and check the intended singles, doubles and gimmick boundaries.
+When a strategy depends on a complete moveset, check the active battler’s moves after [conditional trainer move swaps](../modify-elastic-emerald-npcs/SKILL.md#conditional-trainer-move-swaps). Distinguish a missing move from one with exhausted PP. A replacement can invalidate the strategy while depleted PP can trigger its fallback. Check both bad-move penalties and effect bonuses, including which generic checks still run before an early return. Compare the intact set with a substituted set and check the intended singles, doubles and gimmick boundaries.
 
 ## Condition readability
 

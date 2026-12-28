@@ -2700,7 +2700,18 @@ static void ApplyTrainerLevelModifier(struct Pokemon *party, u16 trainerNum)
     }
 }
 
-static void ApplyMonotypeTrainerMoves(struct Pokemon *party, u16 trainerNum)
+static bool32 PlayerPartyHasType(enum Type type)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+        if (species != SPECIES_NONE && species != SPECIES_EGG && IsSpeciesOfType(species, type))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void ApplyConditionalTrainerMoves(struct Pokemon *party, u16 trainerNum)
 {
     static const struct
     {
@@ -2708,16 +2719,20 @@ static void ApplyMonotypeTrainerMoves(struct Pokemon *party, u16 trainerNum)
         enum Species species;
         enum Move originalMove;
         enum Move replacementMove;
-        u32 monotypeMask;
+        enum Type monotype;
+        enum Type partyType;
     } replacements[] = {
-        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_RAGE, MOVE_LEECH_SEED, 1u << TYPE_GHOST},
-        {TRAINER_DARREN, SPECIES_SEEL, MOVE_SKULL_BASH, MOVE_CHILLING_WATER, (1u << TYPE_GHOST) | (1u << TYPE_STEEL)},
+        {TRAINER_TIANA, SPECIES_TANGELA, MOVE_RAGE, MOVE_LEECH_SEED, TYPE_GHOST, TYPE_NONE},
+        {TRAINER_DARREN, SPECIES_SEEL, MOVE_SKULL_BASH, MOVE_CHILLING_WATER, TYPE_STEEL, TYPE_GHOST},
     };
-    u32 monotypeMask = 1u << GetMonoType();
+    enum Type monotype = GetMonoType();
 
     for (u32 i = 0; i < ARRAY_COUNT(replacements); i++)
     {
-        if (replacements[i].trainerId != trainerNum || !(replacements[i].monotypeMask & monotypeMask))
+        if (replacements[i].trainerId != trainerNum)
+            continue;
+        if (replacements[i].monotype != monotype
+         && (replacements[i].partyType == TYPE_NONE || !PlayerPartyHasType(replacements[i].partyType)))
             continue;
 
         for (u32 j = 0; j < PARTY_SIZE; j++)
@@ -2755,7 +2770,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         trainer = &tempTrainer;
     }
     CreateNPCTrainerPartyFromTrainer(party, trainer);
-    ApplyMonotypeTrainerMoves(party, trainerNum);
+    ApplyConditionalTrainerMoves(party, trainerNum);
     ApplyTrainerLevelModifier(party, trainerNum);
 }
 

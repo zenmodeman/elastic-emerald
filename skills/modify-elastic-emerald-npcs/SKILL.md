@@ -75,12 +75,12 @@ The [damage calculator](../../tools/calc/README.md) reads trainer presets from `
 
 Schoolkid Jimmy gains two levels after the Petalburg Woods grunt (cap 13) and two more after Darren (cap 15). The bonus stays at +4 after Roxanne. Use the defeat flags so disabling level caps does not grant the bonus early.
 
-## Monotype move swaps
+## Conditional trainer move swaps
 
 - `PP Ups: 0/0/3/0` in `trainers.party` maximizes PP for the third move. Keep the values aligned when reordering moves. A replacement inherits the slot’s bonus. Check both the packed bonus and starting PP on the generated party, including unchanged recovery moves.
 - The trainer control tests use separate parties in `test/battle/trainer_control.party`. Keep the tested PP bonuses in sync with the intended slots, including moves retained after a swap.
 - For teams with [moveset-specific scoring](../modify-elastic-emerald-ai-logic/SKILL.md#moveset-specific-scoring), check which matchups break the required combination and review the fallback scoring.
-- Configure opponent-only swaps in `ApplyMonotypeTrainerMoves` in `src/battle_setup.c`. Match the trainer ID, Pokémon species, original move, and active types from `GetMonoType()`. Swaps fill the original slot with the replacement at full PP using that slot's PP bonuses.
+- Configure opponent-only swaps in `ApplyConditionalTrainerMoves` in `src/battle_setup.c`. Match trainer ID, species and original move, then require either the configured Monotype or an optional player party type. Darren’s Seel uses Chilling Water in Mono Steel or when any non-Egg party member has Ghost as either species type, including fainted members. Tiana checks only Mono Ghost. Swaps fill the original slot with the replacement at full PP using that slot's PP bonuses.
 - List affected base moves by trainer and species in `CONDITIONAL_MOVES` in `sync_trainer_docs.py`. The generator adds a literal asterisk. The developer authors matchup details in the fight's manual notes.
 
 ## Rewards and flags

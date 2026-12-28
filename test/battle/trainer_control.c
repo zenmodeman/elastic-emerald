@@ -17,10 +17,19 @@
 
 void Test_CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 
-TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer moveset")
+TEST("Elastic-tests: Conditional boss move swaps preserve the rest of the trainer moveset")
 {
     u16 trainerId = TRAINER_TIANA;
     enum Type type = TYPE_NONE;
+    enum Species reserve = SPECIES_EEVEE;
+    bool8 egg = FALSE;
+    bool32 fainted = FALSE;
+    PARAMETRIZE { trainerId = TRAINER_DARREN; reserve = SPECIES_DUSKULL; }
+    PARAMETRIZE { trainerId = TRAINER_DARREN; reserve = SPECIES_DRAGAPULT; type = TYPE_DRAGON; }
+    PARAMETRIZE { trainerId = TRAINER_DARREN; reserve = SPECIES_DUSKULL; type = TYPE_GHOST; }
+    PARAMETRIZE { trainerId = TRAINER_DARREN; reserve = SPECIES_DUSKULL; egg = TRUE; }
+    PARAMETRIZE { trainerId = TRAINER_DARREN; reserve = SPECIES_DUSKULL; fainted = TRUE; }
+    PARAMETRIZE { trainerId = TRAINER_TIANA; reserve = SPECIES_DUSKULL; }
     for (u32 monotype = TYPE_NONE; monotype < NUMBER_OF_MON_TYPES; monotype++)
     {
         if (monotype == TYPE_MYSTERY)
@@ -28,6 +37,15 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
         PARAMETRIZE { trainerId = TRAINER_TIANA; type = monotype; }
         PARAMETRIZE { trainerId = TRAINER_DARREN; type = monotype; }
     }
+
+    ZeroPlayerPartyMons();
+    struct Pokemon *player = gParties[B_TRAINER_PLAYER];
+    CreateMon(&player[0], SPECIES_EEVEE, 10, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&player[1], reserve, 10, 0, OTID_STRUCT_PLAYER_ID);
+    if (egg)
+        SetMonData(&player[1], MON_DATA_IS_EGG, &egg);
+    if (fainted)
+        SetMonData(&player[1], MON_DATA_HP, &(u16){0});
 
     struct Pokemon *baseParty = Alloc(sizeof(*baseParty) * PARTY_SIZE);
     struct Pokemon *opponentParty = Alloc(sizeof(*opponentParty) * PARTY_SIZE);
@@ -37,7 +55,8 @@ TEST("Elastic-tests: Monotype boss move swaps preserve the rest of the trainer m
     Test_CreateNPCTrainerParty(opponentParty, trainerId);
 
     bool32 replaceRage = trainerId == TRAINER_TIANA && type == TYPE_GHOST;
-    bool32 replaceSkullBash = trainerId == TRAINER_DARREN && (type == TYPE_STEEL || type == TYPE_GHOST);
+    bool32 hasGhost = !egg && (reserve == SPECIES_DUSKULL || reserve == SPECIES_DRAGAPULT);
+    bool32 replaceSkullBash = trainerId == TRAINER_DARREN && (type == TYPE_STEEL || hasGhost);
     bool32 hasAbsorb = FALSE;
     bool32 maxedRage = FALSE;
     bool32 maxedSynthesis = FALSE;
