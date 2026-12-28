@@ -141,12 +141,10 @@ UnionRoom_Finn_13:
 	compare VAR_RESULT, NO
 	goto_if_eq UnionRoom_Finn_22
 # 95 "data/maps/UnionRoom/scripts.pory"
-	special CreateInGameTradePokemon
+	call EventScript_DoInGameTrade
 # 96 "data/maps/UnionRoom/scripts.pory"
-	special DoInGameTradeScene
-# 97 "data/maps/UnionRoom/scripts.pory"
 	setflag FLAG_OLDALE_ZIGZAGOON_TRADED
-# 98 "data/maps/UnionRoom/scripts.pory"
+# 97 "data/maps/UnionRoom/scripts.pory"
 	msgbox UnionRoom_Finn_Text_9
 	return
 
@@ -187,14 +185,14 @@ UnionRoom_Finn_22:
 
 
 UnionRoom_Visitor2::
-# 102 "data/maps/UnionRoom/scripts.pory"
+# 101 "data/maps/UnionRoom/scripts.pory"
 	compare VAR_TEMP_0, MAP_OLDALE_TOWN_POKEMON_CENTER_2F
 	goto_if_eq UnionRoom_Visitor2_2
 UnionRoom_Visitor2_1:
 	end
 
 UnionRoom_Visitor2_2:
-# 103 "data/maps/UnionRoom/scripts.pory"
+# 102 "data/maps/UnionRoom/scripts.pory"
 	msgbox UnionRoom_Visitor2_Text_0, MSGBOX_NPC
 	goto UnionRoom_Visitor2_1
 
@@ -280,12 +278,12 @@ UnionRoom_Finn_Text_8:
 	.string "held item goes with your Pokémon.$"
 
 UnionRoom_Finn_Text_9:
-# 98 "data/maps/UnionRoom/scripts.pory"
+# 97 "data/maps/UnionRoom/scripts.pory"
 	.string "Cheers! Riff loves a good scrap. Take\n"
 	.string "care of him!$"
 
 UnionRoom_Visitor2_Text_0:
-# 103 "data/maps/UnionRoom/scripts.pory"
+# 102 "data/maps/UnionRoom/scripts.pory"
 	.string "I hike all over Sinnoh. On Mt. Coronet I\n"
 	.string "can follow my footprints back through\l"
 	.string "the snow. Here I took one wrong turn\l"

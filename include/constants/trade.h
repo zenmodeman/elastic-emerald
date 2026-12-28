@@ -4,6 +4,15 @@
 #define TRADE_PLAYER  0
 #define TRADE_PARTNER 1
 
+enum InGameTradeResult
+{
+    NPC_TRADE_READY,
+    NPC_TRADE_MONOTYPE,
+    NPC_TRADE_PC_FULL,
+    NPC_TRADE_MAILBOX_FULL,
+    NPC_TRADE_LAST_USABLE,
+};
+
 // In-game Trade IDs
 enum InGameTradeID
 {

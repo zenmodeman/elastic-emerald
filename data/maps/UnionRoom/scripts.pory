@@ -92,8 +92,7 @@ script(local) UnionRoom_Finn {
     if (var(VAR_RESULT) == NO) {
         return
     }
-    special(CreateInGameTradePokemon)
-    special(DoInGameTradeScene)
+    call(EventScript_DoInGameTrade)
     setflag(FLAG_OLDALE_ZIGZAGOON_TRADED)
     msgbox(format("Cheers! Riff loves a good scrap. Take care of him!"))
 }

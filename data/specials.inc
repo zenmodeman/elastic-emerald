@@ -271,7 +271,8 @@ gSpecials::
 	def_special PlayerPC, waitstate=1
 	def_special FieldShowRegionMap, waitstate=1
 	def_special GetInGameTradeSpeciesInfo
-	def_special CreateInGameTradePokemon
+	def_special PrepareInGameTrade
+	def_special TryBoxInGameTrade
 	def_special DoInGameTradeScene, waitstate=1
 	def_special GetTradeSpecies
 	def_special GetWeekCount

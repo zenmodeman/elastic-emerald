@@ -4639,9 +4639,67 @@ enum Species GetTradeSpecies(void)
     return species;
 }
 
-void CreateInGameTradePokemon(void)
+// Monotype encounters can gain their type later (e.g. Ralts in Fighting runs).
+static bool32 TradeLineHasType(enum Species species, enum Type type)
 {
-    CreateInGameTradePokemonInternal(gSpecialVar_0x8004, gSpecialVar_0x8005);
+    if (IsSpeciesOfType(species, type))
+        return TRUE;
+
+    const struct Evolution *evos = GetSpeciesEvolutions(species);
+    for (u32 i = 0; evos != NULL && evos[i].method != EVOLUTIONS_END; i++)
+    {
+        enum Species target = SanitizeSpeciesId(evos[i].targetSpecies);
+        if (target == SPECIES_NONE || (species == SPECIES_NINCADA && target == SPECIES_SHEDINJA))
+            continue;
+        if (TradeLineHasType(target, type))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+u16 PrepareInGameTrade(void)
+{
+    u16 slot = gSpecialVar_0x8004;
+    const struct InGameTrade *trade = &sIngameTrades[gSpecialVar_0x8005];
+    enum Type type = GetMonoType();
+
+    if (type != TYPE_NONE && TradeLineHasType(GetTradeSpecies(), type)
+        && !TradeLineHasType(trade->species, type))
+        return NPC_TRADE_MONOTYPE;
+
+    CreateInGameTradePokemonInternal(slot, gSpecialVar_0x8005);
+    if (slot == PC_MON_CHOSEN || !FlagGet(FLAG_TIERED))
+        return NPC_TRADE_READY;
+
+    struct Pokemon *incoming = &gParties[B_TRAINER_OPPONENT_A][0];
+    struct Pokemon *outgoing = &gParties[B_TRAINER_PLAYER][slot];
+    if (CountPartyTierPoints() - GetMonTierPoints(outgoing) + GetMonTierPoints(incoming) <= TIER_POINTS_CAP)
+        return NPC_TRADE_READY;
+
+    if (!CountPartyAliveNonEggMonsExcept(slot))
+        return NPC_TRADE_LAST_USABLE;
+    if (IsPokemonStorageFull())
+        return NPC_TRADE_PC_FULL;
+    if (MonHasMail(incoming))
+    {
+        for (u32 i = PARTY_SIZE; i < MAIL_COUNT; i++)
+            if (gSaveBlock1Ptr->mail[i].itemId == ITEM_NONE)
+                return NPC_TRADE_READY;
+        return NPC_TRADE_MAILBOX_FULL;
+    }
+    return NPC_TRADE_READY;
+}
+
+bool8 TryBoxInGameTrade(void)
+{
+    u16 slot = gSpecialVar_0x8004;
+    if (slot >= PARTY_SIZE || !FlagGet(FLAG_TIERED) || CountPartyTierPoints() <= TIER_POINTS_CAP)
+        return FALSE;
+
+    struct Pokemon *received = &gParties[B_TRAINER_PLAYER][slot];
+    if (MonHasMail(received) && TakeMailFromMonAndSave(received) == MAIL_NONE)
+        return FALSE;
+    return DepositPartyMonToPC_Auto(slot);
 }
 
 static void CB2_UpdateLinkTrade(void)

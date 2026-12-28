@@ -1550,11 +1550,65 @@ EventScript_GetInGameTradeSpecies::
 	return
 
 EventScript_DoInGameTrade::
-	special CreateInGameTradePokemon
+	specialvar VAR_RESULT, PrepareInGameTrade
+	goto_if_eq VAR_RESULT, NPC_TRADE_MONOTYPE, EventScript_TradeMonotype
+	goto_if_eq VAR_RESULT, NPC_TRADE_PC_FULL, EventScript_TradePCFull
+	goto_if_eq VAR_RESULT, NPC_TRADE_MAILBOX_FULL, EventScript_TradeMailboxFull
+	goto_if_eq VAR_RESULT, NPC_TRADE_LAST_USABLE, EventScript_TradeLastUsable
 	special DoInGameTradeScene
 	lock
 	faceplayer
+	specialvar VAR_RESULT, TryBoxInGameTrade
+	goto_if_eq VAR_RESULT, FALSE, EventScript_TradeDone
+	msgbox Trade_Text_AutoBoxed
+EventScript_TradeDone::
 	return
+
+@ End the interaction here so callers cannot set their completion flags.
+EventScript_TradeMonotype::
+	msgbox Trade_Text_Monotype
+	release
+	end
+
+EventScript_TradePCFull::
+	msgbox Trade_Text_PCFull
+	release
+	end
+
+EventScript_TradeMailboxFull::
+	msgbox Trade_Text_MailboxFull
+	release
+	end
+
+EventScript_TradeLastUsable::
+	msgbox Trade_Text_LastUsable
+	release
+	end
+
+Trade_Text_Monotype:
+	.string "I see you're doing a Monotype challenge,\n"
+	.string "my Pokémon doesn't fit.\p"
+	.string "I'd hate to split you two up.\n"
+	.string "Let's skip the trade.$"
+
+Trade_Text_PCFull:
+	.string "My Pokémon would have to go to\n"
+	.string "your PC, but your Boxes are full.$"
+
+Trade_Text_MailboxFull:
+	.string "My Pokémon has Mail! Make room\n"
+	.string "in your PC's Mailbox first.$"
+
+Trade_Text_LastUsable:
+	.string "My Pokémon would go to your PC.\n"
+	.string "Who'd be left to battle?\p"
+	.string "Bring another Pokémon that can\n"
+	.string "battle and we'll trade then.$"
+
+Trade_Text_AutoBoxed:
+	.string "The trade put you over the Tier\n"
+	.string "Points cap. Your new Pokémon\l"
+	.string "was sent to the PC.$"
 
 EventScript_SelectWithoutRegisteredItem::
 	msgbox gText_SelectWithoutRegisteredItem, MSGBOX_SIGN
