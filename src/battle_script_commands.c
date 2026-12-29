@@ -803,43 +803,31 @@ static const struct SpriteTemplate sSpriteTemplate_MonIconOnLvlUpBanner =
     .compressedFast = TRUE
 };
 
-#define _ 0
-
 static const struct PickupItem sPickupTable[] =
-{//   Item                      1+  11+  21+  31+  41+  51+  61+  71+  81+  91+   Levels
-    { ITEM_POTION,          {  35,   _,   _,   _,   _,   _,   _,   _,   _,   _, } },
-    { ITEM_TINY_MUSHROOM,   {  25,  10,   _,   _,   _,   _,   _,   _,   _,   _, } },
-    { ITEM_REPEL,           {   8,  30,   _,   _,   _,   _,   _,   _,   _,   _, } },
-    { ITEM_SUPER_POTION,    {   8,  10,  30,   _,   _,   _,   _,   _,   _,   _, } },
-    { ITEM_POKE_DOLL,       {   8,  10,   9,  30,   _,   _,   _,   _,   _,   _, } },
-    { ITEM_BIG_MUSHROOM,    {   3,  10,   9,   _,   _,   _,   _,   _,   _,   _, } },
-    { ITEM_SUPER_REPEL,     {   3,  10,   9,   9,  30,   _,   _,   _,   _,   _, } },
-    { ITEM_FULL_HEAL,       {   3,   3,   9,   8,   9,  30,   _,   _,   _,   _, } },
-    { ITEM_REVIVE,          {   3,   3,   3,   8,   8,   9,  30,   _,   _,   _, } },
-    { ITEM_HYPER_POTION,    {   3,   3,   3,   4,   8,   9,   8,  30,   _,   _, } },
-    { ITEM_ETHER,           {   1,   1,   3,   4,   4,   _,   _,   _,   _,   _, } },
-    { ITEM_MAX_REPEL,       {   _,   3,   3,   4,   4,   9,   8,   8,  30,   _, } },
-    { ITEM_MOON_STONE,      {   _,   3,   3,   4,   4,   4,   4,   5,   9,  10, } },
-    { ITEM_SUN_STONE,       {   _,   3,   3,   4,   4,   4,   4,   5,   9,  10, } },
-    { ITEM_RARE_CANDY,      {   _,   1,   1,   1,   1,   4,   4,   5,   4,   5, } },
-    { ITEM_NUGGET,          {   _,   _,   3,   4,   4,   4,   4,   5,   4,   5, } },
-    { ITEM_MAX_POTION,      {   _,   _,   3,   4,   4,   4,   8,   8,   9,  30, } },
-    { ITEM_MAX_ETHER,       {   _,   _,   1,   1,   4,   4,   4,   _,   _,   _, } },
-    { ITEM_PP_UP,           {   _,   _,   1,   1,   1,   4,   4,   5,   4,   5, } },
-    { ITEM_BIG_NUGGET,      {   _,   _,   1,   1,   1,   1,   4,   5,   4,   5, } },
-    { ITEM_DESTINY_KNOT,    {   _,   _,   1,   1,   1,   1,   1,   1,   1,   1, } },
-    { ITEM_LEFTOVERS,       {   _,   _,   1,   1,   1,   1,   1,   1,   1,   1, } },
-    { ITEM_MENTAL_HERB,     {   _,   _,   1,   1,   1,   1,   1,   1,   1,   1, } },
-    { ITEM_POWER_HERB,      {   _,   _,   1,   1,   1,   1,   1,   1,   1,   1, } },
-    { ITEM_WHITE_HERB,      {   _,   _,   1,   1,   1,   1,   1,   1,   1,   1, } },
-    { ITEM_BALM_MUSHROOM,   {   _,   _,   1,   4,   4,   4,   4,   5,   4,   5, } },
-    { ITEM_MAX_REVIVE,      {   _,   _,   _,   4,   4,   4,   4,   7,   9,   9, } },
-    { ITEM_ELIXIR,          {   _,   _,   _,   _,   1,   1,   4,   5,   4,   5, } },
-    { ITEM_MAX_ELIXIR,      {   _,   _,   _,   _,   _,   _,   1,   1,   4,   5, } },
-    { ITEM_BOTTLE_CAP,      {   _,   _,   _,   _,   _,   _,   _,   1,   1,   1, } },
+{ // Level band starts          1  11  21  31  41  51  61  71  81  91
+    { ITEM_BERRY_JUICE,       { 50, 25, 10,  5,  0,  0,  0,  0,  0,  0 } },
+    { ITEM_SITRUS_BERRY,      { 25, 30, 25, 15, 10,  5,  4,  0,  0,  0 } },
+    { ITEM_LUM_BERRY,         { 10, 15, 15, 10,  5,  5,  0,  0,  0,  0 } },
+    { ITEM_CUSTAP_BERRY,      {  0,  0,  5, 10, 10,  8,  6,  4,  4,  4 } },
+    { ITEM_AIR_BALLOON,       {  0,  5, 10, 10, 10,  8,  6,  4,  4,  4 } },
+    { ITEM_POWER_HERB,        {  0,  0,  5, 10, 10,  8,  6,  4,  4,  4 } },
+    { ITEM_PLAIN_BOTTLE_CAP,  { 10, 10, 10,  5,  5,  0,  0,  0,  0,  0 } },
+    { ITEM_PP_UP,             {  5,  5,  5,  5,  5,  5,  4,  0,  0,  0 } },
+    { ITEM_BRAVE_MINT,        {  0,  2,  2,  2,  1,  1,  0,  0,  0,  0 } },
+    { ITEM_QUIET_MINT,        {  0,  2,  2,  2,  1,  1,  0,  0,  0,  0 } },
+    { ITEM_BOLD_MINT,         {  0,  1,  1,  2,  2,  1,  1,  0,  0,  0 } },
+    { ITEM_IMPISH_MINT,       {  0,  1,  1,  2,  2,  1,  1,  0,  0,  0 } },
+    { ITEM_CALM_MINT,         {  0,  1,  1,  2,  2,  1,  1,  0,  0,  0 } },
+    { ITEM_CAREFUL_MINT,      {  0,  1,  1,  2,  2,  1,  1,  0,  0,  0 } },
+    { ITEM_TIMID_MINT,        {  0,  0,  1,  2,  3,  4,  5,  6,  6,  6 } },
+    { ITEM_JOLLY_MINT,        {  0,  0,  1,  2,  3,  4,  5,  6,  6,  6 } },
+    { ITEM_ADAMANT_MINT,      {  0,  0,  1,  2,  3,  4,  5,  6,  6,  6 } },
+    { ITEM_MODEST_MINT,       {  0,  0,  1,  2,  3,  4,  5,  6,  6,  6 } },
+    { ITEM_ABILITY_CAPSULE,   {  0,  2,  1,  5,  8, 10, 10,  8,  8,  8 } },
+    { ITEM_ABILITY_PATCH,     {  0,  0,  0,  1,  3,  6, 10, 16, 16, 16 } },
+    { ITEM_GOLD_BOTTLE_CAP,   {  0,  0,  0,  0,  1,  3,  6, 16, 16, 16 } },
+    { ITEM_BOTTLE_CAP,        {  0,  0,  2,  4, 11, 20, 24, 24, 24, 24 } },
 };
-
-#undef _
 
 bool32 ProteanTryChangeType(enum BattlerId battler, enum Ability ability, enum Move move, enum Type moveType)
 {
@@ -1278,7 +1266,10 @@ void StealTargetItem(enum BattlerId battlerStealer, enum BattlerId itemBattler, 
         gBattleMons[battlerStealer].item = gLastUsedItem;
 
         gBattleMons[battlerStealer].volatiles.unburdenActive = FALSE;
-        BtlController_EmitSetMonData(battlerStealer, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gLastUsedItem), &gLastUsedItem); // set attacker item
+        struct Pokemon *donor = itemOverride
+            ? &GetBattlerParty(itemBattler)[gBattleStruct->battlerState[itemBattler].originalBattlerPartyId]
+            : GetBattlerMon(itemBattler);
+        EmitHeldItemWithSource(battlerStealer, GetMonData(donor, MON_DATA_ITEM_SOURCE));
         MarkBattlerForControllerExec(battlerStealer);
     }
 
@@ -3943,7 +3934,10 @@ static void Cmd_removeitem(void)
     // Corroded items cannot be restored either.
     if (GetBattlerHoldEffect(battler) != HOLD_EFFECT_AIR_BALLOON
      && GetMoveEffect(gCurrentMove) != EFFECT_CORROSIVE_GAS)
-        GetBattlerPartyState(battler)->usedHeldItem = itemId; // Remember if switched out
+    {
+        GetBattlerPartyState(battler)->usedHeldItem = itemId;
+        GetBattlerPartyState(battler)->usedItemSource = GetMonData(GetBattlerMon(battler), MON_DATA_ITEM_SOURCE);
+    }
 
     if (GetItemPocket(itemId) == POCKET_BERRIES && GetBattlerAbility(battler) == ABILITY_CUD_CHEW)
     {
@@ -5362,6 +5356,15 @@ static void Cmd_jumpifhasnohp(void)
         gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+static void GiveGeneratedItem(u32 slot, enum Item item, u8 source)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    GetLostItemState(B_TRAINER_PLAYER, slot)->foundAfterBattle = TRUE;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+    if (FlagGet(FLAG_RESOURCE_MODE))
+        SetMonData(mon, MON_DATA_ITEM_SOURCE, &source);
+}
+
 static void Cmd_pickup(void)
 {
     CMD_ARGS();
@@ -5389,6 +5392,7 @@ static void Cmd_pickup(void)
                 && species != SPECIES_NONE
                 && species != SPECIES_EGG
                 && heldItem == ITEM_NONE
+                && (isInPyramid || !FlagGet(FLAG_RESOURCE_MODE) || VarGet(VAR_PICKUP_TAKEN) < GENERATED_ITEM_LIMIT)
                 && (Random() % 10) == 0)
             {
                 if (isInPyramid)
@@ -5406,7 +5410,7 @@ static void Cmd_pickup(void)
                         percentTotal += sPickupTable[j].percentage[lvlDivBy10];
                         if (rand < percentTotal)
                         {
-                            SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM, &sPickupTable[j].itemId);
+                            GiveGeneratedItem(i, sPickupTable[j].itemId, ITEM_SOURCE_PICKUP);
                             break;
                         }
                     }
@@ -5419,8 +5423,7 @@ static void Cmd_pickup(void)
             {
                 if ((lvlDivBy10 + 1 ) * 5 > Random() % 100)
                 {
-                    heldItem = ITEM_HONEY;
-                    SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM, &heldItem);
+                    GiveGeneratedItem(i, ITEM_HONEY, ITEM_SOURCE_HONEY_GATHER);
                 }
             }
             else if (P_SHUCKLE_BERRY_JUICE == GEN_2
@@ -5488,19 +5491,17 @@ static void Cmd_tryrecycleitem(void)
 {
     CMD_ARGS(const u8 *failInstr);
 
-    enum Item *usedHeldItem;
+    bool32 pickup = gCurrentMove == MOVE_NONE && GetBattlerAbility(gBattlerAttacker) == ABILITY_PICKUP;
+    enum BattlerId donor = pickup ? gBattlerTarget : gBattlerAttacker;
+    enum Item *usedHeldItem = &GetBattlerPartyState(donor)->usedHeldItem;
 
-    if (gCurrentMove == MOVE_NONE && GetBattlerAbility(gBattlerAttacker) == ABILITY_PICKUP)
-        usedHeldItem = &GetBattlerPartyState(gBattlerTarget)->usedHeldItem;
-    else
-        usedHeldItem = &GetBattlerPartyState(gBattlerAttacker)->usedHeldItem;
     if (GetBattlerAbility(gBattlerAttacker) == ABILITY_HONEY_GATHER
      && gBattleMons[gBattlerAttacker].item == ITEM_NONE)
     {
         gLastUsedItem = ITEM_HONEY;
         gBattleMons[gBattlerAttacker].item = gLastUsedItem;
         gBattleMons[gBattlerAttacker].volatiles.unburdenActive = FALSE;
-        BtlController_EmitSetMonData(gBattlerAttacker, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[gBattlerAttacker].item), &gBattleMons[gBattlerAttacker].item);
+        EmitHeldItemWithSource(gBattlerAttacker, ITEM_SOURCE_HONEY_GATHER);
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
@@ -5511,7 +5512,8 @@ static void Cmd_tryrecycleitem(void)
         gBattleMons[gBattlerAttacker].item = gLastUsedItem;
         gBattleMons[gBattlerAttacker].volatiles.unburdenActive = FALSE;
 
-        BtlController_EmitSetMonData(gBattlerAttacker, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[gBattlerAttacker].item), &gBattleMons[gBattlerAttacker].item);
+        u8 source = GetBattlerPartyState(donor)->usedItemSource;
+        EmitHeldItemWithSource(gBattlerAttacker, pickup && !source ? ITEM_SOURCE_PICKUP : source);
         MarkBattlerForControllerExec(gBattlerAttacker);
 
         gBattlescriptCurrInstr = cmd->nextInstr;
@@ -6096,6 +6098,7 @@ static void Cmd_givecaughtmon(void)
                 ZeroMonData(&gParties[B_TRAINER_PLAYER][gSelectedMonPartyId]);
                 struct LostItem *lostItem = GetLostItemState(B_TRAINER_PLAYER, gSelectedMonPartyId);
                 lostItem->originalItem = ITEM_NONE;
+                lostItem->originalSource = ITEM_SOURCE_NONE;
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWAPPED_INTO_PARTY;
             }
         }

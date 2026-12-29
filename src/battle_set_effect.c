@@ -1615,14 +1615,7 @@ static void HandleSetEffectRecycle(struct BattleCalcValues *cv, struct SetEffect
         gBattleMons[se->effectBattler].item = gLastUsedItem;
         gBattleMons[se->effectBattler].volatiles.unburdenActive = FALSE;
 
-        BtlController_EmitSetMonData(
-                se->effectBattler,
-                B_COMM_TO_CONTROLLER,
-                REQUEST_HELDITEM_BATTLE,
-                0,
-                sizeof(gBattleMons[se->effectBattler].item),
-                &gBattleMons[se->effectBattler].item
-            );
+        EmitHeldItemWithSource(se->effectBattler, GetBattlerPartyState(se->effectBattler)->usedItemSource);
         MarkBattlerForControllerExec(se->effectBattler);
 
         gBattleScripting.savedStringId = STRINGID_XFOUNDONEY;
@@ -3386,10 +3379,10 @@ static void HandleSetEffectTrick(struct BattleCalcValues *cv, struct SetEffect *
         RecordItemEffectBattle(cv->battlerAtk, GetItemHoldEffect(oldItemDef));
         RecordItemEffectBattle(se->effectBattler, GetItemHoldEffect(oldItemAtk));
 
-        BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].item), &gBattleMons[cv->battlerAtk].item);
+        EmitHeldItemWithSource(cv->battlerAtk, GetMonData(GetBattlerMon(se->effectBattler), MON_DATA_ITEM_SOURCE));
         MarkBattlerForControllerExec(cv->battlerAtk);
 
-        BtlController_EmitSetMonData(se->effectBattler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[se->effectBattler].item), &gBattleMons[se->effectBattler].item);
+        EmitHeldItemWithSource(se->effectBattler, GetMonData(GetBattlerMon(cv->battlerAtk), MON_DATA_ITEM_SOURCE));
         MarkBattlerForControllerExec(se->effectBattler);
 
         BattleScriptPushAndSet(se->script, BattleScript_MoveEffectTrick);

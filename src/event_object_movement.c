@@ -23,6 +23,7 @@
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "item.h"
+#include "string_util.h"
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
@@ -2569,7 +2570,126 @@ bool32 CheckMsgInfo(const struct FollowerMsgInfoExtended *info, struct Pokemon *
     }
 }
 
-// Call an applicable follower message script
+// Pool IDs determine saved counter positions. Append new pools to preserve saves.
+enum FollowerGiftPool
+{
+    GIFT_POOL_BIRDS,
+    GIFT_POOL_HEATMOR,
+    GIFT_POOL_FLAPPLE,
+    GIFT_POOL_APPLETUN,
+    GIFT_POOL_SHUCKLE,
+    GIFT_POOL_SQUIRRELS,
+    GIFT_POOL_COUNT
+};
+
+static const struct
+{
+    u8 limit;
+    u8 minTriumph;
+    enum Item items[15];
+} sFollowerGiftPools[GIFT_POOL_COUNT] =
+{
+    [GIFT_POOL_BIRDS] = {3, 20, {ITEM_POWER_HERB}},
+    [GIFT_POOL_HEATMOR] = {3, 20, {ITEM_SALAC_BERRY, ITEM_CUSTAP_BERRY, ITEM_LIECHI_BERRY, ITEM_PETAYA_BERRY}},
+    [GIFT_POOL_FLAPPLE] = {3, 20, {ITEM_LIECHI_BERRY, ITEM_SALAC_BERRY, ITEM_YACHE_BERRY}},
+    [GIFT_POOL_APPLETUN] = {3, 20, {ITEM_KEE_BERRY, ITEM_MARANGA_BERRY, ITEM_YACHE_BERRY}},
+    [GIFT_POOL_SHUCKLE] = {10, 0, {ITEM_BERRY_JUICE}},
+    [GIFT_POOL_SQUIRRELS] = {5, 20, {ITEM_FIGY_BERRY, ITEM_WIKI_BERRY, ITEM_MAGO_BERRY, ITEM_AGUAV_BERRY, ITEM_IAPAPA_BERRY}},
+};
+STATIC_ASSERT(GIFT_POOL_COUNT <= 4 * (VAR_FOLLOWER_GIFTS_2 - VAR_FOLLOWER_GIFTS_1 + 1), FollowerGiftCountersFit);
+
+static bool32 CanReceiveFollowerGift(enum FollowerGiftPool pool)
+{
+    u16 counts = VarGet(VAR_FOLLOWER_GIFTS_1 + pool / 4);
+    return !FlagGet(FLAG_RESOURCE_MODE) || ((counts >> (4 * (pool % 4))) & 15) < sFollowerGiftPools[pool].limit;
+}
+
+static enum FollowerGiftPool GetFollowerGiftPool(struct Pokemon *mon)
+{
+    enum Species species = GetBaseSpecies(GetMonData(mon, MON_DATA_SPECIES));
+    switch (species)
+    {
+    case SPECIES_MURKROW:
+    case SPECIES_HONCHKROW:
+    case SPECIES_PIDGEY:
+    case SPECIES_PIDGEOTTO:
+    case SPECIES_PIDGEOT:
+    case SPECIES_PIDOVE:
+    case SPECIES_TRANQUILL:
+    case SPECIES_UNFEZANT:
+        return GIFT_POOL_BIRDS;
+    case SPECIES_HEATMOR:
+        return GIFT_POOL_HEATMOR;
+    case SPECIES_FLAPPLE:
+        return GIFT_POOL_FLAPPLE;
+    case SPECIES_APPLETUN:
+        return GIFT_POOL_APPLETUN;
+    case SPECIES_SHUCKLE:
+        return GIFT_POOL_SHUCKLE;
+    case SPECIES_SKWOVET:
+    case SPECIES_GREEDENT:
+        return GIFT_POOL_SQUIRRELS;
+    default:
+        return GIFT_POOL_COUNT;
+    }
+}
+
+void RollFollowerGift(void)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+    enum FollowerGiftPool pool;
+    bool8 pending = TRUE;
+
+    if (mon != &gParties[B_TRAINER_PLAYER][0] || GetMonData(mon, MON_DATA_FOLLOWER_GIFT))
+        return;
+    pool = GetFollowerGiftPool(mon);
+    if (pool == GIFT_POOL_COUNT || GetMonData(mon, MON_DATA_TRIUMPH) < sFollowerGiftPools[pool].minTriumph
+     || !CanReceiveFollowerGift(pool) || !(Random() & 1))
+        return;
+
+    SetMonData(mon, MON_DATA_FOLLOWER_GIFT, &pending);
+}
+
+static bool32 TryReceiveFollowerGift(struct Pokemon *mon, struct ScriptContext *ctx)
+{
+    static const u8 found[] = _("{STR_VAR_1} found a {STR_VAR_2}!\nYou put it in the Bag.");
+    static const u8 full[] = _("{STR_VAR_1} found something!\nMake room in the Bag first.");
+    bool8 pending = FALSE;
+    u32 size = 0;
+    enum FollowerGiftPool pool;
+    enum Item item;
+
+    if (!GetMonData(mon, MON_DATA_FOLLOWER_GIFT))
+        return FALSE;
+    pool = GetFollowerGiftPool(mon);
+    if (pool != GIFT_POOL_COUNT && CanReceiveFollowerGift(pool))
+    {
+        while (size < ARRAY_COUNT(sFollowerGiftPools[pool].items) && sFollowerGiftPools[pool].items[size] != ITEM_NONE)
+            size++;
+    }
+    if (!size)
+    {
+        SetMonData(mon, MON_DATA_FOLLOWER_GIFT, &pending);
+        return FALSE;
+    }
+
+    item = sFollowerGiftPools[pool].items[Random() % size];
+    if (AddBagItem(item, 1))
+    {
+        if (FlagGet(FLAG_RESOURCE_MODE))
+            *GetVarPointer(VAR_FOLLOWER_GIFTS_1 + pool / 4) += 1 << (4 * (pool % 4));
+        SetMonData(mon, MON_DATA_FOLLOWER_GIFT, &pending);
+        CopyItemName(item, gStringVar2);
+        ctx->data[0] = (u32)found;
+    }
+    else
+    {
+        ctx->data[0] = (u32)full;
+    }
+    ScriptCall(ctx, EventScript_FollowerGeneric);
+    return TRUE;
+}
+
 void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch for follower messages
 {
     enum Species species;
@@ -2602,6 +2722,8 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
     }
     // Set the script to the very end; we'll be calling another script dynamically
     ScriptJump(ctx, EventScript_FollowerEnd);
+    if (TryReceiveFollowerGift(mon, ctx))
+        return;
     species = GetMonData(mon, MON_DATA_SPECIES);
     multi = GetMonData(mon, MON_DATA_FRIENDSHIP);
     if (multi > 80)

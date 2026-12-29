@@ -3186,24 +3186,38 @@ static void Task_ShowMarkMenu(u8 taskId)
     }
 }
 
-static bool32 TryShowHeldItemLockMessage(enum Item replacement)
+static u8 CursorItemSource(void)
+{
+    if (!FlagGet(FLAG_RESOURCE_MODE))
+        return ITEM_SOURCE_NONE;
+    if (sCursorArea == CURSOR_AREA_IN_PARTY)
+        return GetMonData(&gParties[B_TRAINER_PLAYER][sCursorPosition], MON_DATA_ITEM_SOURCE);
+    return GetCurrentBoxMonData(sCursorPosition, MON_DATA_ITEM_SOURCE);
+}
+
+static void ShowItemPrompt(const u8 *text)
 {
     u8 message[64];
-
-    if (!IsHeldItemChangeBlocked(sStorage->displayMonSpecies, sStorage->displayMonItemId, replacement))
-        return FALSE;
-
-    PlaySE(SE_FAILURE);
     LoadUserWindowBorderGfx(WIN_HELD_ITEM_LOCK, 2, BG_PLTT_ID(13));
     FillWindowPixelBuffer(WIN_HELD_ITEM_LOCK, PIXEL_FILL(1));
-    // This window handles dismissal in MSTATE_WAIT_HELD_ITEM_LOCK_MSG.
-    StringCopy(message, gText_ChanseyLuckyItemLocked);
+    StringCopy(message, text);
     StripExtCtrlCodes(message);
     AddTextPrinterParameterized(WIN_HELD_ITEM_LOCK, FONT_SMALL, message, 0, 0, TEXT_SKIP_DRAW, NULL);
     DrawTextBorderOuter(WIN_HELD_ITEM_LOCK, 2, 14);
     PutWindowTilemap(WIN_HELD_ITEM_LOCK);
     CopyWindowToVram(WIN_HELD_ITEM_LOCK, COPYWIN_GFX);
     ScheduleBgCopyTilemapToVram(0);
+}
+
+static bool32 TryShowHeldItemLockMessage(enum Item replacement)
+{
+    bool32 generated = CursorItemSource();
+
+    if (!generated && !IsHeldItemChangeBlocked(sStorage->displayMonSpecies, sStorage->displayMonItemId, replacement))
+        return FALSE;
+
+    PlaySE(SE_FAILURE);
+    ShowItemPrompt(generated ? COMPOUND_STRING("Send this item to the\nBag first.") : gText_ChanseyLuckyItemLocked);
     SetPokeStorageTask(Task_PokeStorageMain);
     sStorage->state = MSTATE_WAIT_HELD_ITEM_LOCK_MSG;
     return TRUE;
@@ -3286,14 +3300,42 @@ static void Task_GiveMovingItemToMon(u8 taskId)
     }
 }
 
+static void PrintStorageMessage(const u8 *message);
+
 static void Task_ItemToBag(u8 taskId)
 {
+    u8 source = CursorItemSource();
+    u16 *count = GetGeneratedItemCounter(source);
+    bool32 discard = count && *count >= GENERATED_ITEM_LIMIT;
+
     switch (sStorage->state)
     {
     case 0:
+        if (BufferGeneratedItemPrompt(source, sStorage->displayMonItemId, FALSE))
+        {
+            ShowItemPrompt(gStringVar4);
+            ShowYesNoWindow(1);
+            sStorage->state = 5;
+            break;
+        }
         if (TryShowHeldItemLockMessage(ITEM_NONE))
             break;
-        if (!AddBagItem(sStorage->displayMonItemId, 1))
+        [[fallthrough]];
+    case 5:
+        if (count)
+        {
+            s8 input = Menu_ProcessInputNoWrapClearOnChoose();
+            if (input == MENU_NOTHING_CHOSEN)
+                break;
+            ClearStdWindowAndFrameToTransparent(WIN_HELD_ITEM_LOCK, FALSE);
+            ScheduleBgCopyTilemapToVram(0);
+            if (input != 0)
+            {
+                SetPokeStorageTask(Task_PokeStorageMain);
+                break;
+            }
+        }
+        if (!discard && !TryBagHeldItem(sStorage->displayMonItemId, source))
         {
             PlaySE(SE_FAILURE);
             PrintMessage(MSG_BAG_FULL);
@@ -3303,13 +3345,17 @@ static void Task_ItemToBag(u8 taskId)
         {
             PlaySE(SE_SELECT);
             MoveItemFromMonToBag(sInPartyMenu ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
-            sStorage->state = 1;
+            sStorage->state = discard ? 6 : 1;
         }
         break;
+    case 6:
     case 1:
         if (!IsItemIconAnimActive())
         {
-            PrintMessage(MSG_PLACED_IN_BAG);
+            if (sStorage->state == 6)
+                PrintStorageMessage(COMPOUND_STRING("Discarded the item."));
+            else
+                PrintMessage(MSG_PLACED_IN_BAG);
             sStorage->state = 2;
         }
         break;
@@ -4490,8 +4536,13 @@ static void PrintMessage(u8 id)
     }
 
     DynamicPlaceholderTextUtil_ExpandPlaceholders(sStorage->messageText, sMessages[id].text);
+    PrintStorageMessage(sStorage->messageText);
+}
+
+static void PrintStorageMessage(const u8 *message)
+{
     FillWindowPixelBuffer(WIN_MESSAGE, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_MESSAGE, FONT_NORMAL, sStorage->messageText, 0, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_MESSAGE, FONT_NORMAL, message, 0, 1, TEXT_SKIP_DRAW, NULL);
     DrawTextBorderOuter(WIN_MESSAGE, 2, 14);
     PutWindowTilemap(WIN_MESSAGE);
     CopyWindowToVram(WIN_MESSAGE, COPYWIN_GFX);
@@ -6746,6 +6797,8 @@ static void ReleaseMon(void)
                 item = GetBoxMonDataAt(boxId, sCursorPosition, MON_DATA_HELD_ITEM);
         }
 
+        if (CursorItemSource())
+            item = ITEM_NONE;
         PurgeMonOrBoxMon(boxId, sCursorPosition);
         if (item != ITEM_NONE)
             AddBagItem(item, 1);

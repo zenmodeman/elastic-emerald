@@ -2519,6 +2519,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }.combinedValue;
             }
             break;
+        case MON_DATA_ITEM_SOURCE:
+            retVal = GetSubstruct0(boxMon)->itemSource;
+            break;
+        case MON_DATA_FOLLOWER_GIFT:
+            retVal = GetSubstruct0(boxMon)->followerGiftPending;
+            break;
         case MON_DATA_TRIUMPH:
             retVal = GetSubstruct1(boxMon)->triumph;
             break;
@@ -2729,6 +2735,7 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         }
         case MON_DATA_HELD_ITEM:
             SET16(GetSubstruct0(boxMon)->heldItem);
+            GetSubstruct0(boxMon)->itemSource = ITEM_SOURCE_NONE;
             break;
         case MON_DATA_EXP:
             SET32(GetSubstruct0(boxMon)->experience);
@@ -2954,6 +2961,12 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             substruct1->evolutionTracker2 = evoTracker.tracker2;
             break;
         }
+        case MON_DATA_ITEM_SOURCE:
+            SET8(GetSubstruct0(boxMon)->itemSource);
+            break;
+        case MON_DATA_FOLLOWER_GIFT:
+            SET8(GetSubstruct0(boxMon)->followerGiftPending);
+            break;
         case MON_DATA_TRIUMPH:
             SET8(GetSubstruct1(boxMon)->triumph);
             break;
@@ -3457,6 +3470,63 @@ bool32 TryGiveEvolutionHeldItem(struct Pokemon *mon, enum Species originalSpecie
         return FALSE;
 
     SetMonData(mon, MON_DATA_HELD_ITEM, &item);
+    return TRUE;
+}
+
+u16 *GetGeneratedItemCounter(u32 source)
+{
+    if (!source || !FlagGet(FLAG_RESOURCE_MODE))
+        return NULL;
+    if (source == ITEM_SOURCE_PICKUP)
+        return GetVarPointer(VAR_PICKUP_TAKEN);
+    if (source == ITEM_SOURCE_HONEY_GATHER)
+        return GetVarPointer(VAR_HONEY_GATHER_TAKEN);
+    return NULL;
+}
+
+bool32 TryBagHeldItem(enum Item item, u32 source)
+{
+    u16 *count = GetGeneratedItemCounter(source);
+    if (count && *count >= GENERATED_ITEM_LIMIT)
+        return FALSE;
+    if (!AddBagItem(item, 1))
+        return FALSE;
+    if (count)
+        (*count)++;
+    return TRUE;
+}
+
+void CopyHeldItemWithSource(struct Pokemon *dst, struct Pokemon *src)
+{
+    enum Item item = GetMonData(src, MON_DATA_HELD_ITEM);
+    u8 source = GetMonData(src, MON_DATA_ITEM_SOURCE);
+    SetMonData(dst, MON_DATA_HELD_ITEM, &item);
+    SetMonData(dst, MON_DATA_ITEM_SOURCE, &source);
+}
+
+bool32 BufferGeneratedItemPrompt(u32 source, enum Item item, bool32 swap)
+{
+    u16 *count = GetGeneratedItemCounter(source);
+    if (!count)
+        return FALSE;
+
+    CopyItemName(item, gStringVar1);
+    StringCopy(gStringVar2, source == ITEM_SOURCE_PICKUP ? COMPOUND_STRING("Pickup") : COMPOUND_STRING("Honey Gather"));
+    if (*count >= GENERATED_ITEM_LIMIT)
+    {
+        StringExpandPlaceholders(gStringVar4, swap
+            ? COMPOUND_STRING("{STR_VAR_2} limit reached.\nDiscard {STR_VAR_1} to swap?")
+            : COMPOUND_STRING("{STR_VAR_2} limit reached.\nDiscard {STR_VAR_1}?"));
+    }
+    else
+    {
+        u8 *end = ConvertIntToDecimalStringN(gStringVar3, *count + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        end = StringCopy(end, COMPOUND_STRING(" of "));
+        ConvertIntToDecimalStringN(end, GENERATED_ITEM_LIMIT, STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringExpandPlaceholders(gStringVar4, swap
+            ? COMPOUND_STRING("{STR_VAR_2} {STR_VAR_3}.\nBag {STR_VAR_1} and swap?")
+            : COMPOUND_STRING("{STR_VAR_2} {STR_VAR_3}.\nBag {STR_VAR_1}?"));
+    }
     return TRUE;
 }
 

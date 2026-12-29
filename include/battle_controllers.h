@@ -64,6 +64,7 @@ enum {
     REQUEST_CUTE_RIBBON_BATTLE,
     REQUEST_SMART_RIBBON_BATTLE,
     REQUEST_TOUGH_RIBBON_BATTLE,
+    REQUEST_GENERATED_ITEM_BATTLE,
 };
 
 enum BattleController
@@ -318,6 +319,7 @@ bool32 BattlerHasAi(enum BattlerId battlerId);
 
 // emitters
 void BtlController_EmitGetMonData(enum BattlerId battler, u32 bufferId, u8 requestId, u8 monToCheck);
+void EmitHeldItemWithSource(enum BattlerId battler, u32 source);
 void BtlController_EmitSetMonData(enum BattlerId battler, u32 bufferId, u8 requestId, u8 monToCheck, u8 bytes, void *data);
 void BtlController_EmitLoadMonSprite(enum BattlerId battler, u32 bufferId);
 void BtlController_EmitSwitchInAnim(enum BattlerId battler, u32 bufferId, enum PartySlot partyId, bool8 dontClearTransform, bool8 dontClearSubstituteBit);

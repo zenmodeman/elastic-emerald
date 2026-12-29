@@ -3655,8 +3655,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     gEffectBattler = gBattleScripting.battler = battler;
                     gBattleMons[battler].item = ITEM_HONEY;
                     gBattleMons[battler].volatiles.unburdenActive = FALSE;
-                    BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0,
-                                                 sizeof(gBattleMons[battler].item), &gBattleMons[battler].item);
+                    EmitHeldItemWithSource(battler, ITEM_SOURCE_HONEY_GATHER);
                     MarkBattlerForControllerExec(battler);
                     BattleScriptCall(BattleScript_HoneyGatherActivates);
                     effect++;
@@ -9892,6 +9891,8 @@ void SetItemsToRestoreAfterBattle(enum BattleTrainer trainer, u32 partySlot)
     gBattleStruct->partyState[trainer][partySlot].usedHeldItem = ITEM_NONE;
 
     struct LostItem *lostItem = GetLostItemState(trainer, partySlot);
+    lostItem->foundAfterBattle = FALSE;
+    lostItem->originalSource = GetMonData(&gParties[trainer][partySlot], MON_DATA_ITEM_SOURCE);
     lostItem->originalItem = GetMonData(&gParties[trainer][partySlot], MON_DATA_HELD_ITEM);
     lostItem->restoreAfterBattle = B_RESTORE_HELD_BATTLE_ITEMS >= GEN_9 || B_TRAINERS_KNOCK_OFF_ITEMS;
 }
@@ -9916,10 +9917,17 @@ void TryRestoreHeldItems(void)
 
             if (trainer == B_TRAINER_PLAYER)
             {
+                // Trainer cleanup removes stolen NPC items, but a post-battle find is ours.
+                if (originalItem == ITEM_NONE && lostItem->foundAfterBattle)
+                    continue;
                 bool32 restorePlayerItem = lostItem->stolen
                     || (!resourceMode && (lostItem->restoreAfterBattle || returnTrainerItems));
                 if (restorePlayerItem && (originalItem != ITEM_NONE || returnTrainerItems))
+                {
+                    u8 source = lostItem->originalSource;
                     SetMonData(&gParties[trainer][i], MON_DATA_HELD_ITEM, &originalItem);
+                    SetMonData(&gParties[trainer][i], MON_DATA_ITEM_SOURCE, &source);
+                }
                 continue;
             }
 
@@ -10933,7 +10941,7 @@ void BestowItem(enum BattlerId battlerAtk, enum BattlerId battlerDef)
     CheckSetUnburden(battlerAtk);
 
     gBattleMons[battlerDef].item = gLastUsedItem;
-    BtlController_EmitSetMonData(battlerDef, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[battlerDef].item), &gBattleMons[battlerDef].item);
+    EmitHeldItemWithSource(battlerDef, GetMonData(GetBattlerMon(battlerAtk), MON_DATA_ITEM_SOURCE));
     MarkBattlerForControllerExec(battlerDef);
     gBattleMons[battlerDef].volatiles.unburdenActive = FALSE;
 }

@@ -956,3 +956,44 @@ TEST("Elastic-tests: Restricted teaching leaves low MaxTierPoints Pokemon unrest
     CreateMon(&mon, SPECIES_BUTTERFREE, 1, 0, OTID_STRUCT_PLAYER_ID);
     EXPECT(DoesMonMeetRestrictedTeachableMoveLevelCheck(&mon, MOVE_PSYCHIC));
 }
+
+TEST("Elastic-tests: Item clause spends the final use, discards excess finds and keeps ordinary duplicates")
+{
+    enum Item honey = ITEM_HONEY;
+    enum Item herb = ITEM_POWER_HERB;
+    u8 gather = ITEM_SOURCE_HONEY_GATHER;
+    u8 pickup = ITEM_SOURCE_PICKUP;
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+
+    ZeroPlayerPartyMons();
+    FlagSet(FLAG_RESTRICTED_MODE);
+    FlagSet(FLAG_RESOURCE_MODE);
+    VarSet(VAR_HONEY_GATHER_TAKEN, GENERATED_ITEM_LIMIT - 1);
+    for (u32 i = 0; i < 6; i++)
+    {
+        CreateMon(&party[i], SPECIES_COMBEE, 50, 0, OTID_STRUCT_PLAYER_ID);
+        SetMonData(&party[i], MON_DATA_HELD_ITEM, i < 4 ? &honey : &herb);
+    }
+    SetMonData(&party[1], MON_DATA_ITEM_SOURCE, &gather);
+    SetMonData(&party[2], MON_DATA_ITEM_SOURCE, &gather);
+    SetMonData(&party[5], MON_DATA_ITEM_SOURCE, &pickup);
+
+    BattleSetup_EnforceRestrictedModeItemClause();
+    BattleSetup_EnforceRestrictedModeItemClause();
+
+    EXPECT_EQ(GetMonData(&party[0], MON_DATA_HELD_ITEM), ITEM_HONEY);
+    EXPECT_EQ(GetMonData(&party[4], MON_DATA_HELD_ITEM), ITEM_POWER_HERB);
+    for (u32 i = 1; i < 6; i++)
+    {
+        if (i == 4)
+            continue;
+        EXPECT_EQ(GetMonData(&party[i], MON_DATA_HELD_ITEM), ITEM_NONE);
+        EXPECT_EQ(GetMonData(&party[i], MON_DATA_ITEM_SOURCE), ITEM_SOURCE_NONE);
+    }
+    EXPECT_EQ(VarGet(VAR_HONEY_GATHER_TAKEN), GENERATED_ITEM_LIMIT);
+    EXPECT_EQ(VarGet(VAR_PICKUP_TAKEN), 1);
+    EXPECT(CheckBagHasItem(ITEM_HONEY, 2));
+    EXPECT(!CheckBagHasItem(ITEM_HONEY, 3));
+    EXPECT(!CheckPCHasItem(ITEM_HONEY, 1));
+    EXPECT(CheckBagHasItem(ITEM_POWER_HERB, 1));
+}

@@ -382,6 +382,7 @@ extern const u8 Debug_EventScript_KoPokemon[];
 extern const u8 Debug_EventScript_SetHiddenNature[];
 extern const u8 Debug_EventScript_SetAbility[];
 extern const u8 Debug_EventScript_SetFriendship[];
+extern const u8 Debug_EventScript_SetTriumph[];
 extern const u8 Debug_EventScript_Script_1[];
 extern const u8 Debug_EventScript_Script_2[];
 extern const u8 Debug_EventScript_Script_3[];
@@ -640,6 +641,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_EditPokemon[] =
     { COMPOUND_STRING("Faint Pokemon"),      DebugAction_ExecuteScript, Debug_EventScript_KoPokemon },
     { COMPOUND_STRING("Set Hidden Nature"),  DebugAction_ExecuteScript, Debug_EventScript_SetHiddenNature },
     { COMPOUND_STRING("Set Friendship"),     DebugAction_ExecuteScript, Debug_EventScript_SetFriendship },
+    { COMPOUND_STRING("Set Triumph Points"), DebugAction_ExecuteScript, Debug_EventScript_SetTriumph },
     { COMPOUND_STRING("Set Ability"),        DebugAction_ExecuteScript, Debug_EventScript_SetAbility },
     { COMPOUND_STRING("Give all ribbons"),   DebugAction_Selection_Init, &sGiveAllRibbonsSelection },
     { NULL }
@@ -4797,6 +4799,60 @@ void DebugNative_Party_SetFriendship(void)
     {
         u32 taskId = CreateTask(DebugNativeStep_DelayedSelection, 1);
         SetWordTaskArg(taskId, DEBUG_SELECTION_PTR_ARG, (u32) &sFriendshipSelection);
+    }
+}
+
+static void DebugSelectionStep_UpdateTriumph(u8 taskId, u8 digits, u32 min, u32 max)
+{
+    u16 current = DebugSelection_GetData(taskId, 0);
+
+    if (current == TRIUMPH_REWARD_CLAIMED)
+        StringCopy(gStringVar1, COMPOUND_STRING("Claimed"));
+    else
+        ConvertIntToDecimalStringN(gStringVar1, current, STR_CONV_MODE_LEADING_ZEROS, digits);
+    ConvertIntToDecimalStringN(gStringVar3, gTasks[taskId].tInput, STR_CONV_MODE_LEADING_ZEROS, digits);
+    StringExpandPlaceholders(gStringVar2, COMPOUND_STRING("{STR_VAR_1} {RIGHT_ARROW} {STR_VAR_3}"));
+    StringCopy(gStringVar1, COMPOUND_STRING("Triumph:"));
+    StringCopy(gStringVar3, COMPOUND_STRING(""));
+    DebugNativeStep_PrintWindowSelection(taskId);
+}
+
+static void DebugSelection_SetTriumph_OnInit(u8 taskId)
+{
+    DebugNativeStep_InitAfterPartyMenu(taskId);
+    DebugSelection_SetData(taskId, 0, GetMonData(&gParties[B_TRAINER_PLAYER][gTasks[taskId].tPartyId], MON_DATA_TRIUMPH));
+}
+
+static bool32 DebugSelection_SetTriumph_OnComplete(u8 taskId)
+{
+    u8 points = DebugSelection_GetData(taskId, 0);
+    SetMonData(&gParties[B_TRAINER_PLAYER][gTasks[taskId].tPartyId], MON_DATA_TRIUMPH, &points);
+    DebugNativeStep_CloseDebugWindow(taskId);
+    return TRUE;
+}
+
+static const struct DebugSelectionStep sTriumphSelectionStep = {
+    .stepUpdate = DebugSelectionStep_UpdateTriumph,
+    .stepConfirm = DebugSelectionStep_GenericInputConfirm,
+    .minValue = 0,
+    .maxValue = MAX_TRIUMPH_COUNT,
+    .digits = 2,
+};
+
+static const struct DebugSelection sTriumphSelection = {
+    .onInit = DebugSelection_SetTriumph_OnInit,
+    .onCancel = DebugNativeStep_CloseDebugWindow,
+    .onComplete = DebugSelection_SetTriumph_OnComplete,
+    .steps = {&sTriumphSelectionStep},
+    .maxSteps = 1,
+};
+
+void DebugNative_Party_SetTriumph(void)
+{
+    if (gSpecialVar_0x8004 < PARTY_SIZE && IsMonValidForBattle(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004]))
+    {
+        u32 taskId = CreateTask(DebugNativeStep_DelayedSelection, 1);
+        SetWordTaskArg(taskId, DEBUG_SELECTION_PTR_ARG, (u32) &sTriumphSelection);
     }
 }
 

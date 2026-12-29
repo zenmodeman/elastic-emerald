@@ -505,6 +505,8 @@ struct LostItem
     u16 stolen:1;
     u16 restoreAfterBattle:1;
     u16 wildItemPending:1;
+    u16 originalSource:2;
+    u16 foundAfterBattle:1;
 };
 
 struct BattleVideo {
@@ -587,7 +589,8 @@ struct PartyState
     u32 sentOut:1;
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
-    u32 padding:3;
+    u32 usedItemSource:2;
+    u32 padding:1;
     enum Item usedHeldItem;
 };
 

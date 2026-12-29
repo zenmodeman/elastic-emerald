@@ -52,6 +52,8 @@ The TM/HM pocket holds 173 distinct machine stacks. The catalog supports TM01 th
 ## Resource Mode
 Resource Mode makes TMs, consumable held items, and move-service points finite. Normal held-item activations spend the item; Knock Off, Fling, and theft cause temporary removal. Consumable held items cannot be transferred from wild Pokemon to the player, while immediate berry consumption and non-consumable transfers remain available.
 
+Pickup and Honey Gather each allow three generated items into the Bag across the whole team. Honey Gather can still produce Honey for its holder after the limit. Restricted Mode automatically spends an available use when storing a duplicate and discards it when exhausted.
+
 ## Trainer healing and battle-end status
 
 Route bosses and selected accomplished trainer classes heal the player's party before battle. Other selected classes cure status with medicine appropriate to their theme. Full healing takes precedence when paired trainers offer different services; facilities retain their own rules.
@@ -152,6 +154,8 @@ MenuFly, designated HM users, HM deletion, party nicknaming, Box Link, and Poked
 The in-game clock supports time advancement, including eight-hour Pokemon Center rests. Egg hatching is faster and supports automatic boxing. Ordinary scripted gifts with unspecified IVs receive at least three perfect IVs.
 
 Split EXP becomes more generous with badges. With two participants, each receives 50%, 62.5%, 75%, 87.5%, and 100% at zero, two, four, six, and eight badges. A sole participant receives full EXP.
+
+An eligible lead has a 50% chance every 256 steps to have a gift ready. Talking to the follower selects the item. A full Bag leaves the gift pending for a fresh roll on the next interaction. Shuckle needs no Triumph Points. The other eligible species need 20. Resource Mode shares one limit across all rewards and finders in each pool. Heatmor and Flapple have independent allowances even when both find Salac Berries. See the [item acquisition skill](../../manage-elastic-emerald-item-acquisition/SKILL.md#ability-items-and-follower-gifts).
 
 Fishing uses shorter rounds. The Old, Good, and Super Rods have base bite rates of 85%, 90%, and 95% and reel timeouts of 90, 84, and 78 frames respectively. When the selected rod has no eligible Monotype catch, fishing reports this unless Suction Cups finds an item. Suction Cups can award Bottle Caps after failed bites, with badge and Resource Mode restrictions. Berry yields have increased minimums and selected individual adjustments.
 

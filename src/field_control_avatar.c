@@ -42,6 +42,8 @@
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 
+static EWRAM_DATA u32 sGiftLeadPersonality = 0;
+static EWRAM_DATA u8 sGiftSteps = 0;
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
 
@@ -841,8 +843,18 @@ static void UpdateFriendshipStepCounter(void)
 
 static void UpdateFollowerStepCounter(void)
 {
-    if (gPartiesCount[B_TRAINER_PLAYER] > 0 && gFollowerSteps < (u16)-1)
+    if (!gPartiesCount[B_TRAINER_PLAYER])
+        return;
+    u32 personality = gParties[B_TRAINER_PLAYER][0].box.personality;
+    if (!gFollowerSteps || personality != sGiftLeadPersonality)
+    {
+        sGiftLeadPersonality = personality;
+        sGiftSteps = 0;
+    }
+    if (gFollowerSteps < (u16)-1)
         gFollowerSteps++;
+    if (++sGiftSteps == 0) // One roll every 256 steps, even after the evolution counter saturates.
+        RollFollowerGift();
 }
 
 void ClearPoisonStepCounter(void)

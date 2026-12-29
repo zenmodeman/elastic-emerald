@@ -857,6 +857,17 @@ static void UNUSED BtlController_EmitGetRawMonData(enum BattlerId battler, u32 b
     PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, 4);
 }
 
+void EmitHeldItemWithSource(enum BattlerId battler, u32 source)
+{
+    if (!source || !FlagGet(FLAG_RESOURCE_MODE))
+    {
+        BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[battler].item), &gBattleMons[battler].item);
+        return;
+    }
+    u16 data[] = {gBattleMons[battler].item, source};
+    BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_GENERATED_ITEM_BATTLE, 0, sizeof(data), data);
+}
+
 void BtlController_EmitSetMonData(enum BattlerId battler, u32 bufferId, u8 requestId, u8 monToCheck, u8 bytes, void *data)
 {
     s32 i;
@@ -1817,6 +1828,11 @@ static void SetBattlerMonData(enum BattlerId battler, struct Pokemon *party, enu
         break;
     case REQUEST_SPECIES_BATTLE:
         SetMonData(&party[monId], MON_DATA_SPECIES, &gBattleResources->bufferA[battler][3]);
+        break;
+    case REQUEST_GENERATED_ITEM_BATTLE:
+        SetMonData(&party[monId], MON_DATA_HELD_ITEM, &gBattleResources->bufferA[battler][3]);
+        if (FlagGet(FLAG_RESOURCE_MODE))
+            SetMonData(&party[monId], MON_DATA_ITEM_SOURCE, &gBattleResources->bufferA[battler][5]);
         break;
     case REQUEST_HELDITEM_BATTLE:
         SetMonData(&party[monId], MON_DATA_HELD_ITEM, &gBattleResources->bufferA[battler][3]);

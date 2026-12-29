@@ -112,3 +112,9 @@ python -m py_compile tools/elastic_emerald_helpers/update_item_acquisition_sprea
 Tag initialization writes Column F; normal population writes Column C. Review those changes separately, particularly marts, branched quantities, combined gifts, and repeated location/tag categories. Other columns and released tabs are outside the updater's intended changes.
 
 Read pregenerated tree assignments from `src/data/berry_trees.h` and retain script-only assignments as fallbacks. For new patches, follow the [existing-save guidance](../modify-elastic-emerald-npcs/SKILL.md#berry-patches-on-existing-saves).
+
+## Ability items and follower gifts
+
+The ordinary ten-level Pickup bands live in `sPickupTable` in `src/battle_script_commands.c`. Each column totals 100. The Battle Pyramid has its own table. For Resource Mode, writing `MON_DATA_HELD_ITEM` clears `MON_DATA_ITEM_SOURCE`. Restore the source explicitly when moving an existing item, including through a battle controller. Party and PC Bag actions use `TryBagHeldItem`. Restricted Mode's automatic duplicate removal uses `StoreDuplicateHeldItem` with the existing PC fallback and the same source counters.
+
+Follower species map to reward pools in `GetFollowerGiftPool` in `src/event_object_movement.c`. Each entry in `sFollowerGiftPools` has one limit shared by all its items and finders. Overlapping items in separate pools spend independent allowances. Vars 0x40F9 and 0x40FA each hold four 4-bit pool counters. Extend the contiguous reservation and its assertion before adding a ninth pool. Keep limits within 15. The boxed Pokémon stores one pending bit. Interaction selects the item from the current pool. A full Bag keeps the bit set and the next interaction rolls again. Preserve pool IDs across saves. Item order is independent of saved state. Check availability at roll and collection, then charge only on successful delivery.

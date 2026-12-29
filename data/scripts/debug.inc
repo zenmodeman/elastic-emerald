@@ -498,6 +498,15 @@ Debug_EventScript_SetFriendship::
 	releaseall
 	end
 
+Debug_EventScript_SetTriumph::
+	lockall
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, Debug_NoPokemon
+	special ChoosePartyMon
+	callnative DebugNative_Party_SetTriumph
+	releaseall
+	end
+
 Debug_EventScript_GivePokerus::
 	special ChoosePartyMon
 	callnative DebugNative_Party_SetPokerus

@@ -224,6 +224,9 @@ static EWRAM_DATA u16 *sSlot1TilemapBuffer = 0; // for switching party slots
 static EWRAM_DATA u16 *sSlot2TilemapBuffer = 0; //
 EWRAM_DATA u8 gSelectedOrderFromParty[PARTY_SIZE] = {0};
 static EWRAM_DATA enum Item sPartyMenuItemId = 0;
+// Keep the old item's source through the mail editor so Cancel can undo a swap.
+static EWRAM_DATA u8 sSwapSource = ITEM_SOURCE_NONE;
+static EWRAM_DATA bool8 sDiscardOnSwap = FALSE;
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {0}; // bits 0-3 are the current pos of Slot 1, 4-7 are Slot 2, and so on
 static EWRAM_DATA u8 sInitialLevel = 0;
 static EWRAM_DATA u8 sFinalLevel = 0;
@@ -2121,8 +2124,49 @@ static void DisplayTookHeldItemMessage(struct Pokemon *mon, enum Item item, bool
     ScheduleBgCopyTilemapToVram(2);
 }
 
+static u8 GeneratedSource(struct Pokemon *mon)
+{
+    return FlagGet(FLAG_RESOURCE_MODE) ? GetMonData(mon, MON_DATA_ITEM_SOURCE) : ITEM_SOURCE_NONE;
+}
+
+static bool32 PromptGeneratedItem(struct Pokemon *mon, bool32 swap)
+{
+    u8 source = GeneratedSource(mon);
+    if (!BufferGeneratedItemPrompt(source, GetMonData(mon, MON_DATA_HELD_ITEM), swap))
+        return FALSE;
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    return TRUE;
+}
+
+static bool32 ReturnHeldItemOnSwap(void)
+{
+    u16 *count = GetGeneratedItemCounter(sSwapSource);
+    sDiscardOnSwap = count && *count >= GENERATED_ITEM_LIMIT;
+    return sDiscardOnSwap || TryBagHeldItem(sPartyMenuItemId, sSwapSource);
+}
+
+static void RestoreHeldItemAfterMailCancel(struct Pokemon *mon)
+{
+    SetMonData(mon, MON_DATA_HELD_ITEM, &sPartyMenuItemId);
+    if (sPartyMenuItemId != ITEM_NONE)
+    {
+        u16 *count = GetGeneratedItemCounter(sSwapSource);
+        SetMonData(mon, MON_DATA_ITEM_SOURCE, &sSwapSource);
+        if (!sDiscardOnSwap)
+        {
+            RemoveBagItem(sPartyMenuItemId, 1);
+            if (count)
+                (*count)--;
+        }
+    }
+}
+
 static void DisplayAlreadyHoldingItemSwitchMessage(struct Pokemon *mon, enum Item item, bool8 keepOpen)
 {
+    sSwapSource = GeneratedSource(mon);
+    if (PromptGeneratedItem(mon, TRUE))
+        return;
     GetMonNickname(mon, gStringVar1);
     CopyItemName(item, gStringVar2);
     StringExpandPlaceholders(gStringVar4, gText_PkmnAlreadyHoldingItemSwitch);
@@ -2134,7 +2178,9 @@ static void DisplaySwitchedHeldItemMessage(enum Item item, enum Item item2, bool
 {
     CopyItemName(item, gStringVar1);
     CopyItemName(item2, gStringVar2);
-    StringExpandPlaceholders(gStringVar4, gText_SwitchedPkmnItem);
+    StringExpandPlaceholders(gStringVar4, sDiscardOnSwap
+        ? COMPOUND_STRING("Discarded the {STR_VAR_2}.\nGave the {STR_VAR_1}.{PAUSE_UNTIL_PRESS}")
+        : gText_SwitchedPkmnItem);
     DisplayPartyMenuMessage(gStringVar4, keepOpen);
     ScheduleBgCopyTilemapToVram(2);
 }
@@ -2184,7 +2230,7 @@ static enum TryTakeMonItemResult TryTakeMonItem(struct Pokemon *mon)
     if (IsMonHeldItemChangeBlocked(mon, ITEM_NONE))
         return TAKE_LOCKED;
 
-    if (!AddBagItem(item, 1))
+    if (!TryBagHeldItem(item, GeneratedSource(mon)))
         return TAKE_NO_BAG_SPACE;
 
     item = ITEM_NONE;
@@ -3633,7 +3679,7 @@ static void Task_HandleSwitchItemsYesNoInput(u8 taskId)
         RemoveBagItem(gSpecialVar_ItemId, 1);
 
         // No room to return held item to bag
-        if (AddBagItem(sPartyMenuItemId, 1) == FALSE)
+        if (!ReturnHeldItemOnSwap())
         {
             AddBagItem(gSpecialVar_ItemId, 1);
             BufferBagFullCantTakeItemMessage();
@@ -3692,11 +3738,7 @@ static void CB2_ReturnToPartyMenuFromWritingMail(void)
     if (gSpecialVar_Result == FALSE)
     {
         TakeMailFromMon(mon);
-        SetMonData(mon, MON_DATA_HELD_ITEM, &sPartyMenuItemId);
-        if (sPartyMenuItemId != ITEM_NONE)
-        {
-            RemoveBagItem(sPartyMenuItemId, 1);
-        }
+        RestoreHeldItemAfterMailCancel(mon);
         AddBagItem(item, 1);
         InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_CHOOSE_MON, Task_TryCreateSelectionWindow, gPartyMenu.exitCallback);
     }
@@ -3738,14 +3780,50 @@ static void Task_UpdateHeldItemSprite(u8 taskId)
     }
 }
 
+static void FinishTakeItem(u8 taskId);
+
+static void Task_ConfirmGeneratedTake(u8 taskId)
+{
+    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    {
+    case 0:
+        FinishTakeItem(taskId);
+        break;
+    case MENU_B_PRESSED:
+    case 1:
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        break;
+    }
+}
+
+static void Task_ShowGeneratedTakeMenu(u8 taskId)
+{
+    if (!IsPartyMenuTextPrinterActive())
+    {
+        PartyMenuDisplayYesNoMenu();
+        gTasks[taskId].func = Task_ConfirmGeneratedTake;
+    }
+}
+
 static void CursorCb_TakeItem(u8 taskId)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
-    enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    u16 *count = GetGeneratedItemCounter(GeneratedSource(mon));
 
     PlaySE(SE_SELECT);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    if (count && !IsMonHeldItemChangeBlocked(mon, ITEM_NONE) && PromptGeneratedItem(mon, FALSE))
+        gTasks[taskId].func = *count >= GENERATED_ITEM_LIMIT ? Task_TossHeldItemYesNo : Task_ShowGeneratedTakeMenu;
+    else
+        FinishTakeItem(taskId);
+}
+
+static void FinishTakeItem(u8 taskId)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
+
     switch (TryTakeMonItem(mon))
     {
     case TAKE_LOCKED:
@@ -7377,11 +7455,7 @@ static void CB2_ReturnToPartyOrBagMenuFromWritingMail(void)
     if (gSpecialVar_Result == FALSE)
     {
         TakeMailFromMon(mon);
-        SetMonData(mon, MON_DATA_HELD_ITEM, &sPartyMenuItemId);
-        if (sPartyMenuItemId != ITEM_NONE)
-        {
-            RemoveBagItem(sPartyMenuItemId, 1);
-        }
+        RestoreHeldItemAfterMailCancel(mon);
         ReturnGiveItemToBagOrPC(item);
         SetMainCallback2(gPartyMenu.exitCallback);
     }
@@ -7422,7 +7496,7 @@ static void Task_HandleSwitchItemsFromBagYesNoInput(u8 taskId)
     case 0: // Yes, switch items
         item = gPartyMenu.bagItem;
         RemoveBagItem(item, 1);
-        if (AddBagItem(sPartyMenuItemId, 1) == FALSE)
+        if (!ReturnHeldItemOnSwap())
         {
             ReturnGiveItemToBagOrPC(item);
             BufferBagFullCantTakeItemMessage();
@@ -8665,6 +8739,16 @@ void CursorCb_MoveItemCallback(u8 taskId)
             AnimatePartySlot(gPartyMenu.slotId2, 0);
             AnimatePartySlot(gPartyMenu.slotId, 1);
             DisplayHeldItemLockedMessage(taskId);
+            return;
+        }
+
+        if (GeneratedSource(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId])
+         || GeneratedSource(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId2]))
+        {
+            AnimatePartySlot(gPartyMenu.slotId2, 0);
+            AnimatePartySlot(gPartyMenu.slotId, 1);
+            DisplayPartyMenuMessage(COMPOUND_STRING("Use Take before moving a\ngenerated item.{PAUSE_UNTIL_PRESS}"), TRUE);
+            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
             return;
         }
 

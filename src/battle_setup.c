@@ -732,9 +732,15 @@ void RerollSleepTurnsAfterBattle(void)
     }
 }
 
-static void StoreDuplicateHeldItem(u16 item)
+static void StoreDuplicateHeldItem(struct Pokemon *mon, enum Item item)
 {
-    AddBagItemOrPC(item, 1);
+    u16 *count = GetGeneratedItemCounter(GetMonData(mon, MON_DATA_ITEM_SOURCE));
+
+    // The clause removes duplicates even when the source allowance is exhausted.
+    if (count && *count >= GENERATED_ITEM_LIMIT)
+        return;
+    if (AddBagItemOrPC(item, 1) && count)
+        (*count)++;
 }
 
 static bool32 PartyHasEarlierHeldItem(u32 partyIndex, u16 item)
@@ -772,7 +778,7 @@ void BattleSetup_EnforceRestrictedModeItemClause(void)
 
         if (PartyHasEarlierHeldItem(i, item))
         {
-            StoreDuplicateHeldItem(item);
+            StoreDuplicateHeldItem(&gParties[B_TRAINER_PLAYER][i], item);
             if (MonHasMail(&gParties[B_TRAINER_PLAYER][i]))
                 TakeMailFromMon(&gParties[B_TRAINER_PLAYER][i]);
             else
