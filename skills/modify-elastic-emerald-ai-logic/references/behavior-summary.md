@@ -2,6 +2,8 @@
 
 ## Documentation status
 
+- **Commit # pending (revealed counterplay)** — See [Responding to player moves](#responding-to-player-moves) for opportunity history and screen removal.
+
 - **Commit # pending (Tiana)** — Defensive Rage now supports Absorb and counts completed battle turns.
 
 - **Commit # pending (Psych Guard)** — Give one viability bonus when averaging would weaken a known physical or special attack through its corresponding stat. A mixed attacker qualifies only once. A blocking Substitute prevents the bonus.
@@ -297,6 +299,16 @@ The AI avoids Coaching when the partner will be removed before benefiting, and d
 Key commits: `4a52d27b94`, `0d40937518`, `a0437698e7`, `0abf70faf9`.
 
 ## 5. Status, setup, and sustain heuristics
+
+### Responding to player moves
+
+Opponent viability scoring applies `ApplyKnownCounterplay` before final selection, after singles gimmick rescoring. Only moves available through `GetMovesArray` qualify. Powder, Magic Coat, Snatch, Quick Guard, Wide Guard, Upper Hand, Sucker Punch and damage reflection share a two-opportunity window per active move slot. The normal move history still governs the AI's own Sucker Punch.
+
+The attack string records the first announced choice, including an unsuccessful attempt. At turn end an announced reply refreshes its window. Otherwise an eligible opposing action ages it once, even if both opposing battlers act. Personal protection pauses decay. A missed action without an announcement (including sleep) cannot age a window. Eligibility comes from usable matching moves during scoring, so voluntary coverage counts. Switching clears active history and restored known slots start at intermediate caution.
+
+A fresh reply excludes exposed moves only with an unexposed damaging alternative or positively scored status option. Reflection requires an estimated return of at least a quarter of current HP and no modeled immediate KO. Intermediate caution always favors equal or better safe KO timing. One shared roll per target assessment favors avoidance 75%, 50% or 25% for one, two or more additional attacks respectively. Exposed status moves use 50%. Powder at or below quarter HP retains full caution during this window. Normal scoring resumes after two eligible alternatives.
+
+`ShouldSetScreen` evaluates known usable breakers independently of recency. Replacing one best attack must preserve estimated KO timing and deal at least 75% of best damage (50% if faster, since the player can wait for setup), or KO outright. Status removal deters setup when there is no modeled damaging alternative. Damage-only inference may inform the opportunity cost but cannot establish removal knowledge.
 
 ### Sucker Punch observed-use policy
 

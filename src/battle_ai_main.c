@@ -733,7 +733,10 @@ void Ai_UpdateSwitchInData(enum BattlerId battler)
         for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
         {
             if (aiMon->moves[moveIndex])
+            {
                 gBattleHistory->usedMoves[battler][moveIndex] = aiMon->moves[moveIndex];
+                gBattleHistory->replyWindow[battler][moveIndex] = 1;
+            }
         }
         aiMon->switchInCount++;
         aiMon->status = gBattleMons[battler].status1; // Copy status, because it could've been changed in battle.
@@ -1217,6 +1220,179 @@ static u32 PpStallReduction(enum Move move, enum BattlerId battlerAtk, enum Batt
     return returnValue;
 }
 
+// Test the interaction independently of which move the AI eventually chooses.
+static bool32 ReplyCatchesMove(enum BattlerId ai, enum BattlerId foe, enum Move reply, u32 replySlot, enum Move move, u32 slot)
+{
+    struct AiLogicData *data = gAiLogicData;
+    enum BattleMoveEffects effect = GetMoveEffect(reply);
+    if (effect == EFFECT_REFLECT_DAMAGE)
+    {
+        if (IsBattleMoveStatus(move)
+         || !(GetMoveReflectDamage_DamageCategories(reply) & (1u << GetBattleMoveCategory(move)))
+         || !AI_IsFaster(ai, foe, move, reply, CONSIDER_PRIORITY)
+         || IsSubstituteProtected(ai, foe, data->abilities[ai], move)
+         || IsSubstituteProtected(foe, ai, data->abilities[foe], reply))
+            return FALSE;
+        // A clean KO prevents retaliation. Ignore harmless reflected damage.
+        u32 damage = AI_GetDamage(ai, foe, slot, AI_ATTACKING, data);
+        return GetNoOfHitsToKOBattler(ai, foe, slot, AI_ATTACKING, CONSIDER_ENDURE) != 1
+            && damage * GetMoveReflectDamage_DamagePercent(reply) * 4 >= gBattleMons[ai].hp * 100
+            && data->effectiveness[foe][ai][replySlot] != 0;
+    }
+
+    switch (effect)
+    {
+    case EFFECT_POWDER:
+    {
+        if (!IsAffectedByPowderMove(ai, data->abilities[ai], data->holdEffects[ai])
+         || IsSubstituteProtected(foe, ai, data->abilities[foe], reply))
+            return FALSE;
+        enum Type type = gBattleStruct->dynamicMoveType;
+        enum DamageCategory category = gBattleStruct->dynamicMoveCategory;
+        bool32 ate = gBattleStruct->battlerState[ai].ateBoost;
+        struct SpecialStatus saved = gSpecialStatuses[ai];
+        SetTypeBeforeUsingMove(move, ai, data->abilities[ai], data->holdEffects[ai]);
+        bool32 fire = GetBattleMoveType(move) == TYPE_FIRE;
+        gBattleStruct->dynamicMoveType = type;
+        gBattleStruct->dynamicMoveCategory = category;
+        gBattleStruct->battlerState[ai].ateBoost = ate;
+        gSpecialStatuses[ai] = saved;
+        if (!fire)
+            return FALSE;
+        break;
+    }
+    case EFFECT_MAGIC_COAT:
+        if (!MoveCanBeBouncedBack(move))
+            return FALSE;
+        break;
+    case EFFECT_SNATCH:
+        if (!MoveCanBeSnatched(move))
+            return FALSE;
+        break;
+    case EFFECT_PROTECT:
+        if (MoveIgnoresProtect(move) || IsZMove(move) || IsMaxMove(move)
+         || ((data->abilities[ai] == ABILITY_UNSEEN_FIST || data->abilities[ai] == ABILITY_PIERCING_DRILL)
+          && IsMoveMakingContact(ai, foe, data->abilities[ai], data->holdEffects[ai], move)))
+            return FALSE;
+        if (GetMoveProtectMethod(reply) == PROTECT_WIDE_GUARD)
+        {
+            enum MoveTarget target = AI_GetBattlerMoveTargetType(ai, move);
+            if (target != TARGET_BOTH && target != TARGET_FOES_AND_ALLY)
+                return FALSE;
+        }
+        else if (GetMoveProtectMethod(reply) != PROTECT_QUICK_GUARD
+              || GetBattleMovePriority(ai, data->abilities[ai], move) <= 0
+              || AI_GetBattlerMoveTargetType(ai, move) == TARGET_USER)
+            return FALSE;
+        break;
+    case EFFECT_UPPER_HAND:
+    case EFFECT_SUCKER_PUNCH:
+        if (effect == EFFECT_UPPER_HAND)
+        {
+            s32 priority = GetBattleMovePriority(ai, data->abilities[ai], move);
+            if (priority < 1 || priority > 3)
+                return FALSE;
+        }
+        if (IsBattleMoveStatus(move) || !data->effectiveness[foe][ai][replySlot])
+            return FALSE;
+        break;
+    default:
+        return FALSE;
+    }
+    return !AI_IsFaster(ai, foe, move, reply, CONSIDER_PRIORITY);
+}
+
+// Compare all replies together, so avoiding one cannot force another punished move.
+static void ApplyKnownCounterplay(enum BattlerId ai, enum BattlerId target)
+{
+    struct AiLogicData *data = gAiLogicData;
+    if (!(gAiThinkingStruct->aiFlags[ai] & AI_FLAG_CHECK_VIABILITY) || data->aiPredictionInProgress
+     || IsOnPlayerSide(ai) || IsBattlerAlly(ai, target))
+        return;
+
+    enum DamageCategory savedCategory = gBattleStruct->dynamicMoveCategory;
+    gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
+    bool32 threatened = FALSE;
+    u32 risk[MAX_MON_MOVES] = {0};
+    u32 hits[MAX_MON_MOVES] = {0};
+    u32 safeHits = 0;
+    bool32 alternative = FALSE;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[ai].moves[i];
+        if (IsMoveUnusable(i, move, data->moveLimitations[ai]))
+            continue;
+        for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+        {
+            if (!IsOnPlayerSide(foe) || !IsBattlerAlive(foe))
+                continue;
+            const enum Move *known = GetMovesArray(foe);
+            for (u32 j = 0; j < MAX_MON_MOVES; j++)
+            {
+                enum Move reply = known[j];
+                u32 window = gBattleHistory->replyWindow[foe][j];
+                if (!window || IsMoveUnusable(j, reply, data->moveLimitations[foe]))
+                    continue;
+                enum BattleMoveEffects effect = GetMoveEffect(reply);
+                if (foe != target && effect != EFFECT_PROTECT && effect != EFFECT_SNATCH
+                 && effect != EFFECT_POWDER && !IsSpreadMove(AI_GetBattlerMoveTargetType(ai, move)))
+                    continue;
+                if (!ReplyCatchesMove(ai, foe, reply, j, move, i))
+                    continue;
+                gBattleHistory->replyOpportunities[foe][ai] |= 1u << j;
+                if (effect == EFFECT_POWDER && gBattleMons[ai].hp * 4 <= gBattleMons[ai].maxHP)
+                    window = 2;
+                risk[i] = max(risk[i], window);
+                threatened = TRUE;
+            }
+        }
+    }
+    if (!threatened)
+        goto restore;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = gBattleMons[ai].moves[i];
+        if (IsMoveUnusable(i, move, data->moveLimitations[ai])
+         || gAiThinkingStruct->score[i] <= 0 || (IsDoubleBattle() && !CanTargetBattler(ai, target, move)))
+            continue;
+        if (!IsBattleMoveStatus(move))
+            hits[i] = GetNoOfHitsToKOBattler(ai, target, i, AI_ATTACKING, CONSIDER_ENDURE);
+        if (risk[i] || gAiThinkingStruct->score[i] < AI_SCORE_DEFAULT - 5
+         || (IsBattleMoveStatus(move) ? gAiThinkingStruct->score[i] <= AI_SCORE_DEFAULT : !hits[i]))
+            continue;
+        alternative = TRUE;
+        if (hits[i] && (!safeHits || hits[i] < safeHits))
+            safeHits = hits[i];
+    }
+
+    if (!alternative)
+        goto restore;
+
+    // One decision for all risky slots. Never reroll independently for each Fire attack.
+    u32 roll = 0;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (!risk[i] || gAiThinkingStruct->score[i] <= 0)
+            continue;
+        if (risk[i] == 1 && (!hits[i] || !safeHits || safeHits > hits[i]))
+        {
+            if (!roll)
+                roll = RandomUniform(RNG_AI_COUNTERPLAY, 1, 100);
+            u32 chance = 50;
+            if (hits[i] && (!safeHits || safeHits > hits[i] + 2))
+                chance = 25;
+            else if (hits[i] && safeHits == hits[i] + 1)
+                chance = 75;
+            if (roll > chance)
+                continue;
+        }
+        gAiThinkingStruct->score[i] = 0;
+    }
+restore:
+    gBattleStruct->dynamicMoveCategory = savedCategory;
+}
+
 static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     u64 flags = gAiThinkingStruct->aiFlags[battlerAtk];
@@ -1338,6 +1514,7 @@ scoreMoves:
     }
 
     TryRescoreAgainstPlayerGimmick(battler, opposingBattler);
+    ApplyKnownCounterplay(battler, opposingBattler);
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
@@ -1397,6 +1574,7 @@ static void BattleAI_DeepPartnerThinking(enum BattlerId battler, enum BattlerId 
                 continue;
             }
             DoAIScoreProcessing(battler, target);
+            ApplyKnownCounterplay(battler, target);
 
             for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
             {
@@ -1463,6 +1641,7 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
         else
         {
             DoAIScoreProcessing(battlerAtk, battlerDef);
+            ApplyKnownCounterplay(battlerAtk, battlerDef);
 
             mostViableMovesScores[0] = gAiThinkingStruct->score[0];
             mostViableMovesIndices[0] = 0;

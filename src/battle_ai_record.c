@@ -7,6 +7,7 @@
 #include "constants/abilities.h"
 #include "constants/hold_effects.h"
 #include "constants/battle_ai.h"
+#include "constants/battle_move_effects.h"
 
 void RecordLastUsedMoveBy(enum BattlerId battlerId, enum Move move)
 {
@@ -58,8 +59,45 @@ void ClearBattlerAbilityHistory(enum BattlerId battlerId)
     gBattleHistory->abilities[battlerId] = ABILITY_NONE;
 }
 
+void UpdateCounterplayHistory(void)
+{
+    struct BattleHistory *history = gBattleHistory;
+    for (enum BattlerId user = 0; user < gBattlersCount; user++)
+    {
+        enum Move move = history->announced[user];
+        if (move == MOVE_NONE || move == MOVE_UNAVAILABLE)
+            continue;
+
+        // A sleeping, flinched or recharging foe never announced an action.
+        // A voluntary alternative (e.g. Shadow Ball instead of Fire) counts.
+        u32 eligible = 0;
+        for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+            if (history->announced[foe] != MOVE_NONE)
+                eligible |= history->replyOpportunities[user][foe];
+
+        bool32 protected = GetMoveEffect(move) == EFFECT_PROTECT
+                         && GetProtectType(GetMoveProtectMethod(move)) == PROTECT_TYPE_SINGLE;
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (history->usedMoves[user][i] == move)
+                history->replyWindow[user][i] = 2;
+            else if (!protected && (eligible & (1u << i)) && history->replyWindow[user][i])
+                history->replyWindow[user][i]--;
+        }
+    }
+    memset(history->announced, 0, sizeof(history->announced));
+    memset(history->replyOpportunities, 0, sizeof(history->replyOpportunities));
+}
+
 void ClearBattlerMoveHistory(enum BattlerId battlerId)
 {
+    gBattleHistory->announced[battlerId] = MOVE_NONE;
+    for (u32 i = 0; i < MAX_BATTLERS_COUNT; i++)
+    {
+        gBattleHistory->replyOpportunities[battlerId][i] = 0;
+        gBattleHistory->replyOpportunities[i][battlerId] = 0;
+    }
+    memset(gBattleHistory->replyWindow[battlerId], 0, sizeof(gBattleHistory->replyWindow[battlerId]));
     memset(gBattleHistory->usedMoves[battlerId], 0, sizeof(gBattleHistory->usedMoves[battlerId]));
     memset(gBattleHistory->moveHistory[battlerId], 0, sizeof(gBattleHistory->moveHistory[battlerId]));
     gBattleHistory->moveHistoryIndex[battlerId] = 0;

@@ -6,6 +6,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
+- **Commit # pending** — Trainer AI temporarily respects revealed interception and retaliation moves, pauses decay on unopposed turns, and weighs damage lost to screen removal.
+
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 - **Commit # pending** Added level-based Pickup rewards, follower gifts with shared pool limits and Resource Mode allowances. Trainer cleanup now preserves post-battle finds in previously empty slots.
 - **Commit # pending** Move analysis resolves family type macros for the Jigglypuff and Clefairy lines and base Rotom.

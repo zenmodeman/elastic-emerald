@@ -4899,12 +4899,44 @@ bool32 ShouldRecover(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
     return FALSE;
 }
 
+// A faster breaker can attack normally on the setup turn, then remove
+// the screen before the setter moves again. Accept more damage loss there.
+static bool32 CanBreakScreenCheaply(enum BattlerId setter, enum BattlerId foe)
+{
+    const enum Move *moves = GetMovesArray(foe);
+    u32 best = 0;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = moves[i];
+        if (IsMoveUnusable(i, move, gAiLogicData->moveLimitations[foe])
+         || !(GetAIEffectGroupFromMove(foe, move) & AI_EFFECT_BREAK_SCREENS))
+            continue;
+        if (!best)
+            best = GetBestDmgFromBattler(foe, setter, AI_DEFENDING);
+        if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+        {
+            if (!best)
+                return TRUE;
+            continue;
+        }
+        u32 damage = AI_GetDamage(foe, setter, i, AI_DEFENDING, gAiLogicData);
+        if (!damage)
+            continue;
+        bool32 faster = AI_IsFaster(foe, setter, move, MOVE_NONE, DONT_CONSIDER_PRIORITY);
+        u32 hits = GetNoOfHitsToKOBattlerDmg(best, setter);
+        // Substitute one breaker for a best attack, including a delayed break.
+        if (hits && (hits - 1) * best + damage >= gBattleMons[setter].hp
+         && (hits == 1 || damage * 4 >= best * (faster ? 2 : 3)))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 ShouldSetScreen(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum BattleMoveEffects moveEffect)
 {
     enum BattleSide atkSide = GetBattlerSide(battlerAtk);
 
-    // Don't waste a turn if screens will be broken
-    if (HasMoveWithAIEffect(battlerDef, AI_EFFECT_BREAK_SCREENS))
+    if (CanBreakScreenCheaply(battlerAtk, battlerDef))
         return FALSE;
 
     switch (moveEffect)

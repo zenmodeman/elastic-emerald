@@ -3661,6 +3661,7 @@ bool32 EndTurnEvents(void) // Called from Battle Script
     gBattleStruct->eventState.faintedAction = 0;
 
     TurnValuesCleanUp(FALSE);
+    UpdateCounterplayHistory();
     gBattleStruct->roundUsedThisTurn = FALSE;
     gHitMarker &= ~HITMARKER_PLAYER_FAINTED;
     gBattleScripting.animTurn = 0;

@@ -703,6 +703,8 @@ static enum CancelerResult CancelerAttackstring(struct BattleCalcValues *cv)
         gBattleStruct->battlerState[gBattlerAttacker].lastMoveTarget = gBattlerTarget;
         gLastPrintedMoves[gBattlerAttacker] = gChosenMove;
         RecordKnownMove(gBattlerAttacker, gChosenMove);
+        if (gBattleHistory->announced[gBattlerAttacker] == MOVE_NONE)
+            gBattleHistory->announced[gBattlerAttacker] = gChosenMove;
     }
     return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
 }

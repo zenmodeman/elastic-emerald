@@ -300,6 +300,10 @@ struct AiThinkingStruct
 
 struct BattleHistory
 {
+    // Announced actions and eligible reply slots survive until end-of-turn cleanup.
+    enum Move announced[MAX_BATTLERS_COUNT];
+    u8 replyWindow[MAX_BATTLERS_COUNT][MAX_MON_MOVES];
+    u8 replyOpportunities[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT];
     enum Ability abilities[MAX_BATTLERS_COUNT];
     u8 itemEffects[MAX_BATTLERS_COUNT];
     enum Move usedMoves[MAX_BATTLERS_COUNT][MAX_MON_MOVES];

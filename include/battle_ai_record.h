@@ -1,6 +1,7 @@
 #ifndef GUARD_BATTLE_AI_COMPUTE_H
 #define GUARD_BATTLE_AI_COMPUTE_H
 
+void UpdateCounterplayHistory(void);
 void RecordLastUsedMoveBy(enum BattlerId battlerId, enum Move move);
 void RecordKnownMove(enum BattlerId battlerId, enum Move move);
 void RecordAllMoves(enum BattlerId battler);
