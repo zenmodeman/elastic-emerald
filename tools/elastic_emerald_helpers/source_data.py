@@ -51,8 +51,9 @@ def _draco_meteor_levels() -> dict[str, int]:
     default = int(re.search(r"#define DEFAULT_DRACO_METEOR_THRESHOLD\s+(\d+)", source)[1])
     table = source.split("sDracoMeteorLevelOverrides[NUM_SPECIES]", 1)[1].split("};", 1)[0]
     overrides = dict(re.findall(r"^\s*\[SPECIES_(\w+)\]\s*=\s*(\d+)", table, re.MULTILINE))
+    first_levels = {name: int(value) + 1 for name, value in overrides.items() if int(value)}
     levels = {
-        name.replace("_", ""): (int(overrides.get(name, 0)) or default) + 1
+        name.replace("_", ""): first_levels.get(name, default)
         for name, info in load_species_info(DEFAULT_SPECIES_DIR).items()
         if "DRAGON" in info.types
     }

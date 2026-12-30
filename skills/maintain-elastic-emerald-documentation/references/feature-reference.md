@@ -155,7 +155,7 @@ The in-game clock supports time advancement, including eight-hour Pokemon Center
 
 Split EXP becomes more generous with badges. With two participants, each receives 50%, 62.5%, 75%, 87.5%, and 100% at zero, two, four, six, and eight badges. A sole participant receives full EXP.
 
-A Dragon-type lead with an Effort Ribbon and Draco Meteor compatibility rolls independently every 256 steps above its species threshold (default 50). A successful 50% roll waits behind any pending item. Declining or canceling replacement allows future rolls. Learning Draco Meteor this way permanently adds it to that Pokémon’s level-one relearner pool whenever forgotten.
+A Dragon-type lead with an Effort Ribbon and Draco Meteor compatibility rolls independently every 256 steps starting at level 50 by default, or above its species threshold when configured. A successful 50% roll waits behind any pending item. Declining or canceling replacement allows future rolls. Learning Draco Meteor this way permanently adds it to that Pokémon’s level-one relearner pool whenever forgotten.
 
 An eligible lead has a 50% chance every 256 steps to have a gift ready. Talking to the follower selects the item. A full Bag leaves the gift pending for a fresh roll on the next interaction. Shuckle needs no Triumph Points. The other eligible species need 20. Resource Mode shares one limit across all rewards and finders in each pool. Heatmor and Flapple have independent allowances even when both find Salac Berries. See the [item acquisition skill](../../manage-elastic-emerald-item-acquisition/SKILL.md#ability-items-and-follower-gifts).
 

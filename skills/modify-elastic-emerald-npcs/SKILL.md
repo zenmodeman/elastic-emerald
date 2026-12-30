@@ -171,7 +171,7 @@ Register asynchronous party-selection specials with `waitstate=1` in `data/speci
 
 ## Tech and Pokémon Center tutor menus
 
-Center arrays ending in `TutorRestricted` are withheld in Restricted Mode, including the eight-badge League array. Keep badge mappings in `tools/elastic_emerald_helpers/source_data.py` aligned with the runtime gates. Keep follower-only lessons in `compatibilityOnly` in `special_movesets.json` so the generator can check compatibility without listing them in the generic tutor relearner. The moves spreadsheet uses the first eligible level (threshold plus one) and preserves independent level-up lessons.
+Center arrays ending in `TutorRestricted` are withheld in Restricted Mode, including the eight-badge League array. Keep badge mappings in `tools/elastic_emerald_helpers/source_data.py` aligned with the runtime gates. Keep follower-only lessons in `compatibilityOnly` in `special_movesets.json` so the generator can check compatibility without listing them in the generic tutor relearner. The moves spreadsheet uses the first eligible level and preserves independent level-up lessons.
 
 Both tutors use `src/move_center_tutor.c`. After `LoadMoveRelearnerMovesList` installs the default template, assign the tutor cursor callback before `ListMenuInit` runs it. Share description rendering through `DrawMoveMenuDescriptions`. Each menu owns its category icon and contest hearts, including on return from move replacement.
 
@@ -201,4 +201,4 @@ Route the runtime party follower by `OBJ_EVENT_ID_FOLLOWER` to `EventScript_Foll
 
 ### Effort Ribbon and Draco Meteor
 
-Keep the Triumph ceremony before the Tier Mode deposit check. The pending scene, pending Draco Meteor offer and permanent unlock occupy the three former spare bits beside move 4 in Pokémon substructure 1. Keep the follower roll independent of gift availability and dispatch gifts first. Set species thresholds in `sDracoMeteorLevelOverrides` in `src/event_object_movement.c`. Zero uses the shared threshold of 50. Eligibility requires a higher level, current Dragon typing, teachable compatibility and the normal Restricted Mode teaching check. Keep the personal unlock in both level-up relearner queries.
+Keep the Triumph ceremony before the Tier Mode deposit check. The pending scene, pending Draco Meteor offer and permanent unlock occupy the three former spare bits beside move 4 in Pokémon substructure 1. Keep the follower roll independent of gift availability and dispatch gifts first. Set species thresholds in `sDracoMeteorLevelOverrides` in `src/event_object_movement.c`. Zero allows offers starting at level 50. Nonzero overrides require a level strictly above the configured value. Eligibility requires current Dragon typing, teachable compatibility and the normal Restricted Mode teaching check. Keep the personal unlock in both level-up relearner queries.

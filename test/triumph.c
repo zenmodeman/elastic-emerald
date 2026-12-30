@@ -307,7 +307,7 @@ TEST("Elastic-tests: Triumph does not count an existing Effort Ribbon twice")
     EXPECT_EQ(GetGameStat(GAME_STAT_RECEIVED_RIBBONS), ribbons);
 }
 
-TEST("Elastic-tests: Follower Draco Meteor requires a compatible Dragon above its threshold")
+TEST("Elastic-tests: Follower Draco Meteor requires a compatible Dragon at or above its minimum level")
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
     FlagClear(FLAG_RESTRICTED_MODE);
@@ -327,13 +327,12 @@ TEST("Elastic-tests: Follower Draco Meteor requires a compatible Dragon above it
             continue;
         }
 
-        EXPECT(level > 0 && level < MAX_LEVEL);
+        EXPECT(level > 0 && level <= MAX_LEVEL);
         SetMonData(mon, MON_DATA_SPECIES, &species);
         SetMonData(mon, MON_DATA_DRACO_UNLOCKED, &(u8){FALSE});
         SetMonData(mon, MON_DATA_EFFORT_RIBBON, &(u8){TRUE});
-        SetMonData(mon, MON_DATA_LEVEL, &level);
+        SetMonData(mon, MON_DATA_LEVEL, &(u8){level - 1});
         EXPECT(!CanOfferFollowerDracoMeteor(mon));
-        level++;
         SetMonData(mon, MON_DATA_LEVEL, &level);
         EXPECT(CanOfferFollowerDracoMeteor(mon));
         SetMonData(mon, MON_DATA_EFFORT_RIBBON, &(u8){FALSE});

@@ -6,7 +6,7 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
-- **Commit # pending** Applied Center tutor restrictions through the League, preserved follower-only Draco Meteor compatibility and added Effort Ribbon levels to the moves spreadsheet.
+- **Commit # pending** Applied Center tutor restrictions through the League, preserved follower-only Draco Meteor compatibility and aligned the moves spreadsheet and follower offers at level 50 by default.
 
 - **Commit # pending** Added the Triumph ribbon ceremony, Slateport’s one-time Ability Patch and follower Draco Meteor lessons with permanent relearning.
 

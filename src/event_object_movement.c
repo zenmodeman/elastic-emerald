@@ -2640,6 +2640,17 @@ static enum FollowerGiftPool GetFollowerGiftPool(struct Pokemon *mon)
 static const u8 sDracoMeteorLevelOverrides[NUM_SPECIES] =
 {
     [SPECIES_NONE] = 0,
+    [SPECIES_DRATINI] = 45,
+    [SPECIES_DRAGONAIR] = 50,
+    [SPECIES_DRAGONITE] = 55,
+    [SPECIES_LATIOS] = 60,
+    [SPECIES_LATIAS] = 60,
+    [SPECIES_GIBLE] = 40,
+    [SPECIES_GABITE] = 45,
+    [SPECIES_GARCHOMP] = 48,
+    [SPECIES_DREEPY] = 65,
+    [SPECIES_DRAKLOAK] = 65,
+    [SPECIES_DRAGAPULT] = 70,
 };
 
 u32 GetFollowerDracoMeteorLevel(enum Species species)
@@ -2647,7 +2658,10 @@ u32 GetFollowerDracoMeteorLevel(enum Species species)
     if (species >= NUM_SPECIES || !IsSpeciesOfType(species, TYPE_DRAGON)
      || !CanLearnTeachableMove(species, MOVE_DRACO_METEOR))
         return 0;
-    return sDracoMeteorLevelOverrides[species] ? sDracoMeteorLevelOverrides[species] : DEFAULT_DRACO_METEOR_THRESHOLD;
+    // Explicit overrides are exclusive. The default is the first eligible level.
+    if (sDracoMeteorLevelOverrides[species])
+        return sDracoMeteorLevelOverrides[species] + 1;
+    return DEFAULT_DRACO_METEOR_THRESHOLD;
 }
 
 bool32 CanOfferFollowerDracoMeteor(struct Pokemon *mon)
@@ -2655,8 +2669,8 @@ bool32 CanOfferFollowerDracoMeteor(struct Pokemon *mon)
     if (!GetMonData(mon, MON_DATA_EFFORT_RIBBON) || GetMonData(mon, MON_DATA_DRACO_UNLOCKED))
         return FALSE;
 
-    u32 threshold = GetFollowerDracoMeteorLevel(GetMonData(mon, MON_DATA_SPECIES_OR_EGG));
-    return threshold && GetMonData(mon, MON_DATA_LEVEL) > threshold
+    u32 minLevel = GetFollowerDracoMeteorLevel(GetMonData(mon, MON_DATA_SPECIES_OR_EGG));
+    return minLevel && GetMonData(mon, MON_DATA_LEVEL) >= minLevel
         && !MonKnowsMove(mon, MOVE_DRACO_METEOR)
         && DoesMonMeetRestrictedTeachableMoveLevelCheck(mon, MOVE_DRACO_METEOR);
 }
