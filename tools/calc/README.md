@@ -46,7 +46,9 @@ Clear those controls when the situation changes. The calculation uses all four
 move slots and the held item for Boxer's Guard. It also handles Mystic, Solar
 Core, Dominate, proactive Color Change on attacks, Big Pecks, the Hyper Cutter
 and Flare Boost burn exceptions, Punching Glove, Big Root, and the species or
-typing bonuses for Snore, Bounce and Chilling Water.
+typing bonuses for Snore, Bounce and Chilling Water. Electro Ball interpolates
+between Speed ratios, and Punishment ignores Defense stages unless Big Pecks
+protects them.
 
 Select plain Hidden Power for automatic Unown type selection. The calculator
 uses entered abilities and items as known information, shows ties in the

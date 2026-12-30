@@ -6,6 +6,20 @@ Use the [custom feature reference](../../maintain-elastic-emerald-documentation/
 
 Preserve `B_WEATHER_ICY_ANY` in the Ice Defense check in `CalcDefenseStat`. A snow-only upstream check loses the Elastic hail bonus from `572b2f744f`. Keep the weather distinct for end-turn damage.
 
+## Flavor Berries
+
+Flavor-confusion Berries restore 40% of maximum HP before Ripen, irrespective of the generation-configured activation threshold. The 1.12.0 merge dropped this adjustment from `f2f58f4926`.
+
+## Thief and Covet
+
+The moves transfer items to the user rather than the Bag. Resource Mode blocks their wild-battle transfer without blocking damage; other transfer mechanics retain their own restrictions. Trainer-battle theft is temporary and restores the player's original held item, even in Resource Mode. A caught wild Pokemon must not regain an item already stolen by these moves.
+
+## Electro Ball and Punishment
+
+The 1.12.0 merge dropped both changes from `605b212073`. Electro Ball interpolates its power table using the effective Speed ratio and caps at 150 from four times Speed; clamp before accessing the next table entry. Punishment ignores Defense stages, except against effective Big Pecks. Keep battle, AI damage estimates, and the local calculator aligned.
+
+Assurance's `cbcc6fa700` accuracy floor was lost during the 1.13 conflict cleanup. Apply it after other accuracy modifiers when the target's current-turn `assuranceDoubled` state is set, in the shared runtime and AI accuracy calculation.
+
 ## Pokédex exit
 
 Keep the view lifetime check after `RunTasks()` in `CB2_Pokedex`. Switching the main callback takes effect next frame. `Task_ClosePokedex` clears `sPokedexView` immediately, and the HGSS stat bar callbacks still need it during `AnimateSprites()`. The regression in `test/pokedex.c` uses the search exit to compare sprite updates before and during the shared close task.

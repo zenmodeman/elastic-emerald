@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_util.h"
 #include "event_data.h"
 #include "test/battle.h"
 
@@ -90,30 +91,6 @@ SINGLE_BATTLE_TEST("Thief and Covet don't steal target's held item if user is ho
     }
 }
 
-WILD_BATTLE_TEST("Thief and Covet steal target's held item but it's restored if the mon is caught (Gen 9+)")
-{
-    enum Move move;
-    PARAMETRIZE { move = MOVE_THIEF; }
-    PARAMETRIZE { move = MOVE_COVET; }
-    GIVEN {
-        WITH_CONFIG(B_STEAL_WILD_ITEMS, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HYPER_POTION); }
-    } WHEN {
-        TURN { MOVE(player, move); }
-        TURN { USE_ITEM(player, ITEM_MASTER_BALL); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, move, player);
-        HP_BAR(opponent);
-        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_STEAL, opponent);
-    } THEN {
-        EXPECT_EQ(player->item, ITEM_NONE);
-        EXPECT_EQ(opponent->item, ITEM_NONE);
-        EXPECT_EQ(FALSE, CheckBagHasItem(ITEM_HYPER_POTION, 1));
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HELD_ITEM), ITEM_HYPER_POTION);
-    }
-}
-
 SINGLE_BATTLE_TEST("Thief and Covet don't steal target's held item if target has no item")
 {
     enum Move move;
@@ -131,13 +108,12 @@ SINGLE_BATTLE_TEST("Thief and Covet don't steal target's held item if target has
     }
 }
 
-WILD_BATTLE_TEST("Thief and Covet steal target's held item and it's added to Bag in wild battles (Gen 9+)")
+WILD_BATTLE_TEST("Elastic-tests: Thief and Covet hold items stolen from wild Pokemon")
 {
     enum Move move;
     PARAMETRIZE { move = MOVE_THIEF; }
     PARAMETRIZE { move = MOVE_COVET; }
     GIVEN {
-        WITH_CONFIG(B_STEAL_WILD_ITEMS, GEN_9);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HYPER_POTION); }
     } WHEN {
@@ -147,21 +123,24 @@ WILD_BATTLE_TEST("Thief and Covet steal target's held item and it's added to Bag
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_STEAL, opponent);
     } THEN {
-        EXPECT_EQ(player->item, ITEM_NONE);
+        EXPECT_EQ(player->item, ITEM_HYPER_POTION);
         EXPECT_EQ(opponent->item, ITEM_NONE);
-        EXPECT_EQ(TRUE, CheckBagHasItem(ITEM_HYPER_POTION, 1));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM), ITEM_HYPER_POTION);
+        EXPECT_EQ(FALSE, CheckBagHasItem(ITEM_HYPER_POTION, 1));
     }
 }
 
-WILD_BATTLE_TEST("Thief and Covet steal target's held item but it's restored if the mon is caught (Gen 9+)")
+WILD_BATTLE_TEST("Elastic-tests: catching a wild Pokemon does not duplicate its stolen held item")
 {
     enum Move move;
-    PARAMETRIZE { move = MOVE_THIEF; }
-    PARAMETRIZE { move = MOVE_COVET; }
+    enum Item item;
+    PARAMETRIZE { move = MOVE_THIEF; item = ITEM_HYPER_POTION; }
+    PARAMETRIZE { move = MOVE_COVET; item = ITEM_HYPER_POTION; }
+    PARAMETRIZE { move = MOVE_THIEF; item = ITEM_SITRUS_BERRY; }
+    PARAMETRIZE { move = MOVE_COVET; item = ITEM_SITRUS_BERRY; }
     GIVEN {
-        WITH_CONFIG(B_STEAL_WILD_ITEMS, GEN_9);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HYPER_POTION); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Item(item); }
     } WHEN {
         TURN { MOVE(player, move); }
         TURN { USE_ITEM(player, ITEM_MASTER_BALL); }
@@ -170,40 +149,88 @@ WILD_BATTLE_TEST("Thief and Covet steal target's held item but it's restored if 
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_STEAL, opponent);
     } THEN {
-        EXPECT_EQ(player->item, ITEM_NONE);
+        EXPECT_EQ(player->item, item);
         EXPECT_EQ(opponent->item, ITEM_NONE);
-        EXPECT_EQ(FALSE, CheckBagHasItem(ITEM_HYPER_POTION, 1));
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HELD_ITEM), ITEM_HYPER_POTION);
+        EXPECT_EQ(FALSE, CheckBagHasItem(item, 1));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM), item);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HELD_ITEM), ITEM_NONE);
     }
 }
 
-WILD_BATTLE_TEST("Elastic-tests: Resource Mode blocks stealing wild consumables")
+WILD_BATTLE_TEST("Elastic-tests: Resource Mode blocks Thief and Covet from stealing any wild held item")
 {
+    enum Move move;
+    enum Item item;
+    PARAMETRIZE { move = MOVE_THIEF; item = ITEM_SITRUS_BERRY; }
+    PARAMETRIZE { move = MOVE_COVET; item = ITEM_SITRUS_BERRY; }
+    PARAMETRIZE { move = MOVE_THIEF; item = ITEM_POISON_BARB; }
+    PARAMETRIZE { move = MOVE_COVET; item = ITEM_POISON_BARB; }
     GIVEN {
-        WITH_CONFIG(B_STEAL_WILD_ITEMS, GEN_9);
         FLAG_SET(FLAG_RESOURCE_MODE);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); }
+        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
     } WHEN {
-        TURN { MOVE(player, MOVE_THIEF); }
+        TURN { MOVE(player, move); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+        HP_BAR(opponent);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_STEAL, opponent);
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
-        EXPECT_EQ(opponent->item, ITEM_SITRUS_BERRY);
+        EXPECT_EQ(opponent->item, item);
+        EXPECT_EQ(CheckBagHasItem(item, 1), FALSE);
     }
 }
 
-WILD_BATTLE_TEST("Elastic-tests: Resource Mode permits stealing wild non-consumable items")
+SINGLE_BATTLE_TEST("Elastic-tests: trainer theft restores the user's original item in both modes")
 {
+    enum Move move;
+    enum Item originalItem;
+    bool32 resourceMode;
+    PARAMETRIZE { move = MOVE_THIEF; originalItem = ITEM_NONE; resourceMode = FALSE; }
+    PARAMETRIZE { move = MOVE_COVET; originalItem = ITEM_NONE; resourceMode = FALSE; }
+    PARAMETRIZE { move = MOVE_THIEF; originalItem = ITEM_SITRUS_BERRY; resourceMode = FALSE; }
+    PARAMETRIZE { move = MOVE_COVET; originalItem = ITEM_SITRUS_BERRY; resourceMode = FALSE; }
+    PARAMETRIZE { move = MOVE_THIEF; originalItem = ITEM_NONE; resourceMode = TRUE; }
+    PARAMETRIZE { move = MOVE_COVET; originalItem = ITEM_NONE; resourceMode = TRUE; }
+    PARAMETRIZE { move = MOVE_THIEF; originalItem = ITEM_SITRUS_BERRY; resourceMode = TRUE; }
+    PARAMETRIZE { move = MOVE_COVET; originalItem = ITEM_SITRUS_BERRY; resourceMode = TRUE; }
     GIVEN {
-        WITH_CONFIG(B_STEAL_WILD_ITEMS, GEN_9);
-        FLAG_SET(FLAG_RESOURCE_MODE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POISON_BARB); }
+        ASSUME(B_RETURN_STOLEN_NPC_ITEMS >= GEN_5);
+        if (resourceMode)
+            FLAG_SET(FLAG_RESOURCE_MODE);
+        PLAYER(SPECIES_WOBBUFFET) { MaxHP(200); HP(49); Item(originalItem); }
+        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HYPER_POTION); }
     } WHEN {
-        TURN { MOVE(player, MOVE_THIEF); }
+        TURN { MOVE(player, move); }
+    } THEN {
+        EXPECT_EQ(player->item, ITEM_HYPER_POTION);
+        EXPECT_EQ(opponent->item, ITEM_NONE);
+        TryRestoreHeldItems();
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM), originalItem);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_HELD_ITEM), ITEM_HYPER_POTION);
+        EXPECT_EQ(CheckBagHasItem(ITEM_HYPER_POTION, 1), FALSE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Resource Mode restores a player's item stolen by a trainer")
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_THIEF; }
+    PARAMETRIZE { move = MOVE_COVET; }
+    GIVEN {
+        ASSUME(B_TRAINERS_KNOCK_OFF_ITEMS == TRUE);
+        ASSUME(B_RETURN_STOLEN_NPC_ITEMS >= GEN_5);
+        FLAG_SET(FLAG_RESOURCE_MODE);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_HYPER_POTION); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, move); }
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
-        EXPECT_EQ(opponent->item, ITEM_NONE);
+        EXPECT_EQ(opponent->item, ITEM_HYPER_POTION);
+        TryRestoreHeldItems();
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM), ITEM_HYPER_POTION);
     }
 }
 

@@ -81,6 +81,15 @@ function adapt(file, source) {
                 desc.moveBP = basePower;
                 break;
             }`);
+  after("case 'Electro Ball':", `
+            if (gen.num === 9) {
+                const powers = [40, 60, 80, 120, 150];
+                const percent = Math.floor(attacker.stats.spe * 100 / Math.max(1, defender.stats.spe));
+                const ratio = Math.floor(percent / 100);
+                basePower = ratio >= 4 ? 150 : powers[ratio] + Math.floor((powers[ratio + 1] - powers[ratio]) * (percent % 100) / 100);
+                desc.moveBP = basePower;
+                break;
+            }`);
 
   edit("'Fur Coat', 'Good as Gold'", `"Boxer's Guard", 'Fur Coat', 'Good as Gold'`);
   after('move.type = type;', `
@@ -117,7 +126,8 @@ function adapt(file, source) {
       }
     }`);
   edit('(isCritical && boosts > 0) ||\n        move.ignoreDefensive',
-    `((isCritical && boosts > 0) || move.ignoreDefensive) &&
+    `((isCritical && boosts > 0) || move.ignoreDefensive ||
+        (gen.num === 9 && move.named('Punishment') && !defender.hasAbility('Big Pecks'))) &&
         !(gen.num === 9 && defender.hasAbility('Big Pecks') && move.category === 'Physical' && boosts > 0)`);
   edit("!attacker.hasAbility('Guts') &&\n        !move.named('Facade')",
     `!attacker.hasAbility('Guts') &&

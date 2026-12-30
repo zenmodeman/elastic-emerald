@@ -19,6 +19,8 @@ else:
     from tools.elastic_emerald_helpers.audit_encounters import EncounterSource, load_encounter_source
     from tools.elastic_emerald_helpers.source_data import REPO_ROOT
 
+from tools.elastic_emerald_helpers.spreadsheet_layout import fit_rows
+
 
 @dataclass(frozen=True)
 class RowSource:
@@ -357,13 +359,78 @@ def _sheet_rows(values: list[list[str]]) -> list[tuple[int, str, str, RowSource]
     return rows
 
 
+def _scripted_rows() -> dict[tuple[str, str], str]:
+    def script(name):
+        return (REPO_ROOT / "data/maps" / name / "scripts.pory").read_text()
+
+    def choices(names, label):
+        return f"Non-Monotype ({label}): " + ", ".join(map(_display_species, names))
+
+    def mono(options):
+        labels = [f"Mono-{kind.title()}: {_display_species(species)}" for kind, species in options.items()]
+        return "\n".join(" | ".join(labels[i:i+3]) for i in range(0, len(labels), 3))
+
+    lab = script("LittlerootTown_ProfessorBirchsLab")
+    starters = dict(re.findall(r"script Starter(\w+)Script\s*\{.*?givemon\((SPECIES_\w+)", lab, re.S))
+    general = lab.split("script StarterGeneralScript")[1].split("script Starter")[0]
+    normal = re.findall(r"givemon\((SPECIES_\w+)", general)
+    starter_text = choices(normal, "choice") + "\n\n" + mono({
+        t[5:]: starters[t[5:].title()] for t in TYPE_ORDER
+    })
+
+    school = script("RustboroCity_PokemonSchool").split("script TrainerSchool_GiveEgg")[1]
+    dewford = script("DewfordTown_House2")
+    rows = {("Birch's Lab", "Gift"): starter_text}
+    for location, content, command, fallback in (
+        ("Trainer School", school, "giveegg", "Other Monotypes: No Egg"),
+        ("Dewford Town", dewford, "givemon", "Other Monotypes: Cherish Ball instead"),
+    ):
+        count = int(re.search(r"random\((\d+)\)", content)[1])
+        pool = re.findall(rf"{command}\((SPECIES_\w+)", content)[:count]
+        if len(pool) != count:
+            raise ValueError(f"Check random gift pool in {location}")
+        if command == "giveegg":
+            label = "Egg"
+            branches = re.findall(r"elif\s*\(([^{}]+)\)\s*\{\s*giveegg\((SPECIES_\w+)", content)
+        else:
+            cases = dict(re.findall(r"case (DEWFORD_GIFT_\w+):\s*givemon\((SPECIES_\w+)", content))
+            level, = set(re.findall(r"givemon\(SPECIES_\w+, (\d+)", content))
+            label = f"Lv. {level}"
+            branches = [(condition, cases[key]) for condition, key in re.findall(
+                r"elif\s*\(([^{}]+)\)\s*\{\s*setvar\(DEWFORD_GIFT_CHOICE, (\w+)", content)]
+        options = {kind: species for condition, species in branches
+                   for kind in re.findall(r"== TYPE_(\w+)", condition)}
+        if not set(pool).issubset(options.values()):
+            raise ValueError(f"Check Monotype gifts in {location}")
+        rows[location, "Gift"] = choices(pool, f"{label}, {100/count:g}% each") + "\n\n" + mono(options) + "\n" + fallback
+
+    trades = (REPO_ROOT / "src/data/trade.h").read_text()
+    for location, source, context in (
+        ("Oldale Town", "UnionRoom", "Finn in the Pokémon Center Union Room after receiving the Pokédex"),
+        ("Rustboro City", "RustboroCity_House1", "Kobe in the trader’s house"),
+    ):
+        content = script(source)
+        trade, = re.findall(r"setvar\(VAR_0x8005, (INGAME_TRADE_\w+)\)", content)
+        block = trades.split(f"[{trade}] =")[1].split("},\n    [")[0]
+        received = _display_species(re.search(r"\.species = (SPECIES_\w+)", block)[1])
+        offered = _display_species(re.search(r"\.requestedSpecies = (SPECIES_\w+)", block)[1])
+        if source == "UnionRoom":
+            offered = " or ".join(map(_display_species, re.findall(r"!= (SPECIES_\w+)", content)))
+            offered += " with an Effort Ribbon"
+        rows[location, "NPC Trade"] = f"{context}\nGive: {offered}\nReceive: {received}"
+    return rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--credentials", type=Path, default=os.environ.get("ELASTIC_EMERALD_GOOGLE_CREDENTIALS", Path(__file__).with_name("SecretKey.json")))
     parser.add_argument("--workbook", default="Pokemon Elastic Emerald Spreadsheet")
-    parser.add_argument("--worksheet", default="EncountersUnreleased")
+    parser.add_argument("--worksheet", default="EncountersUnreleased", choices=["EncountersUnreleased"])
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--check", action="store_true", help="compare live cells without writing and exit 1 on differences")
     args = parser.parse_args()
+    if args.check and args.dry_run:
+        parser.error("choose either --check or --dry-run")
 
     encounters = load_encounter_source()
     required_species = {
@@ -376,7 +443,10 @@ def main() -> None:
     }
     species_info = _load_species_info(required_species)
 
+    scripted = _scripted_rows()
     if args.dry_run:
+        for key, text in scripted.items():
+            print(key, text)
         for location, encounter_type in sorted(AUTOMATED_ROWS):
             source = _resolve_row_source(location, encounter_type)
             assert source is not None
@@ -390,11 +460,34 @@ def main() -> None:
 
     workbook = gspread.service_account(filename=str(args.credentials)).open(args.workbook)
     sheet = workbook.worksheet(args.worksheet)
-    rows = _sheet_rows(sheet.get("A:B"))
-    requests = []
-    for row_number, _, _, source in rows:
+    values = sheet.get("A:C")
+    cells = {}
+    for row_number, _, _, source in _sheet_rows(values):
         tokenized_text, _ = _render_row(source, encounters, species_info)
-        text = _replace_species_tokens(tokenized_text, species_info)
+        cells[row_number] = _replace_species_tokens(tokenized_text, species_info)
+    requests = []
+    next_row = len(values) + 1
+    for (location, method), text in scripted.items():
+        matches = [i for i, row in enumerate(values, 1) if len(row) >= 2 and
+                   (_normalize(row[0]), _normalize(row[1])) == (_normalize(location), _normalize(method))]
+        if matches:
+            row_number, = matches
+        elif method == "NPC Trade":
+            row_number = next_row
+            next_row += 1
+            requests.append({"updateCells": {
+                "start": {"sheetId": sheet.id, "rowIndex": row_number - 1, "columnIndex": 0},
+                "rows": [{"values": [{"userEnteredValue": {"stringValue": v}} for v in (location, method)]}],
+                "fields": "userEnteredValue",
+            }})
+        else:
+            raise ValueError(f"Missing gift row for {location}")
+        cells[row_number] = text
+    changed_rows = set()
+    for row_number, text in cells.items():
+        if row_number <= len(values) and values[row_number - 1][2:3] == [text]:
+            continue
+        changed_rows.add(row_number - 1)
         requests.append({
             "updateCells": {
                 "range": {
@@ -411,10 +504,13 @@ def main() -> None:
                 "fields": "userEnteredValue,textFormatRuns",
             }
         })
-    if not requests:
-        raise ValueError("no mapped encounter rows found")
-    workbook.batch_update({"requests": requests})
-    print(f"Updated {len(requests)} encounter cells in {args.worksheet}; columns A, B, and D were untouched.")
+    if args.check:
+        print(f"{args.worksheet}: {len(changed_rows)} pending descriptions.")
+        raise SystemExit(int(bool(requests)))
+    if requests:
+        workbook.batch_update({"requests": requests})
+        fit_rows(workbook, sheet, sheet.get("A:C"), changed_rows, 2, 3)
+    print(f"Updated {len(changed_rows)} encounter descriptions and added {next_row - len(values) - 1} trade rows in {args.worksheet}.")
 
 
 if __name__ == "__main__":

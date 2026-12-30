@@ -204,6 +204,7 @@ void TryRestoreHeldItems(void);
 void RestoreCaughtWildMonHeldItem(struct Pokemon *mon, enum BattlerId battler);
 struct LostItem *GetLostItemState(enum BattleTrainer trainer, u32 slot);
 bool32 CanStealItem(enum BattlerId battlerStealing, enum BattlerId battlerItem, enum Item item);
+bool32 IsResourceModeWildMoveStealBlocked(void);
 bool32 IsConsumableHeldItem(enum Item item);
 bool32 IsResourceModeWildItemTransferBlocked(enum BattlerId battlerGiving, enum BattlerId battlerReceiving, enum Item item);
 void TrySaveExchangedItem(enum BattlerId battler, enum Item stolenItem);

@@ -4652,7 +4652,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                         break;
                     }
 
-                    StealTargetItem(battler, targetBattler, ITEM_NONE, FALSE);
+                    StealTargetItem(battler, targetBattler, ITEM_NONE);
                     gBattlerAbility = battler;
                     gEffectBattler = targetBattler;
                     BattleScriptCall(BattleScript_MagicianActivates);
@@ -6641,11 +6641,19 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         basePower += (CountBattlerStatIncreases(battlerAtk, TRUE) * 20);
         break;
     case EFFECT_ELECTRO_BALL:
-        speed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]) / GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]);
-        if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable))
-            speed = ARRAY_COUNT(sSpeedDiffPowerTable) - 1;
-        basePower = sSpeedDiffPowerTable[speed];
+    {
+        u32 attackerSpeed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]);
+        u32 defenderSpeed = max(1, GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]));
+        u32 speedPercentage = attackerSpeed * 100 / defenderSpeed;
+
+        speed = speedPercentage / 100;
+        if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable) - 1)
+            basePower = sSpeedDiffPowerTable[ARRAY_COUNT(sSpeedDiffPowerTable) - 1];
+        else
+            basePower = sSpeedDiffPowerTable[speed]
+                      + (sSpeedDiffPowerTable[speed + 1] - sSpeedDiffPowerTable[speed]) * (speedPercentage % 100) / 100;
         break;
+    }
     case EFFECT_GYRO_BALL:
         {
             u32 attackerSpeed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]);
@@ -7487,7 +7495,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     if (ctx->abilities[ctx->battlerAtk] == ABILITY_UNAWARE)
         defStage = DEFAULT_STAT_STAGE;
     // certain moves also ignore stat changes
-    if (MoveIgnoresDefenseEvasionStages(move)
+    if ((MoveIgnoresDefenseEvasionStages(move) || GetMoveEffect(move) == EFFECT_PUNISHMENT)
      && !(ctx->abilities[battlerDef] == ABILITY_BIG_PECKS && IsBattleMovePhysical(move)))
         defStage = DEFAULT_STAT_STAGE;
 
@@ -9909,20 +9917,14 @@ void TryRestoreHeldItems(void)
             struct LostItem *lostItem = GetLostItemState(trainer, i);
             enum Item originalItem = lostItem->originalItem;
 
-            if (lostItem->wildItemPending)
-            {
-                AddBagItem(originalItem, 1);
-                continue;
-            }
-
             if (trainer == B_TRAINER_PLAYER)
             {
                 // Trainer cleanup removes stolen NPC items, but a post-battle find is ours.
                 if (originalItem == ITEM_NONE && lostItem->foundAfterBattle)
                     continue;
-                bool32 restorePlayerItem = lostItem->stolen
+                bool32 restorePlayerItem = lostItem->stolen || lostItem->stoleTrainerItem
                     || (!resourceMode && (lostItem->restoreAfterBattle || returnTrainerItems));
-                if (restorePlayerItem && (originalItem != ITEM_NONE || returnTrainerItems))
+                if (restorePlayerItem && (originalItem != ITEM_NONE || returnTrainerItems || lostItem->stoleTrainerItem))
                 {
                     u8 source = lostItem->originalSource;
                     SetMonData(&gParties[trainer][i], MON_DATA_HELD_ITEM, &originalItem);
@@ -9956,15 +9958,13 @@ void RestoreCaughtWildMonHeldItem(struct Pokemon *mon, enum BattlerId battler)
         SetMonData(mon, MON_DATA_HELD_ITEM, &item);
     }
 
-    bool32 shouldRestoreBattleItem = B_RESTORE_HELD_BATTLE_ITEMS >= GEN_9
+    bool32 shouldRestoreBattleItem = !lostItem->wildItemStolen
+                                  && B_RESTORE_HELD_BATTLE_ITEMS >= GEN_9
                                   && itemToRestore != ITEM_NONE
                                   && GetItemPocket(itemToRestore) != POCKET_BERRIES;
 
-    if (lostItem->wildItemPending || shouldRestoreBattleItem)
-    {
+    if (shouldRestoreBattleItem)
         SetMonData(mon, MON_DATA_HELD_ITEM, &itemToRestore);
-        lostItem->wildItemPending = FALSE;
-    }
 }
 
 bool32 IsConsumableHeldItem(enum Item item)
@@ -10012,6 +10012,12 @@ bool32 IsResourceModeWildItemTransferBlocked(enum BattlerId battlerGiving, enum 
         && !IsOnPlayerSide(battlerGiving)
         && IsOnPlayerSide(battlerReceiving)
         && IsConsumableHeldItem(item);
+}
+
+bool32 IsResourceModeWildMoveStealBlocked(void)
+{
+    return FlagGet(FLAG_RESOURCE_MODE)
+        && !HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_PALACE);
 }
 
 bool32 CanStealItem(enum BattlerId battlerStealing, enum BattlerId battlerItem, enum Item item)
@@ -11360,6 +11366,10 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 
     if (weather & B_WEATHER_FOG)
         calc = (calc * 60) / 100; // modified by 3/5
+
+    if (GetMoveEffect(cv->move) == EFFECT_ASSURANCE
+     && gProtectStructs[battlerDef].assuranceDoubled)
+        calc = max(calc, 100);
 
     return calc;
 }

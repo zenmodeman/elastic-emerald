@@ -1248,7 +1248,7 @@ u32 GetBattlerRawSpeedOrder(enum BattlerId battler)
 }
 
 // battlerStealer steals the item of itemBattler
-void StealTargetItem(enum BattlerId battlerStealer, enum BattlerId itemBattler, enum Item itemOverride, bool32 stealWildItem)
+void StealTargetItem(enum BattlerId battlerStealer, enum BattlerId itemBattler, enum Item itemOverride)
 {
     if (itemOverride)
     {
@@ -1260,18 +1260,15 @@ void StealTargetItem(enum BattlerId battlerStealer, enum BattlerId itemBattler, 
         gBattleMons[itemBattler].item = ITEM_NONE;
     }
 
-    if (!stealWildItem)
-    {
-        RecordItemEffectBattle(battlerStealer, GetItemHoldEffect(gLastUsedItem));
-        gBattleMons[battlerStealer].item = gLastUsedItem;
+    RecordItemEffectBattle(battlerStealer, GetItemHoldEffect(gLastUsedItem));
+    gBattleMons[battlerStealer].item = gLastUsedItem;
 
-        gBattleMons[battlerStealer].volatiles.unburdenActive = FALSE;
-        struct Pokemon *donor = itemOverride
-            ? &GetBattlerParty(itemBattler)[gBattleStruct->battlerState[itemBattler].originalBattlerPartyId]
-            : GetBattlerMon(itemBattler);
-        EmitHeldItemWithSource(battlerStealer, GetMonData(donor, MON_DATA_ITEM_SOURCE));
-        MarkBattlerForControllerExec(battlerStealer);
-    }
+    gBattleMons[battlerStealer].volatiles.unburdenActive = FALSE;
+    struct Pokemon *donor = itemOverride
+        ? &GetBattlerParty(itemBattler)[gBattleStruct->battlerState[itemBattler].originalBattlerPartyId]
+        : GetBattlerMon(itemBattler);
+    EmitHeldItemWithSource(battlerStealer, GetMonData(donor, MON_DATA_ITEM_SOURCE));
+    MarkBattlerForControllerExec(battlerStealer);
 
     if (itemOverride) // don't change flags for unintended battler
         return;

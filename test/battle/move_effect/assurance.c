@@ -6,6 +6,51 @@ ASSUMPTIONS
     ASSUME(GetMoveEffect(MOVE_ASSURANCE) == EFFECT_ASSURANCE);
 }
 
+DOUBLE_BATTLE_TEST("Elastic-tests: Assurance overcomes accuracy loss after the target is hit")
+{
+    PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
+    GIVEN {
+        ASSUME_STAT_CHANGE(MOVE_SAND_ATTACK, accuracy: -1);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(100); HP(500); MaxHP(500); }
+        PLAYER(SPECIES_WYNAUT) { Speed(80); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(50); }
+    } WHEN {
+        TURN {
+            MOVE(playerLeft, MOVE_SAND_ATTACK, target: opponentLeft);
+            MOVE(opponentRight, MOVE_SWIFT);
+            MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft);
+        }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SAND_ATTACK, playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SWIFT, opponentRight);
+        HP_BAR(playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ASSURANCE, opponentLeft);
+        HP_BAR(playerLeft);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Elastic-tests: Assurance still respects accuracy loss when the target is unharmed")
+{
+    PASSES_RANDOMLY(75, 100, RNG_ACCURACY);
+    GIVEN {
+        ASSUME_STAT_CHANGE(MOVE_SAND_ATTACK, accuracy: -1);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_WYNAUT) { Speed(80); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(50); }
+    } WHEN {
+        TURN {
+            MOVE(playerLeft, MOVE_SAND_ATTACK, target: opponentLeft);
+            MOVE(opponentRight, MOVE_CELEBRATE);
+            MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft);
+        }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ASSURANCE, opponentLeft);
+        HP_BAR(playerLeft);
+    }
+}
+
 DOUBLE_BATTLE_TEST("Assurance doubles in power if False Swipe connected but didn't do any damage")
 {
     s16 hits[2];
@@ -418,15 +463,17 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     }
 }
 
-DOUBLE_BATTLE_TEST("Assurance doubles in power if Ice Face has been broken by attacker")
+DOUBLE_BATTLE_TEST("Elastic-tests: Assurance doubles in power if Ice Face has been broken by attacker")
 {
     s16 hits[2];
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_HAIL) == EFFECT_WEATHER);
         ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
+        ASSUME(GetMoveEffect(MOVE_SUNNY_DAY) == EFFECT_WEATHER);
+        ASSUME(GetMoveWeatherType(MOVE_SUNNY_DAY) == BATTLE_WEATHER_SUN);
         PLAYER(SPECIES_EISCUE) { Speed(1); Ability(ABILITY_ICE_FACE); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(11); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(9); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
     } WHEN {
@@ -436,6 +483,7 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if Ice Face has been broken by at
             MOVE(playerLeft, MOVE_HAIL);
         }
         TURN {
+            MOVE(playerRight, MOVE_SUNNY_DAY);
             MOVE(opponentRight, MOVE_POUND, target: playerLeft);
             MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft);
         }
@@ -448,6 +496,7 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if Ice Face has been broken by at
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HAIL, playerLeft);
         ABILITY_POPUP(playerLeft, ABILITY_ICE_FACE);
 
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SUNNY_DAY, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_ICE_FACE);
 

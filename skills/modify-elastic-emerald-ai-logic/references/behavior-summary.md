@@ -2,7 +2,13 @@
 
 ## Documentation status
 
-- **Commit # pending (revealed counterplay)** — See [Responding to player moves](#responding-to-player-moves) for opportunity history and screen removal.
+- **Commit # pending (Thief and Covet)** — Resource Mode wild battles suppress their item-steal bonus without suppressing damage; trainer battles retain the ordinary steal scoring.
+
+- **Commit # pending (flavor Berries)** — Switch-in survival estimates use flavor Berries' 40% healing, including modeled Gluttony and Ripen.
+
+- **Commit # pending (Electro Ball, Punishment and Assurance)** — Shared damage calculations again interpolate Electro Ball's effective Speed ratio and make Punishment ignore Defense stages unless Big Pecks protects them. Shared accuracy calculation floors Assurance at 100 when its damage-doubling condition is met. AI estimates use the same paths.
+
+- **Commit a24bcda607 (revealed counterplay)** — See [Responding to player moves](#responding-to-player-moves) for opportunity history and screen removal.
 
 - **Commit # pending (Tiana)** — Defensive Rage now supports Absorb and counts completed battle turns.
 
@@ -391,7 +397,7 @@ Key commits: `08e1147141`, `f3fb33af5a`, `efda8256b3`.
 
 The following move and custom-mechanic families received explicit AI treatment. These are important examples of how new effects currently enter the heuristic architecture.
 
-- **Knock Off and item manipulation:** avoids generic item-removal bonuses overpowering damage logic; Trick, Switcheroo, Bestow, Sticky Barb, Ring Target, Sticky Hold, substitute, and item-transfer legality receive contextual checks. Resource Mode additionally treats Trick/Switcheroo as unusable when a wild consumable would move to the player; damaging steal moves keep their damage while their shared legality check suppresses the transfer. Commits: `8e63c039d1`, `93531a3cea`, `920ea368f5`, `cd5f2fdc9b`, `0799104ebb`.
+- **Knock Off and item manipulation:** avoids generic item-removal bonuses overpowering damage logic; Trick, Switcheroo, Bestow, Sticky Barb, Ring Target, Sticky Hold, substitute, and item-transfer legality receive contextual checks. Resource Mode treats Trick/Switcheroo as unusable when a wild consumable would move to the player. Thief and Covet retain damage but cannot steal any item in wild battles under Resource Mode; their AI item-steal bonus follows the same restriction. Commits: `8e63c039d1`, `93531a3cea`, `920ea368f5`, `cd5f2fdc9b`, `0799104ebb`; Commit # pending.
 - **Parting Shot and pivoting:** reuses Attack and Special Attack reduction value, switch availability, target state, and pivot safety. Commits: `8e63c039d1`, `8911bb3be4`.
 - **Pain Split:** estimates post-hit HP when moving second and scores the resulting split rather than using static HP thresholds. Commit: `6e5f7576f7`.
 - **Soak, Camouflage and Mist** — See [Route 102 singles](#route-102-singles). Earlier designs appear in `920ea368f5` and `6e5f7576f7`.

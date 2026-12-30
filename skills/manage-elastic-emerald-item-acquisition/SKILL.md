@@ -67,6 +67,8 @@ Inspect all affected rendered rows, especially marts, branched quantities, compo
 
 Only initialize tags without `--dry-run` when Column F writes are authorized. Only run normal population without `--dry-run` when Column C writes are authorized. State which columns and worksheet will change before writing, and confirm that no other columns or released tabs were modified.
 
+After insertions and moves, resolve changed location/tag pairs again before fitting rows. Preserve existing image space.
+
 ## Current implementation and maintenance notes
 
 Preserve authored acquisition context in the spreadsheet and use source extraction for item names and quantities. The helper is a selective substitution system, so a source change does not replace a whole row's explanation with a bare item list.
@@ -109,7 +111,7 @@ python -m tools.elastic_emerald_helpers.update_item_acquisition_spreadsheet --dr
 python -m py_compile tools/elastic_emerald_helpers/update_item_acquisition_spreadsheet.py
 ```
 
-Tag initialization writes Column F; normal population writes Column C. Review those changes separately, particularly marts, branched quantities, combined gifts, and repeated location/tag categories. Other columns and released tabs are outside the updater's intended changes.
+Tag initialization writes Column F. Normal population updates Column C on existing tagged rows and inserts missing `ADDITIONAL_ROWS` with values in A–C and F. Add each new location/tag pair to `PROGRESSION_GROUPS` after a stable anchor in gameplay order. The updater moves whole rows to preserve their images, notes and tags. Review both row moves and value changes before writing. Append new mappings after existing ones to keep location-local ordinals stable. Review new rows with `--dry-run` and verify the live result with `--check`. Review those changes separately, particularly marts, branched quantities, combined gifts, and repeated location/tag categories. Other columns and released tabs are outside the updater's intended changes.
 
 Read pregenerated tree assignments from `src/data/berry_trees.h` and retain script-only assignments as fallbacks. For new patches, follow the [existing-save guidance](../modify-elastic-emerald-npcs/SKILL.md#berry-patches-on-existing-saves).
 

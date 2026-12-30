@@ -11253,7 +11253,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_FLAVOR,
         .secondaryId = FLAVOR_SPICY,
-        .holdEffectParam = CONFUSE_BERRY_HEAL_FRACTION,
+        .holdEffectParam = CONFUSE_BERRY_HEAL_PERCENT,
         .description = COMPOUND_STRING(
             "Restores HP, but\n"
             "confuses if the\n"
@@ -11273,7 +11273,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_FLAVOR,
         .secondaryId = FLAVOR_DRY,
-        .holdEffectParam = CONFUSE_BERRY_HEAL_FRACTION,
+        .holdEffectParam = CONFUSE_BERRY_HEAL_PERCENT,
         .description = COMPOUND_STRING(
             "Restores HP, but\n"
             "confuses if the\n"
@@ -11293,7 +11293,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_FLAVOR,
         .secondaryId = FLAVOR_SWEET,
-        .holdEffectParam = CONFUSE_BERRY_HEAL_FRACTION,
+        .holdEffectParam = CONFUSE_BERRY_HEAL_PERCENT,
         .description = COMPOUND_STRING(
             "Restores HP, but\n"
             "confuses if the\n"
@@ -11313,7 +11313,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_FLAVOR,
         .secondaryId = FLAVOR_BITTER,
-        .holdEffectParam = CONFUSE_BERRY_HEAL_FRACTION,
+        .holdEffectParam = CONFUSE_BERRY_HEAL_PERCENT,
         .description = COMPOUND_STRING(
             "Restores HP, but\n"
             "confuses if the\n"
@@ -11333,7 +11333,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_CONFUSE_FLAVOR,
         .secondaryId = FLAVOR_SOUR,
-        .holdEffectParam = CONFUSE_BERRY_HEAL_FRACTION,
+        .holdEffectParam = CONFUSE_BERRY_HEAL_PERCENT,
         .description = COMPOUND_STRING(
             "Restores HP, but\n"
             "confuses if the\n"

@@ -1,8 +1,10 @@
 #include "global.h"
 #include "event_data.h"
 #include "pokemon.h"
+#include "safari_zone.h"
 #include "test/test.h"
 #include "wild_encounter.h"
+#include "constants/safaris.h"
 
 extern const struct WildPokemon gGraniteCave_B1F_LandMons[];
 extern const struct WildPokemon gGraniteCave_B2F_LandMons[];
@@ -53,15 +55,19 @@ TEST("Elastic-tests: Monotype wild Burmy is female for cloak type evolutions")
     EXPECT_EQ(GetMonGender(&gParties[B_TRAINER_OPPONENT_A][0]), MON_FEMALE);
 }
 
-TEST("Elastic-tests: Sweet Scent double battle chance is consumed by one encounter check")
+TEST("Elastic-tests: Sweet Scent double battle chance applies only to its own encounter check")
 {
+    ASSUME(WE_DOUBLE_WILD_CHANCE == 0);
     ZeroPlayerPartyMons();
     CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 20, 0, OTID_STRUCT_PLAYER_ID);
     CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_WYNAUT, 20, 0, OTID_STRUCT_PLAYER_ID);
 
-    SetSweetScentDoubleBattleChance(100);
-    EXPECT(TryDoDoubleWildBattle());
-    EXPECT(!TryDoDoubleWildBattle());
+    EnterSafariMode(SAFARI_EVENT_HOENN);
+    EXPECT(!TryDoDoubleWildBattle(100));
+    ResetSafariZoneFlag();
+    EXPECT(!TryDoDoubleWildBattle(0));
+    EXPECT(TryDoDoubleWildBattle(100));
+    EXPECT(!TryDoDoubleWildBattle(0));
 }
 
 TEST("Elastic-tests: Granite Cave retains its expanded early encounter roster and level band")

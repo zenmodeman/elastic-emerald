@@ -6,11 +6,23 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
-- **Commit # pending** Applied Center tutor restrictions through the League, preserved follower-only Draco Meteor compatibility and aligned the moves spreadsheet and follower offers at level 50 by default.
+- **Commit # pending** Made Thief and Covet transfer held items to their user, block wild theft in Resource Mode, and restore the user's original item after trainer battles.
 
-- **Commit # pending** Added the Triumph ribbon ceremony, Slateport’s one-time Ability Patch and follower Draco Meteor lessons with permanent relearning.
+- **Commit # pending** Adjusted Unreleased spreadsheet row heights for wrapped text and added a formatting-only moveset refresh.
 
-- **Commit # pending** — Trainer AI temporarily respects revealed interception and retaliation moves, pauses decay on unopposed turns, and weighs damage lost to screen removal.
+- **Commit # pending** Restored 40% flavor Berry healing and confined Sweet Scent's double-battle chance to its immediate encounter.
+
+- **Commit # pending** Placed new item rows in gameplay order, separated moveset categories and restored later Tech Tutor unlocks from runtime badge checks.
+
+- **Commit # pending** Fixed scoped Poryscript gift extraction and outdated TM splits. Added source-backed beach items, gifts, trades and read-back checks for the three Unreleased tabs.
+
+- **Commit # pending** Restored Electro Ball's interpolated Speed scaling and Punishment's Defense-stage bypass lost in the 1.12.0 merge, including Big Pecks and calculator parity. Restored Assurance's accuracy floor lost in the 1.13 conflict cleanup.
+
+- **Commits 25320ebd8f, 9e7c73d18e** Applied Center tutor restrictions through the League, preserved follower-only Draco Meteor compatibility and aligned the moves spreadsheet and follower offers at level 50 by default.
+
+- **Commit 25320ebd8f** Added the Triumph ribbon ceremony, Slateport’s one-time Ability Patch and follower Draco Meteor lessons with permanent relearning.
+
+- **Commit a24bcda607** — Trainer AI temporarily respects revealed interception and retaliation moves, pauses decay on unopposed turns, and weighs damage lost to screen removal.
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.
 - **Commit # pending** Added level-based Pickup rewards, follower gifts with shared pool limits and Resource Mode allowances. Trainer cleanup now preserves post-battle finds in previously empty slots.

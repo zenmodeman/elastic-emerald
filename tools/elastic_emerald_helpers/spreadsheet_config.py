@@ -2223,10 +2223,10 @@ if __name__ == "__main__":
     validate_species_numbers()
 
 tm_map = [
-    {"num_badges": 0, "tms": ["Cut", "Helping Hand"]},
-    {"num_badges": 1, "tms": ["Flash", "Rock Tomb", "Steel Wing"]},
-    {"num_badges": 2, "tms": ["Low Kick", "Low Sweep", "Thief", "Attract", "Rock Smash"]},
-    {"num_badges": 3, "tms": ["Electric Terrain", "Strength", "Secret Power", "Dig", "Water Pulse", "Torment", "Rest", "Magnet Rise"]},
+    {"num_badges": 0, "tms": ["Cut", "Helping Hand", "Torment"]},
+    {"num_badges": 1, "tms": ["Flash", "Rock Tomb"]},
+    {"num_badges": 2, "tms": ["Chilling Water", "Lucky Chant", "Low Kick", "Rock Smash", "Snarl", "Tera Blast"]},
+    {"num_badges": 3, "tms": ["Electric Terrain", "Strength", "Secret Power", "Dig", "Water Pulse", "Rest", "Magnet Rise"]},
     {"num_badges": 4, "tms": ["Sunny Day", "Sandstorm"]},
     {"num_badges": 5, "tms": ["Skill Swap", "Retaliate", "Surf", "Giga Drain", "Iron Tail", "Brick Break", "Rain Dance", "Hail", "Grassy Terrain", "Psychic Terrain", "Misty Terrain", "Shadow Ball", "Focus Punch", "Taunt"]},
     {"num_badges": 6, "tms": ["Roost", "Fly", "Thunderbolt", "Will O Wisp", "Flamethrower", "Return", "Frustration", "Thunder", "Blizzard", "Fire Blast", "Psychic", "Solar Beam", "Rock Slide", "Protect", "Endure", "Hyper Beam", "Giga Impact", "Dive", "Sludge Bomb", "Reflect", "Light Screen"]},

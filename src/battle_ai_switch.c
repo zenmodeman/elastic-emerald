@@ -1773,9 +1773,12 @@ static u32 GetSwitchinSingleUseItemHealing(enum BattlerId battler, enum BattlerI
         }
         break;
     case HOLD_EFFECT_CONFUSE_FLAVOR:
-        if (currentHP < maxHP / CONFUSE_BERRY_HP_FRACTION)
+        if (currentHP <= maxHP / CONFUSE_BERRY_HP_FRACTION
+         || (gAiLogicData->abilities[battler] == ABILITY_GLUTTONY && currentHP <= maxHP / 2))
         {
-            itemHeal = maxHP / GetItemHoldEffectParam(aiItem);
+            itemHeal = maxHP * GetItemHoldEffectParam(aiItem) / 100;
+            if (gAiLogicData->abilities[battler] == ABILITY_RIPEN)
+                itemHeal *= 2;
             if (itemHeal == 0)
                 itemHeal = 1;
         }

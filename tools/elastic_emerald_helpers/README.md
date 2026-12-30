@@ -20,11 +20,11 @@ normal-mode land-slot boundary is read from `src/wild_encounter.c`. Surfing, Roc
 Smash, and Super Rod encounters are currently excluded. Use `--by-location` to see
 which standard-mode species each independently counted area contributes.
 
-`update_encounters_spreadsheet.py` writes only Column C of source-backed rows in
+`update_encounters_spreadsheet.py` updates Column C of existing source-backed rows in
 `EncountersUnreleased`. It resolves rows through the configured Column A location
 and Column B encounter-type keys, derives normal and Monotype encounters from the
 same source data and runtime type-selection rules, and applies the existing colored
-Monotype labels. Gift rows, unavailable encounter methods, and the versioned
+Monotype labels. It reads starter, school and Dewford gifts and the Oldale and Rustboro trades from scripts and trade data. Missing NPC trade rows append in A–C. Unavailable encounter methods and the versioned
 `Encounters` worksheet are not modified. Run with `--dry-run` to inspect generated
 cell contents without credentials or network access.
 
@@ -35,7 +35,7 @@ code-side mapping to map item flags, berry-tree IDs, mart definitions, item arra
 or held-item commands. Source-symbol renames therefore require changes only in the
 script. Row-specific code templates preserve explanatory prose, mode conditions,
 positional notes, and combined rewards while substituting the source-backed item
-names and quantities; only tagged rows have their Column C value regenerated. Use
+names and quantities. Existing tagged rows update only in C. Place each `ADDITIONAL_ROWS` entry in `PROGRESSION_GROUPS` after an existing location/tag anchor. Keep mapping declaration order stable to preserve tags. The helper inserts missing rows with values in A–C and F and moves whole rows to keep notes and images attached. Use
 `--initialize-tags` once after establishing new rows, and review `--dry-run` before
 running an update. Complex scripted rewards remain untagged until they receive a
 stable source mapping, so their manually maintained prose is preserved.
@@ -50,7 +50,24 @@ python update_moves_spreadsheet.py --dry-run --start 0 --end 2
 
 `docs/` is developer-owned. This designated source-driven generator may refresh its existing generated regions as part of relevant authorized trainer changes without a separate documentation request; preserve manual prose. `--check` is read-only. `sync_trainer_docs.py` updates only explicitly tagged generated regions in `docs/gameplay/trainers.md`; it never imports untagged or work-in-progress trainer parties. Each generated region includes trainer battle items when present, battle type, AI flags beyond the default `Smart Trainer`, the class- or route-boss-based pre-battle healing policy, and the party. Party entries document the resolved Pokémon gender from explicit settings, fixed species genders, or the trainer-/battle-type-based personality default. Intentionally shared teams retain the neutral `Trainer default` label when gender is omitted. Manual notes outside those regions are preserved. Use `--check` for a non-writing stale-content check.
 
-The spreadsheet updater reads current learnsets and tutor lists from `src/data/pokemon`. Stable species numbers, the complete TM list, and all progression split definitions remain in `spreadsheet_config.py`. At runtime, the updater finds each current row from Columns A and B, so inserting or moving spreadsheet rows does not require configuration changes. Columns D–M cover every split from Gym 1 through post-game; each column receives only the level-up, tutor, and TM/HM moves introduced during that split. The dedicated egg-move column receives the complete egg-move list.
+The spreadsheet updater reads current learnsets and tutor lists from `src/data/pokemon`. Stable species numbers, curated TM unlocks filtered against the current TM catalog, and all progression split definitions remain in `spreadsheet_config.py`. At runtime, the updater finds each current row from Columns A and B, so inserting or moving spreadsheet rows does not require configuration changes. Columns D–M cover every split from Gym 1 through post-game; each column receives only the level-up, tutor, and TM/HM moves introduced during that split. The dedicated egg-move column receives the complete egg-move list.
+
+## Refresh the three Unreleased tabs
+
+Run from the repository root with the credentials below. The default compares live cells and exits nonzero on differences or errors. Use the individual dry runs above to review content. The apply command updates each tab and reads it back. A failed run can be repeated because the helpers skip unchanged cells.
+
+```sh
+python -m tools.elastic_emerald_helpers.refresh_unreleased
+python -m tools.elastic_emerald_helpers.refresh_unreleased --apply
+```
+
+The moves helper separates nonempty move categories with a blank line and reads Tech Tutor unlocks from the badge checks in `GetNPCTutorMoveList`. Unused arrays are excluded. It batches changed cells, preserves formulas and refreshes level cap headers on full runs. Unmapped forms remain untouched. Review badge assignments in `tm_map` when rewards change. Catalog membership alone does not establish availability.
+
+### Row heights
+
+The three updaters fit changed data rows after writing values. `spreadsheet_layout.py` estimates wrapping from live column widths, font sizes and explicit line breaks, then writes pixel heights. Keep existing item and encounter rows tall enough for authored images and notes. Moveset rows can shrink to 96 pixels to leave space for sprites.
+
+After changing column widths or fonts, run `python -m tools.elastic_emerald_helpers.update_moves_spreadsheet --resize-only` to refit mapped species without rewriting values. Optional `--start` and `--end` select a species slice. The read-only `--check` compares content only.
 
 ## Google credentials
 

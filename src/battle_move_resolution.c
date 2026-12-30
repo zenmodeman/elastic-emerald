@@ -5294,6 +5294,7 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
              || gBattleMons[cv->battlerAtk].item != ITEM_NONE
              || gBattleMons[battlerDef].item == ITEM_NONE
              || (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
+             || IsResourceModeWildMoveStealBlocked()
              || !CanStealItem(cv->battlerAtk, battlerDef, gBattleMons[battlerDef].item))
                 continue;
 
@@ -5307,19 +5308,14 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
             }
             else
             {
-                bool32 addStolenWildItemToBag = GetConfig(B_STEAL_WILD_ITEMS) >= GEN_9 && !HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_PALACE);
-                StealTargetItem(cv->battlerAtk, battlerDef, ITEM_NONE, addStolenWildItemToBag);  // Attacker steals target item
+                StealTargetItem(cv->battlerAtk, battlerDef, ITEM_NONE);
 
                 struct LostItem *lostItem = GetLostItemState(GetBattlerTrainer(battlerDef), gBattlerPartyIndexes[battlerDef]);
 
-                if (addStolenWildItemToBag && !IsOnPlayerSide(battlerDef))
-                {
-                    lostItem->wildItemPending = TRUE;
-                }
-                else
-                {
-                    gBattleMons[cv->battlerAtk].item = gLastUsedItem;
-                }
+                if (!HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_PALACE) && !IsOnPlayerSide(battlerDef))
+                    lostItem->wildItemStolen = TRUE;
+                if (IsTrainerBattle() && IsOnPlayerSide(cv->battlerAtk))
+                    GetLostItemState(GetBattlerTrainer(cv->battlerAtk), gBattlerPartyIndexes[cv->battlerAtk])->stoleTrainerItem = TRUE;
 
                 if (B_RETURN_STOLEN_NPC_ITEMS >= GEN_5 && IsTrainerBattle())
                 {
@@ -5960,12 +5956,12 @@ static enum MoveEndResult MoveEndPickpocket(struct BattleCalcValues *cv)
                 {
                     if (originalAttackerOnField)
                     {
-                        StealTargetItem(battlerDef, cv->battlerAtk, ITEM_NONE, FALSE);  // Target takes attacker's item
+                        StealTargetItem(battlerDef, cv->battlerAtk, ITEM_NONE);  // Target takes attacker's item
                     }
                     else
                     {
                         struct LostItem *lostItem = GetLostItemState(GetBattlerTrainer(cv->battlerAtk), originalAttackerPartyId);
-                        StealTargetItem(battlerDef, cv->battlerAtk, itemToSteal, FALSE); // Don't change cv->battlerAtk's item
+                        StealTargetItem(battlerDef, cv->battlerAtk, itemToSteal); // Don't change cv->battlerAtk's item
                         PREPARE_MON_NICK_WITH_PREFIX_LOWER_BUFFER(gBattleTextBuff2, cv->battlerAtk, originalAttackerPartyId);
 
                         if (B_TRAINERS_KNOCK_OFF_ITEMS == TRUE

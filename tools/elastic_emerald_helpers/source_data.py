@@ -65,39 +65,63 @@ def _draco_meteor_levels() -> dict[str, int]:
     return levels
 
 
+def _array_index(path: str) -> dict[str, str]:
+    # Scan the large headers once rather than rescanning for each species.
+    index = {}
+    for match in re.finditer(r"(?:static\s+)?const\s+(?:u16|struct LevelUpMove)\s+(\w+)\[\]\s*=\s*\{.*?\};", _read(path), re.S):
+        index.setdefault(match[1], match[0])
+    return index
+
+
 def load_species_data() -> list[dict[str, object]]:
     draco_levels = _draco_meteor_levels()
-    level_up = _read("level_up_learnsets/gen_9.h")
-    egg_moves = _read("egg_moves.h")
-    teachable = _read("teachable_learnsets.h")
+    level_up = _array_index("level_up_learnsets/gen_9.h")
+    egg_moves = _array_index("egg_moves.h")
+    teachable = _array_index("teachable_learnsets.h")
     return [
         {
             "species_id": species["species_id"],
             "draco_level": draco_levels.get(species["species_id"].upper()),
             "species_number": species["species_number"],
-            "egg_move_reference": extract_move_array(egg_moves, species["egg_move_reference"], required=False),
-            "teachable_reference": extract_move_array(teachable, species["teachable_reference"]),
-            "levelup_reference": extract_level_up_moves(level_up, species["levelup_reference"]),
+            "egg_move_reference": extract_move_array(egg_moves.get(species["egg_move_reference"], ""), species["egg_move_reference"], required=False),
+            "teachable_reference": extract_move_array(teachable.get(species["teachable_reference"], ""), species["teachable_reference"]),
+            "levelup_reference": extract_level_up_moves(level_up.get(species["levelup_reference"], ""), species["levelup_reference"]),
         }
         for species in species_map_arr
     ]
 
 
+def _tech_tutor_unlocks() -> list[tuple[str, int, str]]:
+    """Only advertise arrays actually added by the in-game Tech Tutor."""
+    source = (REPO_ROOT / "src/pokemon.c").read_text()
+    body = source.split("static u16 GetNPCTutorMoveList(", 1)[1].split("\n}", 1)[0]
+    calls = re.findall(
+        r"(?:if\s*\(FlagGet\(FLAG_BADGE(\d+)_GET\)\)\s*)?"
+        r"moveCount\s*\+=\s*AddTutorMoves\(species, moves, (gTechTutor\w+),",
+        body,
+    )
+    if not calls or len(calls) != body.count("AddTutorMoves("):
+        raise ValueError("Review Tech Tutor unlocks in GetNPCTutorMoveList")
+    result = []
+    for badge, symbol in calls:
+        if not badge and symbol != "gTechTutorAlways":
+            raise ValueError(f"Missing badge condition for {symbol}")
+        result.append((teachable_categories.tech_tutor_str, int(badge or 0), symbol))
+    return result
+
+
 def load_teachable_mappings() -> list[dict[str, object]]:
     tutor_content = _read("center_tutor_moves.h")
     definitions = [
+        *_tech_tutor_unlocks(),
         (teachable_categories.tutor_str, 0, "gPreGym1Tutor"),
         (teachable_categories.restricted_tutor_str, 0, "gPreGym1TutorRestricted"),
-        (teachable_categories.tech_tutor_str, 0, "gTechTutorAlways"),
         (teachable_categories.tutor_str, 1, "gPreGym2Tutor"),
         (teachable_categories.restricted_tutor_str, 1, "gPreGym2TutorRestricted"),
-        (teachable_categories.tech_tutor_str, 1, "gTechTutor1Badge"),
         (teachable_categories.tutor_str, 2, "gPreGym3Tutor"),
         (teachable_categories.restricted_tutor_str, 2, "gPreGym3TutorRestricted"),
-        (teachable_categories.tech_tutor_str, 2, "gTechTutor2Badge"),
         (teachable_categories.tutor_str, 3, "gPreGym4Tutor"),
         (teachable_categories.restricted_tutor_str, 3, "gPreGym4TutorRestricted"),
-        (teachable_categories.tech_tutor_str, 3, "gTechTutor3Badge"),
         (teachable_categories.tutor_str, 4, "gPreGym5Tutor"),
         (teachable_categories.restricted_tutor_str, 4, "gPreGym5TutorRestricted"),
         (teachable_categories.tutor_str, 5, "gPreGym6Tutor"),
@@ -118,11 +142,15 @@ def load_teachable_mappings() -> list[dict[str, object]]:
         }
         for category, badges, symbol in definitions
     ]
+    catalog = (REPO_ROOT / "include/constants/tms_hms.h").read_text()
+    active = {_display_move(move) for move in re.findall(r"^\s*F\((\w+)\)", catalog, re.M)}
+    if not active:
+        raise ValueError("TM catalog not found")
     mappings.extend(
         {
             "type": teachable_categories.tms_str,
             "num_badges": entry["num_badges"],
-            "data": entry["tms"],
+            "data": [move for move in entry["tms"] if move in active],
         }
         for entry in tm_map
     )

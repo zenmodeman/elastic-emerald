@@ -38,7 +38,7 @@ Inspect relevant map or species files only when the requested change requires th
 
 Use the normalized `(Encounter Location, Encounter Type)` pair from Columns A and B as the row identity. Add aliases to `LOCATION_MAPS` only when the displayed wording genuinely has multiple accepted forms, and add each intentionally automated pair to `AUTOMATED_ROWS`.
 
-Automate only Column C in `EncountersUnreleased`. Preserve Columns A, B, and D and never update the released `Encounters` worksheet. Preserve the existing Non-Monotype and Monotype layout and colored `Mono-*` labels.
+Update only Column C on existing rows in `EncountersUnreleased`. Preserve existing Columns A, B, and D and never update the released `Encounters` worksheet. Preserve the existing Non-Monotype and Monotype layout and colored `Mono-*` labels.
 
 Map encounter types as follows:
 
@@ -57,6 +57,8 @@ Do not create Surfing or Super Rod rows merely because their data exists in sour
 4. Check for duplicate map headers and confirm first-match behavior remains correct.
 5. Run the static verification below.
 
+Use `_scripted_rows` for gifts and NPC trades. Check map scripts for eligibility, random pools and Monotype exceptions, and `src/data/trade.h` for the exchange. Missing configured trade rows append in A–C. Verify live differences with `--check`. The shared `python -m tools.elastic_emerald_helpers.refresh_unreleased` command checks all three Unreleased tabs and requires `--apply` to write.
+
 ## Verify statically
 
 Run from the repository root:
@@ -72,9 +74,13 @@ Compare the direct and module audit outputs when import behavior changes. Inspec
 
 Only run the spreadsheet updater without `--dry-run` when spreadsheet writes are within the request. Report the worksheet and number of cells updated.
 
+Fit changed descriptions after the value batch with `spreadsheet_layout.fit_rows`. Preserve the row height needed by authored notes.
+
 ## Current implementation and maintenance notes
 
 Keep progression policy separate from source-derived encounter contents. The encounter audit and spreadsheet helper share an interpretation of the source, but the source alone cannot establish which locations or methods a player can reach at a particular point.
+
+Sweet Scent passes its 50% double-battle chance directly to the immediate ordinary land or water encounter; it never persists into a later encounter. Roamers and Battle Frontier special encounters retain their separate single-battle paths.
 
 ## Source map
 
@@ -110,7 +116,7 @@ When replacing Monotype padding, reuse the established [padding targets](../../d
 
 The normalized `(Encounter Location, Encounter Type)` pair in Columns A and B identifies a row. `LOCATION_MAPS` handles accepted location names and aliases; `AUTOMATED_ROWS` identifies the pairs included in automation.
 
-Automate only Column C in `EncountersUnreleased`. Columns A, B, and D retain their authored content, and the released `Encounters` tab remains a historical record. The rendered text keeps the Non-Monotype/Monotype layout and colored `Mono-*` labels.
+Update only Column C on existing rows in `EncountersUnreleased`. Columns A, B, and D retain their authored content, and the released `Encounters` tab remains a historical record. The rendered text keeps the Non-Monotype/Monotype layout and colored `Mono-*` labels.
 
 | Encounter type | Interpretation at the documented progression point |
 | --- | --- |

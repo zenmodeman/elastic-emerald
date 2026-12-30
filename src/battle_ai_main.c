@@ -6978,7 +6978,8 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER) || IsOnPlayerSide(battlerAtk))
                 canSteal = TRUE;
 
-            if (canSteal && aiData->items[battlerAtk] == ITEM_NONE
+            if (canSteal && !IsResourceModeWildMoveStealBlocked()
+             && aiData->items[battlerAtk] == ITEM_NONE
              && aiData->items[battlerDef] != ITEM_NONE
              && CanBattlerGetOrLoseItem(battlerDef, battlerAtk, aiData->items[battlerDef])
              && CanBattlerGetOrLoseItem(battlerAtk, battlerDef, aiData->items[battlerDef])

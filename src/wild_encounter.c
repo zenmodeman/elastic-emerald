@@ -68,7 +68,6 @@ bool8 IsAbilityAllowingEncounter(u8 level);
 
 EWRAM_DATA static u8 sWildEncountersDisabled = 0;
 EWRAM_DATA static u32 sFeebasRngValue = 0;
-EWRAM_DATA static u8 sSweetScentDoubleChance = 0;
 EWRAM_DATA bool8 gIsFishingEncounter = 0;
 EWRAM_DATA bool8 gIsSurfingEncounter = 0;
 EWRAM_DATA u8 gChainFishingDexNavStreak = 0;
@@ -807,7 +806,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 // try a regular wild land encounter
                 if (TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
                 {
-                    if (TryDoDoubleWildBattle())
+                    if (TryDoDoubleWildBattle(0))
                     {
                         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
                         TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
@@ -852,7 +851,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 if (TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo, WILD_AREA_WATER, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
                 {
                     gIsSurfingEncounter = TRUE;
-                    if (TryDoDoubleWildBattle())
+                    if (TryDoDoubleWildBattle(0))
                     {
                         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
                         TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo, WILD_AREA_WATER, WILD_CHECK_KEEN_EYE);
@@ -941,7 +940,7 @@ void RockSmashWildEncounter(void)
         }
         else if (TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
         {
-            if (TryDoDoubleWildBattle())
+            if (TryDoDoubleWildBattle(0))
             {
                 struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
                 TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
@@ -963,6 +962,22 @@ void RockSmashWildEncounter(void)
     {
         gSpecialVar_Result = FALSE;
     }
+}
+
+static void StartSweetScentWildBattle(const struct WildPokemonInfo *wildMonInfo, enum WildPokemonArea area)
+{
+    if (TryDoDoubleWildBattle(50))
+    {
+        struct Pokemon firstMon = gParties[B_TRAINER_OPPONENT_A][0];
+        if (TryGenerateWildMon(wildMonInfo, area, 0))
+        {
+            gParties[B_TRAINER_OPPONENT_A][1] = firstMon;
+            BattleSetup_StartDoubleWildBattle();
+            return;
+        }
+        gParties[B_TRAINER_OPPONENT_A][0] = firstMon;
+    }
+    BattleSetup_StartWildBattle();
 }
 
 bool8 SweetScentWildEncounter(void)
@@ -1015,12 +1030,16 @@ bool8 SweetScentWildEncounter(void)
                 return TRUE;
             }
 
+            const struct WildPokemonInfo *wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
             if (DoMassOutbreakEncounterTest() == TRUE)
-                SetUpMassOutbreakEncounter(0);
-            else
-                TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, 0);
+            {
+                if (!SetUpMassOutbreakEncounter(0))
+                    return FALSE;
+            }
+            else if (!TryGenerateWildMon(wildMonInfo, WILD_AREA_LAND, 0))
+                return FALSE;
 
-            BattleSetup_StartWildBattle();
+            StartSweetScentWildBattle(wildMonInfo, WILD_AREA_LAND);
             return TRUE;
         }
         else if (MetatileBehavior_IsWaterWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
@@ -1038,8 +1057,10 @@ bool8 SweetScentWildEncounter(void)
                 return TRUE;
             }
 
-            TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo, WILD_AREA_WATER, 0);
-            BattleSetup_StartWildBattle();
+            const struct WildPokemonInfo *wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
+            if (!TryGenerateWildMon(wildMonInfo, WILD_AREA_WATER, 0))
+                return FALSE;
+            StartSweetScentWildBattle(wildMonInfo, WILD_AREA_WATER);
             return TRUE;
         }
     }
@@ -1391,15 +1412,9 @@ static void ApplyCleanseTagEncounterRateMod(u32 *encRate)
         *encRate = *encRate * 2 / 3;
 }
 
-void SetSweetScentDoubleBattleChance(u8 chance)
-{
-    sSweetScentDoubleChance = chance;
-}
-
-bool8 TryDoDoubleWildBattle(void)
+bool8 TryDoDoubleWildBattle(u8 extraChance)
 {
     u32 randResult;
-    u32 sweetScentOdds;
 
     if (GetSafariZoneFlag()
       || (WE_DOUBLE_WILD_REQUIRE_2_MONS == TRUE && GetMonsStateToDoubles() != PLAYER_HAS_TWO_USABLE_MONS))
@@ -1411,11 +1426,8 @@ bool8 TryDoDoubleWildBattle(void)
         return TRUE;
 
     randResult = Random() % 100 + 1;
-    sweetScentOdds = sSweetScentDoubleChance;
-    sSweetScentDoubleChance = 0;
-
     if ((WE_DOUBLE_WILD_CHANCE != 0 && randResult <= WE_DOUBLE_WILD_CHANCE)
-     || (sweetScentOdds != 0 && randResult <= sweetScentOdds))
+     || (extraChance != 0 && randResult <= extraChance))
         return TRUE;
 
     return FALSE;

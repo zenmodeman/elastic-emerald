@@ -508,9 +508,10 @@ struct LostItem
     enum Item originalItem;
     u16 stolen:1;
     u16 restoreAfterBattle:1;
-    u16 wildItemPending:1;
+    u16 wildItemStolen:1;
     u16 originalSource:2;
     u16 foundAfterBattle:1;
+    u16 stoleTrainerItem:1;
 };
 
 struct BattleVideo {

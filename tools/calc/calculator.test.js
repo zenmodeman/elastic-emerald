@@ -104,6 +104,25 @@ test('Elastic-tests: Big Pecks preserves physical Defense boosts and Reflect on 
   assert.equal(hitCrit(normal, screen), hitCrit(normal));
 });
 
+test('Elastic-tests: Electro Ball interpolates effective Speed ratios and caps at 150 power', () => {
+  const defender = {name:'Wobbuffet', nature:'Serious', evs:{spe:0}, ivs:{spe:0}};
+  const result = hit('Electro Ball', {name:'Wobbuffet', nature:'Serious', evs:{spe:0}, ivs:{spe:0}}, defender);
+  assert.equal(result.rawDesc.moveBP, 60);
+  const slower = hit('Electro Ball', {name:'Wobbuffet', item:'Iron Ball'}, defender);
+  assert.ok(slower.rawDesc.moveBP > 40 && slower.rawDesc.moveBP < 60);
+  const faster = hit('Electro Ball', {name:'Deoxys-Speed', item:'Choice Scarf'}, defender);
+  assert.equal(faster.rawDesc.moveBP, 150);
+});
+
+test('Elastic-tests: Punishment bypasses Defense stages except for Big Pecks', () => {
+  const normal = {ability:'Keen Eye'};
+  const guard = {ability:'Big Pecks'};
+  assert.ok(max('Punishment', {}, {...normal, boosts:{def:2}}) > max('Punishment', {}, normal));
+  assert.ok(max('Punishment', {}, {...normal, boosts:{def:2}}) > max('Punishment', {}, {...guard, boosts:{def:2}}));
+  assert.equal(max('Punishment', {}, {...normal, boosts:{def:-2}}), max('Punishment', {}, normal));
+  assert.ok(max('Punishment', {}, {...guard, boosts:{def:-2}}) > max('Punishment', {}, guard));
+});
+
 test('Elastic-tests: Mystic and Solar Core require the right type or weather', () => {
   const mystic = {ability:'Mystic'};
   const solar = {ability:'Solar Core'};

@@ -14,15 +14,11 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.elastic_emerald_helpers.source_data import REPO_ROOT
+from tools.elastic_emerald_helpers.spreadsheet_layout import fit_rows
 
 TAG_COLUMN = 6  # F
 ITEM_COLUMN = 3  # C
 TAG_HEADER = "Automation Tag"
-ITEM_DISPLAY_OVERRIDES = {
-    "ITEM_TM_CUT": ("TM78 Cut", "TM78 Cut"),
-    "ITEM_TM_HELPING_HAND": ("TM09 Helping Hand", "TM09 Helping Hand"),
-    "ITEM_TM_ROCK_TOMB": ("TM39 Rock Tomb", "TM39 Rock Tomb"),
-}
 
 
 @dataclass(frozen=True)
@@ -46,6 +42,23 @@ def _normalize(value: str) -> str:
 
 # These tags cover rows with stable, structured source anchors. Scripted rewards
 # whose prose describes progression or mode branches remain intentionally untagged.
+ADDITIONAL_ROWS = (
+    BootstrapTag("Birch's Lab", "Gift after receiving your starter", "script-items|data/maps/LittlerootTown_ProfessorBirchsLab/scripts.pory|Littleroot_GetStarterOption"),
+    BootstrapTag("Oldale Ruins 1F", "Ground Item (TM)", "map-items|OldaleRuins_1F|FLAG_ITEM_OLDALE_RUINS_1F_TM_TORMENT"),
+    BootstrapTag("Dewford Town", "Fisherman Gift", "script-items|data/maps/DewfordTown/scripts.pory|DewfordTown_EventScript_GoodRod_Fisherman"),
+    BootstrapTag("Dewford Gym", "Gym TM", "script-items|data/maps/DewfordTown_Gym/scripts.pory|DewfordTown_Gym_EventScript_GiveLowKick"),
+    BootstrapTag("Granite Cave 1F", "Hiker Gift", "script-items|data/maps/GraniteCave_1F/scripts.pory|GraniteCave_1F_EventScript_Hiker"),
+    BootstrapTag("Route 109 Beach", "Ground Item near Chandler", "map-items|Route109|FLAG_ITEM_ROUTE_109_CHILLING_WATER"),
+    BootstrapTag("Route 109 Beach", "Hidden Items", "map-items|Route109|FLAG_HIDDEN_ITEM_ROUTE_109_RASH_MINT,FLAG_HIDDEN_ITEM_ROUTE_109_BOTTLE_CAP,FLAG_HIDDEN_ITEM_ROUTE_109_GREAT_BALL,FLAG_HIDDEN_ITEM_ROUTE_109_PP_UP,FLAG_HIDDEN_ITEM_ROUTE_109_ABILITY_CAPSULE"),
+    BootstrapTag("Route 109 Beach", "Girl by the sandcastle", "script-items|data/maps/Route109/scripts.raw.inc|Route109_EventScript_SoftSandGirl"),
+    BootstrapTag("Route 109 Beach", "Edmond reward (double battle only)", "script-items|data/maps/Route109/scripts.pory|Route109_EventScript_EdmondDefeated"),
+    BootstrapTag("Route 109 Beach", "Cassia reward after defeating all beach and Seashore House trainers. Before badge 3 in Restricted Mode.", "script-items|data/maps/Route109/scripts.pory|Route109_EventScript_Cassia"),
+    BootstrapTag("Route 109 Seashore House", "Johanna battle reward", "script-items|data/maps/Route109_SeashoreHouse/scripts.pory|Route109_SeashoreHouse_EventScript_JohannaReward"),
+    BootstrapTag("Route 109 Seashore House", "Owner gift after defeating all three trainers", "script-items|data/maps/Route109_SeashoreHouse/scripts.pory|Route109_SeashoreHouse_EventScript_DefeatedTrainers"),
+    BootstrapTag("Route 109 Seashore House", "Owner sells for ₽300 each after the gift", "script-items|data/maps/Route109_SeashoreHouse/scripts.pory|Route109_SeashoreHouse_EventScript_BuySodaPop"),
+)
+
+
 BOOTSTRAP_TAGS = (
     BootstrapTag("Player's Room / Pokemon Center", "Default PC Items", "item-array|src/player_pc.c|sNewGamePCItems"),
     BootstrapTag("Birch's Lab", "Held Item on Starter", "held-item|data/maps/LittlerootTown_ProfessorBirchsLab/scripts.pory|givemon"),
@@ -99,7 +112,7 @@ BOOTSTRAP_TAGS = (
     BootstrapTag("Route 116", "Camper battle reward and Ground Item", "gift-and-map|data/maps/Route116/scripts.pory|Route116_EventScript_Elias|Route116|FLAG_ITEM_ROUTE_116_ABILITY_CAPSULE"),
     BootstrapTag("Granite Cave 1F", "Gift from Black Belts The rightmost Black Belt can only be fought after beating Brawly and the other two Black Belts.", "script-items|data/maps/GraniteCave_1F/scripts.pory|GraniteCave_1F_ProtectivePad_Kenji,GraniteCave_1F_MuscleBand_Daichi,GraniteCave_1F_BlackBelt_Leader_Ryuji"),
     BootstrapTag("Granite Cave: Steven's Room", "Ground Item and gift from Steven", "gift-and-map|data/maps/GraniteCave_StevensRoom/scripts.pory|Steven_Gives_Tera_Orb|GraniteCave_StevensRoom|FLAG_ITEM_GRANITE_ROCK_GEMS"),
-)
+) + ADDITIONAL_ROWS
 
 
 def _generic_tag(mapping: BootstrapTag, counters: dict[tuple[str, str], int]) -> str:
@@ -170,9 +183,11 @@ def _item_names() -> dict[str, tuple[str, str]]:
 
 
 def _display_item_name(item: str, pluralize: bool, names: dict[str, tuple[str, str]]) -> str:
-    singular, plural = ITEM_DISPLAY_OVERRIDES.get(item, names.get(item, (item.removeprefix("ITEM_").replace("_", " ").title(), "")))
+    singular, plural = names.get(item, (item.removeprefix("ITEM_").replace("_", " ").title(), ""))
+    if item.startswith("ITEM_TM_"):
+        return singular + " " + item.removeprefix("ITEM_TM_").replace("_", " ").title()
     if not pluralize:
-        return singular
+        return singular.replace("{PKMN}", "Pokémon")
     if not plural:
         if singular in {"Honey", "Luminous Moss"}:
             plural = singular
@@ -249,7 +264,7 @@ def _held_item(path: str, command: str, names: dict[str, tuple[str, str]]) -> st
 
 
 def _source_section(content: str, label: str) -> str:
-    pory = re.search(rf"(?:^|\n)\s*(?:script\s+)?{re.escape(label)}\s*\{{", content)
+    pory = re.search(rf"(?:^|\n)\s*(?:script(?:\((?:global|local)\))?\s+)?{re.escape(label)}\s*\{{", content)
     if pory:
         return _extract_braced_block(content, label)
     raw = re.search(rf"^{re.escape(label)}::\s*$", content, re.MULTILINE)
@@ -431,6 +446,16 @@ def _render_tag(location: str, tag: str, names: dict[str, tuple[str, str]]) -> s
     if source_tag is None:
         raise ValueError(f"unknown automation mapping for {location!r}: {tag}")
     rendered = _render_source(source_tag, names)
+    if key in {("rustboro city, cutter's house", "NPCGift1"), ("granite cave 1f", "NPCGift1")} or (
+        key[0] == "route 109 beach" and tag.startswith("TrainerReward")
+    ):
+        _, path, label = source_tag.split("|")
+        item, amounts = _expect_one_item(_script_item_occurrences(path, [label]), label)
+        modes = ("Monotype", "Non-Monotype")
+        if key[0] == "route 109 beach":
+            modes = ("Resource Mode (Monotype)", "Resource Mode (Non-Monotype)", "Without Resource Mode")
+        return "\n".join(f"{mode}: {_display_item(item, amount, names)}"
+                         for mode, amount in zip(modes, amounts, strict=True))
 
     if key == ("route 104, below petalburg woods", "HiddenItems1"):
         parts = source_tag.split("|")
@@ -531,14 +556,97 @@ def _bootstrap_tag(row: list[str]) -> str | None:
     return LEGACY_TAGS[matches[0].tag]
 
 
+# Each group follows an existing location/tag pair. Keep tag allocation independent
+# of play order so moving an acquisition never changes its identity.
+PROGRESSION_GROUPS = (
+    (("Birch's Lab", "StarterHeldItem"), (("Birch's Lab", "NPCGift2"),)),
+    (("Oldale Ruins 1F", "GroundItem1"), (("Oldale Ruins 1F", "GroundItem2"),)),
+    (("Petalburg Grove (below Petalburg City; requires Cut)", "GroundItem1"),
+     (("Dewford Town", "NPCGift1"),)),
+    (("Dewford Garden", "BerryPatches1"), (("Dewford Gym", "TrainerReward1"),)),
+    (("Route 106", "HiddenItem3"), (("Granite Cave 1F", "NPCGift1"),)),
+    (("Granite Cave: Steven's Room", "ItemAndGift1"), (
+        ("Route 109 Beach", "GroundItem1"),
+        ("Route 109 Beach", "HiddenItems1"),
+        ("Route 109 Beach", "NPCGift1"),
+        ("Route 109 Beach", "TrainerReward1"),
+        ("Route 109 Seashore House", "TrainerReward1"),
+        ("Route 109 Seashore House", "NPCGift1"),
+        ("Route 109 Seashore House", "NPCGift2"),
+        ("Route 109 Beach", "TrainerReward2"),  # Cassia requires the house trainers.
+    )),
+)
+
+
+def _progression_requests(sheet_id, values, names, inserted=None):
+    """Simulate each whole-row move so later indices match the Sheets batch."""
+    keys = [(_normalize(row[0]), row[5].strip()) if len(row) >= 6 else None for row in values]
+    additions = {(_normalize(m.location), LEGACY_TAGS[m.tag]): m for m in ADDITIONAL_ROWS}
+    requests = []
+    for (anchor, anchor_tag), group in PROGRESSION_GROUPS:
+        parent = (_normalize(anchor), anchor_tag)
+        if keys.count(parent) != 1:
+            raise ValueError(f"Missing or duplicate progression anchor: {parent}")
+        target = keys.index(parent) + 1
+        for location, tag in group:
+            key = (_normalize(location), tag)
+            mapping = additions.pop(key)
+            if keys.count(key) > 1:
+                raise ValueError(f"Duplicate acquisition: {key}")
+            if key in keys:
+                source = keys.index(key)
+                if source != target:
+                    requests.append({"moveDimension": {
+                        "source": {"sheetId": sheet_id, "dimension": "ROWS",
+                                   "startIndex": source, "endIndex": source + 1},
+                        "destinationIndex": target,
+                    }})
+                    keys.pop(source)
+                    if source < target:
+                        target -= 1
+                    keys.insert(target, key)
+                    print(f"Move {location} / {tag} from row {source + 1} to {target + 1}")
+            else:
+                if any(len(row) >= 2 and _normalize(row[0]) == key[0] and
+                       _normalize(row[1]) == _normalize(mapping.details) for row in values):
+                    raise ValueError(f"Review missing tag for {location} / {mapping.details}")
+                value = _render_tag(location, tag, names)
+                print(f"Insert row {target + 1}: {location} / {mapping.details} / {value} / {tag}")
+                requests.append({"insertDimension": {
+                    "range": {"sheetId": sheet_id, "dimension": "ROWS",
+                              "startIndex": target, "endIndex": target + 1},
+                    "inheritFromBefore": True,
+                }})
+                requests.append(_write_cells(sheet_id, target, 0, [location, mapping.details, value]))
+                requests.append(_write_cells(sheet_id, target, 5, [tag]))
+                if inserted is not None:
+                    inserted.add(key)
+                keys.insert(target, key)
+            target += 1
+    if additions:
+        raise ValueError(f"Missing progression placement for {list(additions)}")
+    return requests
+
+
+def _write_cells(sheet_id, row, column, texts):
+    return {"updateCells": {
+        "start": {"sheetId": sheet_id, "rowIndex": row, "columnIndex": column},
+        "rows": [{"values": [{"userEnteredValue": {"stringValue": text}} for text in texts]}],
+        "fields": "userEnteredValue",
+    }}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--credentials", type=Path, default=os.environ.get("ELASTIC_EMERALD_GOOGLE_CREDENTIALS", Path(__file__).with_name("SecretKey.json")))
     parser.add_argument("--workbook", default="Pokemon Elastic Emerald Spreadsheet")
-    parser.add_argument("--worksheet", default="ItemAcquisitionUnreleased")
+    parser.add_argument("--worksheet", default="ItemAcquisitionUnreleased", choices=["ItemAcquisitionUnreleased"])
     parser.add_argument("--initialize-tags", action="store_true", help="populate Column F tags for recognized current rows")
     parser.add_argument("--dry-run", action="store_true", help="read the sheet and print proposed changes without writing")
+    parser.add_argument("--check", action="store_true", help="compare live cells without writing and exit 1 on differences")
     args = parser.parse_args()
+    if args.check and args.dry_run:
+        parser.error("choose either --check or --dry-run")
     if not args.credentials.is_file():
         parser.error(f"credentials file not found: {args.credentials}")
 
@@ -564,6 +672,9 @@ def main() -> None:
         if args.dry_run:
             print(f"Tag updates: {len(requests)}; no spreadsheet changes made.")
             return
+        if args.check:
+            print(f"{args.worksheet}: {len(requests)} pending tag changes.")
+            raise SystemExit(int(bool(requests)))
         if not requests:
             print("No tag updates needed.")
             return
@@ -571,6 +682,7 @@ def main() -> None:
         print(f"Initialized {len(requests) - int(header_added)} automation tags in {args.worksheet}; Column C was untouched.")
         return
 
+    changed_keys = set()
     mapped = 0
     for row_number, row in enumerate(values, 1):
         tag = row[5].strip() if len(row) > 5 else ""
@@ -578,17 +690,32 @@ def main() -> None:
             continue
         rendered = _render_tag(row[0] if row else "", tag, names)
         mapped += 1
+        if row[2] == rendered:
+            continue
         if args.dry_run:
             print(f"row {row_number} [{tag}]\n{rendered}\n")
         else:
-            requests.append({"range": f"C{row_number}", "values": [[rendered]]})
+            changed_keys.add((_normalize(row[0]), tag))
+            requests.append(_write_cells(sheet.id, row_number - 1, 2, [rendered]))
+
+    requests.extend(_progression_requests(sheet.id, values, names, changed_keys))
 
     if args.dry_run:
         print(f"Mapped rows: {mapped}; no spreadsheet changes made.")
         return
+    if args.check:
+        print(f"{args.worksheet}: {len(requests)} pending ranges.")
+        raise SystemExit(int(bool(requests)))
     if not requests:
-        raise ValueError("no tag or item updates generated")
-    sheet.batch_update(requests, value_input_option="RAW")
+        print("No item changes needed.")
+        return
+    workbook.batch_update({"requests": requests})
+    if changed_keys:
+        # Locate changed rows again after all inserts and whole-row moves.
+        updated = sheet.get("A:F")
+        rows = [i for i, row in enumerate(updated) if len(row) >= 6
+                and (_normalize(row[0]), row[5].strip()) in changed_keys]
+        fit_rows(workbook, sheet, updated, rows, 0, 3)
     print(f"Applied {len(requests)} updates in {args.worksheet}; mapped item rows: {mapped}.")
 
 
