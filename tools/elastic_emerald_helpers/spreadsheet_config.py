@@ -2260,13 +2260,13 @@ class TeachableCategories:
         
         self.tutor_str = "Move Tutor"
         self.tms_str = "TMs/HMs"
-        self.setup_tutor_str = "Setup Tutor"
+        self.restricted_tutor_str = "Restricted Tutor"
         self.tech_tutor_str = "Tech Tutor"
         self.display_order = [
             self.tms_str,
             self.tutor_str,
             self.tech_tutor_str,
-            self.setup_tutor_str
+            self.restricted_tutor_str
         ]
 
     def get_display_order(self):

@@ -65,9 +65,6 @@ script(local) UnionRoom_Finn {
     msgbox(format("I'm Finn, from Galar! Back home, our Zigzagoon are black and white. First time I saw a brown one here, I thought it had rolled in mud!"))
     msgbox(format("I'm looking for a Hoenn Zigzagoon or Linoone with an Effort Ribbon."))
     msgbox(format("The league automatically gives these ribbons out if you max out a Pokémon's Triumph Points."))
-    if (flag(FLAG_EV_MODE)) {
-        msgbox(format("But I hear someone gives them out for maxing out a Pokémon's effort values too."))
-    }
     msgbox(format("Fancy trading one for my Galarian Zigzagoon, Riff?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO) {
         return

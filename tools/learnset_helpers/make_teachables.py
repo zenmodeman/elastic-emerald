@@ -241,6 +241,8 @@ def main():
     with open(SOURCE_TEACHING_TYPES_JSON, "r") as source_fp:
         repo_teaching_types = json.load(source_fp)
 
+    # Follower lessons need species compatibility without a generic tutor menu entry.
+    repo_tutors = sorted(set(repo_tutors).union(special_movesets["compatibilityOnly"]))
     content = prepare_output(all_learnables, repo_tms, repo_tutors, special_movesets, repo_teaching_types, header)
     with open("./src/data/pokemon/teachable_learnsets.h", "w") as teachables_fp:
         teachables_fp.write(content)

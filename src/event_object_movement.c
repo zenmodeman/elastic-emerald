@@ -2634,13 +2634,45 @@ static enum FollowerGiftPool GetFollowerGiftPool(struct Pokemon *mon)
     }
 }
 
+// Unlisted species and forms share the default threshold. Compatibility
+// comes from the current form's types and generated teachable learnset.
+#define DEFAULT_DRACO_METEOR_THRESHOLD 50
+static const u8 sDracoMeteorLevelOverrides[NUM_SPECIES] =
+{
+    [SPECIES_NONE] = 0,
+};
+
+u32 GetFollowerDracoMeteorLevel(enum Species species)
+{
+    if (species >= NUM_SPECIES || !IsSpeciesOfType(species, TYPE_DRAGON)
+     || !CanLearnTeachableMove(species, MOVE_DRACO_METEOR))
+        return 0;
+    return sDracoMeteorLevelOverrides[species] ? sDracoMeteorLevelOverrides[species] : DEFAULT_DRACO_METEOR_THRESHOLD;
+}
+
+bool32 CanOfferFollowerDracoMeteor(struct Pokemon *mon)
+{
+    if (!GetMonData(mon, MON_DATA_EFFORT_RIBBON) || GetMonData(mon, MON_DATA_DRACO_UNLOCKED))
+        return FALSE;
+
+    u32 threshold = GetFollowerDracoMeteorLevel(GetMonData(mon, MON_DATA_SPECIES_OR_EGG));
+    return threshold && GetMonData(mon, MON_DATA_LEVEL) > threshold
+        && !MonKnowsMove(mon, MOVE_DRACO_METEOR)
+        && DoesMonMeetRestrictedTeachableMoveLevelCheck(mon, MOVE_DRACO_METEOR);
+}
+
 void RollFollowerGift(void)
 {
     struct Pokemon *mon = GetFirstLiveMon();
     enum FollowerGiftPool pool;
     bool8 pending = TRUE;
 
-    if (mon != &gParties[B_TRAINER_PLAYER][0] || GetMonData(mon, MON_DATA_FOLLOWER_GIFT))
+    if (mon != &gParties[B_TRAINER_PLAYER][0])
+        return;
+    if (!GetMonData(mon, MON_DATA_DRACO_PENDING) && CanOfferFollowerDracoMeteor(mon) && (Random() & 1))
+        SetMonData(mon, MON_DATA_DRACO_PENDING, &pending);
+
+    if (GetMonData(mon, MON_DATA_FOLLOWER_GIFT))
         return;
     pool = GetFollowerGiftPool(mon);
     if (pool == GIFT_POOL_COUNT || GetMonData(mon, MON_DATA_TRIUMPH) < sFollowerGiftPools[pool].minTriumph
@@ -2724,6 +2756,13 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
     ScriptJump(ctx, EventScript_FollowerEnd);
     if (TryReceiveFollowerGift(mon, ctx))
         return;
+    if (GetMonData(mon, MON_DATA_DRACO_PENDING) && CanOfferFollowerDracoMeteor(mon))
+    {
+        SetMonData(mon, MON_DATA_DRACO_PENDING, &(u8){FALSE});
+        gSpecialVar_0x8004 = mon - gParties[B_TRAINER_PLAYER];
+        ScriptCall(ctx, EventScript_FollowerDracoMeteor);
+        return;
+    }
     species = GetMonData(mon, MON_DATA_SPECIES);
     multi = GetMonData(mon, MON_DATA_FRIENDSHIP);
     if (multi > 80)

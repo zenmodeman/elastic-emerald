@@ -171,6 +171,8 @@ Register asynchronous party-selection specials with `waitstate=1` in `data/speci
 
 ## Tech and Pokémon Center tutor menus
 
+Center arrays ending in `TutorRestricted` are withheld in Restricted Mode, including the eight-badge League array. Keep badge mappings in `tools/elastic_emerald_helpers/source_data.py` aligned with the runtime gates. Keep follower-only lessons in `compatibilityOnly` in `special_movesets.json` so the generator can check compatibility without listing them in the generic tutor relearner. The moves spreadsheet uses the first eligible level (threshold plus one) and preserves independent level-up lessons.
+
 Both tutors use `src/move_center_tutor.c`. After `LoadMoveRelearnerMovesList` installs the default template, assign the tutor cursor callback before `ListMenuInit` runs it. Share description rendering through `DrawMoveMenuDescriptions`. Each menu owns its category icon and contest hearts, including on return from move replacement.
 
 Initialize `STR_VAR_3` with a terminated move label before expanding `gText_TeachWhichMoveToPkmn`. Expand and print through `gStringVar4`. An untouched string variable contains zero bytes, while the text engine expects `EOS` (0xFF). Expanding into an adjacent buffer can overwrite memory while reading back the prompt.
@@ -196,3 +198,7 @@ The Oldale Follow Me tutor uses a dedicated party action so the compatibility la
 Pokémon followers are enabled globally. The offline Union Room uses normal indoor follower rules. Keep space for the first live party Pokémon during scripted movement. Use `FLAG_TEMP_HIDE_FOLLOWER` only on maps that need to suppress it. Indoor sprites larger than 32×32 are already excluded by `UpdateFollowingPokemon`.
 
 Route the runtime party follower by `OBJ_EVENT_ID_FOLLOWER` to `EventScript_Follower` before looking up map templates or Trainer Hill opponents. Static overworld Pokémon keep their own map scripts.
+
+### Effort Ribbon and Draco Meteor
+
+Keep the Triumph ceremony before the Tier Mode deposit check. The pending scene, pending Draco Meteor offer and permanent unlock occupy the three former spare bits beside move 4 in Pokémon substructure 1. Keep the follower roll independent of gift availability and dispatch gifts first. Set species thresholds in `sDracoMeteorLevelOverrides` in `src/event_object_movement.c`. Zero uses the shared threshold of 50. Eligibility requires a higher level, current Dragon typing, teachable compatibility and the normal Restricted Mode teaching check. Keep the personal unlock in both level-up relearner queries.

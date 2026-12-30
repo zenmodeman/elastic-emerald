@@ -6,7 +6,7 @@ I was using tools/learnset_helpers/off_types_moves.md and its associated python 
 
 HMs: Cut, Flash, Rock Smash
 
-Normal TMs: Tera Blast, Body Slam (Norman), Helping Hand, Return, Hyper Voice, Secret Power, Pain Split, Recycle, Lucky Chant, Weather Ball, Terrain Pulse, Screech, Confide, Disable, Scary Face
+Normal TMs: Tera Blast, Body Slam (Norman), Helping Hand, Return, Hyper Voice, Secret Power, Pain Split, Recycle, Lucky Chant, Weather Ball, Terrain Pulse, Screech, Confide, Disable, Scary Face, Facade (extremely late)
 Fire TMs: Incinerate, Fire Punch, Temper Flare (Flannery), Burning Jealousy, Mystical Fire, Fire Blast, 
 Water TMs: Chilling Water, Dive, Waterfall (Juan), Hydro Pump
 Electric TMs: Thunder Wave, Electroweb, Parabolic Charge (Wattson), Thunder Punch, Wild Charge, Thunder, Eerie Impulse

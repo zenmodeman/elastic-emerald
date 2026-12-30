@@ -6,6 +6,10 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
+- **Commit # pending** Applied Center tutor restrictions through the League, preserved follower-only Draco Meteor compatibility and added Effort Ribbon levels to the moves spreadsheet.
+
+- **Commit # pending** Added the Triumph ribbon ceremony, Slateport’s one-time Ability Patch and follower Draco Meteor lessons with permanent relearning.
+
 - **Commit # pending** — Trainer AI temporarily respects revealed interception and retaliation moves, pauses decay on unopposed turns, and weighs damage lost to screen removal.
 
 Use **Commit # pending** until the implementation commit ID is verified, then replace the label with that ID.

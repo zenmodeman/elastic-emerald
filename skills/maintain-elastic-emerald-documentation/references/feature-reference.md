@@ -72,7 +72,7 @@ See [curated Tera types](../../../docs/gameplay/curated-tera-type-distribution.m
 
 ## Move services
 
-Pokemon Centers provide move tutoring, and the party menu provides direct level-up move relearning. Oldale's Tech House offers additional tutors, including alternate niche abilities.
+Pokemon Centers provide move tutoring, and the party menu provides direct level-up move relearning. Restricted Mode withholds selected Center lessons through the eight-badge League pool. Oldale's Tech House offers additional tutors, including alternate niche abilities.
 
 Resource Mode starts with three tutor and relearner points, or five for Monotype teams. Badges award further points, with extra support for depleted balances. When points run out, free tutoring requires the current Pokemon and its reachable evolutions to stay at one Tier Point or less; relearning uses a two-point threshold. Beedrill is exempt from both limits.
 
@@ -131,7 +131,7 @@ Custom areas and events include Petalburg Grove, Oldale Ruins, Sandfront, Rustbo
 
 Route 109's Cassia requires defeating the beach and Seashore House trainers, heals the party, and offers mode-dependent Power Herb rewards. Her encounter closes after badge three only in Restricted Mode. Rival 110 completion raises beach trainer levels by three. Edmond awards mode-dependent Water Gems after a paired battle.
 
-In singles and doubles, a Pokémon earns Triumph Points after a first-time trainer victory if it directly KOs an opponent no more than five levels below it. Each qualifying Pokémon earns one point per victory, or two if any qualifying KO exceeds the opponent level threshold while the Pokémon's current Triumph total is below the corresponding threshold. The level and Triumph pairs are (35, 4), (40, 8), (45, 12), (50, 16), and (55, 20). The cap is 30 and thus reaching it from zero takes at least 20 qualifying victories. Rematches and special battle formats remain ineligible. Reaching 30 points awards the Effort Ribbon if the Pokémon lacks it. Slateport still awards it for maxed EVs. Claiming the IV reward preserves the ribbon. At 30 points, the Pokémon Center helper maximizes up to 7 minus the Pokémon’s Max Tier Points in distinct, randomly chosen imperfect IVs. A successful claim marks the reward as claimed permanently. A Pokémon with six perfect IVs keeps its points.
+In singles and doubles, a Pokémon earns Triumph Points after a first-time trainer victory if it directly KOs an opponent no more than five levels below it. Each qualifying Pokémon earns one point per victory, or two if any qualifying KO exceeds the opponent level threshold while the Pokémon's current Triumph total is below the corresponding threshold. The level and Triumph pairs are (35, 4), (40, 8), (45, 12), (50, 16), and (55, 20). The cap is 30 and thus reaching it from zero takes at least 20 qualifying victories. Rematches and special battle formats remain ineligible. Reaching 30 points awards the Effort Ribbon if the Pokémon lacks it. The ribbon ceremony follows evolution and move learning. Showing a ribbon holder in Slateport earns one Ability Patch per save. Claiming the IV reward preserves the ribbon. At 30 points, the Pokémon Center helper maximizes up to 7 minus the Pokémon’s Max Tier Points in distinct, randomly chosen imperfect IVs. A successful claim marks the reward as claimed permanently. A Pokémon with six perfect IVs keeps its points.
 
 The Trainer School includes an AI-versus-AI demonstration and a one-time, Monotype-aware egg gift. The standard egg pool rolls Igglybuff, Toxel, Smoochum, or Bonsly with equal odds. Mono Rock receives Bonsly, and Mono Flying receives Gligar. 
 
@@ -154,6 +154,8 @@ MenuFly, designated HM users, HM deletion, party nicknaming, Box Link, and Poked
 The in-game clock supports time advancement, including eight-hour Pokemon Center rests. Egg hatching is faster and supports automatic boxing. Ordinary scripted gifts with unspecified IVs receive at least three perfect IVs.
 
 Split EXP becomes more generous with badges. With two participants, each receives 50%, 62.5%, 75%, 87.5%, and 100% at zero, two, four, six, and eight badges. A sole participant receives full EXP.
+
+A Dragon-type lead with an Effort Ribbon and Draco Meteor compatibility rolls independently every 256 steps above its species threshold (default 50). A successful 50% roll waits behind any pending item. Declining or canceling replacement allows future rolls. Learning Draco Meteor this way permanently adds it to that Pokémon’s level-one relearner pool whenever forgotten.
 
 An eligible lead has a 50% chance every 256 steps to have a gift ready. Talking to the follower selects the item. A full Bag leaves the gift pending for a fresh roll on the next interaction. Shuckle needs no Triumph Points. The other eligible species need 20. Resource Mode shares one limit across all rewards and finders in each pool. Heatmor and Flapple have independent allowances even when both find Salac Berries. See the [item acquisition skill](../../manage-elastic-emerald-item-acquisition/SKILL.md#ability-items-and-follower-gifts).
 

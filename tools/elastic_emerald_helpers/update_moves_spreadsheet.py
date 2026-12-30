@@ -63,11 +63,19 @@ def _cell_text(mon: dict[str, object], split: dict[str, object], mappings: list[
         level = level_info["level"]
         if split["min_level"] <= level <= split["max_level"]:
             grouped.setdefault(level, []).append(level_info["move"])
-    sections = [
-        f"{'Evo Move' if level == 0 else f'Level {level}'}: {', '.join(moves)}"
-        for level, moves in grouped.items()
-    ]
     teachable = set(mon["teachable_reference"])
+    draco_level = mon.get("draco_level")
+    if draco_level and "Draco Meteor" in teachable and split["min_level"] <= draco_level <= split["max_level"]:
+        grouped.setdefault(draco_level, [])
+    else:
+        draco_level = None
+    sections = []
+    for level, moves in sorted(grouped.items()):
+        if moves:
+            label = "Evo Move" if level == 0 else f"Level {level}"
+            sections.append(f"{label}: {', '.join(moves)}")
+        if level == draco_level:
+            sections.append(f"{level} (Effort Ribbon): Draco Meteor")
     for category in teachable_categories.display_order:
         mapping = next(
             (

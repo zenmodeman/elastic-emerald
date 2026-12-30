@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "field_specials.h"
 #include "overworld.h"
 #include "constants/game_stat.h"
@@ -279,6 +280,8 @@ TEST("Elastic-tests: Triumph awards the Effort Ribbon at the cap and claiming pr
     AwardBattleTriumphs();
 
     EXPECT_EQ(GetMonData(mon, MON_DATA_TRIUMPH), MAX_TRIUMPH_COUNT);
+    EXPECT(GetMonData(mon, MON_DATA_RIBBON_SCENE_PENDING));
+    EXPECT(!GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_RIBBON_SCENE_PENDING));
     EXPECT_EQ(GetGameStat(GAME_STAT_RECEIVED_RIBBONS), ribbons + 1);
     EXPECT(FlagGet(FLAG_SYS_RIBBON_GET));
     gSpecialVar_0x8004 = 0;
@@ -302,4 +305,44 @@ TEST("Elastic-tests: Triumph does not count an existing Effort Ribbon twice")
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_TRIUMPH), MAX_TRIUMPH_COUNT);
     EXPECT_EQ(ChosenMonHasEffortRibbon(), TRUE);
     EXPECT_EQ(GetGameStat(GAME_STAT_RECEIVED_RIBBONS), ribbons);
+}
+
+TEST("Elastic-tests: Follower Draco Meteor requires a compatible Dragon above its threshold")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+    FlagClear(FLAG_RESTRICTED_MODE);
+    CreateMon(mon, SPECIES_WOBBUFFET, MAX_LEVEL, 0, OTID_STRUCT_PLAYER_ID);
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(mon, MOVE_NONE, slot);
+
+    for (enum Species species = SPECIES_NONE + 1; species < NUM_SPECIES; species++)
+    {
+        if (!IsSpeciesEnabled(species))
+            continue;
+
+        u32 level = GetFollowerDracoMeteorLevel(species);
+        if (!IsSpeciesOfType(species, TYPE_DRAGON) || !CanLearnTeachableMove(species, MOVE_DRACO_METEOR))
+        {
+            EXPECT_EQ(level, 0);
+            continue;
+        }
+
+        EXPECT(level > 0 && level < MAX_LEVEL);
+        SetMonData(mon, MON_DATA_SPECIES, &species);
+        SetMonData(mon, MON_DATA_DRACO_UNLOCKED, &(u8){FALSE});
+        SetMonData(mon, MON_DATA_EFFORT_RIBBON, &(u8){TRUE});
+        SetMonData(mon, MON_DATA_LEVEL, &level);
+        EXPECT(!CanOfferFollowerDracoMeteor(mon));
+        level++;
+        SetMonData(mon, MON_DATA_LEVEL, &level);
+        EXPECT(CanOfferFollowerDracoMeteor(mon));
+        SetMonData(mon, MON_DATA_EFFORT_RIBBON, &(u8){FALSE});
+        EXPECT(!CanOfferFollowerDracoMeteor(mon));
+        SetMonData(mon, MON_DATA_EFFORT_RIBBON, &(u8){TRUE});
+        SetMonMoveSlot(mon, MOVE_DRACO_METEOR, 0);
+        EXPECT(!CanOfferFollowerDracoMeteor(mon));
+        SetMonMoveSlot(mon, MOVE_NONE, 0);
+        SetMonData(mon, MON_DATA_DRACO_UNLOCKED, &(u8){TRUE});
+        EXPECT(!CanOfferFollowerDracoMeteor(mon));
+    }
 }

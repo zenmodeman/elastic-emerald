@@ -2522,6 +2522,15 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_ITEM_SOURCE:
             retVal = GetSubstruct0(boxMon)->itemSource;
             break;
+        case MON_DATA_RIBBON_SCENE_PENDING:
+            retVal = GetSubstruct1(boxMon)->ribbonScenePending;
+            break;
+        case MON_DATA_DRACO_PENDING:
+            retVal = GetSubstruct1(boxMon)->dracoPending;
+            break;
+        case MON_DATA_DRACO_UNLOCKED:
+            retVal = GetSubstruct1(boxMon)->dracoUnlocked;
+            break;
         case MON_DATA_FOLLOWER_GIFT:
             retVal = GetSubstruct0(boxMon)->followerGiftPending;
             break;
@@ -2963,6 +2972,15 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         }
         case MON_DATA_ITEM_SOURCE:
             SET8(GetSubstruct0(boxMon)->itemSource);
+            break;
+        case MON_DATA_RIBBON_SCENE_PENDING:
+            SET8(GetSubstruct1(boxMon)->ribbonScenePending);
+            break;
+        case MON_DATA_DRACO_PENDING:
+            SET8(GetSubstruct1(boxMon)->dracoPending);
+            break;
+        case MON_DATA_DRACO_UNLOCKED:
+            SET8(GetSubstruct1(boxMon)->dracoUnlocked);
             break;
         case MON_DATA_FOLLOWER_GIFT:
             SET8(GetSubstruct0(boxMon)->followerGiftPending);
@@ -5348,51 +5366,55 @@ static u16 GetCenterTutorMoveList(enum Species species, u16 *moves)
 
     moveCount += AddTutorMoves(species, moves, gPreGym1Tutor, ARRAY_COUNT(gPreGym1Tutor), moveCount);
     if (!FlagGet(FLAG_RESTRICTED_MODE))
-        moveCount += AddTutorMoves(species, moves, gPreGym1TutorSetup, ARRAY_COUNT(gPreGym1TutorSetup), moveCount);
+        moveCount += AddTutorMoves(species, moves, gPreGym1TutorRestricted, ARRAY_COUNT(gPreGym1TutorRestricted), moveCount);
     if (FlagGet(FLAG_BADGE01_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym2Tutor, ARRAY_COUNT(gPreGym2Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym2TutorSetup, ARRAY_COUNT(gPreGym2TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym2TutorRestricted, ARRAY_COUNT(gPreGym2TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE02_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym3Tutor, ARRAY_COUNT(gPreGym3Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym3TutorSetup, ARRAY_COUNT(gPreGym3TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym3TutorRestricted, ARRAY_COUNT(gPreGym3TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE03_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym4Tutor, ARRAY_COUNT(gPreGym4Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym4TutorSetup, ARRAY_COUNT(gPreGym4TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym4TutorRestricted, ARRAY_COUNT(gPreGym4TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE04_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym5Tutor, ARRAY_COUNT(gPreGym5Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym5TutorSetup, ARRAY_COUNT(gPreGym5TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym5TutorRestricted, ARRAY_COUNT(gPreGym5TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE05_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym6Tutor, ARRAY_COUNT(gPreGym6Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym6TutorSetup, ARRAY_COUNT(gPreGym6TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym6TutorRestricted, ARRAY_COUNT(gPreGym6TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE06_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym7Tutor, ARRAY_COUNT(gPreGym7Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym7TutorSetup, ARRAY_COUNT(gPreGym7TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym7TutorRestricted, ARRAY_COUNT(gPreGym7TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE07_GET))
     {
         moveCount += AddTutorMoves(species, moves, gPreGym8Tutor, ARRAY_COUNT(gPreGym8Tutor), moveCount);
         if (!FlagGet(FLAG_RESTRICTED_MODE))
-            moveCount += AddTutorMoves(species, moves, gPreGym8TutorSetup, ARRAY_COUNT(gPreGym8TutorSetup), moveCount);
+            moveCount += AddTutorMoves(species, moves, gPreGym8TutorRestricted, ARRAY_COUNT(gPreGym8TutorRestricted), moveCount);
     }
     if (FlagGet(FLAG_BADGE08_GET))
+    {
         moveCount += AddTutorMoves(species, moves, gEliteFourTutor, ARRAY_COUNT(gEliteFourTutor), moveCount);
+        if (!FlagGet(FLAG_RESTRICTED_MODE))
+            moveCount += AddTutorMoves(species, moves, gEliteFourTutorRestricted, ARRAY_COUNT(gEliteFourTutorRestricted), moveCount);
+    }
     if (FlagGet(FLAG_IS_CHAMPION))
         moveCount += AddTutorMoves(species, moves, gLegacyTutor, ARRAY_COUNT(gLegacyTutor), moveCount);
 

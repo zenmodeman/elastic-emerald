@@ -27,8 +27,9 @@
       "MOVE_VOLT_TACKLE",
       "MOVE_ZIPPY_ZAP"
     ],
-  "extraTutors":
+  "extraTutors": [],
+  "compatibilityOnly":
     [
-      
+      "MOVE_DRACO_METEOR"
     ]
 }

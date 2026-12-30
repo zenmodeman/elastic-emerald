@@ -1231,6 +1231,10 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
     if (species == SPECIES_EGG)
         return 0;
 
+    // The follower lesson acts as a personal level-one move, even after evolution.
+    if (GetBoxMonData(mon, MON_DATA_DRACO_UNLOCKED) && !BoxMonKnowsMove(mon, MOVE_DRACO_METEOR))
+        moves[numMoves++] = MOVE_DRACO_METEOR;
+
     u32 level = (P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL : GetLevelFromBoxMonExp(mon));
     do
     {
@@ -1250,7 +1254,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
                 if (learnset[i].move == moves[j])
                     alreadyInList = TRUE;
             }
-            if (!alreadyInList)
+            if (!alreadyInList && numMoves < MAX_RELEARNER_MOVES)
                 moves[numMoves++] = learnset[i].move;
         }
 
@@ -1401,6 +1405,9 @@ static bool32 HasRelearnerLevelUpMoves(struct BoxPokemon *boxMon)
 
     if (species == SPECIES_EGG)
         return FALSE;
+
+    if (GetBoxMonData(boxMon, MON_DATA_DRACO_UNLOCKED) && !BoxMonKnowsMove(boxMon, MOVE_DRACO_METEOR))
+        return TRUE;
 
     u32 level = (P_ENABLE_ALL_LEVEL_UP_MOVES == TRUE) ? MAX_LEVEL : GetLevelFromBoxMonExp(boxMon);
 

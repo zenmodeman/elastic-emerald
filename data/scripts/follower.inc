@@ -20,6 +20,21 @@ EventScript_FollowerEnd::
 	release
 	end
 
+EventScript_FollowerDracoMeteor::
+	waitmoncry
+	msgbox Follower_Text_DracoMeteor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Follower_DracoMeteorDone
+	fadescreen FADE_TO_BLACK
+	special TeachFollowerDracoMeteor
+Follower_DracoMeteorDone:
+	return
+
+Follower_Text_DracoMeteor:
+	.string "{STR_VAR_1} is pumped at how\n"
+	.string "strong it's become.\p"
+	.string "It feels ready to call down a meteor!\p"
+	.string "Teach it Draco Meteor?$"
+
 EventScript_FollowerLovesYou::
 	applymovement OBJ_EVENT_ID_FOLLOWER, ContestHall_Movement_Heart
 	waitmovement OBJ_EVENT_ID_FOLLOWER

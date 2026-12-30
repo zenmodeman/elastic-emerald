@@ -7756,6 +7756,23 @@ void ChooseMonForTradingBoard(enum PartyMenuType menuType, MainCallback callback
     InitPartyMenu(menuType, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, callback);
 }
 
+static void CB2_ReturnFromFollowerDracoMeteor(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    if (MonKnowsMove(mon, MOVE_DRACO_METEOR))
+        SetMonData(mon, MON_DATA_DRACO_UNLOCKED, &(u8){TRUE});
+    CB2_ReturnToFieldContinueScriptPlayMapMusic();
+}
+
+void TeachFollowerDracoMeteor(void)
+{
+    gSpecialVar_0x8005 = MOVE_DRACO_METEOR;
+    gSpecialVar_ItemId = ITEM_NONE;
+    gPartyMenu.slotId = gSpecialVar_0x8004;
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_MOVE_TUTOR,
+                  TRUE, PARTY_MSG_NONE, TryTutorSelectedMon, CB2_ReturnFromFollowerDracoMeteor);
+}
+
 void ChooseMonForFollowMeTutor(void)
 {
     gSpecialVar_0x8005 = MOVE_FOLLOW_ME;

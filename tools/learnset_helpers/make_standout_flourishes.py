@@ -327,7 +327,7 @@ def tutor_badges() -> tuple[dict[str, str], dict[str, int]]:
         elif name.startswith("gPreGym"):
             badge = int(re.search(r"gPreGym(\d+)", name).group(1)) - 1
             label = f"Center Tutor (before Gym {badge + 1})"
-        elif name == "gEliteFourTutor":
+        elif name in ("gEliteFourTutor", "gEliteFourTutorRestricted"):
             badge, label = 8, "Center Tutor (League)"
         elif name == "gLegacyTutor":
             badge, label = 9, "Legacy Tutor"

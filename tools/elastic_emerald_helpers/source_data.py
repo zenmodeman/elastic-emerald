@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from tools.learnset_helpers.type_move_report import DEFAULT_SPECIES_DIR, load_species_info
+
 from .spreadsheet_config import species_map_arr, teachable_categories, tm_map
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -43,13 +45,34 @@ def _display_move(move: str) -> str:
     return move.removeprefix("MOVE_").replace("_", " ").title()
 
 
+def _draco_meteor_levels() -> dict[str, int]:
+    """First eligible level, keyed by the spreadsheet's compact species names."""
+    source = (REPO_ROOT / "src/event_object_movement.c").read_text(encoding="utf-8")
+    default = int(re.search(r"#define DEFAULT_DRACO_METEOR_THRESHOLD\s+(\d+)", source)[1])
+    table = source.split("sDracoMeteorLevelOverrides[NUM_SPECIES]", 1)[1].split("};", 1)[0]
+    overrides = dict(re.findall(r"^\s*\[SPECIES_(\w+)\]\s*=\s*(\d+)", table, re.MULTILINE))
+    levels = {
+        name.replace("_", ""): (int(overrides.get(name, 0)) or default) + 1
+        for name, info in load_species_info(DEFAULT_SPECIES_DIR).items()
+        if "DRAGON" in info.types
+    }
+    constants = (REPO_ROOT / "include/constants/species.h").read_text(encoding="utf-8")
+    for alias, form in re.findall(r"SPECIES_(\w+)\s*=\s*SPECIES_(\w+)", constants):
+        key = form.replace("_", "")
+        if key in levels:
+            levels[alias.replace("_", "")] = levels[key]
+    return levels
+
+
 def load_species_data() -> list[dict[str, object]]:
+    draco_levels = _draco_meteor_levels()
     level_up = _read("level_up_learnsets/gen_9.h")
     egg_moves = _read("egg_moves.h")
     teachable = _read("teachable_learnsets.h")
     return [
         {
             "species_id": species["species_id"],
+            "draco_level": draco_levels.get(species["species_id"].upper()),
             "species_number": species["species_number"],
             "egg_move_reference": extract_move_array(egg_moves, species["egg_move_reference"], required=False),
             "teachable_reference": extract_move_array(teachable, species["teachable_reference"]),
@@ -63,26 +86,27 @@ def load_teachable_mappings() -> list[dict[str, object]]:
     tutor_content = _read("center_tutor_moves.h")
     definitions = [
         (teachable_categories.tutor_str, 0, "gPreGym1Tutor"),
-        (teachable_categories.setup_tutor_str, 0, "gPreGym1TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 0, "gPreGym1TutorRestricted"),
         (teachable_categories.tech_tutor_str, 0, "gTechTutorAlways"),
         (teachable_categories.tutor_str, 1, "gPreGym2Tutor"),
-        (teachable_categories.setup_tutor_str, 1, "gPreGym2TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 1, "gPreGym2TutorRestricted"),
         (teachable_categories.tech_tutor_str, 1, "gTechTutor1Badge"),
         (teachable_categories.tutor_str, 2, "gPreGym3Tutor"),
-        (teachable_categories.setup_tutor_str, 2, "gPreGym3TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 2, "gPreGym3TutorRestricted"),
         (teachable_categories.tech_tutor_str, 2, "gTechTutor2Badge"),
         (teachable_categories.tutor_str, 3, "gPreGym4Tutor"),
-        (teachable_categories.setup_tutor_str, 3, "gPreGym4TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 3, "gPreGym4TutorRestricted"),
         (teachable_categories.tech_tutor_str, 3, "gTechTutor3Badge"),
         (teachable_categories.tutor_str, 4, "gPreGym5Tutor"),
-        (teachable_categories.setup_tutor_str, 4, "gPreGym5TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 4, "gPreGym5TutorRestricted"),
         (teachable_categories.tutor_str, 5, "gPreGym6Tutor"),
-        (teachable_categories.setup_tutor_str, 5, "gPreGym6TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 5, "gPreGym6TutorRestricted"),
         (teachable_categories.tutor_str, 6, "gPreGym7Tutor"),
-        (teachable_categories.setup_tutor_str, 6, "gPreGym7TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 6, "gPreGym7TutorRestricted"),
         (teachable_categories.tutor_str, 7, "gPreGym8Tutor"),
-        (teachable_categories.setup_tutor_str, 7, "gPreGym8TutorSetup"),
+        (teachable_categories.restricted_tutor_str, 7, "gPreGym8TutorRestricted"),
         (teachable_categories.tutor_str, 8, "gEliteFourTutor"),
+        (teachable_categories.restricted_tutor_str, 8, "gEliteFourTutorRestricted"),
         (teachable_categories.tutor_str, 9, "gLegacyTutor"),
     ]
     mappings = [

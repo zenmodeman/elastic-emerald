@@ -5254,7 +5254,11 @@ void AwardBattleTriumphs(void)
             triumph = min(triumph + award, MAX_TRIUMPH_COUNT);
             SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_TRIUMPH, &triumph);
             if (triumph == MAX_TRIUMPH_COUNT)
-                GiveMonEffortRibbon(&gParties[B_TRAINER_PLAYER][i]);
+            {
+                struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+                GiveMonEffortRibbon(mon);
+                SetMonData(mon, MON_DATA_RIBBON_SCENE_PENDING, &(u8){TRUE});
+            }
         }
     }
 
@@ -5548,6 +5552,18 @@ static void TryEvolvePokemon(void)
                 EvolutionScene(&gParties[B_TRAINER_PLAYER][i], species, canStopEvo, i);
                 return;
             }
+        }
+    }
+    // A Tier Mode deposit can shift party slots during evolution.
+    for (enum PartySlot i = PARTY_SLOT_0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_RIBBON_SCENE_PENDING))
+        {
+            CloseMainBattleScreen();
+            gBattleMainFunc = WaitForEvoSceneToFinish;
+            EffortRibbonScene(mon, i);
+            return;
         }
     }
     gTriedEvolving = 0;

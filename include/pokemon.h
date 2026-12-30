@@ -131,6 +131,9 @@ enum MonData {
     MON_DATA_TRIUMPH,
     MON_DATA_ITEM_SOURCE,
     MON_DATA_FOLLOWER_GIFT,
+    MON_DATA_RIBBON_SCENE_PENDING,
+    MON_DATA_DRACO_PENDING,
+    MON_DATA_DRACO_UNLOCKED,
 };
 
 enum GeneratedItemSource
@@ -169,7 +172,9 @@ struct PokemonSubstruct1
     enum Move move3:11; // 2047 moves.
     u16 triumph:5; // 0-30 triumphs, 31 means reward claimed.
     enum Move move4:11; // 2047 moves.
-    u16 unused_06:3;
+    u16 ribbonScenePending:1;
+    u16 dracoPending:1;
+    u16 dracoUnlocked:1;
     u16 hyperTrainedHP:1;
     u16 hyperTrainedAttack:1;
     u8 pp1:7; // 127 PP.
@@ -223,7 +228,7 @@ struct PokemonSubstruct3
     u32 winningRibbon:1;  // Given at the Battle Tower's Level 50 challenge by winning a set of seven battles that extends the current streak to 56 or more.
     u32 victoryRibbon:1;  // Given at the Battle Tower's Level 100 challenge by winning a set of seven battles that extends the current streak to 56 or more.
     u32 artistRibbon:1;   // Given at the Contest Hall by winning a Master Rank contest with at least 800 points, and agreeing to have the Pokémon's portrait placed in the museum after being offered.
-    u32 effortRibbon:1;   // Given at Slateport's market to Pokémon with maximum EVs.
+    u32 effortRibbon:1;   // Awarded at 30 Triumph Points.
     u32 marineRibbon:1;   // Never distributed.
     u32 landRibbon:1;     // Never distributed.
     u32 skyRibbon:1;      // Never distributed.

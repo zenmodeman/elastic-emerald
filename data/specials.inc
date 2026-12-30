@@ -670,3 +670,4 @@ gSpecials::
 	def_special GetEVStatCap
 	def_special GetTrainingEVTotal
 	def_special ChosenMonHasEffortRibbon
+	def_special TeachFollowerDracoMeteor, waitstate=1

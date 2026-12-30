@@ -4,6 +4,7 @@
 extern const u8 EventScript_Follower[];
 extern const u8 EventScript_FollowerEnd[];
 extern const u8 EventScript_FollowerGeneric[];
+extern const u8 EventScript_FollowerDracoMeteor[];
 extern const u8 EventScript_FollowerLovesYou[];
 
 extern const u8 EventScript_FollowerIsShivering[];

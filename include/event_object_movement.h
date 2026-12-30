@@ -149,6 +149,8 @@ void SetSpritePosToOffsetMapCoords(s16 *x, s16 *y, s16 dx, s16 dy);
 void ClearObjectEventMovement(struct ObjectEvent *objectEvent, struct Sprite *sprite);
 void ObjectEventClearHeldMovement(struct ObjectEvent *objectEvent);
 void ObjectEventClearHeldMovementIfActive(struct ObjectEvent *objectEvent);
+u32 GetFollowerDracoMeteorLevel(enum Species species);
+bool32 CanOfferFollowerDracoMeteor(struct Pokemon *mon);
 struct Pokemon *GetFirstLiveMon(void);
 enum Species GetOverworldWeatherSpecies(enum Species species);
 void UpdateFollowingPokemon(void);

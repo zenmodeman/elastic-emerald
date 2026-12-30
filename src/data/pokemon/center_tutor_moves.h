@@ -9,7 +9,7 @@ const u16 gPreGym1Tutor[] = {
     MOVE_METRONOME,
 };
 
-const u16 gPreGym1TutorSetup[] = {
+const u16 gPreGym1TutorRestricted[] = {
     MOVE_WITHDRAW,
     MOVE_FLOWER_SHIELD,
     MOVE_HARDEN,
@@ -34,7 +34,7 @@ const u16 gPreGym2Tutor[] = {
     MOVE_STRUGGLE_BUG,
 };
 
-const u16 gPreGym2TutorSetup[] = {
+const u16 gPreGym2TutorRestricted[] = {
     MOVE_PSYCH_UP,
     MOVE_COPYCAT,
     MOVE_MIMIC,
@@ -42,7 +42,7 @@ const u16 gPreGym2TutorSetup[] = {
     MOVE_SNATCH,
 };
 
-const u16 gPreGym3TutorSetup[] = {
+const u16 gPreGym3TutorRestricted[] = {
     MOVE_STOCKPILE,
     MOVE_TRAILBLAZE,
     MOVE_FLAME_CHARGE,
@@ -95,7 +95,7 @@ const u16 gPreGym4Tutor[] = {
 
 };
 
-const u16 gPreGym4TutorSetup[] = {
+const u16 gPreGym4TutorRestricted[] = {
     MOVE_CHARGE_BEAM,
     MOVE_DOUBLE_TEAM,
     MOVE_SPIKES,
@@ -116,9 +116,10 @@ const u16 gPreGym5Tutor[] = {
     MOVE_BURNING_JEALOUSY,
     MOVE_PAYBACK,
     MOVE_PAIN_SPLIT,
+    MOVE_VACUUM_WAVE,
 };
 
-const u16 gPreGym5TutorSetup[] = {
+const u16 gPreGym5TutorRestricted[] = {
     MOVE_ROCK_POLISH,
     MOVE_AGILITY,
     MOVE_FELL_STINGER,
@@ -162,11 +163,13 @@ const u16 gPreGym6Tutor[] = {
     MOVE_GIGA_DRAIN,
     MOVE_NATURAL_GIFT,
     MOVE_COUNTER,
-
+    MOVE_MOONLIGHT,
+    MOVE_MORNING_SUN,
 };
 
-const u16 gPreGym6TutorSetup[] = {
+const u16 gPreGym6TutorRestricted[] = {
     MOVE_BATON_PASS,
+    MOVE_TELEPORT,
     MOVE_GROWTH,
     MOVE_WORK_UP,
     MOVE_HONE_CLAWS,
@@ -228,9 +231,12 @@ const u16 gPreGym7Tutor[] = {
     MOVE_FUTURE_SIGHT,
     MOVE_SKY_ATTACK,
     MOVE_SCALD,
+    MOVE_WILD_CHARGE,
+    MOVE_SUBMISSION,
+    MOVE_HYPER_VOICE,
 };
 
-const u16 gPreGym7TutorSetup[] = {
+const u16 gPreGym7TutorRestricted[] = {
     MOVE_CALM_MIND,
     MOVE_BULK_UP,
     MOVE_COIL,
@@ -249,14 +255,12 @@ const u16 gPreGym8Tutor[] = {
     MOVE_GRASSY_TERRAIN,
     MOVE_ELECTRIC_TERRAIN,
     MOVE_PSYCHIC_TERRAIN,
-    MOVE_DOUBLE_EDGE,
+    MOVE_RETURN,
     MOVE_EXPLOSION,
     MOVE_ACROBATICS,
     MOVE_FROST_BREATH,
     MOVE_HEAT_CRASH,
-    MOVE_HEAVY_SLAM,
     MOVE_EARTH_POWER,
-    MOVE_HIGH_HORSEPOWER,
     MOVE_MUDDY_WATER,
     MOVE_LEAF_BLADE,
     MOVE_HEAT_WAVE,
@@ -265,7 +269,6 @@ const u16 gPreGym8Tutor[] = {
     MOVE_AQUA_TAIL,
     MOVE_BUG_BUZZ,
     MOVE_POLLEN_PUFF,
-    MOVE_WILD_CHARGE,
     MOVE_GUNK_SHOT,
     MOVE_MEGAHORN,
     MOVE_FOCUS_BLAST,
@@ -275,10 +278,9 @@ const u16 gPreGym8Tutor[] = {
     MOVE_POWER_WHIP,
     MOVE_SLUDGE_WAVE,
     MOVE_POLTERGEIST,
-    MOVE_REVERSAL,
 };
 
-const u16 gPreGym8TutorSetup[] = {
+const u16 gPreGym8TutorRestricted[] = {
     MOVE_DRAGON_DANCE,
     MOVE_QUIVER_DANCE,
     MOVE_SWORDS_DANCE,
@@ -289,27 +291,34 @@ const u16 gPreGym8TutorSetup[] = {
     MOVE_SHELL_SMASH,
     MOVE_CLANGOROUS_SOUL,
     MOVE_TIDY_UP,
+    MOVE_FLIP_TURN,
+    MOVE_U_TURN,
+    MOVE_VOLT_SWITCH,
 };
 
-const u16 gEliteFourTutor[] = {
+const u16 gEliteFourTutorRestricted[] = {
     MOVE_CLOSE_COMBAT,
+    //Draco Meteor has a special follower mechanic
     MOVE_OVERHEAT,
     MOVE_LEAF_STORM,
     MOVE_FLARE_BLITZ,
     MOVE_BRAVE_BIRD,
-    MOVE_FLIP_TURN,
-    MOVE_U_TURN,
-    MOVE_VOLT_SWITCH,
     MOVE_WOOD_HAMMER,
-    MOVE_DRACO_METEOR,
     MOVE_STEEL_BEAM,
     MOVE_SUPERPOWER,
+    MOVE_DOUBLE_EDGE,
+    MOVE_REVERSAL,
+
+};
+
+const u16 gEliteFourTutor[] = {
     MOVE_TRIPLE_AXEL,
-    MOVE_LEAF_STORM,
     MOVE_KNOCK_OFF,
     MOVE_FACADE,
-    MOVE_TELEPORT,
-
+    MOVE_HEAVY_SLAM,
+    MOVE_HARD_PRESS,
+    MOVE_HIGH_HORSEPOWER,
+    MOVE_EARTHQUAKE,
 };
 
 const u16 gLegacyTutor[] = {
@@ -317,13 +326,9 @@ const u16 gLegacyTutor[] = {
     MOVE_WISH,
     MOVE_STRING_SHOT,
     MOVE_BUBBLEBEAM,
-    MOVE_SUBMISSION,
     MOVE_SOFTBOILED,
-    MOVE_VACUUM_WAVE,
     MOVE_ANCIENT_POWER,
     MOVE_CELEBRATE,
-    MOVE_MOONLIGHT,
-    MOVE_MORNING_SUN,
     MOVE_PETAL_DANCE,
     MOVE_SWEET_KISS,
 };

@@ -43,6 +43,7 @@ struct EvoInfo
     u8 postEvoSpriteId;
     u8 evoTaskId;
     u8 delayTimer;
+    bool8 ribbonOnly;
     u16 savedPalette[48];
 };
 
@@ -54,6 +55,8 @@ COMMON_DATA void (*gCB2_AfterEvolution)(void) = NULL;
 #define sEvoCursorPos           gBattleCommunication[1] // when learning a new move
 #define sEvoGraphicsTaskId      gBattleCommunication[2]
 
+static const u8 sText_TriumphMilestone[] = _("{STR_VAR_1} reached\n30 Triumph Points!");
+static const u8 sText_EffortRibbon[] = _("For earning 30 Triumph Points,\n{STR_VAR_1} got an Effort Ribbon!");
 static const u8 sText_ChanseyFoundLuckyPunch[] = _("Chansey found a Lucky Punch!\nIt is now holding it.\p");
 
 static void Task_EvolutionScene(u8 taskId);
@@ -311,6 +314,12 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
     SetVBlankCallback(VBlankCB_EvolutionScene);
     m4aMPlayAllStop();
     SetMainCallback2(CB2_EvolutionSceneUpdate);
+}
+
+void EffortRibbonScene(struct Pokemon *mon, enum PartySlot partyId)
+{
+    EvolutionScene(mon, GetMonData(mon, MON_DATA_SPECIES), FALSE, partyId);
+    sEvoStructPtr->ribbonOnly = TRUE;
 }
 
 static void CB2_EvolutionSceneLoadGraphics(void)
@@ -648,7 +657,10 @@ enum {
     EVOSTATE_TRY_LEARN_ANOTHER_MOVE,
     EVOSTATE_REPLACE_MOVE,
     EVOSTATE_TIERPOINTS_CHECK,
-    EVOSTATE_WAIT_TIERPOINTS_MSG
+    EVOSTATE_WAIT_TIERPOINTS_MSG,
+    EVOSTATE_RIBBON,
+    EVOSTATE_WAIT_RIBBON,
+    EVOSTATE_FINISH
 };
 
 // States for the switch in EVOSTATE_REPLACE_MOVE
@@ -702,7 +714,9 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_INTRO_MSG:
         if (!gPaletteFade.active)
         {
-            StringExpandPlaceholders(gStringVar4, gText_PkmnIsEvolving);
+            StringExpandPlaceholders(gStringVar4, sEvoStructPtr->ribbonOnly
+                ? sText_TriumphMilestone
+                : gText_PkmnIsEvolving);
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             gTasks[taskId].tState++;
         }
@@ -717,6 +731,11 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_INTRO_SOUND:
         if (EvoScene_IsMonAnimFinished(sEvoStructPtr->preEvoSpriteId))
         {
+            if (sEvoStructPtr->ribbonOnly)
+            {
+                gTasks[taskId].tState = EVOSTATE_RIBBON;
+                break;
+            }
             PlaySE(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
@@ -849,15 +868,37 @@ static void Task_EvolutionScene(u8 taskId)
             }
             else // no move to learn, or evolution was canceled
             {
-                //Can go to end state unless tier logic is necessary
-                if(gTasks[taskId].tEvoWasStopped || !FlagGet(FLAG_TIERED)){
-                    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
-                    gTasks[taskId].tState++;
-                }else{
-                    gTasks[taskId].tState = EVOSTATE_TIERPOINTS_CHECK;
-                }
-                
+                gTasks[taskId].tState = GetMonData(mon, MON_DATA_RIBBON_SCENE_PENDING)
+                    ? EVOSTATE_RIBBON : EVOSTATE_FINISH;
             }
+        }
+        break;
+    case EVOSTATE_RIBBON:
+        if (!IsTextPrinterActiveOnWindow(0) && IsFanfareTaskInactive())
+        {
+            u8 name[POKEMON_NAME_BUFFER_SIZE];
+            GetMonData(mon, MON_DATA_NICKNAME, name);
+            StringCopy_Nickname(gStringVar1, name);
+            SetMonData(mon, MON_DATA_RIBBON_SCENE_PENDING, &(u8){FALSE});
+            StringExpandPlaceholders(gStringVar4, sText_EffortRibbon);
+            PlayFanfare(MUS_LEVEL_UP);
+            BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
+            gTasks[taskId].tState = EVOSTATE_WAIT_RIBBON;
+        }
+        break;
+    case EVOSTATE_WAIT_RIBBON:
+        if (!IsTextPrinterActiveOnWindow(0) && IsFanfareTaskInactive() && JOY_NEW(A_BUTTON | B_BUTTON))
+            gTasks[taskId].tState = EVOSTATE_FINISH;
+        break;
+    case EVOSTATE_FINISH:
+        if (sEvoStructPtr->ribbonOnly || gTasks[taskId].tEvoWasStopped || !FlagGet(FLAG_TIERED))
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+            gTasks[taskId].tState = EVOSTATE_END;
+        }
+        else
+        {
+            gTasks[taskId].tState = EVOSTATE_TIERPOINTS_CHECK;
         }
         break;
     case EVOSTATE_END:
@@ -870,7 +911,7 @@ static void Task_EvolutionScene(u8 taskId)
 
             }
 
-            if (!gTasks[taskId].tEvoWasStopped)
+            if (!sEvoStructPtr->ribbonOnly && !gTasks[taskId].tEvoWasStopped)
                 CreateShedinja(gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies, mon);
 
             DestroyTask(taskId);
