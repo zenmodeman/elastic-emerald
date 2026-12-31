@@ -6,13 +6,15 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
-- **Commit # pending** Updated Elastic test fixtures for current tutor, trade and Tier Points rules and stabilized battle damage, AI and Speed scenarios.
+- **Commit # pending** Limited stalled switches to matching self-drops, offensive drops against critical-hit immunity, and named defensive walls. Singles replacements must survive entry and improve damage.
 
-- **Commit # pending** Restored Pay Day coins from both sides to the winner and included them in whiteout losses before Happy Hour and the wallet cap.
+- **Commit # ab64058784** Updated Elastic test fixtures for current tutor, trade and Tier Points rules and stabilized battle damage, AI and Speed scenarios.
 
-- **Commit # pending** Trainers favor Happy Hour below a KO. Either side can double prize money and whiteout losses once per battle.
+- **Commit # ab64058784** Restored Pay Day coins from both sides to the winner and included them in whiteout losses before Happy Hour and the wallet cap.
 
-- **Commit # pending** Counted single-use healing when scoring offensive stat drops and fixed half-HP Berry Juice activation in switch-in estimates.
+- **Commit # ab64058784** Trainers favor Happy Hour below a KO. Either side can double prize money and whiteout losses once per battle.
+
+- **Commit # ab64058784** Counted single-use healing when scoring offensive stat drops and fixed half-HP Berry Juice activation in switch-in estimates.
 
 - **Commit # 5a33c972e7** Gave singles setup a chance to benefit from one attack lost to infatuation or confusion.
 

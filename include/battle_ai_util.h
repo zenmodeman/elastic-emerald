@@ -189,7 +189,7 @@ bool32 IsAdditionalEffectBlocked(enum BattlerId battlerAtk, enum Ability ability
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef);
 // Explicit normal/possible critical rolls for the read-only damage display.
 bool32 AI_SetupBreaksWall(enum BattlerId user, enum BattlerId foe, enum Move move, u32 required);
-u32 AI_GetStalledDamageThreshold(enum BattlerId attacker, enum BattlerId defender, u32 passiveHealing);
+bool32 AI_HasKnownRecovery(enum BattlerId foe);
 struct SimulatedDamage AI_CalcDamageForDisplay(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef, bool32 critical);
 bool32 AI_IsDamagedByRecoil(enum BattlerId battler);
 u32 GetNoOfHitsToKO(u32 dmg, s32 hp);

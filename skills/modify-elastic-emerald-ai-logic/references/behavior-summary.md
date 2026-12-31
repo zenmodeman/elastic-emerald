@@ -2,9 +2,11 @@
 
 ## Documentation status
 
-- **Commit # pending (Happy Hour)** — In trainer battles ordinary Happy Hour earns +3 before activation, below either +4 KO bonus. It skips the generic status preference. Bad-move scoring penalizes repeats and a coordinated partner’s duplicate by 10. Z-Happy Hour retains its separate setup value. Either side activates the shared multiplier once. Only the move doubles whiteout losses, capped at the current balance.
+- **Commit # pending (targeted switching)** — See [stalled damage and status moves](#stalled-damage-and-status-moves).
 
-- **Commit # pending (single-use healing)** — Offensive drops compare survival on both paths with one healing item activation. Switch-in estimates allow fixed healing at exactly half HP.
+- **Commit # ab64058784 (Happy Hour)** — In trainer battles ordinary Happy Hour earns +3 before activation, below either +4 KO bonus. It skips the generic status preference. Bad-move scoring penalizes repeats and a coordinated partner’s duplicate by 10. Z-Happy Hour retains its separate setup value. Either side activates the shared multiplier once. Only the move doubles whiteout losses, capped at the current balance.
+
+- **Commit # ab64058784 (single-use healing)** — Offensive drops compare survival on both paths with one healing item activation. Switch-in estimates allow fixed healing at exactly half HP.
 
 - **Commit # 5a33c972e7 (infatuation and confusion)** — Singles setup scoring can credit one missed attack when the foe is already infatuated or confused.
 
@@ -210,7 +212,13 @@ Key commit: `04e8acf271`.
 
 ### Stalled damage and status moves
 
-Keep the existing important-move exemptions before the stalled roll. Only a successful singles low-damage roll passes the required damage to the post-scoring check. After scoring, any usable status move with PP and a final score above `AI_GOOD_SCORE_THRESHOLD` cancels that switch, even if an attack wins selection. Reuse the final scores to avoid rolling bonuses twice. A neutral-scored status move also qualifies if a legal Attack or Special Attack boost or Defense or Special Defense drop raises the best median hit to the original threshold in one use. Use modeled abilities and items, including Unaware and drop protection. This check leaves move scores, attacking-stat resets, fast KOs and other independent switch reasons unchanged.
+Under `AI_FLAG_SMART_SWITCHING`, weak damage alone no longer prompts a switch. Use the strongest usable median hit. A KO takes precedence. Roll once for the strongest applicable reason.
+
+- In either battle format, a damaging move with a guaranteed matching self-drop permits a reset at −2 (50%) or −3 and below (100%). The move may be out of PP. Repeated Superpower qualifies. The best current attack must depend on the lowered stat.
+- In singles, effective Shell Armor or Battle Armor permits switching at −2/−3/−4 or lower in the relevant offense (50/75/100%). Defensive boosts alone do nothing. An effective ability bypass or usable armor removal cancels the armor reason.
+- In singles, `gAiDefensiveWalls` covers Blissey and Chansey against hits targeting Special Defense and Mega Slowbro against hits targeting Defense with effective, unbypassed Shell Armor. Below ⅛, ⅕, ¼ and ⅓ of maximum HP, respectively, the first matching chance is 75/50/25/0% without known recovery and 100/100/75/50% with known usable recovery. Heal Block suppresses recovery credit. Two median hits finishing the foe prevent both singles-only reasons.
+
+Singles replacements must survive entry and incoming attacks and improve damage. Armor and species switches also require at least ¼ of maximum HP (⅓ with known wall recovery), capped at half remaining HP. Try the preferred candidate first, then eligible alternatives. Smart free switches favor winning one-third hits after KO and two-hit options. After scoring, a positively scored usable status move, neutral Toxic or Leech Seed, neutral recovery denial against known recovery, or neutral setup reaching the required damage cancels the singles switch. Keep independent escape checks separate.
 
 ### Matchup commitment for fast-KO switching
 

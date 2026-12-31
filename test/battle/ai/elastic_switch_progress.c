@@ -1,6 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 #include "battle_ai_util.h"
+#include "battle_ai_switch.h"
 
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Skitty stays against Surskit when Attract or Fake Tears offers progress")
 {
@@ -8,7 +9,6 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Skitty stays against Surskit when Attract 
     PARAMETRIZE { first = MOVE_ATTRACT;    second = MOVE_CHARM;      third = MOVE_FAKE_TEARS; }
     PARAMETRIZE { first = MOVE_ATTRACT;    second = MOVE_CELEBRATE;  third = MOVE_SPLASH; }
     PARAMETRIZE { first = MOVE_FAKE_TEARS; second = MOVE_CELEBRATE;  third = MOVE_SPLASH; }
-    PASSES_RANDOMLY(100, 100, RNG_AI_SWITCH_STALLED);
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ABILITY_OMNISCIENCE | AI_FLAG_MOVE_OMNISCIENCE);
         PLAYER(SPECIES_SURSKIT) {
@@ -31,154 +31,201 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Skitty stays against Surskit when Attract 
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Ineligible Attract and Fake Tears with only fixed damage allow stalled switching")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Low damage alone does not send Cindy's Gimmighoul out against Dustox")
 {
-    PASSES_RANDOMLY(SHOULD_SWITCH_STALLED_PERCENTAGE, 100, RNG_AI_SWITCH_STALLED);
+    PASSES_RANDOMLY(100, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHES | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_DUSTOX) { Level(10); Speed(20); Defense(30); MaxHP(40); HP(40); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_GIMMIGHOUL) {
+            Level(8); Speed(10); Attack(8); Item(ITEM_AMULET_COIN); Ability(ABILITY_RATTLED); Moves(MOVE_PAY_DAY, MOVE_THIEF);
+        }
+        OPPONENT(SPECIES_COMBEE) {
+            Level(8); Speed(18); SpAttack(15); Item(ITEM_HONEY); Ability(ABILITY_HONEY_GATHER); Moves(MOVE_GUST, MOVE_BUG_BITE);
+        }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVES(opponent, MOVE_PAY_DAY, MOVE_THIEF); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Only the listed defensive side prompts a wall switch before recovery is revealed")
+{
+    enum Species species;
+    enum Move attack;
+    bool32 stalled;
+    for (u32 i = 0; i < gAiDefensiveWallCount; i++)
+    {
+        PARAMETRIZE {
+            species = gAiDefensiveWalls[i].species;
+            attack = gAiDefensiveWalls[i].defense == STAT_DEF ? MOVE_TACKLE : MOVE_SWIFT;
+            stalled = TRUE;
+        }
+        PARAMETRIZE {
+            species = gAiDefensiveWalls[i].species;
+            attack = gAiDefensiveWalls[i].defense == STAT_DEF ? MOVE_SWIFT : MOVE_PSYSHOCK;
+            stalled = FALSE;
+        }
+    }
+    PARAMETRIZE { species = SPECIES_DUSTOX; attack = MOVE_SWIFT; stalled = FALSE; }
+    PARAMETRIZE { species = SPECIES_BLISSEY; attack = MOVE_SEISMIC_TOSS; stalled = FALSE; }
+    PASSES_RANDOMLY(stalled ? 75 : 100, 100, RNG_AI_SWITCH_STALLED);
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ABILITY_OMNISCIENCE);
-        PLAYER(SPECIES_BLISSEY) { Gender(MON_FEMALE); Speed(100); MaxHP(192); HP(192); Moves(MOVE_SPLASH); }
-        OPPONENT(SPECIES_SKITTY) {
-            Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); Level(31); Speed(50);
-            Moves(MOVE_ATTRACT, MOVE_FAKE_TEARS, MOVE_SEISMIC_TOSS);
-        }
-        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_SPLASH); EXPECT_SWITCH(opponent, 1); }
-    }
-}
-
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Neutral setup scores prevent stalled switching only when one use breaks the wall")
-{
-    enum Move setup;
-    enum Ability ability = ABILITY_DAMP;
-    enum Item item = ITEM_NONE;
-    u32 hp = 180;
-    bool32 stalled = FALSE;
-    PARAMETRIZE { setup = MOVE_SWORDS_DANCE; }
-    PARAMETRIZE { setup = MOVE_SCREECH; }
-    PARAMETRIZE { setup = MOVE_SWORDS_DANCE; ability = ABILITY_UNAWARE; stalled = TRUE; }
-    PARAMETRIZE { setup = MOVE_SCREECH; ability = ABILITY_UNAWARE; }
-    PARAMETRIZE { setup = MOVE_SCREECH; item = ITEM_CLEAR_AMULET; stalled = TRUE; }
-    PARAMETRIZE { setup = MOVE_NASTY_PLOT; stalled = TRUE; }
-    PARAMETRIZE { setup = MOVE_SCREECH; hp = 240; stalled = TRUE; }
-    PASSES_RANDOMLY(stalled ? SHOULD_SWITCH_STALLED_PERCENTAGE : 100, 100, RNG_AI_SWITCH_STALLED);
-    GIVEN {
-        // Tackle misses 30 even on a critical hit. A two-stage change clears
-        // 30 but falls short of 40. Seismic Toss denies a full setup KO.
-        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_QUAGSIRE) {
-            Ability(ability); Item(item); Level(20); Speed(10); Defense(100);
-            MaxHP(hp); HP(hp); Moves(MOVE_SEISMIC_TOSS);
-        }
-        OPPONENT(SPECIES_PIKACHU) {
-            Level(50); Speed(20); Attack(100); MaxHP(60); HP(60); Moves(setup, MOVE_TACKLE);
-        }
-        OPPONENT(SPECIES_VENUSAUR) { Level(50); Speed(60); Moves(MOVE_ENERGY_BALL); }
-    } WHEN {
-        TURN {
-            MOVE(player, MOVE_SEISMIC_TOSS);
-            if (stalled)
-                EXPECT_SWITCH(opponent, 1);
-            else {
-                SCORE_EQ_VAL(opponent, setup, AI_SCORE_DEFAULT);
-                EXPECT_MOVE(opponent, MOVE_TACKLE);
-            }
-        }
-    }
-}
-
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Fixed damage must cover passive healing and the remaining six-hit threshold")
-{
-    enum Item item;
-    u32 level;
-    bool32 stalled = FALSE;
-    PARAMETRIZE { item = ITEM_NONE; level = 31; stalled = TRUE; }
-    PARAMETRIZE { item = ITEM_NONE; level = 32; stalled = FALSE; }
-    PARAMETRIZE { item = ITEM_LEFTOVERS; level = 43; stalled = TRUE; }
-    PARAMETRIZE { item = ITEM_LEFTOVERS; level = 44; stalled = FALSE; }
-    if (stalled)
-        PASSES_RANDOMLY(SHOULD_SWITCH_STALLED_PERCENTAGE, 100, RNG_AI_SWITCH_STALLED);
-    GIVEN {
-        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ITEM_OMNISCIENCE);
-        PLAYER(SPECIES_BLISSEY) { Speed(100); MaxHP(192); HP(192); Item(item); Moves(MOVE_SPLASH); }
-        OPPONENT(SPECIES_PIKACHU) { Speed(50); Level(level); Moves(MOVE_SEISMIC_TOSS); }
-        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
+        PLAYER(species) { Speed(100); Defense(100); SpDefense(100); MaxHP(300); HP(300); Moves(MOVE_SPLASH, MOVE_RECOVER); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); Attack(80); SpAttack(80); Moves(attack); }
+        OPPONENT(SPECIES_MACHAMP) { Level(100); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_SPLASH);
             if (stalled)
                 EXPECT_SWITCH(opponent, 1);
             else
-                EXPECT_MOVE(opponent, MOVE_SEISMIC_TOSS);
+                EXPECT_MOVE(opponent, attack);
         }
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Only known recovery raises the progress threshold and a finishing hit still counts")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Known recovery raises wall pressure only with a better replacement and no close finish")
 {
-    u32 hp, level;
-    u64 flags;
+    u64 flags = AI_FLAG_MOVE_OMNISCIENCE;
+    u32 level = 80, hp = 96;
     bool32 stalled = FALSE;
-    PARAMETRIZE { hp = 192; level = 63; flags = 0; stalled = FALSE; }
-    PARAMETRIZE { hp = 192; level = 63; flags = AI_FLAG_MOVE_OMNISCIENCE; stalled = TRUE; }
-    PARAMETRIZE { hp = 192; level = 64; flags = AI_FLAG_MOVE_OMNISCIENCE; stalled = FALSE; }
-    PARAMETRIZE { hp = 40; level = 40; flags = AI_FLAG_MOVE_OMNISCIENCE; stalled = FALSE; }
-    if (stalled)
-        PASSES_RANDOMLY(SHOULD_SWITCH_STALLED_PERCENTAGE, 100, RNG_AI_SWITCH_STALLED);
+    PARAMETRIZE { flags = 0; }
+    PARAMETRIZE { stalled = TRUE; }
+    PARAMETRIZE { level = 25; }
+    PARAMETRIZE { hp = 45; }
+    PASSES_RANDOMLY(stalled ? 50 : 100, 100, RNG_AI_SWITCH_STALLED);
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | flags);
-        PLAYER(SPECIES_BLISSEY) { Speed(100); MaxHP(192); HP(hp); Moves(MOVE_SPLASH, MOVE_RECOVER); }
-        OPPONENT(SPECIES_PIKACHU) { Speed(50); Level(level); Moves(MOVE_SEISMIC_TOSS); }
-        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
+        PLAYER(SPECIES_BLISSEY) { Speed(100); SpDefense(100); MaxHP(96); HP(hp); Moves(MOVE_SPLASH, MOVE_RECOVER); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); SpAttack(100); Moves(MOVE_SWIFT); }
+        OPPONENT(SPECIES_MACHAMP) { Level(level); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_SPLASH);
             if (stalled)
                 EXPECT_SWITCH(opponent, 1);
             else
-                EXPECT_MOVE(opponent, MOVE_SEISMIC_TOSS);
+                EXPECT_MOVE(opponent, MOVE_SWIFT);
         }
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Shell Armor can turn Charm into a wall while Lucky Chant alone cannot")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Mega Slowbro allows physical attackers to stay with an effective armor bypass")
 {
+    enum Ability ability = ABILITY_MOLD_BREAKER;
+    enum Move utility = MOVE_SPLASH;
+    enum Item item = ITEM_NONE;
+    bool32 stalled = FALSE;
+    PARAMETRIZE { ability = ABILITY_MOLD_BREAKER; }
+    PARAMETRIZE { ability = ABILITY_RIVALRY; utility = MOVE_GASTRO_ACID; }
+    PARAMETRIZE { item = ITEM_ABILITY_SHIELD; stalled = TRUE; }
+    PASSES_RANDOMLY(stalled ? 75 : 100, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_SLOWBRO_MEGA) { Ability(ABILITY_SHELL_ARMOR); Item(item); Speed(100); Defense(200); MaxHP(240); HP(240); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_AXEW) { Ability(ability); Level(50); Speed(50); Attack(80); Moves(MOVE_TACKLE, utility); }
+        OPPONENT(SPECIES_MACHAMP) { Level(100); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            if (stalled)
+                EXPECT_SWITCH(opponent, 1);
+            else
+                EXPECT_MOVES(opponent, MOVE_TACKLE, utility);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Shell Armor and Battle Armor can turn Charm into a wall while Lucky Chant alone cannot")
+{
+    enum Species species = SPECIES_CLOYSTER;
     enum Ability ability = ABILITY_NONE;
     PARAMETRIZE { ability = ABILITY_SHELL_ARMOR; }
     PARAMETRIZE { ability = ABILITY_SKILL_LINK; }
-    if (ability == ABILITY_SHELL_ARMOR)
+    PARAMETRIZE { species = SPECIES_ARMALDO; ability = ABILITY_BATTLE_ARMOR; }
+    if (ability != ABILITY_SKILL_LINK)
         PASSES_RANDOMLY(SHOULD_SWITCH_STALLED_PERCENTAGE, 100, RNG_AI_SWITCH_STALLED);
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ABILITY_OMNISCIENCE);
-        PLAYER(SPECIES_CLOYSTER) { Ability(ability); Speed(100); Defense(100); MaxHP(96); HP(96); Moves(MOVE_LUCKY_CHANT, MOVE_CHARM, MOVE_SPLASH); }
+        PLAYER(species) { Ability(ability); Speed(100); Defense(100); MaxHP(96); HP(96); Moves(MOVE_LUCKY_CHANT, MOVE_CHARM, MOVE_SPLASH); }
         OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); Attack(100); Moves(MOVE_TACKLE); }
-        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
+        OPPONENT(SPECIES_MACHAMP) { Level(60); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
     } WHEN {
         TURN { MOVE(player, MOVE_LUCKY_CHANT); EXPECT_MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_CHARM); EXPECT_MOVE(opponent, MOVE_TACKLE); }
         TURN {
             MOVE(player, MOVE_SPLASH);
-            if (ability == ABILITY_SHELL_ARMOR)
+            if (ability != ABILITY_SKILL_LINK)
                 EXPECT_SWITCH(opponent, 1);
             else
                 EXPECT_MOVE(opponent, MOVE_TACKLE);
         }
     } THEN {
+        enum BattlerId user = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        EXPECT_EQ(gBattleMons[user].statStages[STAT_ATK], ability != ABILITY_SKILL_LINK ? DEFAULT_STAT_STAGE : DEFAULT_STAT_STAGE - 2);
         EXPECT(gSideStatuses[B_SIDE_PLAYER] & SIDE_STATUS_LUCKY_CHANT);
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Overheat permits resetting Special Attack even with sufficient critical damage")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Overheat and repeated Superpower allow resets only after two matching stages")
 {
-    PASSES_RANDOMLY(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO_PERCENTAGE, 100, RNG_AI_SWITCH_STATS_LOWERED);
+    enum Move attack;
+    bool32 reset;
+    PARAMETRIZE { attack = MOVE_OVERHEAT; reset = FALSE; }
+    PARAMETRIZE { attack = MOVE_OVERHEAT; reset = TRUE; }
+    PARAMETRIZE { attack = MOVE_SUPERPOWER; reset = FALSE; }
+    PARAMETRIZE { attack = MOVE_SUPERPOWER; reset = TRUE; }
+    if (reset)
+        PASSES_RANDOMLY(SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO_PERCENTAGE, 100, RNG_AI_SWITCH_STATS_LOWERED);
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
-        PLAYER(SPECIES_BLISSEY) { Speed(100); SpDefense(100); MaxHP(240); HP(240); Moves(MOVE_SPLASH); }
-        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); Attack(150); SpAttack(100); Moves(MOVE_OVERHEAT); }
-        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); Speed(100); Defense(100); SpDefense(100); MaxHP(240); HP(240); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); Attack(100); SpAttack(100); Moves(attack); }
+        OPPONENT(SPECIES_MACHAMP) { Level(100); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
     } WHEN {
-        TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVE(opponent, MOVE_OVERHEAT); }
+        TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVE(opponent, attack); }
+        if (attack == MOVE_SUPERPOWER) {
+            TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVE(opponent, attack); }
+        }
+        if (reset) {
+            TURN { MOVE(player, MOVE_SPLASH); EXPECT_SWITCH(opponent, 1); }
+        }
+    } THEN {
+        enum BattlerId user = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        enum Stat stat = attack == MOVE_SUPERPOWER ? STAT_ATK : STAT_SPATK;
+        EXPECT_EQ(gBattleMons[user].statStages[stat], reset ? DEFAULT_STAT_STAGE : DEFAULT_STAT_STAGE - 2);
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Revealing Recover changes the switch decision against Blissey")
+{
+    PASSES_RANDOMLY(50, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING);
+        PLAYER(SPECIES_BLISSEY) { Speed(100); SpDefense(100); MaxHP(96); HP(96); Moves(MOVE_RECOVER, MOVE_SPLASH); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); SpAttack(100); Moves(MOVE_SWIFT); }
+        OPPONENT(SPECIES_MACHAMP) { Level(80); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVE(opponent, MOVE_SWIFT); }
+        TURN { MOVE(player, MOVE_RECOVER); EXPECT_MOVE(opponent, MOVE_SWIFT); }
         TURN { MOVE(player, MOVE_SPLASH); EXPECT_SWITCH(opponent, 1); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Effective Fake Tears or Toxic keeps a special attacker in against Chansey")
+{
+    enum Move utility;
+    PARAMETRIZE { utility = MOVE_FAKE_TEARS; }
+    PARAMETRIZE { utility = MOVE_TOXIC; }
+    PASSES_RANDOMLY(100, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_CHANSEY) { Speed(100); SpDefense(100); MaxHP(160); HP(160); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(50); SpAttack(100); Moves(MOVE_SWIFT, utility); }
+        OPPONENT(SPECIES_MACHAMP) { Level(80); Speed(60); Moves(MOVE_SEISMIC_TOSS); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); EXPECT_MOVES(opponent, MOVE_SWIFT, utility); }
     }
 }
 
@@ -190,7 +237,6 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Shinx does not switch to Litleo just to re
         OPPONENT(SPECIES_SHINX) { Level(5); Gender(MON_MALE); Ability(ABILITY_RIVALRY); Speed(9); Attack(10); SpDefense(12); MaxHP(22); HP(22); Moves(MOVE_QUICK_ATTACK); }
         OPPONENT(SPECIES_LITLEO) { Level(6); Ability(ABILITY_RIVALRY); Speed(10); Moves(MOVE_TACKLE); }
     } WHEN {
-        // A burn can independently trigger a switch for insufficient damage.
         TURN { MOVE(player, MOVE_EMBER, secondaryEffect: FALSE); EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK); }
         TURN { MOVE(player, MOVE_EMBER); EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK); }
     }

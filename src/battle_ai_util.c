@@ -1040,7 +1040,6 @@ enum AiCritMode
     AI_CRIT_DEFAULT,
     AI_CRIT_NEVER,
     AI_CRIT_DISPLAY,
-    AI_CRIT_PROGRESS,
 };
 
 enum AiDamageMode
@@ -1150,9 +1149,6 @@ static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc
         ctx.isCrit = ShouldCalcCritDamage(&ctx);
     else if (critMode == AI_CRIT_NEVER)
         ctx.isCrit = FALSE;
-    else if (critMode == AI_CRIT_PROGRESS)
-        // Long-term potential ignores Lucky Chant. The modeled ability already accounts for Mold Breaker.
-        ctx.isCrit = ctx.abilities[battlerDef] != ABILITY_BATTLE_ARMOR && ctx.abilities[battlerDef] != ABILITY_SHELL_ARMOR;
     else
         ctx.isCrit = (GetConfig(B_CRIT_CHANCE) == GEN_1
                     ? CalcCritChanceStageGen1(&ctx) : CalcCritChanceStage(&ctx)) != CRITICAL_HIT_BLOCKED;
@@ -2643,10 +2639,9 @@ struct StatChangeDamage
     bool32 hasAttack;
 };
 
-// Share the save/restore path for type, ability and stat comparisons and single-state
-// progress checks. Neither preview consumes a damage roll or marks a berry.
+// Type, ability and stat previews share restoration and never consume a damage roll or berry.
 static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
-                                         enum Stat stat, s32 stages, enum Move evaluatedMove, u32 progressThreshold, enum Type newType)
+                                         enum Stat stat, s32 stages, enum Move evaluatedMove, enum Type newType)
 {
     enum Move moves[MAX_MON_MOVES];
     GetDamageMoves(attacker, moves); // Revealed or authorized damage-only inference.
@@ -2698,14 +2693,6 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
             continue;
 
         damage.hasAttack = TRUE;
-        if (progressThreshold)
-        {
-            u32 hit = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_PROGRESS, AI_DAMAGE_PREVIEW).median;
-            damage.before = max(damage.before, hit);
-            if (hit >= progressThreshold)
-                break;
-            continue;
-        }
         u32 current = CalcDamageWithCritMode(&calc, attacker, defender, AI_CRIT_DEFAULT, AI_DAMAGE_PREVIEW).median;
         if (evaluatedMove == MOVE_ENTRAINMENT)
         {
@@ -2757,7 +2744,7 @@ static struct StatChangeDamage PreviewAttacks(enum BattlerId attacker, enum Batt
 static struct StatChangeDamage PreviewStatChange(enum BattlerId attacker, enum BattlerId defender, enum BattlerId target,
                                                  enum Stat stat, s32 stages, enum Move initialMove)
 {
-    return PreviewAttacks(attacker, defender, target, stat, stages, initialMove, 0, TYPE_NONE);
+    return PreviewAttacks(attacker, defender, target, stat, stages, initialMove, TYPE_NONE);
 }
 
 // Compare the strongest available attacks on both sides. Resolve inferred
@@ -2768,14 +2755,14 @@ enum AIScore ScoreTypeChange(enum BattlerId user, enum BattlerId foe, enum Move 
     if (GetActiveGimmick(target) == GIMMICK_TERA || CanAIFaintTarget(user, foe, 2))
         return NO_INCREASE;
 
-    struct StatChangeDamage taken = PreviewAttacks(foe, user, target, STAT_ATK, 0, move, 0, type);
+    struct StatChangeDamage taken = PreviewAttacks(foe, user, target, STAT_ATK, 0, move, type);
     bool32 first = !AI_IsFaster(foe, user, GetPredictedMove(user, foe, gAiLogicData), move, CONSIDER_PRIORITY);
     u32 firstHit = first ? taken.after : taken.before;
     u32 hp = gBattleMons[user].hp;
     if (firstHit >= hp || taken.after > taken.before)
         return NO_INCREASE;
 
-    struct StatChangeDamage dealt = PreviewAttacks(user, foe, target, STAT_ATK, 0, move, 0, type);
+    struct StatChangeDamage dealt = PreviewAttacks(user, foe, target, STAT_ATK, 0, move, type);
     bool32 safer = taken.after < taken.before;
     bool32 stronger = dealt.after > dealt.before;
     bool32 survivesExtraHit = safer && 2 * taken.before >= hp && firstHit + taken.after < hp;
@@ -3077,35 +3064,9 @@ static enum KnownRecovery GetKnownRecovery(enum BattlerId foe)
     return recovery;
 }
 
-// Return zero when the attacker already makes sufficient progress.
-u32 AI_GetStalledDamageThreshold(enum BattlerId attacker, enum BattlerId defender, u32 passiveHealing)
+bool32 AI_HasKnownRecovery(enum BattlerId foe)
 {
-    u32 hp = gBattleMons[defender].hp;
-    // Aim for a six-hit KO without recovery, or enough pressure to force
-    // frequent heals when the foe has shown recovery. A finishing hit always counts.
-    u32 required = (hp + 5) / 6;
-    enum KnownRecovery recovery = GetKnownRecovery(defender);
-    if (recovery != RECOVERY_UNKNOWN && !gBattleMons[defender].volatiles.healBlockTimer)
-    {
-        u32 divisor = recovery == RECOVERY_LIFE_DEW ? 4 : 3;
-        required = (gBattleMons[defender].maxHP + divisor - 1) / divisor;
-    }
-    required = min(hp, required + passiveHealing);
-    if (!required)
-        return 0;
-
-    // Skip the extra simulation if ordinary damage already suffices.
-    enum Move *moves = GetMovesArray(attacker);
-    for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
-    {
-        if (IsMoveUnusable(slot, moves[slot], gAiLogicData->moveLimitations[attacker]) || IsBattleMoveStatus(moves[slot]))
-            continue;
-        if (gAiLogicData->simulatedDmg[attacker][defender][slot].median >= required)
-            return 0;
-    }
-
-    struct StatChangeDamage damage = PreviewAttacks(attacker, defender, attacker, STAT_ATK, 0, MOVE_NONE, required, TYPE_NONE);
-    return damage.hasAttack && damage.before < required ? required : 0;
+    return !gBattleMons[foe].volatiles.healBlockTimer && GetKnownRecovery(foe) != RECOVERY_UNKNOWN;
 }
 
 static bool32 HasMoveThatChangesKOThreshold(enum BattlerId battlerId, u32 noOfHitsToFaint);
@@ -7118,8 +7079,8 @@ static s32 ScoreRivalryEntrainment(enum BattlerId user, enum BattlerId foe, s32 
     u32 residual = GetBattlerSecondaryDamage(user);
     if (first && residual < hp)
     {
-        struct StatChangeDamage taken = PreviewAttacks(foe, user, foe, STAT_ATK, 0, MOVE_ENTRAINMENT, 0, TYPE_NONE);
-        struct StatChangeDamage dealt = PreviewAttacks(user, foe, foe, STAT_ATK, 0, MOVE_ENTRAINMENT, 0, TYPE_NONE);
+        struct StatChangeDamage taken = PreviewAttacks(foe, user, foe, STAT_ATK, 0, MOVE_ENTRAINMENT, TYPE_NONE);
+        struct StatChangeDamage dealt = PreviewAttacks(user, foe, foe, STAT_ATK, 0, MOVE_ENTRAINMENT, TYPE_NONE);
         u32 foeHP = gBattleMons[foe].hp;
         u32 directHits = GetNoOfHitsToKO(dealt.before, foeHP);
         u32 followUps = GetNoOfHitsToKO(dealt.after, foeHP);

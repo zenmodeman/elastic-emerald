@@ -9,6 +9,7 @@
 #include "battle_controllers.h"
 #include "battle_main.h"
 #include "battle_setup.h"
+#include "battle_script_commands.h"
 #include "data.h"
 #include "item.h"
 #include "party_menu.h"
@@ -128,7 +129,7 @@ static bool32 CanIntimidateLowerOpponentAtk(enum BattlerId battler, enum Battler
 static bool32 ShouldSwitchIfIntimidateBenefit(struct SwitchAiContext *switchContext);
 static bool32 DoesMostSuitableSwitchinBenefitFromWish(enum BattlerId battler);
 static enum PartySlot GetSwitchinCandidate(u32 switchinCategory, struct SwitchAiContext *switchContext);
-static bool32 CanSurviveFastKoSwitchin(enum BattlerId battler, enum BattlerId opposingBattler, u32 switchinId);
+static bool32 CanSurviveSwitchin(enum BattlerId battler, enum BattlerId opposingBattler, u32 switchinId, u32 requiredDamage);
 
 static enum Ability GetPartyMonAbilityForSwitchCalc(enum BattlerId battler, enum PartySlot monIndex, struct Pokemon *mon)
 {
@@ -388,7 +389,7 @@ static u32 GetSafeFastKoSwitchin(const struct SwitchAiContext *switchContext)
     for (u32 monIndex = 0; monIndex < switchContext->lastId; monIndex++)
     {
         if ((switchContext->eligiblePartyMons & (1u << monIndex))
-         && CanSurviveFastKoSwitchin(switchContext->battler, switchContext->opposingBattler, monIndex))
+         && CanSurviveSwitchin(switchContext->battler, switchContext->opposingBattler, monIndex, 0))
             return monIndex;
     }
     return PARTY_SIZE;
@@ -490,7 +491,7 @@ static bool32 ShouldSwitchIfHasBadOdds(struct SwitchAiContext *switchContext)
         return FALSE;
 
     if (switchinId == PARTY_SIZE
-     || !CanSurviveFastKoSwitchin(battler, opposingBattler, switchinId))
+     || !CanSurviveSwitchin(battler, opposingBattler, switchinId, 0))
         switchinId = GetSafeFastKoSwitchin(switchContext);
     if (switchinId == PARTY_SIZE)
         return FALSE;
@@ -1327,14 +1328,8 @@ static bool32 ShouldSwitchIfBadChoiceLock(struct SwitchAiContext *switchContext)
 
 // Use the actual moveset, not the higher base stat. A spent Overheat still
 // explains a drop, so this exception does not require PP or a revealed move.
-static u32 GetMatchingSelfDrop(enum BattlerId battler)
+static bool32 HasMatchingSelfDrop(enum BattlerId battler, enum Stat offense)
 {
-    s32 attackDrop = DEFAULT_STAT_STAGE - gBattleMons[battler].statStages[STAT_ATK];
-    s32 specialDrop = DEFAULT_STAT_STAGE - gBattleMons[battler].statStages[STAT_SPATK];
-    if (attackDrop < 2 && specialDrop < 2)
-        return 0;
-
-    s32 largest = 0;
     for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
     {
         enum Move move = gBattleMons[battler].moves[slot];
@@ -1346,53 +1341,217 @@ static u32 GetMatchingSelfDrop(enum BattlerId battler)
             const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
             if (!effect->self || effect->moveEffect != MOVE_EFFECT_STAT_MINUS || (effect->chance && effect->chance != 100))
                 continue;
-            if (effect->attack >= 2)
-                largest = max(largest, attackDrop);
-            if (effect->spAtk >= 2)
-                largest = max(largest, specialDrop);
+            if ((offense == STAT_ATK && effect->attack) || (offense == STAT_SPATK && effect->spAtk))
+                return TRUE;
         }
     }
-    return largest;
+    return FALSE;
+}
+
+const struct AiDefensiveWall gAiDefensiveWalls[] =
+{
+    { SPECIES_BLISSEY, STAT_SPDEF, FALSE },
+    { SPECIES_CHANSEY, STAT_SPDEF, FALSE },
+    { SPECIES_SLOWBRO_MEGA, STAT_DEF, TRUE },
+};
+const u32 gAiDefensiveWallCount = ARRAY_COUNT(gAiDefensiveWalls);
+
+static const struct AiDefensiveWall *GetDefensiveWall(enum BattlerId foe)
+{
+    if (!IsDoubleBattle())
+    {
+        for (u32 i = 0; i < gAiDefensiveWallCount; i++)
+        {
+            const struct AiDefensiveWall *wall = &gAiDefensiveWalls[i];
+            if (wall->species == gBattleMons[foe].species
+             && (!wall->requiresShellArmor || gAiLogicData->abilities[foe] == ABILITY_SHELL_ARMOR))
+                return wall;
+        }
+    }
+    return NULL;
+}
+
+static bool32 BlocksCrits(enum Ability ability)
+{
+    return ability == ABILITY_SHELL_ARMOR || ability == ABILITY_BATTLE_ARMOR;
+}
+
+static bool32 CanRemoveArmor(enum BattlerId user, enum BattlerId foe, enum Move move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_ENTRAINMENT:
+    case EFFECT_SKILL_SWAP:
+        if (BlocksCrits(gAiLogicData->abilities[user]))
+            return FALSE;
+        break;
+    case EFFECT_GASTRO_ACID:
+    case EFFECT_OVERWRITE_ABILITY:
+        break;
+    default:
+        return FALSE;
+    }
+    return gAiLogicData->holdEffects[foe] != HOLD_EFFECT_ABILITY_SHIELD
+        && !IsSubstituteProtected(user, foe, gAiLogicData->abilities[user], move)
+        && CanEffectChangeAbility(user, foe, move, gAiLogicData);
+}
+
+// STAT_HP denotes an attack independent of the corresponding stat.
+struct WallAttack
+{
+    u32 damage;
+    enum Stat offense;
+    enum Stat defense;
+    bool32 bypass;
+};
+
+static struct WallAttack GetBestWallAttack(enum BattlerId user, enum BattlerId foe)
+{
+    struct WallAttack best = {0};
+    struct AiLogicData *ai = gAiLogicData;
+    for (enum MoveSlot slot = MOVESLOT_0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move move = gBattleMons[user].moves[slot];
+        if (IsMoveUnusable(slot, move, ai->moveLimitations[user]) || !gBattleMons[user].pp[slot])
+            continue;
+        if (IsBattleMoveStatus(move))
+        {
+            if (BlocksCrits(ai->abilities[foe]) && CanRemoveArmor(user, foe, move))
+                best.bypass = TRUE;
+            continue;
+        }
+        s32 damage = ai->simulatedDmg[user][foe][slot].median;
+        if (damage <= 0)
+            continue;
+        if (BlocksCrits(ai->abilities[foe])
+         && !BlocksCrits(AI_GetMoldBreakerSanitizedAbility(user, ai->abilities[user], ai->abilities[foe], ai->holdEffects[foe], move)))
+            best.bypass = TRUE;
+        if ((u32)damage <= best.damage)
+            continue;
+
+        best.damage = damage;
+        bool32 physical = IsBattleMovePhysical(move);
+        best.offense = physical ? STAT_ATK : STAT_SPATK;
+        switch (GetMoveEffect(move))
+        {
+        case EFFECT_FIXED_HP_DAMAGE:
+        case EFFECT_LEVEL_DAMAGE:
+        case EFFECT_FIXED_PERCENT_DAMAGE:
+        case EFFECT_PSYWAVE:
+        case EFFECT_ENDEAVOR:
+        case EFFECT_FINAL_GAMBIT:
+        case EFFECT_REFLECT_DAMAGE:
+        case EFFECT_OHKO:
+        case EFFECT_BIDE:
+            best.offense = best.defense = STAT_HP;
+            continue;
+        case EFFECT_BODY_PRESS:
+        case EFFECT_FOUL_PLAY:
+            best.offense = STAT_HP;
+            break;
+        case EFFECT_PSYSHOCK:
+            physical = TRUE;
+            break;
+        default:
+            break;
+        }
+        if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+            physical = !physical;
+        best.defense = physical ? STAT_DEF : STAT_SPDEF;
+    }
+    return best;
+}
+
+static u32 GetWallSwitchChance(u32 damage, u32 hp, bool32 recovery)
+{
+    if (damage * 8 < hp)
+        return recovery ? 100 : 75;
+    if (damage * 5 < hp)
+        return recovery ? 100 : 50;
+    if (damage * 4 < hp)
+        return recovery ? 75 : 25;
+    return recovery && damage * 3 < hp ? 50 : 0;
 }
 
 static bool32 ShouldSwitchIfStalled(struct SwitchAiContext *switchContext, u32 *stalledThreshold)
 {
     enum BattlerId battler = switchContext->battler;
     enum BattlerId foe = switchContext->opposingBattler;
+    enum PartySlot preferred = gAiLogicData->mostSuitableMonId[battler];
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_SWITCHING)
-     || gAiLogicData->mostSuitableMonId[battler] == PARTY_SLOT_NONE)
+     || (IsDoubleBattle() && preferred == PARTY_SLOT_NONE))
         return FALSE;
 
-    u32 drop = GetMatchingSelfDrop(battler);
-    if (drop < 2)
-    {
-        // One target cannot establish a wall in doubles. Preserve utility
-        // such as Toxic, hazards and screens even if direct damage is low.
-        if (IsDoubleBattle() || switchContext->hasImportantStatusMove || IsSemiInvulnerable(foe, CHECK_ALL))
-            return FALSE;
-        u32 healing = 0;
-        if (!gBattleMons[foe].volatiles.healBlockTimer)
-        {
-            healing = GetSwitchinRecurringHealing(foe);
-            if (gBattleMons[foe].volatiles.aquaRing)
-                healing += max(1, gBattleMons[foe].maxHP / 16);
-            if (gBattleMons[foe].volatiles.root)
-                healing += max(1, gBattleMons[foe].maxHP / 16);
-        }
-        u32 required = AI_GetStalledDamageThreshold(battler, foe, healing);
-        if (!required)
-            return FALSE;
-        if (RandomPercentage(RNG_AI_SWITCH_STALLED, GetSwitchChance(SHOULD_SWITCH_STALLED)))
-        {
-            *stalledThreshold = required;
-            return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
-        }
+    bool32 lowered = gBattleMons[battler].statStages[STAT_ATK] <= DEFAULT_STAT_STAGE - 2
+                  || gBattleMons[battler].statStages[STAT_SPATK] <= DEFAULT_STAT_STAGE - 2;
+    const struct AiDefensiveWall *wall = GetDefensiveWall(foe);
+    bool32 armor = !IsDoubleBattle() && BlocksCrits(gAiLogicData->abilities[foe]);
+    if (!lowered && wall == NULL && !armor)
         return FALSE;
+
+    if (IsDoubleBattle() && !IsBattlerAlive(foe))
+        foe = GetPartnerBattler(foe);
+    if (!IsBattlerAlive(foe) || CanAIFaintTarget(battler, foe, 1))
+        return FALSE;
+    struct WallAttack best = GetBestWallAttack(battler, foe);
+    if (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(foe)))
+    {
+        enum BattlerId other = GetPartnerBattler(foe);
+        if (CanAIFaintTarget(battler, other, 1))
+            return FALSE;
+        struct WallAttack alternative = GetBestWallAttack(battler, other);
+        if (alternative.damage > best.damage)
+            best = alternative;
+    }
+    if (!best.damage)
+        return FALSE;
+
+    s32 drop = best.offense == STAT_HP ? 0 : DEFAULT_STAT_STAGE - gBattleMons[battler].statStages[best.offense];
+    u32 resetChance = 0, chance = 0;
+    if (drop >= 2 && HasMatchingSelfDrop(battler, best.offense))
+        resetChance = GetSwitchChance(drop >= 3 ? SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS : SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO);
+
+    u32 hp = gBattleMons[foe].maxHP;
+    bool32 recovery = FALSE;
+    if (!IsDoubleBattle() && !IsSemiInvulnerable(foe, CHECK_ALL) && best.damage * 2 < gBattleMons[foe].hp)
+    {
+        if (armor && !best.bypass && drop >= 2)
+            chance = drop >= 4 ? 100 : drop == 3 ? 75 : GetSwitchChance(SHOULD_SWITCH_STALLED);
+        if (wall && best.defense == wall->defense && !(wall->requiresShellArmor && best.bypass))
+        {
+            recovery = AI_HasKnownRecovery(foe);
+            chance = max(chance, GetWallSwitchChance(best.damage, hp, recovery));
+        }
     }
 
-    enum ShouldSwitchScenario reason = drop >= 3 ? SHOULD_SWITCH_ATTACKING_STAT_MINUS_THREE_PLUS : SHOULD_SWITCH_ATTACKING_STAT_MINUS_TWO;
-    if (RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, GetSwitchChance(reason)))
-        return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+    // Roll only the strongest reason. A self-drop can warrant a reset even
+    // against an ordinary opponent or in doubles.
+    if (resetChance && resetChance >= chance)
+    {
+        if (!RandomPercentage(RNG_AI_SWITCH_STATS_LOWERED, resetChance))
+            return FALSE;
+        if (IsDoubleBattle())
+            return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+    }
+    else if (!chance || !RandomPercentage(RNG_AI_SWITCH_STALLED, chance))
+        return FALSE;
+
+    u32 required = recovery ? (hp + 2) / 3 : (hp + 3) / 4;
+    required = min(required, (gBattleMons[foe].hp + 1u) / 2);
+    // A pure self-drop reset only needs an improvement over the current hit.
+    if (!chance)
+        required = best.damage + 1;
+    for (u32 i = 0; i <= switchContext->lastId; i++)
+    {
+        u32 slot = i == 0 ? preferred : i - 1;
+        if (slot == PARTY_SLOT_NONE || (i && slot == preferred) || !(switchContext->eligiblePartyMons & (1u << slot)))
+            continue;
+        if (CanSurviveSwitchin(battler, foe, slot, max(required, best.damage + 1)))
+        {
+            *stalledThreshold = required;
+            return SetSwitchinAndSwitch(battler, slot);
+        }
+    }
     return FALSE;
 }
 
@@ -1454,7 +1613,6 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     enum Move playerMoves[MAX_MON_MOVES];
     GetDamageMoves(switchContext->opposingBattler, playerMoves);
     enum Move aiMove, playerMove, bestPlayerPriorityMove = MOVE_NONE, bestPlayerMove = MOVE_NONE, expectedMove = MOVE_NONE;
-    enum BattleMoveEffects aiMoveEffect;
     u32 hitsToKOAI = 0, hitsToKOPlayer = 0, minHitsToKOAI = 0, minHitsToKOAIPriority = 0;
     bool32 isBattlerFirst, isBattlerFirstPriority;
 
@@ -1487,25 +1645,9 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         aiMove = gBattleMons[switchContext->battler].moves[moveIndex];
-        aiMoveEffect = GetMoveEffect(aiMove);
         if (!IsMoveUnusable(moveIndex, aiMove, gAiLogicData->moveLimitations[switchContext->battler])
          && gBattleMons[switchContext->battler].pp[moveIndex] > 0)
         {
-            enum MoveEffect nonVolatileStatus = GetMoveNonVolatileStatus(aiMove);
-            // Check if mon has an "important" status move
-            if (aiMoveEffect == EFFECT_REFLECT || aiMoveEffect == EFFECT_LIGHT_SCREEN
-            || aiMoveEffect == EFFECT_SPIKES || aiMoveEffect == EFFECT_TOXIC_SPIKES || aiMoveEffect == EFFECT_STEALTH_ROCK || aiMoveEffect == EFFECT_STICKY_WEB || aiMoveEffect == EFFECT_LEECH_SEED
-            || IsExplosionMove(aiMove)
-            || nonVolatileStatus == MOVE_EFFECT_SLEEP
-            || nonVolatileStatus == MOVE_EFFECT_TOXIC
-            || nonVolatileStatus == MOVE_EFFECT_PARALYSIS
-            || nonVolatileStatus == MOVE_EFFECT_BURN
-            || aiMoveEffect == EFFECT_YAWN
-            || aiMoveEffect == EFFECT_TRICK || aiMoveEffect == EFFECT_TRICK_ROOM || aiMoveEffect== EFFECT_WONDER_ROOM || aiMoveEffect ==  EFFECT_PSYCHO_SHIFT || aiMoveEffect == EFFECT_FIRST_TURN_ONLY)
-            {
-                switchContext->hasImportantStatusMove = TRUE;
-            }
-
             // Only check damage if it's a damaging move
             if (!IsBattleMoveStatus(aiMove) && !AI_DoesChoiceEffectBlockMove(switchContext->battler, aiMove))
             {
@@ -1679,16 +1821,21 @@ static bool32 ShouldStayInToUseMove(struct SwitchAiContext *switchContext, u32 s
         enum Move move = gBattleMons[switchContext->battler].moves[moveIndex];
         enum BattleMoveEffects effect = GetMoveEffect(move);
 
-        // Only a low-damage switch yields to ordinary status utility. Reuse
+        // Only a stalled switch yields to ordinary status utility. Reuse
         // final scores so we never roll a setup bonus twice.
         enum BattlerId user = switchContext->battler;
         bool32 usableStatus = stalledThreshold
                            && !IsMoveUnusable(moveIndex, move, gAiLogicData->moveLimitations[user])
                            && gBattleMons[user].pp[moveIndex] > 0
                            && IsBattleMoveStatus(move);
-        if (usableStatus && gAiBattleData->finalScore[user][switchContext->opposingBattler][moveIndex] == AI_SCORE_DEFAULT
-         && AI_SetupBreaksWall(user, switchContext->opposingBattler, move, stalledThreshold))
-            return TRUE;
+        enum BattlerId foe = switchContext->opposingBattler;
+        if (usableStatus && gAiBattleData->finalScore[user][foe][moveIndex] == AI_SCORE_DEFAULT)
+        {
+            if (GetMoveNonVolatileStatus(move) == MOVE_EFFECT_TOXIC || effect == EFFECT_LEECH_SEED
+             || ((effect == EFFECT_TAUNT || effect == EFFECT_HEAL_BLOCK) && AI_HasKnownRecovery(foe))
+             || AI_SetupBreaksWall(user, foe, move, stalledThreshold))
+                return TRUE;
+        }
         if (!usableStatus && effect != EFFECT_REVIVAL_BLESSING && !IsSwitchOutEffect(effect))
             continue;
 
@@ -1730,7 +1877,11 @@ void ModifySwitchAfterMoveScoring(enum BattlerId battler, u32 stalledThreshold)
     if (ShouldSwitchIfAllScoresBad(&switchContext))
         gAiLogicData->shouldSwitch |= (1u << battler);
     else if (ShouldStayInToUseMove(&switchContext, stalledThreshold))
+    {
         gAiLogicData->shouldSwitch &= ~(1u << battler);
+        if (stalledThreshold)
+            gBattleStruct->AI_monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
+    }
 }
 
 bool32 IsSwitchinValid(enum BattlerId battler)
@@ -2313,7 +2464,7 @@ static s32 GetMaxPriorityDamagePlayerCouldDealToSwitchin(enum BattlerId battler,
 
 // A voluntary escape must survive entry plus an incoming hit, and another hit
 // if slower. Revalidate even replacements selected under a free-switch policy.
-static bool32 CanSurviveFastKoSwitchin(enum BattlerId battler, enum BattlerId opposingBattler, u32 partyIndex)
+static bool32 CanSurviveSwitchin(enum BattlerId battler, enum BattlerId opposingBattler, u32 partyIndex, u32 requiredDamage)
 {
     struct Pokemon *mon = &GetBattlerParty(battler)[partyIndex];
     struct AiLogicData *savedAi = AllocSaveAiLogicData();
@@ -2344,6 +2495,10 @@ static bool32 CanSurviveFastKoSwitchin(enum BattlerId battler, enum BattlerId op
     bool32 fasterThanPriority = AI_IsFaster(battler, opposingBattler, MOVE_NONE, priorityMove, CONSIDER_PRIORITY);
     bool32 safe = (hits == 0 || hits > (faster ? 1 : 2))
         && (priorityHits == 0 || priorityHits > (fasterThanPriority ? 1 : 2));
+
+    if (safe && requiredDamage)
+        safe = !(gAiLogicData->abilities[battler] == ABILITY_TRUANT && IsTruantMonVulnerable(battler, opposingBattler))
+            && GetBestWallAttack(battler, opposingBattler).damage >= requiredDamage;
 
     FreeRestoreBattleMons(savedMons);
     FreeRestoreAiLogicData(savedAi);
@@ -2439,6 +2594,7 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
 {
     struct IncomingHealInfo healInfoData;
     const struct IncomingHealInfo *healInfo = &healInfoData;
+    u32 wallBreakerIds = 0;
     u32 revengeKillerIds = 0, slowRevengeKillerIds = 0, fastThreatenIds = 0, slowThreatenIds = 0, damageMonIds = 0, generic1v1MonIds = 0;
     u32 batonPassIds = 0, typeMatchupIds = 0, typeMatchupEffectiveIds = 0, defensiveMonIds = 0, trapperIds = 0, healingCandidateIds = 0;
     enum PartySlot bestDefensiveMonId = PARTY_SLOT_NONE, bestTypeMatchupId = PARTY_SLOT_NONE, bestTypeMatchupEffectiveId = PARTY_SLOT_NONE, bestDamageMonId = PARTY_SLOT_NONE, bestHealGainId = PARTY_SLOT_NONE;
@@ -2602,6 +2758,10 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
                     }
                 }
 
+                if (isFreeSwitch && canSwitchinWin1v1 && GetDefensiveWall(switchContext->opposingBattler)
+                 && gAiLogicData->simulatedDmg[switchContext->battler][switchContext->opposingBattler][moveIndex].median * 3 >= gBattleMons[switchContext->opposingBattler].maxHP)
+                    wallBreakerIds |= (1u << monIndex);
+
                 // Check if current mon can revenge kill in some capacity
                 // If AI mon can one shot
                 if (damageDealt >= playerMonHP)
@@ -2675,13 +2835,14 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
     // Different switching priorities depending on switching mid battle vs switching after a KO or slow switch
     if (isFreeSwitch)
     {
-        // Return Dynamic > Trapper > Revenge Killer > Type Matchup > Healing Candidate > Baton Pass > Best Damage
+        // Return Dynamic > Trapper > Revenge Killer > Two-hit KO > Wall breaker > Type Matchup > Healing Candidate > Baton Pass > Best Damage
         if (switchContext->dynamicMultipleIds != 0) return getRandom ? GetSwitchinCandidate(switchContext->dynamicMultipleIds, switchContext) : switchContext->dynamicSingleId;
         else if (trapperIds != 0)               return GetSwitchinCandidate(trapperIds, switchContext);
         else if (revengeKillerIds != 0)         return GetSwitchinCandidate(revengeKillerIds, switchContext);
         else if (slowRevengeKillerIds != 0)     return GetSwitchinCandidate(slowRevengeKillerIds, switchContext);
         else if (fastThreatenIds != 0)          return GetSwitchinCandidate(fastThreatenIds, switchContext);
         else if (slowThreatenIds != 0)          return GetSwitchinCandidate(slowThreatenIds, switchContext);
+        else if (wallBreakerIds != 0)           return GetSwitchinCandidate(wallBreakerIds, switchContext);
         else if (typeMatchupEffectiveIds != 0)  return getRandom ? GetSwitchinCandidate(typeMatchupEffectiveIds, switchContext) : bestTypeMatchupEffectiveId;
         else if (typeMatchupIds != 0)           return getRandom ? GetSwitchinCandidate(typeMatchupIds, switchContext) : bestTypeMatchupId;
         else if (healingCandidateIds != 0)      return getRandom ? GetSwitchinCandidate(healingCandidateIds, switchContext) : bestHealGainId;

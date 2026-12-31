@@ -1,6 +1,16 @@
 #ifndef GUARD_BATTLE_AI_SWITCH_H
 #define GUARD_BATTLE_AI_SWITCH_H
 
+struct AiDefensiveWall
+{
+    enum Species species;
+    enum Stat defense;
+    bool8 requiresShellArmor;
+};
+
+extern const struct AiDefensiveWall gAiDefensiveWalls[];
+extern const u32 gAiDefensiveWallCount;
+
 enum ShouldSwitchScenario
 {
     SHOULD_SWITCH_WONDER_GUARD,
@@ -70,7 +80,6 @@ struct SwitchAiContext
     // Flags
     u32 canBattlerWin1v1:1;
     u32 hasEffectiveMove:1;
-    u32 hasImportantStatusMove:1;
     u32 battlerGetsOHKOd:1;
     u32 hasStatRaised:1;
 
