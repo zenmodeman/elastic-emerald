@@ -39,6 +39,7 @@
 #include "constants/rgb.h"
 
 #define MAX_MODIFY_DIGITS 4
+#define DEBUG_MON_PIC_PALETTE_SLOT 0
 
 struct BattleDebugModifyArrows
 {
@@ -836,6 +837,31 @@ static void VBlankCB(void)
     TransferPlttBuffer();
 }
 
+static void InitBattleDebugSprites(void)
+{
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    // Picture sprites load directly into this slot, outside the tag allocator.
+    gReservedSpritePaletteCount = DEBUG_MON_PIC_PALETTE_SLOT + 1;
+}
+
+static u16 CreateBattleDebugMonPic(enum Species species, bool8 isShiny, u32 personality, bool8 isFrontPic, s16 x, s16 y)
+{
+    return CreateMonPicSprite(species, isShiny, personality, isFrontPic, x, y, DEBUG_MON_PIC_PALETTE_SLOT, TAG_NONE);
+}
+
+#if TESTING
+void Test_InitBattleDebugSprites(void)
+{
+    InitBattleDebugSprites();
+}
+
+u16 Test_CreateBattleDebugMonPic(enum Species species, bool8 isShiny, u32 personality)
+{
+    return CreateBattleDebugMonPic(species, isShiny, personality, TRUE, 0, 0);
+}
+#endif
+
 void CB2_BattleDebugMenu(void)
 {
     u8 taskId;
@@ -866,7 +892,7 @@ void CB2_BattleDebugMenu(void)
         ResetPaletteFade();
         ScanlineEffect_Stop();
         ResetTasks();
-        ResetSpriteData();
+        InitBattleDebugSprites();
         gMain.state++;
         break;
     case 3:
@@ -1385,11 +1411,11 @@ static void Task_ShowAiPoints(u8 taskId)
         }
         mon = GetBattlerMon(data->aiBattlerId);
 
-        data->aiMonSpriteId = CreateMonPicSprite(gBattleMons[data->aiBattlerId].species,
-                                                 GetMonData(mon, MON_DATA_IS_SHINY),
-                                                 gBattleMons[data->aiBattlerId].personality,
-                                                 TRUE,
-                                                 39, 135, 15, TAG_NONE);
+        data->aiMonSpriteId = CreateBattleDebugMonPic(gBattleMons[data->aiBattlerId].species,
+                                                      GetMonData(mon, MON_DATA_IS_SHINY),
+                                                      gBattleMons[data->aiBattlerId].personality,
+                                                      TRUE,
+                                                      39, 135);
         data->aiViewState++;
         break;
     // Put text
@@ -1574,11 +1600,11 @@ static void Task_ShowPlayerDamage(u8 taskId)
         }
 
         mon = GetBattlerMon(data->battlerId);
-        data->aiMonSpriteId = CreateMonPicSprite(gBattleMons[data->battlerId].species,
-                                                 GetMonData(mon, MON_DATA_IS_SHINY),
-                                                 gBattleMons[data->battlerId].personality,
-                                                 FALSE,
-                                                 39, 135, 15, TAG_NONE);
+        data->aiMonSpriteId = CreateBattleDebugMonPic(gBattleMons[data->battlerId].species,
+                                                      GetMonData(mon, MON_DATA_IS_SHINY),
+                                                      gBattleMons[data->battlerId].personality,
+                                                      FALSE,
+                                                      39, 135);
         for (i = 0; i < MAX_BATTLERS_COUNT; i++)
             if (data->spriteIds.aiIconSpriteIds[i] != 0xFF)
                 gSprites[data->spriteIds.aiIconSpriteIds[i]].invisible = TRUE;
@@ -1759,11 +1785,11 @@ static void Task_ShowAiKnowledge(u8 taskId)
 
         mon = GetBattlerMon(data->aiBattlerId);
 
-        data->aiMonSpriteId = CreateMonPicSprite(gBattleMons[data->aiBattlerId].species,
-                                                 GetMonData(mon, MON_DATA_IS_SHINY),
-                                                 gBattleMons[data->aiBattlerId].personality,
-                                                 TRUE,
-                                                 39, 130, 15, TAG_NONE);
+        data->aiMonSpriteId = CreateBattleDebugMonPic(gBattleMons[data->aiBattlerId].species,
+                                                      GetMonData(mon, MON_DATA_IS_SHINY),
+                                                      gBattleMons[data->aiBattlerId].personality,
+                                                      TRUE,
+                                                      39, 130);
         data->aiViewState++;
         break;
     // Put text

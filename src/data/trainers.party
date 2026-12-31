@@ -1806,7 +1806,7 @@ Ekans (M) @ Chesto Berry
 Ability: Shed Skin
 Level: 9
 Quirky Nature
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 26 HP / 10 Atk / 19 Def / 10 SpA / 19 SpD / 4 Spe
 EVs: 8 Def
 - Rest
 - Trailblaze
@@ -1816,11 +1816,11 @@ EVs: 8 Def
 Sandshrew (M) @ Normal Gem
 Ability: Sand Veil
 Level: 10
-Jolly Nature
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+Timid Nature
+IVs: 15 HP / 11 Atk / 13 Def / 14 SpA / 16 SpD / 9 Spe
 EVs: 8 HP
 - Fury Swipes
-- Bulldoze
+- Mud Shot
 - Sandstorm
 - Metal Claw
 

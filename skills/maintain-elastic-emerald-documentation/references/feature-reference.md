@@ -80,6 +80,8 @@ Resource Mode starts with three tutor and relearner points, or five for Monotype
 
 Egg Bomb has one additional critical-hit stage and a 50% chance to lower the target's Defense by one stage. This is designed to work alongside Lucky Punch and Serene Grace on Chansey.
 
+Numerous moves have increased accuracy to 100%. Barrage and Fury Swipes have 20 power, and Octazooka has 85 power.
+
 ## Custom moves and effects
 
 - Overwhelm Beam is a 120-power, 80%-accuracy Special Normal attack with 10 PP and an Insomnia ability-replacement secondary effect.

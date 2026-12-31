@@ -2,7 +2,9 @@
 
 ## Documentation status
 
-- **Commit # pending (targeted switching)** — See [stalled damage and status moves](#stalled-damage-and-status-moves).
+- **Commit # pending (multi-hit and Sand Veil)** — Default maximum-roll attack estimates use a typical hit count for variable multi-hit moves; risky estimates retain five-hit maxima. Safe singles Sand Veil users sometimes favor Sandstorm over ordinary attacks.
+
+- **Commit # a7fbf6bb41 (targeted switching)** — See [stalled damage and status moves](#stalled-damage-and-status-moves).
 
 - **Commit # ab64058784 (Happy Hour)** — In trainer battles ordinary Happy Hour earns +3 before activation, below either +4 KO bonus. It skips the generic status preference. Bad-move scoring penalizes repeats and a coordinated partner’s duplicate by 10. Z-Happy Hour retains its separate setup value. Either side activates the shared multiplier once. Only the move doubles whiteout losses, capped at the current balance.
 
@@ -34,7 +36,7 @@
 
 - **Commit # pending (Cold Snap)** — Avoid blocked or duplicate Chill and curing a known physical attacker's burn. Give one viability bonus for known special offense or a direct freeze follow-up against a freezable target. Check simulated sun and Utility Umbrella when scoring application. Existing Chill halves estimated special damage in all weather.
 
-- **Commit # pending (Sand Veil)** — Ordinary Sandstorm uses the singles weather score once. Its additional effect grants no second setup bonus to Sand Veil users.
+- **Commit # e48fc1cd9d (Sand Veil)** — Ordinary Sandstorm uses the singles weather score once. Its additional effect grants no second setup bonus to Sand Veil users.
 
 - **Commit # pending (player Tera and Mega)** — See [player gimmick prediction](#player-gimmick-prediction).
 
@@ -275,6 +277,8 @@ Category-based debug output can independently trace switch decisions, reasons, c
 Player-facing debug features are controlled by a saved runtime Option-menu setting in both debug and non-debug builds. Debug battles apply their menu-selected AI flags only while that setting is enabled; ordinary battles retain the normal AI-flag setup path. Compiler debug logging remains a build-time facility.
 
 When runtime debug mode is disabled, the in-battle Select menu is read-only and omits AI flags, AI knowledge, AI party state, miscellaneous mutation controls, and instant victory. Both modes share an `AI Dmg` page separate from debug-only `AI Pts/Dmg`. It compares the minimum normal and maximum possible critical damage for each natural ability against no ability across all moves. If none change either endpoint, one unlabeled column suffices. A single relevant ability gets a named column and any remaining options share a dash. Two or more relevant abilities retain all occupied slots in species order. It snapshots and restores battler and calculation state for every hypothetical ability and deliberately avoids displaying AI scores or using the AI's inferred player ability as the sole result.
+
+`AI Pts/Dmg` shows the damage estimate used for attack scoring. With the default maximum-roll policy, ordinary 2–5-hit moves assume three maximum-damage hits, or 4.5 with Loaded Dice. Skill Link and fixed hit counts retain their actual count. Risky AI still uses the full five-hit maximum; conservative AI uses the minimum. The separate damage-range pages retain the actual minimum and maximum hit counts.
 
 If the player's ability has been publicly overwritten during battle, such as by Skill Swap, Trace, Worry Seed, Mummy, or Wandering Spirit, the `AI Dmg` page instead shows one column using that actual current ability. If the ability is actively suppressed by Gastro Acid or another battler's Neutralizing Gas, the page shows a single `No Ability` column and calculates damage without a defender ability. This suppression check respects Ability Shield and abilities that cannot be suppressed, and deliberately ignores Mold Breaker so ordinary ability bypass does not change the column header. An unchanged natural ability continues to consider all species slots so the display does not reveal the AI's prediction.
 
@@ -518,7 +522,7 @@ Focused scenarios live in `test/battle/ai/route_102.c`.
 
 With Cute Charm and Attract, either Charm / Fake Tears / Water Pulse or Baby-Doll Eyes / Confide / Tackle activates the singles preference. Eligible Attract gets the second point against paralysis, confusion or a known best attack with no known contact tie. Otherwise it rolls 75%. Outside two-hit finishes, a useful +1 enticing drop enhanced by Cute Charm rolls 75% for +2 in place of the ordinary partial-progress roll. Stronger tactical bonuses keep their usual rules.
 - Sound moves earn +1 with effective Throat Spray unless Special Attack is capped or Contrary would reverse the boost. This applies in both formats. Metal Sound still needs a useful damage improvement for separate Special Defense drop credit. Round into Ghost provides none.
-- In singles, Sand Veil users get +1 for ordinary Sandstorm setup, falling to zero with a two-hit finish, an incoming KO, or modeled No Guard or Illuminate. Higher weather scores for other synergies remain intact.
+- In singles, Sand Veil users get +1 for ordinary Sandstorm setup, falling to zero with a two-hit finish, an incoming KO, or modeled No Guard or Illuminate. When the best modeled incoming attack needs at least three hits even at the setup-defense roll, a 75% roll raises the bonus to +2 instead. Higher weather scores for other synergies remain intact.
 
 The rules follow the mechanics across trainers. See `test/battle/ai/route_104.c` for score checks.
 

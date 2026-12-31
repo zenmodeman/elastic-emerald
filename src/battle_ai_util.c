@@ -120,6 +120,8 @@ u32 AI_GetDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
         if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY)) // Conservative assumes it deals min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
+        if (GetConfig(AI_ROLL_ATTACKING) == AI_ROLL_MAX)
+            return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].typicalHitCountMaximum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, GetConfig(AI_ROLL_ATTACKING));
     }
     else if (calcContext == AI_DEFENDING && BattlerHasAi(battlerDef))
@@ -1193,8 +1195,31 @@ static struct SimulatedDamage CalcDamageWithCritMode(struct AiCalcValues *aiCalc
             AI_ApplyModifiersAfterDmgRoll(&ctx, &simDamage, preview);
         }
 
+        if (GetActiveGimmick(battlerAtk) != GIMMICK_Z_MOVE
+         && GetMoveStrikeCount(move) <= 1 && IsMultiHitMove(move))
+        {
+            simDamage.minimum = max(simDamage.minimum, 1);
+            simDamage.median = max(simDamage.median, 1);
+            simDamage.maximum = max(simDamage.maximum, 1);
+            simDamage.random = max(simDamage.random, 1);
+        }
+
+        u32 maxSingleHit = simDamage.maximum;
         if (GetActiveGimmick(battlerAtk) != GIMMICK_Z_MOVE)
             CalcDynamicMoveDamage(&ctx, &simDamage, preview);
+
+        // Keep the true maximum for risky AI, defensive checks and damage ranges.
+        simDamage.typicalHitCountMaximum = simDamage.maximum;
+        if (GetActiveGimmick(battlerAtk) != GIMMICK_Z_MOVE
+         && GetMoveStrikeCount(move) <= 1 && IsMultiHitMove(move)
+         && !(moveEffect == EFFECT_SPECIES_POWER_OVERRIDE && gBattleMons[battlerAtk].species == GetMoveSpeciesPowerOverride_Species(move))
+         && ctx.abilities[battlerAtk] != ABILITY_SKILL_LINK)
+        {
+            if (ctx.holdEffects[battlerAtk] == HOLD_EFFECT_LOADED_DICE)
+                simDamage.typicalHitCountMaximum = maxSingleHit * 9 / 2;
+            else
+                simDamage.typicalHitCountMaximum = maxSingleHit * 3;
+        }
 
         AI_RestoreBattlerTypes(battlerAtk, types);
     }

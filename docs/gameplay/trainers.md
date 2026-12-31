@@ -362,7 +362,7 @@ Entrainment:
 ---
 
 ### Schoolkid Jimmy — *Branched Mandatory / Optional*
-**Item note:** Jimmy is guarding the hidden **Ability Patch**.
+**Item note:** Jimmy is in the sand right below Briney's house and is guarding the hidden **Ability Patch**.
 **Level-scaling note**: Jimmy's Pokemon increase by 2 levels if the Petalburg Woods grunt is beaten, and increase by 2 levels if Collector Darren is beaten. 
 
 <!-- trainer-party:start id=TRAINER_JIMMY -->
@@ -375,7 +375,7 @@ Entrainment:
 - **Ability:** Shed Skin
 - **Level:** 9
 - **Nature:** Quirky
-- **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- **IVs:** 26 HP / 10 Atk / 19 Def / 10 SpA / 19 SpD / 4 Spe
 - **EVs:** 8 Def
 - **Moves:**
   - Rest
@@ -387,12 +387,12 @@ Entrainment:
 - **Gender:** Male
 - **Ability:** Sand Veil
 - **Level:** 10
-- **Nature:** Jolly
-- **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- **Nature:** Timid
+- **IVs:** 15 HP / 11 Atk / 13 Def / 14 SpA / 16 SpD / 9 Spe
 - **EVs:** 8 HP
 - **Moves:**
   - Fury Swipes
-  - Bulldoze
+  - Mud Shot
   - Sandstorm
   - Metal Claw
 <!-- trainer-party:end -->

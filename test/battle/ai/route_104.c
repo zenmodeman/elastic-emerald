@@ -129,7 +129,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Metal Sound gets only Throat Spray credit 
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Sand Veil competes with damage only when there is time to set sand")
 {
     u32 hp, ownHP, bonus;
-    PARAMETRIZE { hp = 100; ownHP = 100; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { hp = 100; ownHP = 40; bonus = WEAK_EFFECT; }
     PARAMETRIZE { hp = 40; ownHP = 100; bonus = NO_INCREASE; }
     PARAMETRIZE { hp = 100; ownHP = 20; bonus = NO_INCREASE; }
     GIVEN {
@@ -140,6 +140,68 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Sand Veil competes with damage only when t
         }
     } WHEN {
         TURN { SCORE_EQ_VAL(opponent, MOVE_SANDSTORM, AI_SCORE_DEFAULT + bonus); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Sand Veil sometimes favors sand when it survives two attacks")
+{
+    PASSES_RANDOMLY(75, 100, RNG_AI_SAND_VEIL);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_DUSTOX) { Ability(ABILITY_SHIELD_DUST); Level(20); Speed(10); MaxHP(100); HP(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_SANDSHREW) {
+            Level(20); Speed(20); MaxHP(100); HP(60); Ability(ABILITY_SAND_VEIL);
+            Moves(MOVE_SANDSTORM, MOVE_SEISMIC_TOSS);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_SANDSTORM, AI_SCORE_DEFAULT + DECENT_EFFECT); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: safe Sand Veil users sometimes choose Sandstorm over damage")
+{
+    PASSES_RANDOMLY(75, 100, RNG_AI_SAND_VEIL);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_MOVE_OMNISCIENCE);
+        TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_SINGLES, SCORE_TIE_HI, 0);
+        PLAYER(SPECIES_DUSTOX) { Ability(ABILITY_SHIELD_DUST); Level(20); Speed(10); MaxHP(100); HP(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_SANDSHREW) {
+            Level(20); Speed(20); MaxHP(100); HP(60); Ability(ABILITY_SAND_VEIL);
+            Moves(MOVE_SANDSTORM, MOVE_SEISMIC_TOSS);
+        }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_SANDSTORM); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Sand Veil does not favor sand against evasion-ignoring abilities")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_NO_GUARD; }
+    PARAMETRIZE { ability = ABILITY_ILLUMINATE; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_DUSTOX) { Ability(ability); Speed(10); MaxHP(100); HP(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_SANDSHREW) {
+            Level(20); Speed(20); MaxHP(100); HP(100); Ability(ABILITY_SAND_VEIL);
+            Moves(MOVE_SANDSTORM, MOVE_SEISMIC_TOSS);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_SANDSTORM, AI_SCORE_DEFAULT); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Sand Veil preserves independent weather synergy")
+{
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_DUSTOX) { Ability(ABILITY_SHIELD_DUST); Level(20); Speed(10); MaxHP(100); HP(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_SANDSHREW) {
+            Level(20); Speed(20); MaxHP(100); HP(40); Ability(ABILITY_SAND_VEIL);
+            Item(ITEM_SMOOTH_ROCK); Moves(MOVE_SANDSTORM, MOVE_SEISMIC_TOSS);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_SANDSTORM, AI_SCORE_DEFAULT + GOOD_EFFECT); }
     }
 }
 

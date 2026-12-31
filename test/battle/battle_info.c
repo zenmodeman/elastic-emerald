@@ -1,7 +1,51 @@
 #include "global.h"
 #include "test/battle.h"
 #include "battle_debug.h"
+#include "palette.h"
+#include "pokemon_icon.h"
+#include "sprite.h"
+#include "trainer_pokemon_sprites.h"
 #include "test/test.h"
+
+TEST("Elastic-tests: battle debug icon palettes survive the Pokemon portrait")
+{
+    u32 species, color;
+    u8 iconSpriteId;
+    u16 picSpriteId;
+
+    FreeAllSpritePalettes();
+    gReservedSpritePaletteCount = MAX_BATTLERS_COUNT;
+    for (species = 1; IndexOfSpritePaletteTag(TAG_NONE) != 0xFF; species++)
+        AllocSpritePalette(species);
+
+    Test_InitBattleDebugSprites();
+    LoadMonIconPalettes();
+    iconSpriteId = CreateMonIcon(SPECIES_DUSTOX, SpriteCallbackDummy, 0, 0, 0, 0);
+    EXPECT(iconSpriteId < MAX_SPRITES);
+    EXPECT_EQ((u32)gSprites[iconSpriteId].oam.paletteNum,
+              IndexOfSpritePaletteTag(gMonIconPaletteTable[GetValidMonIconPalIndex(SPECIES_DUSTOX)].tag));
+    picSpriteId = Test_CreateBattleDebugMonPic(SPECIES_EKANS, FALSE, 0);
+    EXPECT(picSpriteId < MAX_SPRITES);
+    EXPECT(gSprites[iconSpriteId].oam.paletteNum != gSprites[picSpriteId].oam.paletteNum);
+    for (color = 0; color < PLTT_SIZE_4BPP / sizeof(u16); color++)
+        EXPECT_EQ(gPlttBufferUnfaded[OBJ_PLTT_ID(gSprites[picSpriteId].oam.paletteNum) + color],
+                  GetMonSpritePalFromSpeciesAndPersonality(SPECIES_EKANS, FALSE, 0)[color]);
+
+    for (species = SPECIES_NONE; species <= NUM_SPECIES; species++)
+    {
+        u8 palIndex = GetValidMonIconPalIndex(species);
+        u8 slot = IndexOfSpritePaletteTag(gMonIconPaletteTable[palIndex].tag);
+        const u16 *expected = GetValidMonIconPalettePtr(species);
+
+        EXPECT(slot != 0xFF);
+        for (color = 0; color < PLTT_SIZE_4BPP / sizeof(u16); color++)
+            EXPECT_EQ(gPlttBufferUnfaded[OBJ_PLTT_ID(slot) + color], expected[color]);
+    }
+
+    FreeAndDestroyMonIconSprite(&gSprites[iconSpriteId]);
+    FreeAndDestroyMonPicSprite(picSpriteId);
+    FreeAllSpritePalettes();
+}
 
 // Exercise the read-only menu's wrapper, including its ability substitution and
 // restoration, rather than just the lower-level AI calculator.

@@ -6188,6 +6188,10 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             bool32 shortFight = CanAIFaintTarget(battlerAtk, battlerDef, 2) || CanTargetFaintAi(battlerDef, battlerAtk);
             bool32 ignoresEvasion = aiData->abilities[battlerDef] == ABILITY_NO_GUARD || aiData->abilities[battlerDef] == ABILITY_ILLUMINATE;
             weatherScore = shortFight || ignoresEvasion ? NO_INCREASE : WEAK_EFFECT;
+            if (!shortFight && !ignoresEvasion
+             && GetBestNoOfHitsToKO(battlerDef, battlerAtk, AI_SHOULD_SETUP_DEFENDING) > 2
+             && RandomPercentage(RNG_AI_SAND_VEIL, 75))
+                weatherScore = DECENT_EFFECT;
         }
         ADJUST_SCORE(weatherScore);
         break;

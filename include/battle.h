@@ -240,6 +240,7 @@ struct SimulatedDamage
     u16 median;
     u16 maximum;
     u16 random;
+    u16 typicalHitCountMaximum; // Maximum damage roll with a typical variable hit count.
 };
 
 // Ai Data used when deciding which move to use, computed only once before each turn's start.
