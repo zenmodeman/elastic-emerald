@@ -1950,6 +1950,27 @@ static bool32 HasStockpileBashSet(enum BattlerId user)
         && IsTwoTurnNotSemiInvulnerableMove(user, MOVE_SKULL_BASH);
 }
 
+// An inferred STAB attack can set the damage benchmark, but cannot reveal contact.
+static bool32 BestKnownAttacksAvoidContact(enum BattlerId foe, enum BattlerId user)
+{
+    u32 best = GetBestDmgFromBattler(foe, user, AI_DEFENDING);
+    if (!best)
+        return FALSE;
+
+    enum Move *moves = GetMovesArray(foe);
+    bool32 found = FALSE;
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (IsMoveUnusable(slot, moves[slot], gAiLogicData->moveLimitations[foe])
+         || AI_GetDamage(foe, user, slot, AI_DEFENDING, gAiLogicData) != best)
+            continue;
+        if (AI_MoveMakesContact(foe, user, gAiLogicData->abilities[foe], gAiLogicData->holdEffects[foe], moves[slot]))
+            return FALSE;
+        found = TRUE;
+    }
+    return found;
+}
+
 static bool32 HasDefensiveRageSet(enum BattlerId battler)
 {
     enum Move *moves = gBattleMons[battler].moves;
@@ -6255,7 +6276,13 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(WEAK_EFFECT);
             bool32 mayLoseTurn = (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS)
                                   || gBattleMons[battlerDef].volatiles.confusionTimer > 0;
-            if (mayLoseTurn && RandomPercentage(RNG_AI_ATTRACT, 50))
+            if (HasCuteCharmSet(battlerAtk))
+            {
+                if (mayLoseTurn || BestKnownAttacksAvoidContact(battlerDef, battlerAtk)
+                 || RandomPercentage(RNG_AI_ATTRACT, 75))
+                    ADJUST_SCORE(WEAK_EFFECT);
+            }
+            else if (mayLoseTurn && RandomPercentage(RNG_AI_ATTRACT, 50))
                 ADJUST_SCORE(WEAK_EFFECT);
             break;
         }

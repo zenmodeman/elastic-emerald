@@ -53,6 +53,62 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Cute Charm Attract sometimes beats ordinar
     }
 }
 
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Ayumu sets prefer Attract against known noncontact attacks until a two-hit finish")
+{
+    u32 hp, bonus;
+    enum Move fourth;
+    PARAMETRIZE { hp = 200; fourth = MOVE_WATER_PULSE; bonus = DECENT_EFFECT; }
+    PARAMETRIZE { hp = 200; fourth = MOVE_SWIFT;       bonus = WEAK_EFFECT; }
+    PARAMETRIZE { hp = 10;  fourth = MOVE_WATER_PULSE; bonus = NO_INCREASE; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_RATTATA) { Gender(MON_MALE); Ability(ABILITY_RUN_AWAY); MaxHP(200); HP(hp); SpDefense(100); Moves(MOVE_BUBBLE); }
+        OPPONENT(SPECIES_SKITTY) {
+            Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); SpAttack(100);
+            Moves(MOVE_ATTRACT, MOVE_CHARM, MOVE_FAKE_TEARS, fourth);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_ATTRACT, AI_SCORE_DEFAULT + bonus); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Stufful sometimes prefers Attract even when contact can trigger Cute Charm")
+{
+    PASSES_RANDOMLY(75, 100, RNG_AI_ATTRACT);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_RATTATA) { Gender(MON_FEMALE); Ability(ABILITY_RUN_AWAY); MaxHP(200); HP(200); Defense(100); Moves(MOVE_TACKLE); }
+        OPPONENT(SPECIES_STUFFUL) {
+            Gender(MON_MALE); Ability(ABILITY_CUTE_CHARM); Level(9);
+            Moves(MOVE_ATTRACT, MOVE_BABY_DOLL_EYES, MOVE_CONFIDE, MOVE_TACKLE);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_ATTRACT, AI_SCORE_DEFAULT + DECENT_EFFECT); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Skitty favors enhanced Fake Tears for partial progress without stacking rolls")
+{
+    enum Move support;
+    u32 chance;
+    PARAMETRIZE { support = MOVE_CHARM; chance = 75; }
+    PARAMETRIZE { support = MOVE_CELEBRATE; chance = 50; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_RATTATA) {
+            Gender(MON_MALE); Ability(ABILITY_RUN_AWAY); Level(20); Speed(10);
+            MaxHP(200); HP(200); SpDefense(100); Moves(MOVE_SEISMIC_TOSS);
+        }
+        OPPONENT(SPECIES_SKITTY) {
+            Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); Level(50); Speed(20);
+            MaxHP(60); HP(60); SpAttack(100); Moves(support, MOVE_FAKE_TEARS, MOVE_WATER_PULSE, MOVE_ATTRACT);
+        }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT + DECENT_EFFECT); }
+    }
+}
+
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Metal Sound gets only Throat Spray credit when a Ghost blocks Round")
 {
     enum Item item;

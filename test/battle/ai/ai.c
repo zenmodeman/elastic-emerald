@@ -667,7 +667,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears can compete on a tied finish an
     }
 }
 
-AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears requires a reachable KO and favors a faster finish with a spare action")
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears rejects lost progress and favors a faster finish with a spare action")
 {
     u32 hp, ownHP, speed, bonus;
     PARAMETRIZE { hp = 70; ownHP = 40; speed = 20; bonus = NO_INCREASE; }
@@ -678,6 +678,25 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears requires a reachable KO and fav
         PLAYER(SPECIES_CHANSEY) { Level(20); Speed(10); MaxHP(hp); HP(hp); SpDefense(100); Moves(MOVE_SEISMIC_TOSS); }
         PLAYER(SPECIES_RATTATA) { Speed(15); }
         OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(speed); MaxHP(80); HP(ownHP); SpAttack(100); Moves(MOVE_FAKE_TEARS, MOVE_SWIFT); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT + bonus); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears values extra damage in a losing matchup only when the user can collect it")
+{
+    u32 hp, bonus;
+    enum Item item;
+    enum Ability ability;
+    // Two actions cannot repay the lost Swift. Three can, even without a KO.
+    PARAMETRIZE { hp = 40; item = ITEM_NONE;       ability = ABILITY_PICKUP;   bonus = NO_INCREASE; }
+    PARAMETRIZE { hp = 60; item = ITEM_NONE;       ability = ABILITY_PICKUP;   bonus = WEAK_EFFECT; }
+    PARAMETRIZE { hp = 40; item = ITEM_ORAN_BERRY; ability = ABILITY_PICKUP;   bonus = WEAK_EFFECT; }
+    PARAMETRIZE { hp = 40; item = ITEM_ORAN_BERRY; ability = ABILITY_UNNERVE;  bonus = NO_INCREASE; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_MEOWTH) { Ability(ability); Level(20); Speed(10); MaxHP(180); HP(180); SpDefense(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(20); MaxHP(hp); HP(hp); Item(item); SpAttack(100); Moves(MOVE_FAKE_TEARS, MOVE_SWIFT); }
     } WHEN {
         TURN { SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT + bonus); }
     }

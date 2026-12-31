@@ -44,3 +44,5 @@ For new Emerald flags and vars, first look for generic unused persistent slots i
 ## Verification
 
 Check changed links, source references, skill metadata, and diffs. Use static verification; ROM and test builds require an explicit request. The project test prefix is `Elastic-tests: `. State what remains unverified.
+
+For threshold-dependent behavior, compare inputs that cross the threshold and assert the resulting effects. Cases that remain in the same band cannot establish modifier ordering.

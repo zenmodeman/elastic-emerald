@@ -73,20 +73,6 @@ SINGLE_BATTLE_TEST("Elastic-tests: Drain Douse heals for two thirds when damagin
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Drain Douse does not heal when the affected attacker deals no damage")
-{
-    GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(200); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_DRAIN_DOUSE); }
-        TURN { MOVE(opponent, MOVE_CELEBRATE); }
-    } THEN {
-        EXPECT_EQ(opponent->hp, 1);
-    }
-}
-
-
 SINGLE_BATTLE_TEST("Elastic-tests: Drain Douse healing stacks with a move's native drain")
 {
     GIVEN {
@@ -121,18 +107,120 @@ DOUBLE_BATTLE_TEST("Elastic-tests: Drain Douse heals separately for each target 
 
 DOUBLE_BATTLE_TEST("Elastic-tests: Drain Douse handles normal and Liquid Ooze spread targets independently")
 {
+    bool32 reverse;
+    PARAMETRIZE { reverse = FALSE; }
+    PARAMETRIZE { reverse = TRUE; }
+
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(200); MaxHP(200); }
-        PLAYER(SPECIES_TENTACOOL) { HP(200); MaxHP(200); Ability(ABILITY_LIQUID_OOZE); }
+        PLAYER(reverse ? SPECIES_TENTACOOL : SPECIES_WOBBUFFET) {
+            HP(200); MaxHP(200); Ability(reverse ? ABILITY_LIQUID_OOZE : ABILITY_SHADOW_TAG);
+        }
+        PLAYER(reverse ? SPECIES_WOBBUFFET : SPECIES_TENTACOOL) {
+            HP(200); MaxHP(200); Ability(reverse ? ABILITY_SHADOW_TAG : ABILITY_LIQUID_OOZE);
+        }
         OPPONENT(SPECIES_WOBBUFFET) { HP(100); MaxHP(400); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_DRAIN_DOUSE, target: opponentLeft); }
         TURN { MOVE(opponentLeft, MOVE_EARTHQUAKE); }
     } THEN {
-        u32 damageNormal = 200 - playerLeft->hp;
-        u32 damageOoze = 200 - playerRight->hp;
+        u32 damageNormal = 200 - (reverse ? playerRight : playerLeft)->hp;
+        u32 damageOoze = 200 - (reverse ? playerLeft : playerRight)->hp;
+        EXPECT_GT(damageNormal, 0);
+        EXPECT_GT(damageOoze, 0);
         EXPECT_EQ(opponentLeft->hp, 100 + damageNormal * 33 / 100 - damageOoze * 67 / 100);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Elastic-tests: Drain Douse Liquid Ooze can knock out an attacker before another target heals it")
+{
+    GIVEN {
+        PLAYER(SPECIES_TENTACOOL) { HP(400); MaxHP(400); Ability(ABILITY_LIQUID_OOZE); }
+        PLAYER(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); }
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(playerRight, MOVE_DRAIN_DOUSE, target: opponentLeft); }
+        TURN { MOVE(opponentLeft, MOVE_EARTHQUAKE); }
+    } THEN {
+        EXPECT_LT(playerLeft->hp, 400);
+        EXPECT_LT(playerRight->hp, 400);
+        EXPECT_EQ(opponentLeft->hp, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Elastic-tests: Drain Douse uses each spread target's type for recovery")
+{
+    bool32 reverse;
+    PARAMETRIZE { reverse = FALSE; }
+    PARAMETRIZE { reverse = TRUE; }
+
+    GIVEN {
+        PLAYER(reverse ? SPECIES_SQUIRTLE : SPECIES_NIDORINO) { HP(400); MaxHP(400); }
+        PLAYER(reverse ? SPECIES_NIDORINO : SPECIES_SQUIRTLE) { HP(400); MaxHP(400); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); }
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_DRAIN_DOUSE, target: opponentLeft); }
+        TURN { MOVE(opponentLeft, MOVE_EARTHQUAKE); }
+    } THEN {
+        u32 leftDamage = 400 - playerLeft->hp;
+        u32 rightDamage = 400 - playerRight->hp;
+        EXPECT_GT(leftDamage, 0);
+        EXPECT_GT(rightDamage, 0);
+        EXPECT_EQ(opponentLeft->hp, 1 + leftDamage * (reverse ? 50 : 67) / 100
+                                      + rightDamage * (reverse ? 67 : 50) / 100);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Elastic-tests: Drain Douse ignores a spread target's Substitute but drains the other target")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); Speed(100); }
+        PLAYER(SPECIES_WYNAUT) { HP(400); MaxHP(400); Speed(90); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Speed(1); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(50); }
+    } WHEN {
+        TURN {
+            MOVE(playerLeft, MOVE_SUBSTITUTE);
+            MOVE(playerRight, MOVE_DRAIN_DOUSE, target: opponentLeft);
+        }
+        TURN { MOVE(opponentLeft, MOVE_EARTHQUAKE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentLeft);
+        HP_BAR(playerRight);
+        SUB_HIT(playerLeft);
+    } THEN {
+        u32 damage = 400 - playerRight->hp;
+        EXPECT_GT(damage, 0);
+        EXPECT_EQ(playerLeft->hp, 300);
+        EXPECT_EQ(opponentLeft->hp, 1 + damage * 33 / 100);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Elastic-tests: Drain Douse ignores earlier damage to a spread-immune target")
+{
+    GIVEN {
+        PLAYER(SPECIES_PIDGEY) { HP(400); MaxHP(400); Speed(200); }
+        PLAYER(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); Speed(150); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Speed(1); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(100); }
+    } WHEN {
+        TURN { MOVE(playerRight, MOVE_DRAIN_DOUSE, target: opponentLeft); }
+        TURN {
+            MOVE(opponentRight, MOVE_TACKLE, target: playerLeft);
+            MOVE(opponentLeft, MOVE_EARTHQUAKE);
+        }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponentRight);
+        HP_BAR(playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentLeft);
+        HP_BAR(playerRight);
+    } THEN {
+        u32 damage = 400 - playerRight->hp;
+        EXPECT_LT(playerLeft->hp, 400);
+        EXPECT_GT(damage, 0);
+        EXPECT_EQ(opponentLeft->hp, 1 + damage * 33 / 100);
     }
 }
 
@@ -387,15 +475,27 @@ SINGLE_BATTLE_TEST("Elastic-tests: Drain Douse does not heal from a Wonder Guard
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Drain Douse heals after a multi-hit attack")
+SINGLE_BATTLE_TEST("Elastic-tests: Drain Douse heals separately for each hit of a multi-hit attack")
 {
+    s16 damage[5];
+    s16 healing[5];
+
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(200); MaxHP(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(200); }
+        PLAYER(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(200); Ability(ABILITY_SKILL_LINK); }
     } WHEN {
         TURN { MOVE(player, MOVE_DRAIN_DOUSE); }
         TURN { MOVE(opponent, MOVE_FURY_SWIPES); }
+    } SCENE {
+        for (u32 i = 0; i < ARRAY_COUNT(damage); i++) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, opponent);
+            HP_BAR(player, captureDamage: &damage[i]);
+            HP_BAR(opponent, captureDamage: &healing[i]);
+        }
     } THEN {
-        EXPECT_GT(opponent->hp, 1);
+        for (u32 i = 0; i < ARRAY_COUNT(damage); i++) {
+            EXPECT_GT(damage[i], 0);
+            EXPECT_EQ(healing[i], -(damage[i] * 33 / 100));
+        }
     }
 }

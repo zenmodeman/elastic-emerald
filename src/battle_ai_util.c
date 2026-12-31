@@ -3012,6 +3012,54 @@ static bool32 CanAbsorbSetupHit(enum BattlerId user, enum BattlerId foe)
     return iceFace || disguise;
 }
 
+static bool32 PreferEnticingDrop(enum BattlerId user, enum BattlerId foe, enum Move move)
+{
+    return IsEnticingMove(move) && HasCuteCharmSet(user)
+        && gAiLogicData->abilities[foe] != ABILITY_OBLIVIOUS
+        && CanUseOppositeGenderEffects(user, foe, gAiLogicData->holdEffects[user])
+        && !CanAIFaintTarget(user, foe, 2);
+}
+
+// Project one activation without changing the held item or battle HP.
+static u32 SetupItemHealing(enum BattlerId user, enum BattlerId foe, u32 hp, u32 incoming)
+{
+    enum HoldEffect effect = gAiLogicData->holdEffects[user];
+    if (effect != HOLD_EFFECT_RESTORE_HP && effect != HOLD_EFFECT_RESTORE_PCT_HP && effect != HOLD_EFFECT_CONFUSE_FLAVOR)
+        return 0;
+    if (GetConfig(B_HEAL_BLOCKING) >= GEN_5 && gBattleMons[user].volatiles.healBlockTimer)
+        return 0;
+
+    enum Item item = gAiLogicData->items[user];
+    enum Ability ability = gAiLogicData->abilities[user];
+    bool32 berry = GetItemPocket(item) == POCKET_BERRIES;
+    if (berry && (AI_IsAbilityOnSide(foe, ABILITY_UNNERVE)
+               || AI_IsAbilityOnSide(foe, ABILITY_AS_ONE_ICE_RIDER)
+               || AI_IsAbilityOnSide(foe, ABILITY_AS_ONE_SHADOW_RIDER)))
+        return 0;
+
+    u32 maxHP = gBattleMons[user].maxHP;
+    u32 threshold = maxHP / 2;
+    if (item == ITEM_HONEY)
+        threshold = maxHP * HONEY_PERCENT_THRESHOLD / 100;
+    else if (effect == HOLD_EFFECT_CONFUSE_FLAVOR && ability != ABILITY_GLUTTONY)
+        threshold = maxHP / CONFUSE_BERRY_HP_FRACTION;
+
+    if (hp > threshold)
+    {
+        u32 loss = GetNoOfHitsToKO(incoming, hp - threshold) * incoming;
+        if (loss >= hp)
+            return 0;
+        hp -= loss;
+    }
+
+    u32 heal = GetItemHoldEffectParam(item);
+    if (effect != HOLD_EFFECT_RESTORE_HP)
+        heal = GetNonDynamaxMaxHP(user) * heal / 100;
+    if (berry && ability == ABILITY_RIPEN)
+        heal *= 2;
+    return min(max(1, heal), maxHP - hp);
+}
+
 // Positive stages boost the user. Negative stages lower the target's defenses.
 static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, enum Move move, enum Stat stat, s32 stages)
 {
@@ -3042,9 +3090,13 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
         if (first && incoming && HasMoveThatChangesKOThreshold(foe, GetNoOfHitsToKO(incoming, availableHP)))
             return NO_INCREASE;
     }
+    if (GetBattlerSecondaryDamage(user) >= availableHP)
+        return NO_INCREASE;
+    if (incoming)
+        availableHP += SetupItemHealing(user, foe, availableHP, incoming);
     u32 actions = incoming ? (availableHP - 1) / incoming + first + absorbsFirstHit : 0;
     bool32 canFollowUp = incoming == 0 || actions >= 2;
-    if (!canFollowUp || GetBattlerSecondaryDamage(user) >= availableHP)
+    if (!canFollowUp)
         return NO_INCREASE;
 
     struct StatChangeDamage damage = PreviewStatChange(user, foe, selfBoost ? user : foe, stat, stages, move);
@@ -3061,8 +3113,22 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
     bool32 breaksRecovery = recovery && 2 * damage.before <= gBattleMons[foe].maxHP
                          && 2 * damage.after > gBattleMons[foe].maxHP;
     bool32 reachesKO = incoming == 0 || setupTurns <= actions;
+    bool32 firstFakeTears = move == MOVE_FAKE_TEARS && !IsDoubleBattle()
+        && gBattleMons[foe].statStages[STAT_SPDEF] >= DEFAULT_STAT_STAGE;
     if (!reachesKO && damage.initial == 0)
-        return NO_INCREASE;
+    {
+        // Even a losing matchup can leave the next teammate a shorter finish.
+        if (!firstFakeTears || directTurns <= 2)
+            return NO_INCREASE;
+        u32 directDamage = actions * damage.before;
+        u32 setupDamage = (actions - 1) * damage.after;
+        if (setupDamage <= directDamage)
+            return NO_INCREASE;
+        bool32 substantialGain = 2 * setupDamage >= 3 * directDamage;
+        if (substantialGain && !PreferEnticingDrop(user, foe, move) && RandomPercentage(RNG_AI_STAT_CHANGE, 50))
+            return GOOD_EFFECT; // RollStatChangeBonus maps this to +2 without another roll.
+        return WEAK_EFFECT;
+    }
 
     // A boost survives opposing switches. Even a tied KO timeline can leave
     // the user stronger for the next matchup, without assuming a switch.
@@ -3075,8 +3141,6 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
         return NO_INCREASE;
     }
 
-    bool32 firstFakeTears = move == MOVE_FAKE_TEARS && !IsDoubleBattle()
-        && gBattleMons[foe].statStages[STAT_SPDEF] >= DEFAULT_STAT_STAGE;
     if (firstFakeTears && savesTurn)
     {
         // The KO is reachable. A spare action makes the second point certain.
@@ -3292,7 +3356,7 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
 // Roll once for the strongest damage benefit across the move's stat changes.
 enum AIScore RollStatChangeBonus(enum Move move, enum AIScore benefit)
 {
-    // A comfortable Fake Tears finish guarantees the usual two-point ceiling.
+    // A comfortable finish or an already rolled progress bonus earns +2.
     if (move == MOVE_FAKE_TEARS && benefit == GOOD_EFFECT)
         return DECENT_EFFECT;
     if (benefit != DECENT_EFFECT)
@@ -4630,6 +4694,22 @@ bool32 AI_CanGiveFrostbite(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         return FALSE;
     }
     return TRUE;
+}
+
+bool32 HasCuteCharmSet(enum BattlerId user)
+{
+    enum Move *moves = gBattleMons[user].moves;
+    if (IsDoubleBattle() || gAiLogicData->abilities[user] != ABILITY_CUTE_CHARM
+     || GetMoveSlot(moves, MOVE_ATTRACT) >= MAX_MON_MOVES)
+        return FALSE;
+
+    bool32 specialSet = GetMoveSlot(moves, MOVE_CHARM) < MAX_MON_MOVES
+                     && GetMoveSlot(moves, MOVE_FAKE_TEARS) < MAX_MON_MOVES
+                     && GetMoveSlot(moves, MOVE_WATER_PULSE) < MAX_MON_MOVES;
+    bool32 physicalSet = GetMoveSlot(moves, MOVE_BABY_DOLL_EYES) < MAX_MON_MOVES
+                      && GetMoveSlot(moves, MOVE_CONFIDE) < MAX_MON_MOVES
+                      && GetMoveSlot(moves, MOVE_TACKLE) < MAX_MON_MOVES;
+    return specialSet || physicalSet;
 }
 
 bool32 AI_CanBeInfatuated(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability defAbility)
@@ -7469,6 +7549,11 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
                 return RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? DECENT_EFFECT : WEAK_EFFECT;
         }
     }
+
+    // Promote a useful enhanced drop once, without stacking bonus rolls.
+    if (damageChangeScore == WEAK_EFFECT && score == NO_INCREASE
+     && PreferEnticingDrop(battlerAtk, battlerDef, move))
+        return RandomPercentage(RNG_AI_STAT_CHANGE, 75) ? DECENT_EFFECT : WEAK_EFFECT;
 
     // Do not stack the damage bonus with other stat drops.
     if (damageChangeScore != NO_INCREASE && score < DECENT_EFFECT)

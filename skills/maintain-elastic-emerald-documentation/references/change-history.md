@@ -6,7 +6,11 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
-- **Commit # pending** Made Thief and Covet transfer held items to their user, block wild theft in Resource Mode, and restore the user's original item after trainer battles.
+- **Commit # pending** Fixed the Chi Strike test's loop-variable collision that prevented the test build from compiling.
+
+- **Commit # pending** Credited Fake Tears for extra damage in losing matchups, counted single-use healing during setup and favored useful Cute Charm tactics on Ayumu’s sets.
+
+- **Commit # 02f52f339a** Made Thief and Covet transfer held items to their user, block wild theft in Resource Mode, and restore the user's original item after trainer battles.
 
 - **Commit # pending** Adjusted Unreleased spreadsheet row heights for wrapped text and added a formatting-only moveset refresh.
 

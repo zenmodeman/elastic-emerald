@@ -33,6 +33,8 @@ Keep ordinary status choices stochastic. The usual best damaging move gains +1, 
 
 ## Moveset-specific scoring
 
+Prefer active moveset combinations for custom trainer strategies, as with Tiana’s Defensive Rage and Ayumu’s Cute Charm sets. Include the ability when the tactic depends on it. Avoid trainer IDs and new per-trainer flags. Preserve ordinary scoring when the combination is broken.
+
 When a strategy depends on a complete moveset, check the active battler’s moves after [conditional trainer move swaps](../modify-elastic-emerald-npcs/SKILL.md#conditional-trainer-move-swaps). Distinguish a missing move from one with exhausted PP. A replacement can invalidate the strategy while depleted PP can trigger its fallback. Check both bad-move penalties and effect bonuses, including which generic checks still run before an early return. Compare the intact set with a substituted set and check the intended singles, doubles and gimmick boundaries.
 
 ## Condition readability
@@ -86,6 +88,7 @@ For upgrade or merge work that touches AI, load `skills/merge-upgrade-helper/SKI
 - Use `rg` to confirm callers, state fields, move-effect coverage, and stale logic.
 - Run `git diff --check` and inspect the complete diff. Do not run a full build unless explicitly requested.
 - Name new tests with the `Elastic-tests: ` prefix. Prefer tests that distinguish actual versus hypothetical state and verify restoration after simulation.
+- When a score depends on stat stages, establish and assert the stages themselves; low raw stats do not represent negative stages. Doubles coordination tests must distinguish a partner choosing the same target from choosing the other foe.
 - In priority-choice fixtures, set battler speeds explicitly and avoid unrelated weather-setup incentives that can outrank the move under test.
 - Update `skills/modify-elastic-emerald-ai-logic/references/behavior-summary.md` with the behavior and key commits.
 - Use `Commit # pending` in the AI summary until the implementation commit ID is verified. On later documentation edits, reconcile that marker with `git log` and the relevant committed diff before advancing the last-documented commit.

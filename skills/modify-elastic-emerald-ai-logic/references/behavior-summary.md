@@ -2,9 +2,11 @@
 
 ## Documentation status
 
-- **Commit # pending (Thief and Covet)** — Resource Mode wild battles suppress their item-steal bonus without suppressing damage; trainer battles retain the ordinary steal scoring.
+- **Commit # pending (Fake Tears and Cute Charm)** — Setup accounts for single-use healing. First Fake Tears can earn credit for partial progress. Ayumu’s two movesets favor Attract and useful enhanced drops.
 
-- **Commit # pending (flavor Berries)** — Switch-in survival estimates use flavor Berries' 40% healing, including modeled Gluttony and Ripen.
+- **Commit # 02f52f339a (Thief and Covet)** — Resource Mode wild battles suppress their item-steal bonus without suppressing damage; trainer battles retain the ordinary steal scoring.
+
+- **Commit # 02f52f339a (flavor Berries)** — Switch-in survival estimates use flavor Berries' 40% healing, including modeled Gluttony and Ripen.
 
 - **Commit # pending (Electro Ball, Punishment and Assurance)** — Shared damage calculations again interpolate Electro Ball's effective Speed ratio and make Punishment ignore Defense stages unless Big Pecks protects them. Shared accuracy calculation floors Assurance at 100 when its damage-doubling condition is met. AI estimates use the same paths.
 
@@ -381,7 +383,9 @@ Key commits: `6e5f7576f7`, `08b7585ba5`, `7ee8501957`.
 
 ### Setup and progress checks
 
-In singles, Fake Tears checks whether the target's Special Defense is still at or above neutral. Count the setup action in the projected KO time and require the user to survive to the finish. Saving a turn earns +1 with the shared status chance of +2 when the finish uses every available action. With an action to spare or zero incoming damage, `RollStatChangeBonus` converts `GOOD_EFFECT` to a guaranteed +2. If both sides need at least three hits and setup ties the direct finish, a 50% chance of +1 applies only when existing scoring gives no incentive. These first-drop rules can bypass the two-hit damage repayment check. Known recovery and bulky targets retain their existing incentives on tied finishes. Repeat drops below neutral and doubles use ordinary defensive drop scoring.
+Damage setup projects one use of a fixed, percentage or flavor healing item at the first surviving threshold crossing. Use the enabled hold effect, modeled berry blockers, Gluttony, Ripen, Heal Block, Honey’s threshold and missing HP. This estimate assumes repeated incoming hits and gives no extra turns for infatuation.
+
+In singles, Fake Tears checks whether the target's Special Defense is still at or above neutral. Count the setup action in the projected KO time. When the finish is unreachable and direct attacks need more than two hits, compare total median damage within the available actions. A strict gain earns +1, with a 50% chance of +2 for at least 50% more damage. Saving a turn earns +1 with the shared status chance of +2 when the finish uses every available action. With an action to spare or zero incoming damage, `RollStatChangeBonus` converts `GOOD_EFFECT` to a guaranteed +2. If both sides need at least three hits and setup ties the direct finish, a 50% chance of +1 applies only when existing scoring gives no incentive. These first-drop rules can bypass the two-hit damage repayment check. Known recovery and bulky targets retain their existing incentives on tied finishes. Repeat drops below neutral and doubles use ordinary defensive drop scoring.
 
 Committed in `f2db93e4e6`. Attack and Special Attack self-boosts use the same paired median damage previews as defensive drops. The AI compares attacking immediately with spending an action boosting, counting any initial hit before the boost. It uses the setup-specific incoming damage roll, effective Speed order, known priority and Speed-drop threats, and applicable HP costs to estimate follow-up opportunities. Hidden STAB supplies damage only. An opposing switch leaves the boost intact, so no trapping check or two-follow-up repayment limit applies.
 
@@ -483,6 +487,8 @@ Focused scenarios live in `test/battle/ai/route_102.c`.
 ### Route 104 south
 
 - Foe stat scoring includes Cute Charm’s extra stage for enticing moves before Simple or Contrary. Use modeled Oblivious and the runtime check for opposite genders or Heart Scale. In singles, legal Attract from Cute Charm earns no bonus with a two-hit finish. Otherwise it earns +1 with a 50% chance of another point against paralysis or confusion.
+
+With Cute Charm and Attract, either Charm / Fake Tears / Water Pulse or Baby-Doll Eyes / Confide / Tackle activates the singles preference. Eligible Attract gets the second point against paralysis, confusion or a known best attack with no known contact tie. Otherwise it rolls 75%. Outside two-hit finishes, a useful +1 enticing drop enhanced by Cute Charm rolls 75% for +2 in place of the ordinary partial-progress roll. Stronger tactical bonuses keep their usual rules.
 - Sound moves earn +1 with effective Throat Spray unless Special Attack is capped or Contrary would reverse the boost. This applies in both formats. Metal Sound still needs a useful damage improvement for separate Special Defense drop credit. Round into Ghost provides none.
 - In singles, Sand Veil users get +1 for ordinary Sandstorm setup, falling to zero with a two-hit finish, an incoming KO, or modeled No Guard or Illuminate. Higher weather scores for other synergies remain intact.
 

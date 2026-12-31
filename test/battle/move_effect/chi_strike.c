@@ -3,7 +3,7 @@
 
 DOUBLE_BATTLE_TEST("Elastic-tests: Chi Strike raises the user and ally's critical-hit stages once per hit up to three")
 {
-    u32 hits, expected, i;
+    u32 hits, expected;
     PARAMETRIZE { hits = 1; expected = 1; }
     PARAMETRIZE { hits = 2; expected = 2; }
     PARAMETRIZE { hits = 4; expected = 3; }
@@ -14,7 +14,7 @@ DOUBLE_BATTLE_TEST("Elastic-tests: Chi Strike raises the user and ally's critica
         OPPONENT(SPECIES_SLOWBRO) { Level(100); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        for (i = 0; i < hits; i++)
+        for (u32 hit = 0; hit < hits; hit++)
             TURN { MOVE(playerLeft, MOVE_CHI_STRIKE, target: opponentLeft); }
     } THEN {
         EXPECT_EQ((u32)playerLeft->volatiles.bonusCritStages, expected);

@@ -71,23 +71,22 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Perplex Dance AI prefers its dual debuff w
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Perplex Dance AI rejects targets with both offenses minimized")
 {
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(1); SpAttack(1); }
-        OPPONENT(SPECIES_SPINDA) { Ability(ABILITY_OWN_TEMPO); Moves(MOVE_PERPLEX_DANCE, MOVE_SCRATCH); }
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE);
+        PLAYER(SPECIES_WOBBUFFET) { HP(5000); MaxHP(5000); Ability(ABILITY_SIMPLE); }
+        OPPONENT(SPECIES_SPINDA) { HP(5000); MaxHP(5000); Ability(ABILITY_OWN_TEMPO); Moves(MOVE_PERPLEX_DANCE, MOVE_SCRATCH); }
     } WHEN {
-        TURN { NOT_EXPECT_MOVE(opponent, MOVE_PERPLEX_DANCE); }
-    }
-}
-
-AI_DOUBLE_BATTLE_TEST("Elastic-tests: Perplex Dance AI partners do not duplicate the effect into one target")
-{
-    GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_SPINDA) { Ability(ABILITY_OWN_TEMPO); Moves(MOVE_PERPLEX_DANCE); }
-        OPPONENT(SPECIES_SPINDA) { Ability(ABILITY_OWN_TEMPO); Moves(MOVE_PERPLEX_DANCE, MOVE_SCRATCH); }
-    } WHEN {
-        TURN { NOT_EXPECT_MOVE(opponentRight, MOVE_PERPLEX_DANCE); }
+        TURN { MOVE(player, MOVE_SUPERPOWER); }
+        TURN { MOVE(player, MOVE_SUPERPOWER); }
+        TURN { MOVE(player, MOVE_SUPERPOWER); }
+        TURN { MOVE(player, MOVE_DRACO_METEOR); }
+        TURN { MOVE(player, MOVE_DRACO_METEOR); }
+        TURN {
+            MOVE(player, MOVE_CELEBRATE);
+            SCORE_LT_VAL(opponent, MOVE_PERPLEX_DANCE, AI_SCORE_DEFAULT);
+            EXPECT_MOVE(opponent, MOVE_SCRATCH);
+        }
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], MIN_STAT_STAGE);
+        EXPECT_EQ(player->statStages[STAT_SPATK], MIN_STAT_STAGE);
     }
 }

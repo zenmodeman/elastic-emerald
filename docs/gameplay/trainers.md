@@ -277,7 +277,7 @@ Entrainment:
 - **Ability:** Cute Charm
 - **Level:** 9
 - **Nature:** Calm
-- **IVs:** 10 HP / 4 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- **IVs:** 12 HP / 8 Atk / 24 Def / 19 SpA / 16 SpD / 17 Spe
 - **Moves:**
   - Charm
   - Fake Tears
@@ -290,7 +290,7 @@ Entrainment:
 - **Level:** 9
 - **EVs:** 12 Def / 12 SpD / 12 Spe
 - **Nature:** Impish
-- **IVs:** 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- **IVs:** 27 HP / 14 Atk / 21 Def / 17 SpA / 30 SpD / 11 Spe
 - **Moves:**
   - Attract
   - Baby-Doll Eyes

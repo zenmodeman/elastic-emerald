@@ -100,29 +100,21 @@ SINGLE_BATTLE_TEST("Elastic-tests: Heavy Metal's 200kg floor gives Metal Rush it
     }
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Float Stone alone leaves a very heavy Metal Rush user in the middle band")
+SINGLE_BATTLE_TEST("Elastic-tests: Float Stone moves a heavy Metal Rush user into the middle band")
 {
+    bool32 floatStone;
+    PARAMETRIZE { floatStone = FALSE; }
+    PARAMETRIZE { floatStone = TRUE; }
+
     GIVEN {
-        PLAYER(SPECIES_COPPERAJAH) { Item(ITEM_FLOAT_STONE); }
+        ASSUME(GetSpeciesWeight(SPECIES_METANG) == 2025);
+        PLAYER(SPECIES_METANG) { Ability(ABILITY_CLEAR_BODY); Item(floatStone ? ITEM_FLOAT_STONE : ITEM_NONE); }
         OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_METAL_RUSH); }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
-    }
-}
-
-SINGLE_BATTLE_TEST("Elastic-tests: Float Stone applies after Light Metal's cap for Metal Rush")
-{
-    GIVEN {
-        PLAYER(SPECIES_COPPERAJAH) { Ability(ABILITY_LIGHT_METAL); Item(ITEM_FLOAT_STONE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_METAL_RUSH); }
-    } THEN {
-        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE - (floatStone ? 0 : 1));
     }
 }
 
