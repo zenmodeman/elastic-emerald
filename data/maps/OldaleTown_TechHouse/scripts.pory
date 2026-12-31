@@ -63,11 +63,11 @@ script OldaleTown_TechHouse_Sport_BugCatcher{
 script OldaleTown_TechHouse_Mist_OldMan{
     lock
     faceplayer
-    msgbox(format("Ah, Mist... Now that's a move with history."))
-    msgbox(format("Back in the day, my Milotic's Mist shielded me from so many Intimidates, Snarls, and especially Parting Shots in tournament battles!"))
-    msgbox(format("And with an Icy Rock, I could keep that Mist up for most of a Double Battle!"))
+    msgbox(format("Ah, Mist... I miss the good old days."))
+    msgbox(format("Back in the day, my Milotic's Mist shielded me from so many Intimidates, Snarls, and Parting Shots in tournament battles!"))
+    msgbox(format("And with an Icy Rock, I could could it 3 turns to keep it up for most of a Double Battle!"))
     msgbox(format("But now with all this new technology, like the Clear Amulet, I suppose not many trainers see the need for Mist anymore."))
-    msgbox(format("Sure, the Clear Amulet is much easier to use, but there's something so satisfying about setting up your own protective Mist, don't you think?"))
+    msgbox(format("Sure, Clear Amulet is easier to use, but there's something so satisfying amazing about protecting your Pokemon with your own moves, don't you think?"))
     release
     end
 }

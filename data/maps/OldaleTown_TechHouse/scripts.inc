@@ -525,20 +525,20 @@ OldaleTown_TechHouse_Sport_BugCatcher_Text_8:
 
 OldaleTown_TechHouse_Mist_OldMan_Text_0:
 # 66 "data/maps/OldaleTown_TechHouse/scripts.pory"
-	.string "Ah, Mist... Now that's a move with\n"
-	.string "history.$"
+	.string "Ah, Mist... I miss the good old days.$"
 
 OldaleTown_TechHouse_Mist_OldMan_Text_1:
 # 67 "data/maps/OldaleTown_TechHouse/scripts.pory"
 	.string "Back in the day, my Milotic's Mist\n"
 	.string "shielded me from so many Intimidates,\l"
-	.string "Snarls, and especially Parting Shots in\l"
-	.string "tournament battles!$"
+	.string "Snarls, and Parting Shots in tournament\l"
+	.string "battles!$"
 
 OldaleTown_TechHouse_Mist_OldMan_Text_2:
 # 68 "data/maps/OldaleTown_TechHouse/scripts.pory"
-	.string "And with an Icy Rock, I could keep that\n"
-	.string "Mist up for most of a Double Battle!$"
+	.string "And with an Icy Rock, I could could it 3\n"
+	.string "turns to keep it up for most of a Double\l"
+	.string "Battle!$"
 
 OldaleTown_TechHouse_Mist_OldMan_Text_3:
 # 69 "data/maps/OldaleTown_TechHouse/scripts.pory"
@@ -549,10 +549,10 @@ OldaleTown_TechHouse_Mist_OldMan_Text_3:
 
 OldaleTown_TechHouse_Mist_OldMan_Text_4:
 # 70 "data/maps/OldaleTown_TechHouse/scripts.pory"
-	.string "Sure, the Clear Amulet is much easier to\n"
-	.string "use, but there's something so\l"
-	.string "satisfying about setting up your own\l"
-	.string "protective Mist, don't you think?$"
+	.string "Sure, Clear Amulet is easier to use, but\n"
+	.string "there's something so satisfying\l"
+	.string "amazing about protecting your Pokemon\l"
+	.string "with your own moves, don't you think?$"
 
 OldaleTown_TechHouse_Embargo_Maniac_Text_0:
 # 78 "data/maps/OldaleTown_TechHouse/scripts.pory"

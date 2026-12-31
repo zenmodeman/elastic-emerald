@@ -11716,7 +11716,7 @@ static const struct LevelUpMove sCameruptLevelUpLearnset[] = {
     LEVEL_UP_MOVE(59, MOVE_ERUPTION),
     LEVEL_UP_MOVE(62, MOVE_FISSURE),
 
-    // Programmatic Learnset Attempt
+    // Modified Full Learnset
     LEVEL_UP_END};
 #endif // P_FAMILY_NUMEL
 

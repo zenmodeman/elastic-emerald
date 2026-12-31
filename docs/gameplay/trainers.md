@@ -770,6 +770,7 @@ Entrainment:
 - **Gender:** Male
 - **Ability:** Thick Fat
 - **Level:** 13
+- **Tera Type:** TYPE_STEEL
 - **EVs:** 36 HP / 24 SpD
 - **Nature:** Calm
 - **IVs:** 31 HP / 2 Atk / 31 Def / 3 SpA / 31 SpD / 14 Spe
