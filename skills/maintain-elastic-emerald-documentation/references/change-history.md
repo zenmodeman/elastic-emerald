@@ -6,6 +6,10 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
+- **Commit # pending** Pinch healing berry descriptions identify the nature stat penalty that causes confusion.
+
+- **Commit # pending** Removed Escape Ropes from shops and kept the Granite Cave 1F pickup. Other overworld copies temporarily give Plain Bottle Caps.
+
 - **Commit # pending** Limited stalled switches to matching self-drops, offensive drops against critical-hit immunity, and named defensive walls. Singles replacements must survive entry and improve damage.
 
 - **Commit # ab64058784** Updated Elastic test fixtures for current tutor, trade and Tier Points rules and stabilized battle damage, AI and Speed scenarios.

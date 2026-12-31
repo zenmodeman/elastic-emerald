@@ -35,7 +35,7 @@ MtMoon_1F_EventScript_ItemRareCandy::
 	end
 
 MtMoon_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_PLAIN_BOTTLE_CAP
 	end
 
 MtMoon_1F_EventScript_ItemMoonStone::
@@ -95,7 +95,7 @@ Route9_EventScript_ItemTM40::
 	end
 
 RocketHideout_B1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_PLAIN_BOTTLE_CAP
 	end
 
 RocketHideout_B1F_EventScript_ItemHyperPotion::
@@ -139,7 +139,7 @@ RocketHideout_B4F_EventScript_ItemCalcium::
 	end
 
 PokemonTower_3F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_PLAIN_BOTTLE_CAP
 	end
 
 PokemonTower_4F_EventScript_ItemElixir::
@@ -231,7 +231,7 @@ SilphCo_4F_EventScript_ItemMaxRevive::
 	end
 
 SilphCo_4F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_PLAIN_BOTTLE_CAP
 	end
 
 SilphCo_4F_EventScript_ItemFullHeal::
@@ -303,7 +303,7 @@ PokemonMansion_1F_EventScript_ItemCarbos::
 	end
 
 PokemonMansion_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_PLAIN_BOTTLE_CAP
 	end
 
 PokemonMansion_2F_EventScript_ItemCalcium::
@@ -439,7 +439,7 @@ RockTunnel_1F_EventScript_ItemPearl::
 	end
 
 RockTunnel_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_PLAIN_BOTTLE_CAP
 	end
 
 RockTunnel_B1F_EventScript_ItemRevive::

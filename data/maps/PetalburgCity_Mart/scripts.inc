@@ -23,330 +23,318 @@ PetalburgCity_Mart_Pokemart_Basic:
 # 12 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_AWAKENING
 # 13 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_REPEL
 # 14 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_REPEL
+	.2byte ITEM_X_SPEED
 # 15 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_X_SPEED
+	.2byte ITEM_X_ATTACK
 # 16 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_X_ATTACK
+	.2byte ITEM_X_DEFENSE
 # 17 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_X_DEFENSE
+	.2byte ITEM_ORANGE_MAIL
 # 18 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ORANGE_MAIL
+	.2byte ITEM_NONE
 # 19 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_NONE
+	release
 # 20 "data/maps/PetalburgCity_Mart/scripts.pory"
-	release
+	end
 # 21 "data/maps/PetalburgCity_Mart/scripts.pory"
-	end
+
 # 22 "data/maps/PetalburgCity_Mart/scripts.pory"
-
-# 23 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_EventScript_ExpandedItems::
-# 24 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 23 "data/maps/PetalburgCity_Mart/scripts.pory"
 	pokemart PetalburgCity_Mart_Pokemart_Expanded
-# 25 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 24 "data/maps/PetalburgCity_Mart/scripts.pory"
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+# 25 "data/maps/PetalburgCity_Mart/scripts.pory"
+	release
 # 26 "data/maps/PetalburgCity_Mart/scripts.pory"
-	release
+	end
 # 27 "data/maps/PetalburgCity_Mart/scripts.pory"
-	end
+
 # 28 "data/maps/PetalburgCity_Mart/scripts.pory"
-
-# 29 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.align 2
-# 30 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 29 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_Pokemart_Expanded:
-# 31 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 30 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POKE_BALL
-# 32 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 31 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_GREAT_BALL
-# 33 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 32 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POTION
-# 34 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 33 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_SUPER_POTION
-# 35 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 34 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ANTIDOTE
-# 36 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 35 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_PARALYZE_HEAL
-# 37 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 36 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_AWAKENING
-# 38 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ESCAPE_ROPE
-# 39 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 37 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_REPEL
-# 40 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 38 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_SPEED
-# 41 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 39 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_ATTACK
-# 42 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 40 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_DEFENSE
-# 43 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 41 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ORANGE_MAIL
-# 44 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 42 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_NONE
-# 45 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 43 "data/maps/PetalburgCity_Mart/scripts.pory"
 	release
+# 44 "data/maps/PetalburgCity_Mart/scripts.pory"
+	end
+# 45 "data/maps/PetalburgCity_Mart/scripts.pory"
+
 # 46 "data/maps/PetalburgCity_Mart/scripts.pory"
-	end
-# 47 "data/maps/PetalburgCity_Mart/scripts.pory"
-
-# 48 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_EventScript_Woman::
-# 49 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 47 "data/maps/PetalburgCity_Mart/scripts.pory"
 	msgbox PetalburgCity_Mart_Text_WeakWillGrowStronger, MSGBOX_NPC
+# 48 "data/maps/PetalburgCity_Mart/scripts.pory"
+	end
+# 49 "data/maps/PetalburgCity_Mart/scripts.pory"
+
 # 50 "data/maps/PetalburgCity_Mart/scripts.pory"
-	end
-# 51 "data/maps/PetalburgCity_Mart/scripts.pory"
-
-# 52 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_EventScript_Boy::
-# 53 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 51 "data/maps/PetalburgCity_Mart/scripts.pory"
 	msgbox PetalburgCity_Mart_Text_RepelIsUseful, MSGBOX_NPC
+# 52 "data/maps/PetalburgCity_Mart/scripts.pory"
+	end
+# 53 "data/maps/PetalburgCity_Mart/scripts.pory"
+
 # 54 "data/maps/PetalburgCity_Mart/scripts.pory"
-	end
-# 55 "data/maps/PetalburgCity_Mart/scripts.pory"
-
-# 56 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_EventScript_Man::
-# 57 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 55 "data/maps/PetalburgCity_Mart/scripts.pory"
 	msgbox PetalburgCity_Mart_Text_TakeSomeAntidotesWithYou, MSGBOX_NPC
-# 58 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 56 "data/maps/PetalburgCity_Mart/scripts.pory"
 	end
-# 59 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 57 "data/maps/PetalburgCity_Mart/scripts.pory"
 
-# 60 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 58 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_Text_WeakWillGrowStronger:
-# 61 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 59 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "Even if a POKéMON is weak now,\n"
-# 62 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 60 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "it will grow stronger.\p"
-# 63 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 61 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "The most important thing is love!\n"
-# 64 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 62 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "Love for your POKéMON!$"
-# 65 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 63 "data/maps/PetalburgCity_Mart/scripts.pory"
 
-# 66 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 64 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_Text_RepelIsUseful:
-# 67 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 65 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "Do you use REPEL?\n"
-# 68 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 66 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "It keeps POKéMON away, so it's\l"
-# 69 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 67 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "useful when you're in a hurry.$"
-# 70 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 68 "data/maps/PetalburgCity_Mart/scripts.pory"
 
-# 71 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 69 "data/maps/PetalburgCity_Mart/scripts.pory"
 PetalburgCity_Mart_Text_TakeSomeAntidotesWithYou:
-# 72 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 70 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "Do you have any ANTIDOTES with\n"
-# 73 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 71 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "you?\p"
-# 74 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 72 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "If you walk around with a poisoned\n"
-# 75 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 73 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "POKéMON, it will lose HP until it faints.\l"
-# 76 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 74 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "Take some ANTIDOTES with you.$"
 
 PetalburgCity_Mart_EventScript_Clerk::
-# 82 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 80 "data/maps/PetalburgCity_Mart/scripts.pory"
 	lock
-# 83 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 81 "data/maps/PetalburgCity_Mart/scripts.pory"
 	faceplayer
-# 84 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 82 "data/maps/PetalburgCity_Mart/scripts.pory"
 	message PetalburgCity_Mart_EventScript_Clerk_Text_0
-# 85 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 83 "data/maps/PetalburgCity_Mart/scripts.pory"
 	waitmessage
-# 86 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 84 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_set FLAG_RESOURCE_MODE, PetalburgCity_Mart_EventScript_Clerk_15
 PetalburgCity_Mart_EventScript_Clerk_13:
-# 88 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 86 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_set FLAG_RESOURCE_MODE, PetalburgCity_Mart_EventScript_Clerk_12
 PetalburgCity_Mart_EventScript_Clerk_10:
-# 90 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 88 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_unset FLAG_RESOURCE_MODE, PetalburgCity_Mart_EventScript_Clerk_9
 PetalburgCity_Mart_EventScript_Clerk_7:
-# 92 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 90 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_unset FLAG_RESOURCE_MODE, PetalburgCity_Mart_EventScript_Clerk_6
 PetalburgCity_Mart_EventScript_Clerk_1:
-# 95 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 93 "data/maps/PetalburgCity_Mart/scripts.pory"
 	msgbox PetalburgCity_Mart_EventScript_Clerk_Text_1
-# 96 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 94 "data/maps/PetalburgCity_Mart/scripts.pory"
 	release
 	end
 
 PetalburgCity_Mart_EventScript_Clerk_2:
-# 87 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 85 "data/maps/PetalburgCity_Mart/scripts.pory"
 	pokemart Petalburg_MartItemsResourceEVs
 	goto PetalburgCity_Mart_EventScript_Clerk_1
 
 PetalburgCity_Mart_EventScript_Clerk_3:
-# 89 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 87 "data/maps/PetalburgCity_Mart/scripts.pory"
 	pokemart Petalburg_MartItemsResourceEVless
 	goto PetalburgCity_Mart_EventScript_Clerk_1
 
 PetalburgCity_Mart_EventScript_Clerk_4:
-# 91 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 89 "data/maps/PetalburgCity_Mart/scripts.pory"
 	pokemart Petalburg_MartItemsResourcefulEVs
 	goto PetalburgCity_Mart_EventScript_Clerk_1
 
 PetalburgCity_Mart_EventScript_Clerk_5:
-# 93 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 91 "data/maps/PetalburgCity_Mart/scripts.pory"
 	pokemart Petalburg_MartItemsResourcefulEVless
 	goto PetalburgCity_Mart_EventScript_Clerk_1
 
 PetalburgCity_Mart_EventScript_Clerk_6:
-# 92 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 90 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_unset FLAG_EV_MODE, PetalburgCity_Mart_EventScript_Clerk_5
 	goto PetalburgCity_Mart_EventScript_Clerk_1
 
 PetalburgCity_Mart_EventScript_Clerk_9:
-# 90 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 88 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_set FLAG_EV_MODE, PetalburgCity_Mart_EventScript_Clerk_4
 	goto PetalburgCity_Mart_EventScript_Clerk_7
 
 PetalburgCity_Mart_EventScript_Clerk_12:
-# 88 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 86 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_unset FLAG_EV_MODE, PetalburgCity_Mart_EventScript_Clerk_3
 	goto PetalburgCity_Mart_EventScript_Clerk_10
 
 PetalburgCity_Mart_EventScript_Clerk_15:
-# 86 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 84 "data/maps/PetalburgCity_Mart/scripts.pory"
 	goto_if_set FLAG_EV_MODE, PetalburgCity_Mart_EventScript_Clerk_2
 	goto PetalburgCity_Mart_EventScript_Clerk_13
 
 
 	.align 2
-# 100 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 98 "data/maps/PetalburgCity_Mart/scripts.pory"
 Petalburg_MartItemsResourceEVless:
-# 101 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 99 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POKE_BALL
-# 102 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 100 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POTION
-# 103 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 101 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_EXP_CANDY_XS
-# 104 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 102 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ANTIDOTE
-# 105 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 103 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_PARALYZE_HEAL
-# 106 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 104 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_AWAKENING
-# 107 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ESCAPE_ROPE
-# 108 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 105 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_REPEL
-# 109 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 106 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_DEFENSE
-# 110 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 107 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ORANGE_MAIL
-# 111 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 108 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_QUALOT_BERRY
 	.2byte ITEM_NONE
 
 	.align 2
-# 114 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 111 "data/maps/PetalburgCity_Mart/scripts.pory"
 Petalburg_MartItemsResourceEVs:
-# 115 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 112 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POKE_BALL
-# 116 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 113 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POTION
-# 117 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 114 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_EXP_CANDY_XS
-# 118 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 115 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ANTIDOTE
-# 119 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 116 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_PARALYZE_HEAL
-# 120 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 117 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_AWAKENING
-# 121 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ESCAPE_ROPE
-# 122 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 118 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_REPEL
-# 123 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 119 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_DEFENSE
-# 124 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 120 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ORANGE_MAIL
-# 125 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 121 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_RESIST_FEATHER
-# 126 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 122 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_QUALOT_BERRY
-# 127 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 123 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_SWIFT_FEATHER
-# 128 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 124 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_TAMATO_BERRY
 	.2byte ITEM_NONE
 
 	.align 2
-# 131 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 127 "data/maps/PetalburgCity_Mart/scripts.pory"
 Petalburg_MartItemsResourcefulEVless:
-# 132 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 128 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POKE_BALL
-# 133 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 129 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POTION
-# 134 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 130 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_EXP_CANDY_XS
-# 135 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 131 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ANTIDOTE
-# 136 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 132 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_PARALYZE_HEAL
-# 137 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 133 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_AWAKENING
-# 138 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ESCAPE_ROPE
-# 139 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 134 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_REPEL
-# 140 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 135 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_DEFENSE
-# 141 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 136 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ORANGE_MAIL
-# 142 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 137 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_LAX_MINT
-# 143 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 138 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_QUALOT_BERRY
 	.2byte ITEM_NONE
 
 	.align 2
-# 146 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 141 "data/maps/PetalburgCity_Mart/scripts.pory"
 Petalburg_MartItemsResourcefulEVs:
-# 147 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 142 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POKE_BALL
-# 148 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 143 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_POTION
-# 149 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 144 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_EXP_CANDY_XS
-# 150 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 145 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ANTIDOTE
-# 151 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 146 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_PARALYZE_HEAL
-# 152 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 147 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_AWAKENING
-# 153 "data/maps/PetalburgCity_Mart/scripts.pory"
-	.2byte ITEM_ESCAPE_ROPE
-# 154 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 148 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_REPEL
-# 155 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 149 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_X_DEFENSE
-# 156 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 150 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_ORANGE_MAIL
-# 157 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 151 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_LAX_MINT
-# 158 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 152 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_RESIST_FEATHER
-# 159 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 153 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_QUALOT_BERRY
-# 160 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 154 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_SWIFT_FEATHER
-# 161 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 155 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.2byte ITEM_TAMATO_BERRY
 	.2byte ITEM_NONE
 
 PetalburgCity_Mart_EventScript_Clerk_Text_0:
-# 84 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 82 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "How May I serve you?$"
 
 PetalburgCity_Mart_EventScript_Clerk_Text_1:
-# 95 "data/maps/PetalburgCity_Mart/scripts.pory"
+# 93 "data/maps/PetalburgCity_Mart/scripts.pory"
 	.string "Please Come Again$"
