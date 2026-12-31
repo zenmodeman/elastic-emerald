@@ -87,8 +87,8 @@ typedef void (*AiMonChoiceFunc)(struct SwitchAiContext*);
 extern AiMonChoiceFunc gDynamicAiMonChoiceFunc;
 
 enum PartySlot GetMostSuitableMonToSwitchInto(enum BattlerId battler, enum SwitchType switchType);
-bool32 ShouldSwitch(enum BattlerId battler);
-void ModifySwitchAfterMoveScoring(enum BattlerId battler);
+bool32 ShouldSwitch(enum BattlerId battler, u32 *stalledThreshold);
+void ModifySwitchAfterMoveScoring(enum BattlerId battler, u32 stalledThreshold);
 enum PartySlot AI_SelectRevivalBlessingMon(enum BattlerId battler);
 bool32 IsSwitchinValid(enum BattlerId battler);
 bool32 TryChooseImmunityPredictionSwitchin(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);

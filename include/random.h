@@ -280,6 +280,7 @@ enum RandomTag
     RNG_AI_STOCKPILE,
     RNG_AI_DOUBLE_TEAM,
     RNG_TRIUMPH_IV,
+    RNG_AI_SETUP_LOST_TURN,
 };
 
 #define RandomWeighted(tag, ...) \

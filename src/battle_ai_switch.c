@@ -1355,7 +1355,7 @@ static u32 GetMatchingSelfDrop(enum BattlerId battler)
     return largest;
 }
 
-static bool32 ShouldSwitchIfStalled(struct SwitchAiContext *switchContext)
+static bool32 ShouldSwitchIfStalled(struct SwitchAiContext *switchContext, u32 *stalledThreshold)
 {
     enum BattlerId battler = switchContext->battler;
     enum BattlerId foe = switchContext->opposingBattler;
@@ -1379,10 +1379,14 @@ static bool32 ShouldSwitchIfStalled(struct SwitchAiContext *switchContext)
             if (gBattleMons[foe].volatiles.root)
                 healing += max(1, gBattleMons[foe].maxHP / 16);
         }
-        if (!AI_IsWalled(battler, foe, healing))
+        u32 required = AI_GetStalledDamageThreshold(battler, foe, healing);
+        if (!required)
             return FALSE;
         if (RandomPercentage(RNG_AI_SWITCH_STALLED, GetSwitchChance(SHOULD_SWITCH_STALLED)))
+        {
+            *stalledThreshold = required;
             return SetSwitchinAndSwitch(battler, PARTY_SLOT_NONE);
+        }
         return FALSE;
     }
 
@@ -1538,8 +1542,9 @@ void GetShouldSwitchPartyMonEligibility(struct SwitchAiContext *switchContext)
     }
 }
 
-bool32 ShouldSwitch(enum BattlerId battler)
+bool32 ShouldSwitch(enum BattlerId battler, u32 *stalledThreshold)
 {
+    *stalledThreshold = 0;
     struct SwitchAiContext switchContext = {0};
     switchContext.battler = battler;
     switchContext.opposingBattler = GetOppositeBattler(switchContext.battler);
@@ -1632,7 +1637,7 @@ bool32 ShouldSwitch(enum BattlerId battler)
         return TRUE;
     if (facingFastKO)
         return FALSE;
-    if (ShouldSwitchIfStalled(&switchContext))
+    if (ShouldSwitchIfStalled(&switchContext, stalledThreshold))
         return TRUE;
     if (ShouldSwitchIfLoses1v1(&switchContext))
         return TRUE;
@@ -1667,14 +1672,24 @@ bool32 ShouldSwitchIfAllScoresBad(struct SwitchAiContext *switchContext)
     return FALSE;
 }
 
-bool32 ShouldStayInToUseMove(struct SwitchAiContext *switchContext)
+static bool32 ShouldStayInToUseMove(struct SwitchAiContext *switchContext, u32 stalledThreshold)
 {
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         enum Move move = gBattleMons[switchContext->battler].moves[moveIndex];
         enum BattleMoveEffects effect = GetMoveEffect(move);
 
-        if (effect != EFFECT_REVIVAL_BLESSING && !IsSwitchOutEffect(effect))
+        // Only a low-damage switch yields to ordinary status utility. Reuse
+        // final scores so we never roll a setup bonus twice.
+        enum BattlerId user = switchContext->battler;
+        bool32 usableStatus = stalledThreshold
+                           && !IsMoveUnusable(moveIndex, move, gAiLogicData->moveLimitations[user])
+                           && gBattleMons[user].pp[moveIndex] > 0
+                           && IsBattleMoveStatus(move);
+        if (usableStatus && gAiBattleData->finalScore[user][switchContext->opposingBattler][moveIndex] == AI_SCORE_DEFAULT
+         && AI_SetupBreaksWall(user, switchContext->opposingBattler, move, stalledThreshold))
+            return TRUE;
+        if (!usableStatus && effect != EFFECT_REVIVAL_BLESSING && !IsSwitchOutEffect(effect))
             continue;
 
         // An unsafe hit escape move must not override Palafin-Zero's hard-switch decision.
@@ -1692,7 +1707,7 @@ bool32 ShouldStayInToUseMove(struct SwitchAiContext *switchContext)
     return FALSE;
 }
 
-void ModifySwitchAfterMoveScoring(enum BattlerId battler)
+void ModifySwitchAfterMoveScoring(enum BattlerId battler, u32 stalledThreshold)
 {
     struct SwitchAiContext switchContext = {0};
     switchContext.battler = battler;
@@ -1714,7 +1729,7 @@ void ModifySwitchAfterMoveScoring(enum BattlerId battler)
 
     if (ShouldSwitchIfAllScoresBad(&switchContext))
         gAiLogicData->shouldSwitch |= (1u << battler);
-    else if (ShouldStayInToUseMove(&switchContext))
+    else if (ShouldStayInToUseMove(&switchContext, stalledThreshold))
         gAiLogicData->shouldSwitch &= ~(1u << battler);
 }
 

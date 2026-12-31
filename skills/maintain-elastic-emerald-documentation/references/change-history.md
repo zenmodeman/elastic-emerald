@@ -6,11 +6,21 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
+- **Commit # pending** Gave singles setup a chance to benefit from one attack lost to infatuation or confusion.
+
 - **Commit # pending** Repaired malformed Elastic tutor JSON blocking learnset regeneration.
+
+- **Commit # pending** Accounted for Leftovers and Shell Bell timing when scoring setup and offensive stat drops.
+
+- **Commit # pending** Matched Ayumu’s Skitty and Stufful to their documented IVs and held items.
+
+- **Commit # pending** Prevented insufficient-damage switches when status utility or an effective setup move can justify staying in.
+
+- **Commit # pending** Shared AI Dmg across both battle menus and condensed ability columns when fewer than two options affect the ranges.
 
 - **Commit # pending** Fixed the Chi Strike test's loop-variable collision that prevented the test build from compiling.
 
-- **Commit # pending** Credited Fake Tears for extra damage in losing matchups, counted single-use healing during setup and favored useful Cute Charm tactics on Ayumu’s sets.
+- **Commit # c16ea6f08b** Credited Fake Tears for extra damage in losing matchups, counted single-use healing during setup and favored useful Cute Charm tactics on Ayumu’s sets.
 
 - **Commit # 02f52f339a** Made Thief and Covet transfer held items to their user, block wild theft in Resource Mode, and restore the user's original item after trainer battles.
 

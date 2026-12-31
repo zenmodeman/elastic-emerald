@@ -145,7 +145,7 @@ See [NPC and trainer notes](../../modify-elastic-emerald-npcs/SKILL.md) and [tra
 
 ## Overworld and quality of life
 
-At the battle command menu, SELECT opens read-only battle information after the player obtains the Pokédex. Debug Mode makes the full battle debug menu available even before obtaining the Pokédex.
+At the battle command menu, SELECT opens read-only battle information after the player obtains the Pokédex. Debug Mode makes the full battle debug menu available even before obtaining the Pokédex. Both menus offer Player Dmg and AI Dmg. AI Dmg groups player ability options by their effect on damage ranges and keeps AI scores on a separate debug-only page.
 
 For playtesting, Set Flag XYZ… toggles `FLAG_CLEAR_CAUGHT_ON_RELEASE` (0049, 0x31). When enabled, a successful PC release clears the species’ National Dex caught bit even if another copy remains. Seen status is preserved.
 

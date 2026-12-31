@@ -702,6 +702,85 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears values extra damage in a losing
     }
 }
 
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Infatuation and confusion can justify one extra setup action in singles")
+{
+    enum Move status, setup = MOVE_FAKE_TEARS;
+    enum Item item = ITEM_NONE;
+    u32 chance, gen = GEN_7;
+    PARAMETRIZE { status = MOVE_ATTRACT; chance = 50; }
+    PARAMETRIZE { status = MOVE_CONFUSE_RAY; chance = 33; }
+    PARAMETRIZE { status = MOVE_CONFUSE_RAY; gen = GEN_6; chance = 50; }
+    PARAMETRIZE { status = MOVE_ATTRACT; item = ITEM_BERSERK_GENE; chance = 67; }
+    PARAMETRIZE { status = MOVE_ATTRACT; setup = MOVE_NASTY_PLOT; chance = 50; }
+    PASSES_RANDOMLY(chance, 100, RNG_AI_SETUP_LOST_TURN);
+    GIVEN {
+        WITH_CONFIG(B_CONFUSION_SELF_DMG_CHANCE, gen);
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_RATTATA) {
+            Gender(MON_MALE); Ability(ABILITY_RUN_AWAY); Item(item); Level(20); Speed(20);
+            MaxHP(96); HP(96); SpDefense(100); Moves(MOVE_SEISMIC_TOSS, MOVE_SPLASH);
+        }
+        OPPONENT(SPECIES_PIKACHU) {
+            Gender(MON_FEMALE); Level(50); Speed(10); MaxHP(80); HP(item == ITEM_NONE ? 60 : 80);
+            SpAttack(100); Moves(status, setup, MOVE_SWIFT);
+        }
+    } WHEN {
+        // The faster player acts before the status lands. Both paths leave
+        // Pikachu with two actions, one short of setup and two Swifts.
+        TURN {
+            if (item == ITEM_BERSERK_GENE)
+                MOVE(player, MOVE_SEISMIC_TOSS, WITH_RNG(RNG_CONFUSION, FALSE));
+            else
+                MOVE(player, MOVE_SPLASH);
+            EXPECT_MOVE(opponent, status);
+        }
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, setup, AI_SCORE_DEFAULT + WEAK_EFFECT);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears counts surviving Leftovers turns and only damaging Shell Bell turns")
+{
+    enum Item item;
+    u32 hp, bonus, speed = 20;
+    // Seismic Toss deals 20. Leftovers heals 5 after a surviving turn.
+    // At 35 HP that leaves exactly 20 before the second hit. Shell Bell
+    // instead heals on the boosted Swift, enough to survive that hit.
+    PARAMETRIZE { item = ITEM_NONE;       hp = 40; bonus = NO_INCREASE; }
+    PARAMETRIZE { item = ITEM_LEFTOVERS;  hp = 35; bonus = NO_INCREASE; }
+    PARAMETRIZE { item = ITEM_LEFTOVERS;  hp = 36; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { item = ITEM_SHELL_BELL; hp = 35; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { item = ITEM_SHELL_BELL; hp = 30; bonus = NO_INCREASE; }
+    PARAMETRIZE { item = ITEM_LEFTOVERS;  hp = 51; speed = 5; bonus = WEAK_EFFECT; }
+    PARAMETRIZE { item = ITEM_SHELL_BELL; hp = 51; speed = 5; bonus = NO_INCREASE; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_CHANSEY) { Level(20); Speed(10); MaxHP(180); HP(180); SpDefense(100); Moves(MOVE_SEISMIC_TOSS); }
+        OPPONENT(SPECIES_PIKACHU) { Level(50); Speed(speed); MaxHP(80); HP(hp); Item(item); SpAttack(100); Moves(MOVE_FAKE_TEARS, MOVE_SWIFT); }
+    } WHEN {
+        TURN { SCORE_EQ_VAL(opponent, MOVE_FAKE_TEARS, AI_SCORE_DEFAULT + bonus); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Recovery that already prevents a two-hit KO removes the stronger Growl incentive")
+{
+    enum Item item;
+    PARAMETRIZE { item = ITEM_LEFTOVERS; }
+    PARAMETRIZE { item = ITEM_SHELL_BELL; }
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_RATTATA) { Level(50); Speed(50); Attack(100); MaxHP(180); HP(180); Moves(MOVE_TACKLE, MOVE_SPLASH); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(50); Speed(100); Defense(100); MaxHP(160); HP(48); Item(item); Moves(MOVE_GROWL, MOVE_SEISMIC_TOSS); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, MOVE_GROWL, AI_SCORE_DEFAULT + WEAK_EFFECT);
+        }
+    }
+}
+
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Tail Whip needs a trapped target to justify a slow payoff")
 {
     enum Ability ability;

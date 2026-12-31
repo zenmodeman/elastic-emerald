@@ -167,3 +167,33 @@ SINGLE_BATTLE_TEST("Elastic-tests: player damage uses actual critical blockers a
         EXPECT_EQ(gAiLogicData->abilities[opponentId], ability == ABILITY_NONE ? ABILITY_BATTLE_ARMOR : ABILITY_NONE);
     }
 }
+
+SINGLE_BATTLE_TEST("Elastic-tests: AI damage groups neutral abilities and keeps distinct critical blockers")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
+    } THEN {
+        enum BattlerId defender = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        enum BattlerId attacker = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+        enum Ability abilities[NUM_ABILITY_SLOTS] = {ABILITY_RUN_AWAY, ABILITY_STATIC, ABILITY_PICKUP};
+        enum Ability headings[NUM_ABILITY_SLOTS] = {0};
+
+        gBattleMons[attacker].moves[3] = MOVE_TACKLE;
+        EXPECT_EQ(Test_BattleInfoAiColumns(attacker, defender, abilities, headings), 1);
+        EXPECT_EQ(headings[0], ABILITY_NONE);
+
+        abilities[1] = ABILITY_SHELL_ARMOR;
+        EXPECT_EQ(Test_BattleInfoAiColumns(attacker, defender, abilities, headings), 2);
+        EXPECT_EQ(headings[0], ABILITY_SHELL_ARMOR);
+        EXPECT_EQ(headings[1], ABILITY_NONE);
+
+        abilities[2] = ABILITY_BATTLE_ARMOR;
+        EXPECT_EQ(Test_BattleInfoAiColumns(attacker, defender, abilities, headings), 3);
+        EXPECT_EQ(headings[0], ABILITY_RUN_AWAY);
+        EXPECT_EQ(headings[1], ABILITY_SHELL_ARMOR);
+        EXPECT_EQ(headings[2], ABILITY_BATTLE_ARMOR);
+    }
+}

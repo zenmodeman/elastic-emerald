@@ -2,7 +2,13 @@
 
 ## Documentation status
 
-- **Commit # pending (Fake Tears and Cute Charm)** — Setup accounts for single-use healing. First Fake Tears can earn credit for partial progress. Ayumu’s two movesets favor Attract and useful enhanced drops.
+- **Commit # pending (infatuation and confusion)** — Singles setup scoring can credit one missed attack when the foe is already infatuated or confused.
+
+- **Commit # pending (recurring recovery)** — Setup and offensive-drop scoring compare Leftovers and Shell Bell healing on the direct and setup paths.
+
+- **Commit # pending (stalled switching)** — Useful status moves and setups that break the damage wall cancel insufficient-damage switches.
+
+- **Commit # c16ea6f08b (Fake Tears and Cute Charm)** — Setup accounts for single-use healing. First Fake Tears can earn credit for partial progress. Ayumu’s two movesets favor Attract and useful enhanced drops.
 
 - **Commit # 02f52f339a (Thief and Covet)** — Resource Mode wild battles suppress their item-steal bonus without suppressing damage; trainer battles retain the ordinary steal scoring.
 
@@ -198,6 +204,10 @@ Key commit: `04e8acf271`.
 
 ## 3. Imperfect-information switching and counterplay
 
+### Stalled damage and status moves
+
+Keep the existing important-move exemptions before the stalled roll. Only a successful singles low-damage roll passes the required damage to the post-scoring check. After scoring, any usable status move with PP and a final score above `AI_GOOD_SCORE_THRESHOLD` cancels that switch, even if an attack wins selection. Reuse the final scores to avoid rolling bonuses twice. A neutral-scored status move also qualifies if a legal Attack or Special Attack boost or Defense or Special Defense drop raises the best median hit to the original threshold in one use. Use modeled abilities and items, including Unaware and drop protection. This check leaves move scores, attacking-stat resets, fast KOs and other independent switch reasons unchanged.
+
 ### Matchup commitment for fast-KO switching
 
 In singles, an active Pokemon using `AI_FLAG_SMART_SWITCHING` may switch from a fast KO while it remains uncommitted to the matchup. The shared safeguards still require the player to be faster, a KO in the current or predicted gimmick state using revealed moves plus Hidden STAB inference, a suitable switch-in, and at least 80% HP for ordinary Pokemon. Effective Regenerator instead requires enough missing HP to receive the runtime's full healing amount (`GetNonDynamaxMaxHP / 3`) and may bypass commitment. Slow KOs do not trigger this path, and the final switch remains a single 50% roll. The independent Regenerator-benefit reason defers lethal matchups to this gate. Commit # 1c5410038d for these threshold and Regenerator refinements.
@@ -252,9 +262,9 @@ Category-based debug output can independently trace switch decisions, reasons, c
 
 Player-facing debug features are controlled by a saved runtime Option-menu setting in both debug and non-debug builds. Debug battles apply their menu-selected AI flags only while that setting is enabled; ordinary battles retain the normal AI-flag setup path. Compiler debug logging remains a build-time facility.
 
-When runtime debug mode is disabled, the in-battle Select menu is read-only and omits AI flags, AI knowledge, AI party state, miscellaneous mutation controls, and instant victory. Its reduced `AI Dmg` page calculates minimum and maximum damage against each of the player's species ability slots independently. It snapshots and restores battler and calculation state for every hypothetical ability and deliberately avoids displaying AI scores or using the AI's inferred player ability as the sole result.
+When runtime debug mode is disabled, the in-battle Select menu is read-only and omits AI flags, AI knowledge, AI party state, miscellaneous mutation controls, and instant victory. Both modes share an `AI Dmg` page separate from debug-only `AI Pts/Dmg`. It compares the minimum normal and maximum possible critical damage for each natural ability against no ability across all moves. If none change either endpoint, one unlabeled column suffices. A single relevant ability gets a named column and any remaining options share a dash. Two or more relevant abilities retain all occupied slots in species order. It snapshots and restores battler and calculation state for every hypothetical ability and deliberately avoids displaying AI scores or using the AI's inferred player ability as the sole result.
 
-If the player's ability has been publicly overwritten during battle, such as by Skill Swap, Trace, Worry Seed, Mummy, or Wandering Spirit, the `AI Dmg` page instead shows one column using that actual current ability. If the ability is actively suppressed by Gastro Acid or another battler's Neutralizing Gas, the page shows a single `None` column and calculates damage without a defender ability. This suppression check respects Ability Shield and abilities that cannot be suppressed, and deliberately ignores Mold Breaker so ordinary ability bypass does not change the column header. An unchanged natural ability continues to use all species slots so the display does not reveal the AI's prediction.
+If the player's ability has been publicly overwritten during battle, such as by Skill Swap, Trace, Worry Seed, Mummy, or Wandering Spirit, the `AI Dmg` page instead shows one column using that actual current ability. If the ability is actively suppressed by Gastro Acid or another battler's Neutralizing Gas, the page shows a single `No Ability` column and calculates damage without a defender ability. This suppression check respects Ability Shield and abilities that cannot be suppressed, and deliberately ignores Mold Breaker so ordinary ability bypass does not change the column header. An unchanged natural ability continues to consider all species slots so the display does not reveal the AI's prediction.
 
 The read-only property pages use player-facing values rather than editor fields: PP is shown as current/maximum, stats use named numeric values, hazards show layers or presence, and statuses show `Active`/`Inactive`. Editor-only bulk actions such as the Moves and Stat Stages `All` entries are omitted. Their detail pages temporarily replace the complete main-list pane with a full-width, normal-font overlay, keeping labels on the left and right-aligning values within the visible screen bounds. Randomly determined remaining durations such as Sleep and Confusion are deliberately reduced to presence only. Public deterministic counters, including Toxic progression and fixed-duration effects such as Encore and Heal Block, remain visible.
 
@@ -383,7 +393,11 @@ Key commits: `6e5f7576f7`, `08b7585ba5`, `7ee8501957`.
 
 ### Setup and progress checks
 
-Damage setup projects one use of a fixed, percentage or flavor healing item at the first surviving threshold crossing. Use the enabled hold effect, modeled berry blockers, Gluttony, Ripen, Heal Block, Honey’s threshold and missing HP. This estimate assumes repeated incoming hits and gives no extra turns for infatuation.
+Damage setup projects one use of a fixed, percentage or flavor healing item at the first surviving threshold crossing. Use the enabled hold effect, modeled berry blockers, Gluttony, Ripen, Heal Block, Honey’s threshold and missing HP. The baseline assumes repeated incoming hits.
+
+In singles, after at least two projected actions, pure damage setup that falls one action short of a faster KO can earn +1. A first Fake Tears can also earn credit if one more action makes its damage exceed direct attacks, or qualify for the usual stronger roll if it already improves progress and the extra action enables a win. Compare both paths with the extra action. Roll once for the foe’s current infatuation (50%) and visible confusion (configured 33% or 50%, without reading the hidden remaining duration), combining independent chances and rounding to the nearest percent. No self-hit damage or repeated missed turns are assumed.
+
+For Leftovers and Shell Bell, compare acting immediately with the setup sequence in Speed order. Leftovers heals after surviving the turn. Shell Bell uses the item divisor and damage capped at the target’s remaining HP, with no healing for a pure status turn. Respect Heal Block and maximum HP. Count through the projected finish plus one spare action. Attack and Special Attack drops use the same timing for the faster user’s two-hit survival check, including any damage on the drop itself.
 
 In singles, Fake Tears checks whether the target's Special Defense is still at or above neutral. Count the setup action in the projected KO time. When the finish is unreachable and direct attacks need more than two hits, compare total median damage within the available actions. A strict gain earns +1, with a 50% chance of +2 for at least 50% more damage. Saving a turn earns +1 with the shared status chance of +2 when the finish uses every available action. With an action to spare or zero incoming damage, `RollStatChangeBonus` converts `GOOD_EFFECT` to a guaranteed +2. If both sides need at least three hits and setup ties the direct finish, a 50% chance of +1 applies only when existing scoring gives no incentive. These first-drop rules can bypass the two-hit damage repayment check. Known recovery and bulky targets retain their existing incentives on tied finishes. Repeat drops below neutral and doubles use ordinary defensive drop scoring.
 

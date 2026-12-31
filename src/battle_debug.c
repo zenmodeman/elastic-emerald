@@ -110,6 +110,7 @@ enum
     LIST_ITEM_HAZARDS,
     LIST_ITEM_SIDE_STATUS,
     LIST_ITEM_PLAYER_DMG,
+    LIST_ITEM_AI_DMG,
     LIST_ITEM_AI,
     LIST_ITEM_AI_MOVES_PTS,
     LIST_ITEM_AI_INFO,
@@ -437,30 +438,15 @@ static const struct ListMenuItem sMainListItems[] =
     {COMPOUND_STRING("Hazards"),      LIST_ITEM_HAZARDS},
     {COMPOUND_STRING("Side Status"),  LIST_ITEM_SIDE_STATUS},
     {COMPOUND_STRING("Player Dmg"),   LIST_ITEM_PLAYER_DMG},
-    {COMPOUND_STRING("AI"),           LIST_ITEM_AI},
+    {COMPOUND_STRING("AI Dmg"),       LIST_ITEM_AI_DMG},
+    // The read-only menu ends before the first debug-only item.
+    [LIST_ITEM_AI] = {COMPOUND_STRING("AI"), LIST_ITEM_AI},
     {COMPOUND_STRING("AI Pts/Dmg"),   LIST_ITEM_AI_MOVES_PTS},
     {COMPOUND_STRING("AI Info"),      LIST_ITEM_AI_INFO},
     {COMPOUND_STRING("AI Party"),     LIST_ITEM_AI_PARTY},
     {COMPOUND_STRING("Various"),      LIST_ITEM_VARIOUS},
     {COMPOUND_STRING("Lose Battle"),  LIST_ITEM_INSTANT_LOSE},
     {COMPOUND_STRING("Win Battle"),   LIST_ITEM_INSTANT_WIN},
-};
-
-static const struct ListMenuItem sReadOnlyMainListItems[] =
-{
-    {COMPOUND_STRING("Moves"),       LIST_ITEM_MOVES},
-    {sText_Ability,                  LIST_ITEM_ABILITY},
-    {sText_HeldItem,                 LIST_ITEM_HELD_ITEM},
-    {COMPOUND_STRING("PP"),          LIST_ITEM_PP},
-    {COMPOUND_STRING("Types"),       LIST_ITEM_TYPES},
-    {COMPOUND_STRING("Stats"),       LIST_ITEM_STATS},
-    {COMPOUND_STRING("Stat Stages"), LIST_ITEM_STAT_STAGES},
-    {COMPOUND_STRING("Status1"),     LIST_ITEM_STATUS1},
-    {COMPOUND_STRING("Volatiles"),   LIST_ITEM_VOLATILE},
-    {COMPOUND_STRING("Hazards"),     LIST_ITEM_HAZARDS},
-    {COMPOUND_STRING("Side Status"), LIST_ITEM_SIDE_STATUS},
-    {COMPOUND_STRING("Player Dmg"),  LIST_ITEM_PLAYER_DMG},
-    {COMPOUND_STRING("AI Dmg"),      LIST_ITEM_AI_MOVES_PTS},
 };
 
 static const struct ListMenuItem sStatsListItems[] =
@@ -906,10 +892,7 @@ void CB2_BattleDebugMenu(void)
 
         gMultiuseListMenuTemplate = sMainListTemplate;
         if (data->readOnly)
-        {
-            gMultiuseListMenuTemplate.items = sReadOnlyMainListItems;
-            gMultiuseListMenuTemplate.totalItems = ARRAY_COUNT(sReadOnlyMainListItems);
-        }
+            gMultiuseListMenuTemplate.totalItems = LIST_ITEM_AI;
         gMultiuseListMenuTemplate.windowId = data->mainListWindowId;
         data->mainListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 0);
 
@@ -1129,55 +1112,123 @@ static void FormatDisplayedDamageRange(u8 *text, u32 minimum, u32 maximum)
     }
 }
 
+struct AiDamageColumn
+{
+    enum Ability ability;
+    u32 minimum[MAX_MON_MOVES];
+    u32 maximum[MAX_MON_MOVES];
+};
+
+static void CalcAiDamageColumn(struct AiDamageColumn *column, u32 attacker, u32 defender, enum Ability ability)
+{
+    column->ability = ability;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u32 move = gBattleMons[attacker].moves[i];
+        if (move == MOVE_NONE)
+            continue;
+        column->minimum[i] = CalcReadOnlyAiDamage(move, attacker, defender, ability, FALSE).minimum;
+        column->maximum[i] = CalcReadOnlyAiDamage(move, attacker, defender, ability, TRUE).maximum;
+    }
+}
+
+// Compare both displayed endpoints against no ability. Two different abilities
+// can have identical effects and still both deserve their own headings.
+static u32 GetAiDamageColumns(u32 attacker, u32 defender, const enum Ability *abilities, struct AiDamageColumn *columns)
+{
+    struct AiDamageColumn baseline = {0};
+    u32 count = 0, relevant = 0, changed = 0;
+
+    CalcAiDamageColumn(&baseline, attacker, defender, ABILITY_NONE);
+    for (u32 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+    {
+        enum Ability ability = abilities[slot];
+        if (ability == ABILITY_NONE)
+            continue;
+        CalcAiDamageColumn(&columns[count], attacker, defender, ability);
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (columns[count].minimum[i] != baseline.minimum[i]
+             || columns[count].maximum[i] != baseline.maximum[i])
+            {
+                relevant++;
+                changed = count;
+                break;
+            }
+        }
+        count++;
+    }
+
+    if (relevant >= 2)
+        return count;
+    if (relevant == 1)
+    {
+        columns[0] = columns[changed];
+        if (count > 1)
+            columns[1] = baseline;
+        return min(count, 2);
+    }
+    columns[0] = baseline;
+    return 1;
+}
+
+#if TESTING
+u32 Test_BattleInfoAiColumns(u32 attacker, u32 defender, const enum Ability *abilities, enum Ability *headings)
+{
+    struct AiDamageColumn columns[NUM_ABILITY_SLOTS] = {0};
+    u32 count = GetAiDamageColumns(attacker, defender, abilities, columns);
+    for (u32 i = 0; i < count; i++)
+        headings[i] = columns[i].ability;
+    return count;
+}
+#endif
+
 static void PutReadOnlyAiDamageText(struct BattleDebugMenu *data)
 {
-    bool32 hasSuppressedAbility = GetBattlerAbilityIgnoreMoldBreaker(data->battlerId) == ABILITY_NONE
-                               && gBattleMons[data->battlerId].ability != ABILITY_NONE;
-    bool32 hasOverwrittenAbility = gBattleMons[data->battlerId].volatiles.overwrittenAbility != ABILITY_NONE;
-    bool32 hasFixedAbility = hasSuppressedAbility || hasOverwrittenAbility;
-    u32 abilityCount = hasFixedAbility ? 1 : NUM_ABILITY_SLOTS;
-    u32 abilitySlot, moveSlot;
+    u32 defender = data->battlerId;
+    u32 attacker = data->aiBattlerId;
+    bool32 suppressed = GetBattlerAbilityIgnoreMoldBreaker(defender) == ABILITY_NONE
+                     && gBattleMons[defender].ability != ABILITY_NONE;
+    bool32 overwritten = gBattleMons[defender].volatiles.overwrittenAbility != ABILITY_NONE;
+    struct AiDamageColumn columns[NUM_ABILITY_SLOTS] = {0};
+    u32 count = 1;
     u8 text[64];
 
-    FillWindowPixelBuffer(data->aiMovesWindowId, 0x11);
-    for (abilitySlot = 0; abilitySlot < abilityCount; abilitySlot++)
+    if (suppressed || overwritten)
+        CalcAiDamageColumn(columns, attacker, defender, suppressed ? ABILITY_NONE : gBattleMons[defender].ability);
+    else
     {
-        enum Ability ability;
-        u32 x = hasFixedAbility ? 78 : 78 + abilitySlot * 54;
-        u32 width = hasFixedAbility ? 160 : 52;
+        enum Ability abilities[NUM_ABILITY_SLOTS];
+        for (u32 i = 0; i < NUM_ABILITY_SLOTS; i++)
+            abilities[i] = GetSpeciesAbility(gBattleMons[defender].species, i);
+        count = GetAiDamageColumns(attacker, defender, abilities, columns);
+    }
 
-        if (hasSuppressedAbility)
-            ability = ABILITY_NONE;
-        else if (hasOverwrittenAbility)
-            ability = gBattleMons[data->battlerId].ability;
-        else
-            ability = GetSpeciesAbility(gBattleMons[data->battlerId].species, abilitySlot);
+    FillWindowPixelBuffer(data->aiMovesWindowId, 0x11);
+    for (u32 slot = 0; slot < count; slot++)
+    {
+        enum Ability ability = columns[slot].ability;
+        u32 x = 78 + slot * (162 / count);
+        u32 width = 162 / count - 2;
 
-        if (hasSuppressedAbility)
-            StringCopy(text, COMPOUND_STRING("No Ability"));
-        else if (ability == ABILITY_NONE)
-            StringCopy(text, COMPOUND_STRING("-"));
-        else
-            StringCopy(text, gAbilitiesInfo[ability].name);
-        PrintAiDamageAbilityHeading(data->aiMovesWindowId, text, x, width);
+        if (suppressed)
+            PrintAiDamageAbilityHeading(data->aiMovesWindowId, COMPOUND_STRING("No Ability"), x, width);
+        else if (ability != ABILITY_NONE)
+            PrintAiDamageAbilityHeading(data->aiMovesWindowId, gAbilitiesInfo[ability].name, x, width);
+        else if (count > 1)
+            PrintAiDamageAbilityHeading(data->aiMovesWindowId, COMPOUND_STRING("-"), x, width);
 
-        for (moveSlot = 0; moveSlot < MAX_MON_MOVES; moveSlot++)
+        for (u32 moveSlot = 0; moveSlot < MAX_MON_MOVES; moveSlot++)
         {
-            u32 move = gBattleMons[data->aiBattlerId].moves[moveSlot];
+            u32 move = gBattleMons[attacker].moves[moveSlot];
             u32 y = 28 + moveSlot * 24;
 
-            if (abilitySlot == 0)
+            if (slot == 0)
                 PrintWrappedAiDamageName(data->aiMovesWindowId, GetMoveName(move), 0, y, 76);
-            if (move == MOVE_NONE || (ability == ABILITY_NONE && !hasSuppressedAbility))
-            {
+            if (move == MOVE_NONE)
                 StringCopy(text, COMPOUND_STRING("-"));
-            }
             else
-            {
-                struct SimulatedDamage damage = CalcReadOnlyAiDamage(move, data->aiBattlerId, data->battlerId, ability, FALSE);
-                struct SimulatedDamage critical = CalcReadOnlyAiDamage(move, data->aiBattlerId, data->battlerId, ability, TRUE);
-                FormatDisplayedDamageRange(text, damage.minimum, critical.maximum);
-            }
+                FormatDisplayedDamageRange(text, columns[slot].minimum[moveSlot], columns[slot].maximum[moveSlot]);
             if (GetStringWidth(FONT_NARROW, text, 0) <= width)
             {
                 AddTextPrinterParameterized5(data->aiMovesWindowId, FONT_NARROW, text, x, y, 0, NULL, 0, 0);
@@ -1884,12 +1935,14 @@ static void Task_DebugMenuProcessInput(u8 taskId)
                 SwitchToPlayerDamageView(taskId);
                 return;
             }
+            else if (listItemId == LIST_ITEM_AI_DMG && JOY_NEW(A_BUTTON))
+            {
+                SwitchToReadOnlyAiDamageView(taskId);
+                return;
+            }
             else if (listItemId == LIST_ITEM_AI_MOVES_PTS && JOY_NEW(A_BUTTON))
             {
-                if (data->readOnly)
-                    SwitchToReadOnlyAiDamageView(taskId);
-                else
-                    SwitchToAiPointsView(taskId);
+                SwitchToAiPointsView(taskId);
                 return;
             }
             else if (listItemId == LIST_ITEM_AI_INFO && JOY_NEW(A_BUTTON))
@@ -2132,6 +2185,7 @@ static void CreateSecondaryListMenu(struct BattleDebugMenu *data)
         useReadOnlyRenderer = data->readOnly;
         break;
     case LIST_ITEM_INSTANT_WIN:
+    case LIST_ITEM_AI_DMG:
     case LIST_ITEM_PLAYER_DMG:
     case LIST_ITEM_INSTANT_LOSE:
     case LIST_ITEM_AI_MOVES_PTS:

@@ -394,11 +394,12 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
 
     /* General player-switch simulation, retained for possible restoration.
      * Restore the post-scoring hook below along with this block.
+    u32 stalledThreshold = 0;
     if (IsAiFlagPresent(AI_FLAG_PREDICT_SWITCH))
     {
         enum SwitchType predictedSwitchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL;
         gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, predictedSwitchType);
-        if (ShouldSwitch(battler))
+        if (ShouldSwitch(battler, &stalledThreshold))
             gAiLogicData->shouldSwitch |= (1u << battler);
     }
     */
@@ -409,7 +410,7 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
         gAiBattleData->chosenMoveIndex[battler] = BattleAI_ChooseMoveIndex(battler);
         gAiLogicData->predictedMove[battler] = gBattleMons[battler].moves[gAiBattleData->chosenMoveIndex[battler]];
         // General player-switch simulation post-scoring hook (disabled):
-        // ModifySwitchAfterMoveScoring(battler);
+        // ModifySwitchAfterMoveScoring(battler, stalledThreshold);
     }
 
     gAiLogicData->aiPredictionInProgress = FALSE;
@@ -433,7 +434,8 @@ void ComputeAiBattlerDecisions(enum BattlerId battler)
     enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
     gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
 
-    if (ShouldSwitch(battler))
+    u32 stalledThreshold;
+    if (ShouldSwitch(battler, &stalledThreshold))
         gAiLogicData->shouldSwitch |= (1u << battler);
 
     gBattleStruct->prevTurnSpecies[battler] = gBattleMons[battler].species;
@@ -441,7 +443,7 @@ void ComputeAiBattlerDecisions(enum BattlerId battler)
     // AI's move scoring
     gAiBattleData->chosenMoveIndex[battler] = BattleAI_ChooseMoveIndex(battler); // Calculate score and chose move index
     BattlerChooseNonMoveAction();
-    ModifySwitchAfterMoveScoring(battler);
+    ModifySwitchAfterMoveScoring(battler, stalledThreshold);
     gAiLogicData->battlerMovesScored |= 1u << battler;
 
         AIDebugTimerEnd();

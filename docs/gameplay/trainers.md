@@ -272,7 +272,7 @@ Entrainment:
 
 **Pre-battle healing:** Status conditions only (Casteliacone).
 
-**Skitty** @ Oran Berry
+**Skitty** @ Leftovers
 - **Gender:** Female
 - **Ability:** Cute Charm
 - **Level:** 9
@@ -284,7 +284,7 @@ Entrainment:
   - Water Pulse
   - Attract
 
-**Stufful** @ Rawst Berry
+**Stufful** @ Shell Bell
 - **Gender:** Male
 - **Ability:** Cute Charm
 - **Level:** 9

@@ -2910,7 +2910,54 @@ static bool32 SupportsStockpileSeel(enum BattlerId user)
     return FALSE;
 }
 
-static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, bool32 forAbility)
+static enum HoldEffect RecurringSetupItem(enum BattlerId user)
+{
+    if (GetConfig(B_HEAL_BLOCKING) >= GEN_5 && gBattleMons[user].volatiles.healBlockTimer)
+        return HOLD_EFFECT_NONE;
+
+    enum HoldEffect effect = gAiLogicData->holdEffects[user];
+    if (effect == HOLD_EFFECT_LEFTOVERS || effect == HOLD_EFFECT_SHELL_BELL)
+        return effect;
+    return HOLD_EFFECT_NONE;
+}
+
+// Count actions through the finish and at most one spare. Leftovers heals
+// after both actions. Shell Bell heals immediately after the holder hits.
+static u32 ActionsWithRecovery(enum BattlerId user, enum BattlerId foe, enum HoldEffect item,
+                               u32 hp, u32 incoming, bool32 first, bool32 absorbsFirstHit,
+                               u32 initial, u32 followUp, u32 limit)
+{
+    u32 maxHP = gBattleMons[user].maxHP;
+    u32 remaining = gBattleMons[foe].hp;
+    u32 leftovers = item == HOLD_EFFECT_LEFTOVERS ? max(1, GetNonDynamaxMaxHP(user) / 16) : 0;
+    u32 divisor = item == HOLD_EFFECT_SHELL_BELL ? GetItemHoldEffectParam(gAiLogicData->items[user]) : 0;
+    for (u32 turn = 0; turn < limit; turn++)
+    {
+        u32 hit = turn == 0 && absorbsFirstHit ? 0 : incoming;
+        if (!first)
+        {
+            if (hit >= hp)
+                return turn;
+            hp -= hit;
+        }
+
+        u32 dealt = min(remaining, turn == 0 ? initial : followUp);
+        remaining -= dealt;
+        if (divisor && dealt)
+            hp = min(maxHP, hp + max(1, dealt / divisor));
+
+        if (first)
+        {
+            if (hit >= hp)
+                return turn + 1;
+            hp -= hit;
+        }
+        hp = min(maxHP, hp + leftovers);
+    }
+    return limit;
+}
+
+static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, enum Move move)
 {
     struct StatChangeDamage damage = PreviewStatChange(foe, user, foe, stat, -drop, MOVE_NONE);
     u32 before = damage.before;
@@ -2920,7 +2967,7 @@ static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, 
     {
         if (after >= before)
             return NO_INCREASE;
-        if (forAbility)
+        if (move == MOVE_NONE)
             return DECENT_EFFECT;
 
         u32 hp = gBattleMons[user].hp;
@@ -2929,6 +2976,31 @@ static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, 
         // Hidden STAB gives no priority knowledge. Query from the foe's side
         // because AI_IsFaster awards a Speed tie to its first argument.
         bool32 actsFirst = !AI_IsFaster(foe, user, MOVE_NONE, MOVE_NONE, DONT_CONSIDER_PRIORITY);
+        enum HoldEffect item = RecurringSetupItem(user);
+        if (actsFirst && item != HOLD_EFFECT_NONE && 2 * before >= hp)
+        {
+            // Compare attacking twice with spending the first turn on the drop.
+            u32 attack = 0;
+            u32 initial = 0;
+            if (item == HOLD_EFFECT_SHELL_BELL)
+            {
+                enum Move moves[MAX_MON_MOVES];
+                GetDamageMoves(user, moves);
+                for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+                {
+                    enum Move candidate = moves[slot];
+                    if (IsMoveUnusable(slot, candidate, gAiLogicData->moveLimitations[user]) || IsBattleMoveStatus(candidate))
+                        continue;
+                    u32 hit = gAiLogicData->simulatedDmg[user][foe][slot].median;
+                    attack = max(attack, hit);
+                    if (candidate == move)
+                        initial = hit;
+                }
+            }
+            u32 direct = ActionsWithRecovery(user, foe, item, hp, before, TRUE, FALSE, attack, attack, 3);
+            u32 reduced = ActionsWithRecovery(user, foe, item, hp, after, TRUE, FALSE, initial, attack, 3);
+            return reduced > direct ? DECENT_EFFECT : WEAK_EFFECT;
+        }
         return actsFirst && (avoidsOHKO || avoidsTwoHitKO) ? DECENT_EFFECT : WEAK_EFFECT;
     }
 
@@ -2968,7 +3040,8 @@ static enum KnownRecovery GetKnownRecovery(enum BattlerId foe)
     return recovery;
 }
 
-bool32 AI_IsWalled(enum BattlerId attacker, enum BattlerId defender, u32 passiveHealing)
+// Return zero when the attacker already makes sufficient progress.
+u32 AI_GetStalledDamageThreshold(enum BattlerId attacker, enum BattlerId defender, u32 passiveHealing)
 {
     u32 hp = gBattleMons[defender].hp;
     // Aim for a six-hit KO without recovery, or enough pressure to force
@@ -2982,7 +3055,7 @@ bool32 AI_IsWalled(enum BattlerId attacker, enum BattlerId defender, u32 passive
     }
     required = min(hp, required + passiveHealing);
     if (!required)
-        return FALSE;
+        return 0;
 
     // Skip the extra simulation if ordinary damage already suffices.
     enum Move *moves = GetMovesArray(attacker);
@@ -2991,11 +3064,11 @@ bool32 AI_IsWalled(enum BattlerId attacker, enum BattlerId defender, u32 passive
         if (IsMoveUnusable(slot, moves[slot], gAiLogicData->moveLimitations[attacker]) || IsBattleMoveStatus(moves[slot]))
             continue;
         if (gAiLogicData->simulatedDmg[attacker][defender][slot].median >= required)
-            return FALSE;
+            return 0;
     }
 
     struct StatChangeDamage damage = PreviewAttacks(attacker, defender, attacker, STAT_ATK, 0, MOVE_NONE, required, TYPE_NONE);
-    return damage.hasAttack && damage.before < required;
+    return damage.hasAttack && damage.before < required ? required : 0;
 }
 
 static bool32 HasMoveThatChangesKOThreshold(enum BattlerId battlerId, u32 noOfHitsToFaint);
@@ -3060,6 +3133,23 @@ static u32 SetupItemHealing(enum BattlerId user, enum BattlerId foe, u32 hp, u32
     return min(max(1, heal), maxHP - hp);
 }
 
+// Price one possible lost action, without predicting the battle's actual roll.
+// Use visible confusion only. Its remaining duration is hidden.
+static bool32 MayGainSetupTurn(enum BattlerId foe)
+{
+    if (IsDoubleBattle())
+        return FALSE;
+
+    const struct Volatiles *vol = &gBattleMons[foe].volatiles;
+    u32 chance = vol->infatuation ? 50 : 0;
+    if (vol->confusionTimer > 0)
+    {
+        u32 confusion = GetConfig(B_CONFUSION_SELF_DMG_CHANCE) >= GEN_7 ? 33 : 50;
+        chance += ((100 - chance) * confusion + 50) / 100;
+    }
+    return chance && RandomPercentage(RNG_AI_SETUP_LOST_TURN, chance);
+}
+
 // Positive stages boost the user. Negative stages lower the target's defenses.
 static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, enum Move move, enum Stat stat, s32 stages)
 {
@@ -3095,8 +3185,8 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
     if (incoming)
         availableHP += SetupItemHealing(user, foe, availableHP, incoming);
     u32 actions = incoming ? (availableHP - 1) / incoming + first + absorbsFirstHit : 0;
-    bool32 canFollowUp = incoming == 0 || actions >= 2;
-    if (!canFollowUp)
+    enum HoldEffect item = incoming ? RecurringSetupItem(user) : HOLD_EFFECT_NONE;
+    if (incoming && actions < 2 && item == HOLD_EFFECT_NONE)
         return NO_INCREASE;
 
     struct StatChangeDamage damage = PreviewStatChange(user, foe, selfBoost ? user : foe, stat, stages, move);
@@ -3108,6 +3198,16 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
     // action dealing zero damage. Compare both lines against the same HP.
     u32 directTurns = GetNoOfHitsToKO(damage.before, hp);
     u32 setupTurns = 1 + GetNoOfHitsToKO(damage.after, hp - damage.initial);
+    u32 directActions = actions;
+    if (item != HOLD_EFFECT_NONE)
+    {
+        actions = ActionsWithRecovery(user, foe, item, availableHP, incoming, first, absorbsFirstHit,
+                                      damage.initial, damage.after, setupTurns + 1);
+        if (actions < 2)
+            return NO_INCREASE;
+        directActions = ActionsWithRecovery(user, foe, item, gBattleMons[user].hp, incoming, first, FALSE,
+                                            damage.before, damage.before, directTurns);
+    }
     bool32 savesTurn = setupTurns < directTurns;
     bool32 recovery = GetKnownRecovery(foe) == RECOVERY_SELF;
     bool32 breaksRecovery = recovery && 2 * damage.before <= gBattleMons[foe].maxHP
@@ -3117,13 +3217,24 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
         && gBattleMons[foe].statStages[STAT_SPDEF] >= DEFAULT_STAT_STAGE;
     if (!reachesKO && damage.initial == 0)
     {
-        // Even a losing matchup can leave the next teammate a shorter finish.
-        if (!firstFakeTears || directTurns <= 2)
-            return NO_INCREASE;
-        u32 directDamage = actions * damage.before;
+        // Compare both lines with the same extra action. Don't rely on a
+        // missed attack to justify setup if attacking directly already wins.
+        u32 directDamage = directActions * damage.before;
         u32 setupDamage = (actions - 1) * damage.after;
-        if (setupDamage <= directDamage)
+        bool32 earnsProgress = firstFakeTears && directTurns > 2 && setupDamage > directDamage;
+        bool32 oneShort = setupTurns == actions + 1 && savesTurn && directTurns > directActions + 1;
+        bool32 extraProgress = firstFakeTears && directTurns > 2 && directTurns > directActions + 1
+                            && setupDamage + damage.after > directDamage + damage.before;
+        if (!earnsProgress)
+        {
+            if ((oneShort || extraProgress) && MayGainSetupTurn(foe))
+                return WEAK_EFFECT;
             return NO_INCREASE;
+        }
+
+        // A first Fake Tears that already pays off can now finish the matchup.
+        if (oneShort && MayGainSetupTurn(foe))
+            return DECENT_EFFECT;
         bool32 substantialGain = 2 * setupDamage >= 3 * directDamage;
         if (substantialGain && !PreferEnticingDrop(user, foe, move) && RandomPercentage(RNG_AI_STAT_CHANGE, 50))
             return GOOD_EFFECT; // RollStatChangeBonus maps this to +2 without another roll.
@@ -3149,7 +3260,7 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
     }
 
     bool32 bulky = directTurns > AI_DEFENSIVE_KO_THRESHOLD;
-    bool32 winsRace = incoming != 0 && setupTurns <= actions && directTurns > actions;
+    bool32 winsRace = incoming != 0 && setupTurns <= actions && directTurns > directActions;
     // Discount benefits that need several turns against a possible switch.
     // Only consult remaining party counts with explicit party knowledge.
     bool32 knowsParty = gAiThinkingStruct->aiFlags[user] & AI_FLAG_KNOW_OPPONENT_PARTY;
@@ -3167,7 +3278,8 @@ static enum AIScore ScoreDamageSetup(enum BattlerId user, enum BattlerId foe, en
 
     // A tied finish can still pressure a switch. Keep stronger recovery and
     // bulky-target incentives above, even when neither side can 2HKO.
-    if (firstFakeTears && directTurns > 2 && setupTurns == directTurns && 2 * incoming < availableHP)
+    bool32 survivesTwo = item == HOLD_EFFECT_NONE ? 2 * incoming < availableHP : actions >= 2 + first;
+    if (firstFakeTears && directTurns > 2 && setupTurns == directTurns && survivesTwo)
         return RandomPercentage(RNG_AI_STAT_CHANGE, 50) ? WEAK_EFFECT : NO_INCREASE;
     return NO_INCREASE;
 }
@@ -3284,7 +3396,7 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
     case STAT_ATK:
     case STAT_SPATK:
     {
-        enum AIScore benefit = ScoreOffensiveDrop(battlerAtk, battlerDef, stat, drop, move == MOVE_NONE);
+        enum AIScore benefit = ScoreOffensiveDrop(battlerAtk, battlerDef, stat, drop, move);
         // The first useful drop buys time for the reserve even if the lead falls.
         if (move == MOVE_STRUGGLE_BUG && benefit == WEAK_EFFECT
          && gBattleMons[battlerDef].statStages[stat] >= DEFAULT_STAT_STAGE
@@ -7487,6 +7599,17 @@ s32 GetSelfStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     return (tempScore > BEST_EFFECT) ? BEST_EFFECT : tempScore;
 }
 
+static s32 AdjustFoeStatStage(enum BattlerId user, enum BattlerId foe, enum Move move, s32 stage)
+{
+    // Match the runtime drop before Simple or Contrary, using modeled abilities.
+    if (stage < 0 && IsEnticingMove(move)
+     && gAiLogicData->abilities[user] == ABILITY_CUTE_CHARM
+     && gAiLogicData->abilities[foe] != ABILITY_OBLIVIOUS
+     && CanUseOppositeGenderEffects(user, foe, gAiLogicData->holdEffects[user]))
+        stage--;
+    return AI_GetAdjustedStatStage(foe, move, stage);
+}
+
 s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     s32 score = 0;
@@ -7507,14 +7630,7 @@ s32 GetFoeStatChangeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
             if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
                 stage = -1 * stage;
 
-            // Match the runtime drop before Simple or Contrary, using modeled abilities.
-            if (stage < 0 && IsEnticingMove(move)
-             && gAiLogicData->abilities[battlerAtk] == ABILITY_CUTE_CHARM
-             && gAiLogicData->abilities[battlerDef] != ABILITY_OBLIVIOUS
-             && CanUseOppositeGenderEffects(battlerAtk, battlerDef, gAiLogicData->holdEffects[battlerAtk]))
-                stage--;
-
-            stage = AI_GetAdjustedStatStage(battlerDef, move, stage);
+            stage = AdjustFoeStatStage(battlerAtk, battlerDef, move, stage);
 
             if (stage > 0)
             {
@@ -7677,8 +7793,8 @@ static bool32 AI_CanStatChangeBePrevented(struct BattleCalcValues *cv)
     return FALSE;
 }
 
-// Only checks if a stat can actually change. Doesn't do any other sophisticated decision
-bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+// A nonzero threshold asks whether a legal change also breaks a damage wall.
+static bool32 CheckStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, enum BattlerId foe, u32 required)
 {
     struct BattleCalcValues cv = {
         .battlerAtk = battlerAtk,
@@ -7719,6 +7835,8 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     for (u32 effectIndex = 0; effectIndex < numAdditionalEffects; effectIndex++)
     {
         const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, effectIndex);
+        if (required && effect->moveEffect != STAT_CHANGE_EFFECT_PLUS && effect->moveEffect != STAT_CHANGE_EFFECT_MINUS)
+            continue;
 
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
         {
@@ -7731,14 +7849,40 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
                 st.stage = -1 * st.stage;
 
-            st.stage = AI_GetAdjustedStatStage(battlerDef, move, st.stage);
+            bool32 self = battlerAtk == battlerDef;
+            st.stage = required && !self ? AdjustFoeStatStage(battlerAtk, battlerDef, move, st.stage)
+                                        : AI_GetAdjustedStatStage(battlerDef, move, st.stage);
+            if (!CanStatChange(&cv, &st))
+                continue;
+            if (!required)
+                return TRUE;
 
-            if (CanStatChange(&cv, &st))
+            bool32 boost = self && st.stage > 0 && (stat == STAT_ATK || stat == STAT_SPATK);
+            bool32 drop = !self && st.stage < 0 && (stat == STAT_DEF || stat == STAT_SPDEF);
+            if (!boost && !drop)
+                continue;
+
+            struct StatChangeDamage damage = PreviewStatChange(battlerAtk, foe, battlerDef, stat, st.stage, move);
+            if (damage.after > damage.before && damage.after >= required)
                 return TRUE;
         }
     }
 
     return FALSE;
+}
+
+bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    return CheckStatChange(battlerAtk, battlerDef, move, battlerDef, 0);
+}
+
+bool32 AI_SetupBreaksWall(enum BattlerId user, enum BattlerId foe, enum Move move, u32 required)
+{
+    enum MoveTarget target = AI_GetBattlerMoveTargetType(user, move);
+    bool32 self = target == TARGET_USER || target == TARGET_USER_AND_ALLY || target == TARGET_USER_OR_ALLY;
+    if (!self && gAiLogicData->holdEffects[foe] == HOLD_EFFECT_WHITE_HERB)
+        return FALSE;
+    return CheckStatChange(user, self ? user : foe, move, foe, required);
 }
 
 void AI_SetBattlerTurnOrder(u8 *aiTurnOrder)

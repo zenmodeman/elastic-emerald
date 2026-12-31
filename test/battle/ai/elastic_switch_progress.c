@@ -2,6 +2,91 @@
 #include "test/battle.h"
 #include "battle_ai_util.h"
 
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Skitty stays against Surskit when Attract or Fake Tears offers progress")
+{
+    enum Move first, second, third;
+    PARAMETRIZE { first = MOVE_ATTRACT;    second = MOVE_CHARM;      third = MOVE_FAKE_TEARS; }
+    PARAMETRIZE { first = MOVE_ATTRACT;    second = MOVE_CELEBRATE;  third = MOVE_SPLASH; }
+    PARAMETRIZE { first = MOVE_FAKE_TEARS; second = MOVE_CELEBRATE;  third = MOVE_SPLASH; }
+    PASSES_RANDOMLY(100, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ABILITY_OMNISCIENCE | AI_FLAG_MOVE_OMNISCIENCE);
+        PLAYER(SPECIES_SURSKIT) {
+            Gender(MON_MALE); Level(9); Speed(20); MaxHP(28); HP(28); SpDefense(21); Moves(MOVE_SPLASH);
+        }
+        OPPONENT(SPECIES_SKITTY) {
+            Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); Item(ITEM_ORAN_BERRY);
+            Level(9); Speed(16); SpAttack(12); Moves(first, second, third, MOVE_WATER_PULSE);
+        }
+        OPPONENT(SPECIES_STUFFUL) { Gender(MON_MALE); Ability(ABILITY_CUTE_CHARM); Level(9); Moves(MOVE_TACKLE); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_GT_VAL(opponent, first, AI_SCORE_DEFAULT);
+            if (third == MOVE_FAKE_TEARS)
+                EXPECT_MOVES(opponent, MOVE_ATTRACT, MOVE_FAKE_TEARS, MOVE_WATER_PULSE);
+            else
+                EXPECT_MOVES(opponent, first, MOVE_WATER_PULSE);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Ineligible Attract and Fake Tears with only fixed damage allow stalled switching")
+{
+    PASSES_RANDOMLY(SHOULD_SWITCH_STALLED_PERCENTAGE, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_BLISSEY) { Gender(MON_FEMALE); Speed(100); MaxHP(192); HP(192); Moves(MOVE_SPLASH); }
+        OPPONENT(SPECIES_SKITTY) {
+            Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); Level(31); Speed(50);
+            Moves(MOVE_ATTRACT, MOVE_FAKE_TEARS, MOVE_SEISMIC_TOSS);
+        }
+        OPPONENT(SPECIES_MACHAMP) { Speed(60); Moves(MOVE_BRICK_BREAK); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); EXPECT_SWITCH(opponent, 1); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Neutral setup scores prevent stalled switching only when one use breaks the wall")
+{
+    enum Move setup;
+    enum Ability ability = ABILITY_DAMP;
+    enum Item item = ITEM_NONE;
+    u32 hp = 180;
+    bool32 stalled = FALSE;
+    PARAMETRIZE { setup = MOVE_SWORDS_DANCE; }
+    PARAMETRIZE { setup = MOVE_SCREECH; }
+    PARAMETRIZE { setup = MOVE_SWORDS_DANCE; ability = ABILITY_UNAWARE; stalled = TRUE; }
+    PARAMETRIZE { setup = MOVE_SCREECH; ability = ABILITY_UNAWARE; }
+    PARAMETRIZE { setup = MOVE_SCREECH; item = ITEM_CLEAR_AMULET; stalled = TRUE; }
+    PARAMETRIZE { setup = MOVE_NASTY_PLOT; stalled = TRUE; }
+    PARAMETRIZE { setup = MOVE_SCREECH; hp = 240; stalled = TRUE; }
+    PASSES_RANDOMLY(stalled ? SHOULD_SWITCH_STALLED_PERCENTAGE : 100, 100, RNG_AI_SWITCH_STALLED);
+    GIVEN {
+        // Tackle misses 30 even on a critical hit. A two-stage change clears
+        // 30 but falls short of 40. Seismic Toss denies a full setup KO.
+        AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_SMART_SWITCHING | AI_FLAG_OMNISCIENT);
+        PLAYER(SPECIES_QUAGSIRE) {
+            Ability(ability); Item(item); Level(20); Speed(10); Defense(100);
+            MaxHP(hp); HP(hp); Moves(MOVE_SEISMIC_TOSS);
+        }
+        OPPONENT(SPECIES_PIKACHU) {
+            Level(50); Speed(20); Attack(100); MaxHP(60); HP(60); Moves(setup, MOVE_TACKLE);
+        }
+        OPPONENT(SPECIES_VENUSAUR) { Level(50); Speed(60); Moves(MOVE_ENERGY_BALL); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SEISMIC_TOSS);
+            if (stalled)
+                EXPECT_SWITCH(opponent, 1);
+            else {
+                SCORE_EQ_VAL(opponent, setup, AI_SCORE_DEFAULT);
+                EXPECT_MOVE(opponent, MOVE_TACKLE);
+            }
+        }
+    }
+}
+
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Fixed damage must cover passive healing and the remaining six-hit threshold")
 {
     enum Item item;
