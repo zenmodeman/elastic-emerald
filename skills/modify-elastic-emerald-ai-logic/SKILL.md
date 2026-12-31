@@ -90,6 +90,7 @@ For upgrade or merge work that touches AI, load `skills/merge-upgrade-helper/SKI
 - Name new tests with the `Elastic-tests: ` prefix. Prefer tests that distinguish actual versus hypothetical state and verify restoration after simulation.
 - When a score depends on stat stages, establish and assert the stages themselves; low raw stats do not represent negative stages. Doubles coordination tests must distinguish a partner choosing the same target from choosing the other foe.
 - In priority-choice fixtures, set battler speeds explicitly and avoid unrelated weather-setup incentives that can outrank the move under test.
+- Set explicit speeds for every party member when any speed is specified. Give targets enough HP to avoid unrelated immediate KOs, and fix abilities plus knowledge flags when damage thresholds depend on them.
 - Update `skills/modify-elastic-emerald-ai-logic/references/behavior-summary.md` with the behavior and key commits.
 - Use `Commit # pending` in the AI summary until the implementation commit ID is verified. On later documentation edits, reconcile that marker with `git log` and the relevant committed diff before advancing the last-documented commit.
 

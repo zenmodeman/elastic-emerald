@@ -2844,6 +2844,7 @@ static void BattleStartClearSetData(void)
                           && !HasBattleTriumphTrainerBeenFought();
     gBattleControllerExecFlags = 0;
     gPaydayMoney = 0;
+    gBattleStruct->payDayLoss = 0;
     gBattleResources->battleScriptsStack->size = 0;
     gBattleResources->battleCallbackStack->size = 0;
 

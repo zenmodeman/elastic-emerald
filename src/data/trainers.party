@@ -232,27 +232,27 @@ Music: Aqua
 Battle Type: Singles
 AI: Smart Trainer
 
-Chewtle @ Apicot Berry  
-Ability: Shell Armor  
-Level: 10  
-EVs: 4 SpD  
-Sassy Nature  
-IVs: 12 HP / 12 Def / 12 SpA / 12 SpD / 0 Spe  
-- Tackle  
-- Chilling Water  
-- Bite  
-- Scary Face  
+Chewtle @ Apicot Berry
+Ability: Shell Armor
+Level: 10
+EVs: 4 SpD
+Sassy Nature
+IVs: 12 HP / 12 Def / 12 SpA / 12 SpD / 0 Spe
+- Tackle
+- Chilling Water
+- Bite
+- Scary Face
 
-Tadbulb @ Luminous Moss  
-Ability: Static  
-Level: 11 
-EVs: 24 Def  
-Calm Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Soak  
-- Water Pulse  
-- Thunder Shock  
-- Mud-Slap  
+Tadbulb @ Luminous Moss
+Ability: Static
+Level: 11
+EVs: 24 Def
+Calm Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Soak
+- Water Pulse
+- Thunder Shock
+- Mud-Slap
 
 
 
@@ -343,27 +343,27 @@ Music: Aqua
 Battle Type: Singles
 AI: Smart Trainer
 
-Clobbopus @ Mystic Water  
-Ability: Technician  
-Level: 15  
-EVs: 28 HP / 32 Def / 28 SpD  
-Impish Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Aqua Jet  
+Clobbopus @ Mystic Water
+Ability: Technician
+Level: 15
+EVs: 28 HP / 32 Def / 28 SpD
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Aqua Jet
 - Rock Smash
-- Leer  
-- Feint  
+- Leer
+- Feint
 
-Totodile @ Sea Incense  
-Ability: Torrent  
-Level: 16  
-EVs: 20 HP / 16 Def / 36 SpD  
-Bashful Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Thrash  
-- Water Pulse  
-- Water Sport  
-- Bite  
+Totodile @ Sea Incense
+Ability: Torrent
+Level: 16
+EVs: 20 HP / 16 Def / 36 SpD
+Bashful Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Thrash
+- Water Pulse
+- Water Sport
+- Bite
 
 
 
@@ -751,27 +751,27 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Scraggy @ Eject Button  
-Ability: Intimidate  
-Level: 12  
-EVs: 12 HP / 28 Spe 
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-Jolly Nature  
-- Fake Out  
-- Beat Up  
-- Low Kick  
+Scraggy @ Eject Button
+Ability: Intimidate
+Level: 12
+EVs: 12 HP / 28 Spe
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+- Fake Out
+- Beat Up
+- Low Kick
 - Leer
 
-Sableye @ Eject Button  
-Ability: Prankster  
-Level: 12    
-EVs: 20 HP / 32 SpD  
-Careful Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Reflect  
-- Light Screen  
-- Shadow Sneak  
-- Feint  
+Sableye @ Eject Button
+Ability: Prankster
+Level: 12
+EVs: 20 HP / 32 SpD
+Careful Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Reflect
+- Light Screen
+- Shadow Sneak
+- Feint
 
 === TRAINER_ROSE_2 ===
 Name: ROSE
@@ -804,39 +804,39 @@ Battle Type: Singles
 AI: Smart Trainer / Force Setup First Turn
 
 
-Yamask-Galar (F) @ Smooth Rock  
-Ability: Wandering Spirit  
-Level: 14 
-Tera Type: Rock  
-EVs: 16 HP / 8 Def / 32 SpD / 12 Spe  
-Careful Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Sandstorm  
-- Astonish  
-- Rock Tomb  
+Yamask-Galar (F) @ Smooth Rock
+Ability: Wandering Spirit
+Level: 14
+Tera Type: Rock
+EVs: 16 HP / 8 Def / 32 SpD / 12 Spe
+Careful Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Sandstorm
+- Astonish
+- Rock Tomb
 - Curse
 
-Lileep (F) @ Kee Berry  
-Ability: Storm Drain  
-Level: 13  
-EVs: 12 HP / 16 Def / 28 SpD / 16 Spe  
-Serious Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Mega Drain  
-- Infestation  
-- Rock Tomb  
-- Recover  
+Lileep (F) @ Kee Berry
+Ability: Storm Drain
+Level: 13
+EVs: 12 HP / 16 Def / 28 SpD / 16 Spe
+Serious Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Infestation
+- Rock Tomb
+- Recover
 
-Nosepass (F) @ Enigma Berry  
-Ability: Sand Force  
-Level: 15  
-EVs: 12 HP / 24 Def / 12 SpD / 12 Spe  
-Hardy Nature  
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe  
-- Rock Smash  
+Nosepass (F) @ Enigma Berry
+Ability: Sand Force
+Level: 15
+EVs: 12 HP / 24 Def / 12 SpD / 12 Spe
+Hardy Nature
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Rock Smash
 - Torment
-- Rock Tomb  
-- Bulldoze  
+- Rock Tomb
+- Bulldoze
 
 === TRAINER_ROXANNE_1_3MON_DOUBLES ===
 Name: ROXANNE
@@ -849,39 +849,39 @@ AI: Smart Trainer
 
 /*Note: want to make sure that the faster Pokemon is first for better lead index logic*/
 
-Yamask-Galar (F) @ Berry Juice  
-Ability: Wandering Spirit  
+Yamask-Galar (F) @ Berry Juice
+Ability: Wandering Spirit
 Level: 14
-Tera Type: Rock  
-EVs: 16 HP / 8 Def / 32 SpD / 12 Spe  
-Careful Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Sandstorm  
-- Astonish  
-- Rock Tomb  
+Tera Type: Rock
+EVs: 16 HP / 8 Def / 32 SpD / 12 Spe
+Careful Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Sandstorm
+- Astonish
+- Rock Tomb
 - Curse
 
-Lileep (F) @ Kee Berry  
-Ability: Storm Drain  
-Level: 13  
-EVs: 12 HP / 16 Def / 28 SpD / 16 Spe  
-Serious Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Mega Drain  
-- Infestation  
-- Rock Tomb  
-- Recover  
+Lileep (F) @ Kee Berry
+Ability: Storm Drain
+Level: 13
+EVs: 12 HP / 16 Def / 28 SpD / 16 Spe
+Serious Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Infestation
+- Rock Tomb
+- Recover
 
-Nosepass (F) @ Enigma Berry  
-Ability: Sand Force  
-Level: 15  
-EVs: 12 HP / 24 Def / 12 SpD / 12 Spe  
-Hardy Nature  
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe  
-- Shock Wave  
-- Pain Split  
-- Rock Tomb  
-- Bulldoze  
+Nosepass (F) @ Enigma Berry
+Ability: Sand Force
+Level: 15
+EVs: 12 HP / 24 Def / 12 SpD / 12 Spe
+Hardy Nature
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shock Wave
+- Pain Split
+- Rock Tomb
+- Bulldoze
 
 === TRAINER_DUSTY_1 ===
 Name: DUSTY
@@ -1145,24 +1145,24 @@ Music: Girl
 Battle Type: Singles
 AI: Smart Trainer
 
-Smoliv @ Chesto Berry  
-Ability: Harvest  
-Level: 20  
-EVs: 68 HP / 4 Atk / 20 Def / 12 SpA / 36 SpD / 32 Spe  
-IVs: 21 HP / 0 Atk / 20 Def / 21 SpA / 14 SpD / 17 Spe  
-- Rest  
-- Leech Seed  
-- Mega Drain  
+Smoliv @ Chesto Berry
+Ability: Harvest
+Level: 20
+EVs: 68 HP / 4 Atk / 20 Def / 12 SpA / 36 SpD / 32 Spe
+IVs: 21 HP / 0 Atk / 20 Def / 21 SpA / 14 SpD / 17 Spe
+- Rest
+- Leech Seed
+- Mega Drain
 - Swift
 
-Cutiefly @ Big Root  
-Ability: Shield Dust  
-Level: 21  
-EVs: 52 HP / 32 Def / 36 SpA / 24 SpD / 28 Spe  
-IVs: 12 HP / 13 Atk / 17 Def / 15 SpA / 19 SpD / 21 Spe  
-- Aromatherapy  
-- Draining Kiss  
-- Bug Bite  
+Cutiefly @ Big Root
+Ability: Shield Dust
+Level: 21
+EVs: 52 HP / 32 Def / 36 SpA / 24 SpD / 28 Spe
+IVs: 12 HP / 13 Atk / 17 Def / 15 SpA / 19 SpD / 21 Spe
+- Aromatherapy
+- Draining Kiss
+- Bug Bite
 - Stun Spore
 
 === TRAINER_AUSTINA ===
@@ -1251,26 +1251,26 @@ Music: Girl
 Battle Type: Singles
 AI: Smart Trainer
 
-Noibat @ Leftovers  
-Ability: Frisk  
-Level: 17  
-EVs: 12 HP / 16 Atk / 28 Def / 12 SpD  
-Quirky Nature  
-IVs: 12 HP / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Fly  
-- Agility  
-- Bite  
+Noibat @ Leftovers
+Ability: Frisk
+Level: 17
+EVs: 12 HP / 16 Atk / 28 Def / 12 SpD
+Quirky Nature
+IVs: 12 HP / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fly
+- Agility
+- Bite
 - Absorb
 
-Grotle @ Soft Sand  
-Ability: Overgrow  
-Level: 18  
-EVs: 28 Atk / 36 SpA / 20 SpD  
-Quiet Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Mud Shot  
-- Razor Leaf  
-- Leech Seed  
+Grotle @ Soft Sand
+Ability: Overgrow
+Level: 18
+EVs: 28 Atk / 36 SpA / 20 SpD
+Quiet Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Mud Shot
+- Razor Leaf
+- Leech Seed
 - Curse
 
 === TRAINER_RICKY_1 ===
@@ -1282,25 +1282,25 @@ Music: Girl
 Battle Type: Singles
 AI: Smart Trainer
 
-Spheal @ Wiki Berry  
-Ability: Ice Body  
-Level: 20  
-EVs: 80 HP / 80 Def / 12 SpD  
-Bold Nature  
-IVs: 13 HP / 12 Atk / 19 Def / 13 SpA / 14 SpD / 10 Spe  
-- Hail  
-- Aurora Beam  
-- Water Pulse  
+Spheal @ Wiki Berry
+Ability: Ice Body
+Level: 20
+EVs: 80 HP / 80 Def / 12 SpD
+Bold Nature
+IVs: 13 HP / 12 Atk / 19 Def / 13 SpA / 14 SpD / 10 Spe
+- Hail
+- Aurora Beam
+- Water Pulse
 - Headbutt
 
-Goomy @ Berry Juice  
-Ability: Gooey  
-Level: 20  
-EVs: 84 Def / 64 SpA / 8 SpD / 16 Spe  
-IVs: 5 HP / 12 Atk / 21 Def / 19 SpA / 15 SpD / 22 Spe  
-- Acid Armor  
-- Life Dew  
-- Dragon Breath  
+Goomy @ Berry Juice
+Ability: Gooey
+Level: 20
+EVs: 84 Def / 64 SpA / 8 SpD / 16 Spe
+IVs: 5 HP / 12 Atk / 21 Def / 19 SpA / 15 SpD / 22 Spe
+- Acid Armor
+- Life Dew
+- Dragon Breath
 - Mud Shot
 
 === TRAINER_SIMON ===
@@ -1312,26 +1312,26 @@ Music: Girl
 Battle Type: Singles
 AI: Smart Trainer
 
-Munchlax @ Figy Berry  
-Ability: Gluttony  
-Level: 20  
-EVs: 76 HP / 12 Atk / 84 Def  
-Impish Nature  
-IVs: 6 HP / 22 Atk / 29 Def / 13 SpA / 18 SpD / 12 Spe  
-- Surf  
-- Recycle  
-- Facade  
+Munchlax @ Figy Berry
+Ability: Gluttony
+Level: 20
+EVs: 76 HP / 12 Atk / 84 Def
+Impish Nature
+IVs: 6 HP / 22 Atk / 29 Def / 13 SpA / 18 SpD / 12 Spe
+- Surf
+- Recycle
+- Facade
 - Counter
 
-Helioptile @ Electric Seed  
-Ability: Dry Skin  
-Level: 20  
-EVs: 40 HP / 8 Atk / 36 Def / 32 SpA / 44 SpD / 12 Spe  
-Docile Nature  
-IVs: 12 HP / 7 Atk / 15 Def / 20 SpA / 18 SpD / 22 Spe  
-- Glare  
-- Parabolic Charge  
-- Electric Terrain  
+Helioptile @ Electric Seed
+Ability: Dry Skin
+Level: 20
+EVs: 40 HP / 8 Atk / 36 Def / 32 SpA / 44 SpD / 12 Spe
+Docile Nature
+IVs: 12 HP / 7 Atk / 15 Def / 20 SpA / 18 SpD / 22 Spe
+- Glare
+- Parabolic Charge
+- Electric Terrain
 - Swift
 
 === TRAINER_CHARLIE ===
@@ -1407,38 +1407,38 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Absol @ Power Herb  
-Ability: Justified  
-Level: 21  
-EVs: 8 HP / 80 Def / 84 Spe  
-Lonely Nature  
-IVs: 16 HP / 15 Atk / 22 Def / 15 SpD / 29 Spe  
-- Razor Wind  
-- Cut  
-- Shock Wave  
+Absol @ Power Herb
+Ability: Justified
+Level: 21
+EVs: 8 HP / 80 Def / 84 Spe
+Lonely Nature
+IVs: 16 HP / 15 Atk / 22 Def / 15 SpD / 29 Spe
+- Razor Wind
+- Cut
+- Shock Wave
 - Snarl
 
-Skiddo @ Power Herb  
-Ability: Grass Pelt  
-Level: 21  
-EVs: 84 HP / 44 Def / 32 SpD / 12 Spe  
-Careful Nature  
-IVs: 19 HP / 15 Atk / 13 Def / 11 SpA / 21 SpD / 17 Spe  
-- Dig  
-- Grassy Terrain  
-- Grassy Glide  
+Skiddo @ Power Herb
+Ability: Grass Pelt
+Level: 21
+EVs: 84 HP / 44 Def / 32 SpD / 12 Spe
+Careful Nature
+IVs: 19 HP / 15 Atk / 13 Def / 11 SpA / 21 SpD / 17 Spe
+- Dig
+- Grassy Terrain
+- Grassy Glide
 - Stomp
 
-Wigglytuff @ Power Herb  
-Ability: Competitive  
-Level: 22  
-Tera Type: Normal  
-EVs: 76 HP / 84 Def / 12 SpA  
-Relaxed Nature  
-IVs: 15 HP / 11 Atk / 17 Def / 18 SpA / 15 SpD / 11 Spe  
-- Calm Mind  
-- Skull Bash  
-- Draining Kiss  
+Wigglytuff @ Power Herb
+Ability: Competitive
+Level: 22
+Tera Type: Normal
+EVs: 76 HP / 84 Def / 12 SpA
+Relaxed Nature
+IVs: 15 HP / 11 Atk / 17 Def / 18 SpA / 15 SpD / 11 Spe
+- Calm Mind
+- Skull Bash
+- Draining Kiss
 - Moonlight
 
 
@@ -1802,27 +1802,27 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Ekans (M) @ Chesto Berry  
-Ability: Shed Skin  
-Level: 9 
-Quirky Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe   
+Ekans (M) @ Chesto Berry
+Ability: Shed Skin
+Level: 9
+Quirky Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 EVs: 8 Def
-- Rest  
-- Trailblaze  
-- Mud Bomb  
-- Poison Sting  
+- Rest
+- Trailblaze
+- Mud Bomb
+- Poison Sting
 
-Sandshrew (M) @ Normal Gem  
-Ability: Sand Veil  
-Level: 10 
-Jolly Nature  
+Sandshrew (M) @ Normal Gem
+Ability: Sand Veil
+Level: 10
+Jolly Nature
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 EVs: 8 HP
-- Fury Swipes  
-- Bulldoze  
-- Sandstorm  
-- Metal Claw  
+- Fury Swipes
+- Bulldoze
+- Sandstorm
+- Metal Claw
 
 
 === TRAINER_WARREN ===
@@ -2317,31 +2317,31 @@ Items: Full Restore
 Battle Type: Singles
 AI: Smart Trainer
 
-Meowth @ Oran Berry  
-Ability: Pickup  
-Level: 8  
-EVs: 32 Def  
-Timid Nature  
-IVs: 10 HP / 5 Atk / 10 Def / 5 SpA / 10 SpD / 10 Spe  
-- Happy Hour  
-- Pay Day  
-
-Combee @ Honey  
-Ability: Honey Gather  
-Level: 8  
-Jolly Nature  
-IVs: 10 HP / 2 Atk / 10 Def / 2 SpA / 10 SpD / 10 Spe  
-EVs: 16 Spe  
-- Gust  
-- Bug Bite  
-
-Gimmighoul @ Amulet Coin  
+Meowth @ Oran Berry
+Ability: Pickup
 Level: 8
-Ability: Rattled  
+EVs: 32 Def
+Timid Nature
+IVs: 10 HP / 5 Atk / 10 Def / 5 SpA / 10 SpD / 10 Spe
+- Happy Hour
+- Pay Day
+
+Combee @ Honey
+Ability: Honey Gather
+Level: 8
+Jolly Nature
+IVs: 10 HP / 2 Atk / 10 Def / 2 SpA / 10 SpD / 10 Spe
+EVs: 16 Spe
+- Gust
+- Bug Bite
+
+Gimmighoul @ Amulet Coin
+Level: 8
+Ability: Rattled
 Bold Nature
-IVs: 10 HP / 2 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Pay Day  
-- Thief  
+IVs: 10 HP / 2 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Pay Day
+- Thief
 
 
 === TRAINER_DAPHNE ===
@@ -2719,25 +2719,25 @@ Battle Type: Singles
 AI: Smart Trainer
 
 Skitty (F) @ Leftovers
-Ability: Cute Charm  
-Level: 9  
-Calm Nature  
+Ability: Cute Charm
+Level: 9
+Calm Nature
 IVs: 12 HP / 8 Atk / 24 Def / 19 SpA / 16 SpD / 17 Spe
-- Charm  
-- Fake Tears  
-- Water Pulse  
+- Charm
+- Fake Tears
+- Water Pulse
 - Attract
 
-Stufful (M) @ Shell Bell
-Ability: Cute Charm  
-Level: 9  
-EVs: 12 Def / 12 SpD / 12 Spe  
-Impish Nature  
-IVs: 27 HP / 14 Atk / 21 Def / 17 SpA / 30 SpD / 11 Spe
-- Attract  
-- Baby-Doll Eyes  
-- Confide  
-- Tackle  
+Stufful (M) @ Berry Juice
+Ability: Cute Charm
+Level: 9
+EVs: 12 Def / 12 SpD / 12 Spe
+Impish Nature
+IVs: 27 HP / 14 Atk / 21 Def / 17 SpA / 30 SpD / 13 Spe
+- Attract
+- Baby-Doll Eyes
+- Confide
+- Tackle
 
 
 
@@ -2751,15 +2751,15 @@ Items: Full Restore
 Battle Type: Singles
 AI: Smart Trainer
 
-Bonsly @ Rindo Berry  
-Ability: Sturdy  
-Level: 10  
-EVs: 8 HP / 16 SpA / 16 Spe  
-Quiet Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Natural Gift  
-- Power Gem  
-- Low Kick  
+Bonsly @ Rindo Berry
+Ability: Sturdy
+Level: 10
+EVs: 8 HP / 16 SpA / 16 Spe
+Quiet Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Natural Gift
+- Power Gem
+- Low Kick
 - Tearful Look
 
 === TRAINER_MOLLIE ===
@@ -2844,28 +2844,28 @@ Music: Suspicious
 Battle Type: Singles
 AI: Smart Trainer
 
-Dottler @ Eviolite  
-Ability: Compound Eyes  
-Level: 12  
-EVs: 12 HP / 36 Def / 24 SpD  
-Bold Nature  
-IVs: 14 Atk / 12 SpA / 16 Spe  
-- Struggle Bug  
-- Confusion  
-- Supersonic  
+Dottler @ Eviolite
+Ability: Compound Eyes
+Level: 12
+EVs: 12 HP / 36 Def / 24 SpD
+Bold Nature
+IVs: 14 Atk / 12 SpA / 16 Spe
+- Struggle Bug
+- Confusion
+- Supersonic
 - Reflect
 
-Seel @ Leftovers  
+Seel @ Leftovers
 Ability: Thick Fat
-Level: 13  
+Level: 13
 Tera Type: TYPE_STEEL
-EVs: 36 HP / 24 SpD  
-Calm Nature  
-IVs: 2 Atk / 3 SpA / 14 Spe  
-- Stockpile  
-- Swallow  
-- Skull Bash  
-- Double Team  
+EVs: 36 HP / 24 SpD
+Calm Nature
+IVs: 2 Atk / 3 SpA / 14 Spe
+- Stockpile
+- Swallow
+- Skull Bash
+- Double Team
 
 
 
@@ -3419,16 +3419,16 @@ Music: Intense
 Battle Type: Singles
 AI: Smart Trainer
 
-Machop @ Iapapa Berry  
-Ability: Guts  
-Level: 15  
-EVs: 48 HP / 48 Def / 8 SpD  
-Impish Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Bide  
-- Karate Chop  
-- Heavy Slam  
-- Encore 
+Machop @ Iapapa Berry
+Ability: Guts
+Level: 15
+EVs: 48 HP / 48 Def / 8 SpD
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Bide
+- Karate Chop
+- Heavy Slam
+- Encore
 
 === TRAINER_HITOSHI ===
 Name: HITOSHI
@@ -4830,69 +4830,69 @@ Pic: Elite Four Sidney
 Gender: Male
 Music: Elite Four
 Battle Type: Singles
-AI: Smart Trainer 
+AI: Smart Trainer
 Mugshot: Purple
 
-Sharpedo @ Focus Sash  
-Ability: Speed Boost  
-Level: 62  
-EVs: 168 Atk / 88 SpA / 252 Spe  
-Naughty Nature  
+Sharpedo @ Focus Sash
+Ability: Speed Boost
+Level: 62
+EVs: 168 Atk / 88 SpA / 252 Spe
+Naughty Nature
 - Waterfall
-- Taunt  
-- Dark Pulse  
+- Taunt
+- Dark Pulse
 - Destiny Bond
 
-Mandibuzz @ Rocky Helmet  
-Ability: Overcoat  
-Level: 62  
-EVs: 252 HP / 128 Def / 52 SpD / 76 Spe  
-Impish Nature  
-- Brave Bird  
-- Foul Play  
-- Toxic  
-- Roost  
+Mandibuzz @ Rocky Helmet
+Ability: Overcoat
+Level: 62
+EVs: 252 HP / 128 Def / 52 SpD / 76 Spe
+Impish Nature
+- Brave Bird
+- Foul Play
+- Toxic
+- Roost
 
-Grimmsnarl @ Lum Berry  
-Ability: Prankster  
-Level: 62  
-EVs: 168 HP / 252 Atk / 80 Def  
-Adamant Nature  
-- Sucker Punch  
-- Thunder Wave  
-- Spirit Break  
-- Parting Shot  
+Grimmsnarl @ Lum Berry
+Ability: Prankster
+Level: 62
+EVs: 168 HP / 252 Atk / 80 Def
+Adamant Nature
+- Sucker Punch
+- Thunder Wave
+- Spirit Break
+- Parting Shot
 
-Drapion @ Shuca Berry  
-Ability: Sniper  
-Level: 63  
-EVs: 4 HP / 252 Atk / 252 Spe  
-Jolly Nature  
-- Night Slash  
+Drapion @ Shuca Berry
+Ability: Sniper
+Level: 63
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Night Slash
 - Cross Poison
-- Bug Buzz 
+- Bug Buzz
 - Acupressure
 
-Arcanine @ Sitrus Berry  
-Ability: Intimidate  
-Level: 63  
-Tera Type: Dark  
-EVs: 140 HP / 116 SpA / 252 Spe  
-Modest Nature  
-- Extreme Speed  
+Arcanine @ Sitrus Berry
+Ability: Intimidate
+Level: 63
+Tera Type: Dark
+EVs: 140 HP / 116 SpA / 252 Spe
+Modest Nature
+- Extreme Speed
 - Snarl
-- Reflect  
-- Flamethrower  
+- Reflect
+- Flamethrower
 
-Absol @ Absolite  
-Ability: Justified  
-Level: 64    
-EVs: 252 Atk / 4 Def / 252 Spe  
-Naive Nature  
-- Knock Off  
-- Close Combat  
+Absol @ Absolite
+Ability: Justified
+Level: 64
+EVs: 252 Atk / 4 Def / 252 Spe
+Naive Nature
+- Knock Off
+- Close Combat
 - Zen Headbutt
-- Fire Blast  
+- Fire Blast
 
 === TRAINER_PHOEBE ===
 Name: PHOEBE
@@ -4905,68 +4905,68 @@ Battle Type: Singles
 AI: Smart Trainer
 Mugshot: Green
 
-Cofagrigus @ Kasib Berry  
-Ability: Mummy  
-EVs: 1 Def  
-Bold Nature  
-IVs: 0 Atk  
-- Body Press  
-- Will-O-Wisp  
-- Hex  
-- Toxic Spikes  
+Cofagrigus @ Kasib Berry
+Ability: Mummy
+EVs: 1 Def
+Bold Nature
+IVs: 0 Atk
+- Body Press
+- Will-O-Wisp
+- Hex
+- Toxic Spikes
 
-Jellicent (F) @ Leftovers  
-Ability: Cursed Body  
-Level: 63  
-EVs: 1 SpD  
-Calm Nature  
-IVs: 0 Atk  
-- Confuse Ray  
-- Strength Sap  
-- Night Shade  
-- Whirlpool  
+Jellicent (F) @ Leftovers
+Ability: Cursed Body
+Level: 63
+EVs: 1 SpD
+Calm Nature
+IVs: 0 Atk
+- Confuse Ray
+- Strength Sap
+- Night Shade
+- Whirlpool
 
-Annihilape @ Punching Glove  
-Ability: Defiant  
-Level: 63  
-EVs: 1 Spe  
-Jolly Nature  
-- Rage Fist  
-- Bulk Up  
-- Drain Punch  
-- Thunder Punch  
+Annihilape @ Punching Glove
+Ability: Defiant
+Level: 63
+EVs: 1 Spe
+Jolly Nature
+- Rage Fist
+- Bulk Up
+- Drain Punch
+- Thunder Punch
 
-Zoroark-Hisui @ Focus Sash  
-Ability: Illusion  
-Level: 64  
-EVs: 1 Spe  
-Timid Nature  
-IVs: 0 Atk  
-- Hyper Voice  
-- Flamethrower  
-- Bitter Malice  
-- Curse  
+Zoroark-Hisui @ Focus Sash
+Ability: Illusion
+Level: 64
+EVs: 1 Spe
+Timid Nature
+IVs: 0 Atk
+- Hyper Voice
+- Flamethrower
+- Bitter Malice
+- Curse
 
-Mimikyu (F) @ Lum Berry  
-Ability: Disguise  
-Level: 64  
-EVs: 1 Atk  
-Adamant Nature  
-- Play Rough  
-- Shadow Sneak  
-- Swords Dance  
-- Shadow Claw  
+Mimikyu (F) @ Lum Berry
+Ability: Disguise
+Level: 64
+EVs: 1 Atk
+Adamant Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
 
-Sableye @ Sablenite  
-Ability: Prankster  
-Level: 65  
-EVs: 1 SpA  
-Modest Nature  
-IVs: 0 Atk  
-- Recover  
-- Shadow Ball  
-- Dazzling Gleam  
-- Calm Mind  
+Sableye @ Sablenite
+Ability: Prankster
+Level: 65
+EVs: 1 SpA
+Modest Nature
+IVs: 0 Atk
+- Recover
+- Shadow Ball
+- Dazzling Gleam
+- Calm Mind
 
 
 
@@ -5084,50 +5084,50 @@ Battle Type: Singles
 AI: Smart Trainer / Force Setup First Turn
 
 
-Yamask-Galar (F) @ Smooth Rock  
-Ability: Wandering Spirit  
-Level: 14 
-Tera Type: Rock  
-EVs: 16 HP / 8 Def / 32 SpD / 12 Spe  
-Careful Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Sandstorm  
-- Astonish  
-- Rock Tomb  
+Yamask-Galar (F) @ Smooth Rock
+Ability: Wandering Spirit
+Level: 14
+Tera Type: Rock
+EVs: 16 HP / 8 Def / 32 SpD / 12 Spe
+Careful Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Sandstorm
+- Astonish
+- Rock Tomb
 - Curse
 
-Dwebble (F) @ Berry Juice  
-Ability: Sturdy  
-Level: 13  
-EVs: 16 HP / 12 Def / 12 SpD / 36 Spe  
-Impish Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Rock Tomb  
-- Withdraw  
-- Rock Smash  
-- Aerial Ace  
+Dwebble (F) @ Berry Juice
+Ability: Sturdy
+Level: 13
+EVs: 16 HP / 12 Def / 12 SpD / 36 Spe
+Impish Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Tomb
+- Withdraw
+- Rock Smash
+- Aerial Ace
 
-Lileep (F) @ Kee Berry  
-Ability: Storm Drain  
-Level: 13  
-EVs: 12 HP / 16 Def / 28 SpD / 16 Spe  
-Serious Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Mega Drain  
-- Infestation  
-- Rock Tomb  
-- Recover  
+Lileep (F) @ Kee Berry
+Ability: Storm Drain
+Level: 13
+EVs: 12 HP / 16 Def / 28 SpD / 16 Spe
+Serious Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Mega Drain
+- Infestation
+- Rock Tomb
+- Recover
 
-Nosepass (F) @ Enigma Berry  
-Ability: Sand Force  
-Level: 15  
-EVs: 12 HP / 24 Def / 12 SpD / 12 Spe  
-Hardy Nature  
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe  
-- Shock Wave  
+Nosepass (F) @ Enigma Berry
+Ability: Sand Force
+Level: 15
+EVs: 12 HP / 24 Def / 12 SpD / 12 Spe
+Hardy Nature
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shock Wave
 - Pain Split
-- Rock Tomb  
-- Bulldoze  
+- Rock Tomb
+- Bulldoze
 
 
 === TRAINER_BRAWLY_1 ===
@@ -5140,49 +5140,49 @@ Battle Type: Singles
 AI: Smart Trainer / Force Setup First Turn
 
 Meditite @ Coba Berry
-Ability: Pure Power  
-Level: 17  
-EVs: 48 Atk / 32 Def / 16 Spe  
-Naive Nature  
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe  
-- Low Kick  
-- Psychic  
-- Light Screen  
-- Aerial Ace  
+Ability: Pure Power
+Level: 17
+EVs: 48 Atk / 32 Def / 16 Spe
+Naive Nature
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Low Kick
+- Psychic
+- Light Screen
+- Aerial Ace
 
 Combusken @ Shuca Berry
-Ability: Speed Boost  
-Level: 17  
-EVs: 8 HP / 48 Atk / 32 Def  
-Naughty Nature  
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe  
-- Work Up  
-- Incinerate  
-- Low Kick  
+Ability: Speed Boost
+Level: 17
+EVs: 8 HP / 48 Atk / 32 Def
+Naughty Nature
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Work Up
+- Incinerate
+- Low Kick
 - Natural Gift
 
-Pawniard @ Protective Pads  
-Ability: Inner Focus  
-Level: 18  
-Tera Type: Fighting  
-EVs: 28 HP / 48 Atk / 28 Def  
+Pawniard @ Protective Pads
+Ability: Inner Focus
+Level: 18
+Tera Type: Fighting
+EVs: 28 HP / 48 Atk / 28 Def
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-Impish Nature  
-- Low Kick  
-- Metal Claw  
-- Taunt  
-- Assurance  
+Impish Nature
+- Low Kick
+- Metal Claw
+- Taunt
+- Assurance
 
-Makuhita @ Eviolite  
-Ability: Sheer Force  
-Level: 19  
-EVs: 4 HP / 48 Atk / 48 Def  
+Makuhita @ Eviolite
+Ability: Sheer Force
+Level: 19
+EVs: 4 HP / 48 Atk / 48 Def
 IVs: 26 HP / 24 Atk / 26 Def / 24 SpA / 26 SpD / 24 Spe
-Adamant Nature  
-- Bulk Up  
-- Low Kick  
+Adamant Nature
+- Bulk Up
+- Low Kick
 - Rock Tomb
-- Body Slam  
+- Body Slam
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
@@ -5235,72 +5235,72 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Crocalor @ Eviolite  
-Ability: Unaware  
-Level: 31  
-EVs: 120 HP / 60 Atk / 16 Def / 48 SpD  
-Adamant Nature  
-IVs: 24 Atk / 18 SpA / 10 Spe  
-- Temper Flare  
-- Slack Off  
-- Protect  
-- Fire Spin  
+Crocalor @ Eviolite
+Ability: Unaware
+Level: 31
+EVs: 120 HP / 60 Atk / 16 Def / 48 SpD
+Adamant Nature
+IVs: 24 Atk / 18 SpA / 10 Spe
+- Temper Flare
+- Slack Off
+- Protect
+- Fire Spin
 
-Pignite @ Assault Vest  
-Ability: Blaze  
-Level: 31  
-EVs: 100 HP / 120 Def / 20 SpD  
-Hardy Nature  
-IVs: 15 Atk / 12 SpA / 21 Spe  
-- Focus Punch  
-- Sucker Punch  
-- Temper Flare  
-- Trailblaze  
+Pignite @ Assault Vest
+Ability: Blaze
+Level: 31
+EVs: 100 HP / 120 Def / 20 SpD
+Hardy Nature
+IVs: 15 Atk / 12 SpA / 21 Spe
+- Focus Punch
+- Sucker Punch
+- Temper Flare
+- Trailblaze
 
-Scovillain @ Blunder Policy  
-Ability: Chlorophyll  
-Level: 32  
-EVs: 112 HP / 100 SpA / 24 SpD  
-Modest Nature  
-IVs: 24 HP / 22 Def / 25 SpA / 27 SpD / 24 Spe  
-- Temper Flare  
-- Will-O-Wisp  
-- Leech Seed  
+Scovillain @ Blunder Policy
+Ability: Chlorophyll
+Level: 32
+EVs: 112 HP / 100 SpA / 24 SpD
+Modest Nature
+IVs: 24 HP / 22 Def / 25 SpA / 27 SpD / 24 Spe
+- Temper Flare
+- Will-O-Wisp
+- Leech Seed
 - Magical Leaf
 
-Granbull @ Custap Berry  
-Ability: Intimidate  
-Level: 32  
-Tera Type: Fire  
-EVs: 32 HP / 92 Def / 112 SpD  
-Bold Nature  
-IVs: 4 Atk  
-- Comeuppance  
-- Play Rough  
-- Temper Flare  
-- Thunder Punch  
+Granbull @ Custap Berry
+Ability: Intimidate
+Level: 32
+Tera Type: Fire
+EVs: 32 HP / 92 Def / 112 SpD
+Bold Nature
+IVs: 4 Atk
+- Comeuppance
+- Play Rough
+- Temper Flare
+- Thunder Punch
 
-Turtonator @ Sitrus Berry  
-Ability: Shell Armor  
-Level: 32  
-EVs: 112 HP / 24 Def / 112 SpD  
-Careful Nature  
-IVs: 22 Atk / 15 Def / 14 SpA / 16 Spe  
-- Shell Trap  
-- Temper Flare  
-- Dragon Pulse  
+Turtonator @ Sitrus Berry
+Ability: Shell Armor
+Level: 32
+EVs: 112 HP / 24 Def / 112 SpD
+Careful Nature
+IVs: 22 Atk / 15 Def / 14 SpA / 16 Spe
+- Shell Trap
+- Temper Flare
+- Dragon Pulse
 - Flash Cannon
 
-Torkoal @ Maranga Berry  
-Ability: Drought  
-Level: 33  
-EVs: 116 HP / 4 Atk / 32 Def / 92 SpD  
-Relaxed Nature  
-IVs: 20 Atk / 18 SpA / 16 Spe  
-- Temper Flare  
-- Stomping Tantrum  
-- Sleep Talk  
-- Rest  
+Torkoal @ Maranga Berry
+Ability: Drought
+Level: 33
+EVs: 116 HP / 4 Atk / 32 Def / 92 SpD
+Relaxed Nature
+IVs: 20 Atk / 18 SpA / 16 Spe
+- Temper Flare
+- Stomping Tantrum
+- Sleep Talk
+- Rest
 
 
 
@@ -5595,50 +5595,50 @@ Music: Female
 Battle Type: Doubles
 AI: Smart Trainer
 
-Dwebble (F) @ Berry Juice  
-Ability: Sturdy  
-Level: 13  
-EVs: 32 HP / 28 SpD  
-Impish Nature  
-IVs: 16 HP / 12 Atk / 25 Def / 10 SpA / 21 SpD / 5 Spe  
-- Rock Tomb  
-- Withdraw  
-- Rock Smash  
-- Aerial Ace  
+Dwebble (F) @ Berry Juice
+Ability: Sturdy
+Level: 13
+EVs: 32 HP / 28 SpD
+Impish Nature
+IVs: 16 HP / 12 Atk / 25 Def / 10 SpA / 21 SpD / 5 Spe
+- Rock Tomb
+- Withdraw
+- Rock Smash
+- Aerial Ace
 
-Lileep (F) @ Kee Berry  
-Ability: Storm Drain  
-Level: 13  
-EVs: 12 HP / 16 Def / 36 Spe  
-Jolly Nature  
-IVs: 24 HP / 12 Atk / 19 Def / 17 SpA / 21 SpD / 30 Spe  
-- Mega Drain  
-- Infestation  
-- Rock Tomb  
-- Recover  
+Lileep (F) @ Kee Berry
+Ability: Storm Drain
+Level: 13
+EVs: 12 HP / 16 Def / 36 Spe
+Jolly Nature
+IVs: 24 HP / 12 Atk / 19 Def / 17 SpA / 21 SpD / 30 Spe
+- Mega Drain
+- Infestation
+- Rock Tomb
+- Recover
 
-Yamask-Galar (F) @ Smooth Rock  
-Ability: Wandering Spirit  
+Yamask-Galar (F) @ Smooth Rock
+Ability: Wandering Spirit
 Level: 14
-Tera Type: Rock  
-EVs: 16 HP / 8 Def / 32 SpD / 12 Spe  
-Careful Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Sandstorm  
-- Astonish  
-- Rock Tomb  
+Tera Type: Rock
+EVs: 16 HP / 8 Def / 32 SpD / 12 Spe
+Careful Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Sandstorm
+- Astonish
+- Rock Tomb
 - Curse
 
-Nosepass (F) @ Enigma Berry  
-Ability: Sand Force  
-Level: 15  
-EVs: 12 HP / 24 Def / 12 SpD / 12 Spe  
-Hardy Nature  
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe  
-- Shock Wave  
-- Pain Split  
-- Rock Tomb  
-- Bulldoze  
+Nosepass (F) @ Enigma Berry
+Ability: Sand Force
+Level: 15
+EVs: 12 HP / 24 Def / 12 SpD / 12 Spe
+Hardy Nature
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shock Wave
+- Pain Split
+- Rock Tomb
+- Bulldoze
 
 === TRAINER_KAREN_1 ===
 Name: KAREN
@@ -5650,26 +5650,26 @@ Battle Type: Singles
 AI: Smart Trainer
 
 
-Shroomish (F) @ Big Root  
-Ability: Effect Spore  
-Level: 10  
-Quirky Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Leech Seed  
-- Absorb  
-- Headbutt  
-- Stun Spore  
+Shroomish (F) @ Big Root
+Ability: Effect Spore
+Level: 10
+Quirky Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Leech Seed
+- Absorb
+- Headbutt
+- Stun Spore
 
-Cyndaquil (M) @ Leftovers  
-Ability: Flash Fire  
-Level: 10  
-EVs: 16 Def  
-Lonely Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Ember  
-- Smokescreen  
-- Double Kick  
-- Howl 
+Cyndaquil (M) @ Leftovers
+Ability: Flash Fire
+Level: 10
+EVs: 16 Def
+Lonely Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Smokescreen
+- Double Kick
+- Howl
 
 === TRAINER_GEORGIA ===
 Name: GEORGIA
@@ -6364,24 +6364,24 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Shinx (M)  
-Ability: Rivalry  
+Shinx (M)
+Ability: Rivalry
 Level: 6
-Careful Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Thunder Shock  
-- Fake Tears  
-- Mud-Slap  
+Careful Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Thunder Shock
+- Fake Tears
+- Mud-Slap
 - Quick Attack
 
-Litleo (F)  
-Ability: Rivalry  
-Level: 7  
-Adamant Nature  
-IVs: 10 HP / 20 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Ember  
-- Tackle  
-- Leer  
+Litleo (F)
+Ability: Rivalry
+Level: 7
+Adamant Nature
+IVs: 10 HP / 20 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Tackle
+- Leer
 - Entrainment
 
 
@@ -6394,27 +6394,27 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Meowth-Galar (M) @ Throat Spray  
-Ability: Pickup  
-Level: 9  
-EVs: 20 HP / 36 Def  
-IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe  
+Meowth-Galar (M) @ Throat Spray
+Ability: Pickup
+Level: 9
+EVs: 20 HP / 36 Def
+IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe
 Serious Nature
-- Metal Sound  
-- Round  
-- Metal Claw  
-- Growl  
+- Metal Sound
+- Round
+- Metal Claw
+- Growl
 
-Tyrogue @ Flame Orb  
-Ability: Guts  
-Level: 9  
-EVs: 24 HP / 24 Def / 24 SpD  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
+Tyrogue @ Flame Orb
+Ability: Guts
+Level: 9
+EVs: 24 HP / 24 Def / 24 SpD
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Naughty Nature
-- Fake Out  
-- Bullet Punch  
-- Mach Punch  
-- Rapid Spin  
+- Fake Out
+- Bullet Punch
+- Mach Punch
+- Rapid Spin
 
 
 
@@ -6427,12 +6427,12 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Roggenrola @ Oran Berry  
-Ability: Sturdy  
+Roggenrola @ Oran Berry
+Ability: Sturdy
 Level: 10
-IVs: 10 HP / 10 Atk/ 10 Def / 10 SpA / 10 SpD / 10 Spe  
+IVs: 10 HP / 10 Atk/ 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Rock Throw
-- Tackle  
+- Tackle
 - Harden
 
 Geodude @ Clear Amulet
@@ -6453,25 +6453,25 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Binacle @ Rindo Berry  
-Ability: Pickpocket  
-Level: 11  
-EVs: 8 Def / 24 SpD  
-Sassy Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Payback  
-- Smack Down  
-- Helping Hand  
+Binacle @ Rindo Berry
+Ability: Pickpocket
+Level: 11
+EVs: 8 Def / 24 SpD
+Sassy Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Payback
+- Smack Down
+- Helping Hand
 - Water Gun
 
-Rockruff  
-Ability: Vital Spirit  
-Level: 12 
-Impish Nature  
-IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Helping Hand  
-- Taunt  
-- Tackle  
+Rockruff
+Ability: Vital Spirit
+Level: 12
+Impish Nature
+IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Helping Hand
+- Taunt
+- Tackle
 - Rock Throw
 
 === TRAINER_JOEY ===
@@ -6483,26 +6483,26 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Machop @ Shell Bell  
-Ability: Steadfast  
-Level: 11  
-EVs: 36 Def / 8 SpD  
-Careful Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Focus Energy  
-- Low Kick  
-- Bullet Punch  
+Machop @ Shell Bell
+Ability: Steadfast
+Level: 11
+EVs: 36 Def / 8 SpD
+Careful Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Focus Energy
+- Low Kick
+- Bullet Punch
 - Leer
 
-Panpour @ Iapapa Berry  
-Ability: Gluttony  
-Level: 11  
-EVs: 36 HP / 16 Def / 16 SpD  
-Serious Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Water Sport  
-- Cut  
-- Water Gun  
+Panpour @ Iapapa Berry
+Ability: Gluttony
+Level: 11
+EVs: 36 HP / 16 Def / 16 SpD
+Serious Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Water Sport
+- Cut
+- Water Gun
 - Grass Knot
 
 === TRAINER_BEN ===
@@ -6630,27 +6630,27 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Crabrawler @ Muscle Band  
-Ability: Hyper Cutter  
-Level: 15  
+Crabrawler @ Muscle Band
+Ability: Hyper Cutter
+Level: 15
 EVs: 20 HP / 31 Atk / 20 Def / 20 SpD  /*Excess Atk EVs for flavor; 4 is the meaningful amount */
-Impish Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Vise Grip  
-- Rock Smash  
-- Leer  
-- Payback  
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Vise Grip
+- Rock Smash
+- Leer
+- Payback
 
-Mudbray @ Muscle Band  
-Ability: Inner Focus  
-Level: 15  
+Mudbray @ Muscle Band
+Ability: Inner Focus
+Level: 15
 EVs: 20 HP / 47 Atk / 20 Def / 8 SpD   /*Excess Atk EVs for flavor; 20 is the meaningful amount*/
-Careful Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Rock Smash  
-- Stomp  
-- Smack Down  
-- Iron Defense  
+Careful Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Rock Smash
+- Stomp
+- Smack Down
+- Iron Defense
 
 === TRAINER_KENJI ===
 Name: KENJI
@@ -6661,27 +6661,27 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Pancham @ Protective Pads  
-Ability: Iron Fist  
-Level: 15  
-EVs: 43 Atk / 32 Def / 24 Spe  
-Careful Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Arm Thrust  
-- Comet Punch  
-- Power Trip  
-- Work Up  
+Pancham @ Protective Pads
+Ability: Iron Fist
+Level: 15
+EVs: 43 Atk / 32 Def / 24 Spe
+Careful Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Arm Thrust
+- Comet Punch
+- Power Trip
+- Work Up
 
-Pikipek @ Protective Pads  
-Ability: Skill Link  
-Level: 15  
-EVs: 8 HP / 35 Atk / 20 Def / 20 SpD / 8 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Fury Attack  
-- Rock Smash  
-- Pluck  
-- Supersonic  
+Pikipek @ Protective Pads
+Ability: Skill Link
+Level: 15
+EVs: 8 HP / 35 Atk / 20 Def / 20 SpD / 8 Spe
+Jolly Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Fury Attack
+- Rock Smash
+- Pluck
+- Supersonic
 
 === TRAINER_RYUJI ===
 Name: RYUJI
@@ -6693,27 +6693,27 @@ Battle Type: Doubles
 AI: Smart Trainer
 
 
-Sawk @ Black Belt  
-Ability: Sturdy  
-Level: 17  
+Sawk @ Black Belt
+Ability: Sturdy
+Level: 17
 EVs: 12 HP / 34 Atk / 12 Def / 12 SpD / 28 Spe  /*Excess Atk EVs for flavor; Meaningful amount is 12 */
-Jolly Nature  
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe  
-- Rock Smash  
-- Low Sweep  
-- Quick Guard  
-- Coaching  
+Jolly Nature
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Smash
+- Low Sweep
+- Quick Guard
+- Coaching
 
-Throh @ Black Belt  
-Ability: Guts  
-Level: 17  
+Throh @ Black Belt
+Ability: Guts
+Level: 17
 EVs: 4 HP / 40 Atk / 28 Def / 28 SpD   /*Excess Atk EVs for flavor; Meaningful amount is 20 */
-Impish Nature  
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe  
-- Bulk Up  
-- Seismic Toss  
-- Vital Throw  
-- Rock Smash  
+Impish Nature
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bulk Up
+- Seismic Toss
+- Vital Throw
+- Rock Smash
 
 === TRAINER_EDDIE ===
 Name: EDDIE
@@ -6741,25 +6741,25 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Zigzagoon @ Ganlon Berry  
-Ability: Gluttony  
+Zigzagoon @ Ganlon Berry
+Ability: Gluttony
 Level: 6
-Impish Nature  
-IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe  
-- Sand Attack  
-- Tackle  
-- Tail Whip  
-- Growl  
+Impish Nature
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Sand Attack
+- Tackle
+- Tail Whip
+- Growl
 
-Taillow @ Lansat Berry  
-Ability: Guts  
-Level: 7  
-Careful Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Peck  
-- Quick Attack  
-- Focus Energy  
-- Growl  
+Taillow @ Lansat Berry
+Ability: Guts
+Level: 7
+Careful Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Peck
+- Quick Attack
+- Focus Energy
+- Growl
 
 
 
@@ -6791,15 +6791,15 @@ Battle Type: Singles
 AI: Smart Trainer
 Mugshot: Yellow
 
-Manaphy @ Assault Vest  
-Ability: Hydration  
-Level: 68  
-EVs: 4 HP / 252 SpA / 252 Spe  
-Modest Nature  
-IVs: 0 Atk  
-- Surf  
-- Alluring Voice  
-- Energy Ball  
+Manaphy @ Assault Vest
+Ability: Hydration
+Level: 68
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+IVs: 0 Atk
+- Surf
+- Alluring Voice
+- Energy Ball
 - Ice Beam
 
 Tentacruel
@@ -6914,38 +6914,38 @@ Music: Hiker
 Battle Type: Singles
 AI: Smart Trainer
 
-Poliwag @ Damp Rock  
-Ability: Damp  
-Level: 14  
-EVs: 28 Atk / 20 SpA / 20 SpD / 20 Spe  
-Hardy Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Water Sport  
-- Flip Turn  
-- Hypnosis  
-- Round  
+Poliwag @ Damp Rock
+Ability: Damp
+Level: 14
+EVs: 28 Atk / 20 SpA / 20 SpD / 20 Spe
+Hardy Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Water Sport
+- Flip Turn
+- Hypnosis
+- Round
 
-Remoraid @ Sea Incense  
-Ability: Hustle  
-Level: 14  
-EVs: 4 HP / 20 Atk / 4 Def / 20 SpA / 4 SpD / 20 Spe  
-Quirky Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Screech  
-- Secret Power  
-- Psybeam  
-- Brine  
+Remoraid @ Sea Incense
+Ability: Hustle
+Level: 14
+EVs: 4 HP / 20 Atk / 4 Def / 20 SpA / 4 SpD / 20 Spe
+Quirky Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Screech
+- Secret Power
+- Psybeam
+- Brine
 
-Magikarp @ Adrenaline Orb  
-Ability: Rattled  
-Level: 15  
-EVs: 20 HP / 48 Atk / 8 Def / 20 Spe  
-Adamant Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Bounce  
-- Flail  
-- Tackle  
-- Splash  
+Magikarp @ Adrenaline Orb
+Ability: Rattled
+Level: 15
+EVs: 20 HP / 48 Atk / 8 Def / 20 Spe
+Adamant Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Bounce
+- Flail
+- Tackle
+- Splash
 
 === TRAINER_NED ===
 Name: NED
@@ -6956,25 +6956,25 @@ Music: Hiker
 Battle Type: Singles
 AI: Smart Trainer
 
-Tentacool @ Honey  
-Ability: Clear Body  
-Level: 14  
-EVs: 20 HP / 32 Def / 12 Spe  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Supersonic  
-- Aurora Beam  
-- Acupressure  
-- Bubble Beam  
+Tentacool @ Honey
+Ability: Clear Body
+Level: 14
+EVs: 20 HP / 32 Def / 12 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Supersonic
+- Aurora Beam
+- Acupressure
+- Bubble Beam
 
-Inkay @ Grip Claw  
-Ability: Contrary  
-Level: 14  
-EVs: 32 HP / 4 Def / 32 SpD  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Flatter  
-- Topsy-Turvy  
-- Wrap  
-- Liquidation  
+Inkay @ Grip Claw
+Ability: Contrary
+Level: 14
+EVs: 32 HP / 4 Def / 32 SpD
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Flatter
+- Topsy-Turvy
+- Wrap
+- Liquidation
 
 
 === TRAINER_DALE ===
@@ -8421,26 +8421,26 @@ Music: Intense
 Battle Type: Singles
 AI: Smart Trainer
 
-Crabrawler @ Shell Bell  
-Ability: Hyper Cutter  
-Level: 16  
+Crabrawler @ Shell Bell
+Ability: Hyper Cutter
+Level: 16
 EVs: 16 HP / 34 Atk / 32 Def  /*Excess Attack EVs*/
-Impish Nature  
-IVs: 15 HP / 18 Atk / 16 Def / 15 SpA / 15 SpD / 15 Spe  
-- Upper Hand  
-- Liquidation  
-- Reversal  
+Impish Nature
+IVs: 15 HP / 18 Atk / 16 Def / 15 SpA / 15 SpD / 15 Spe
+- Upper Hand
+- Liquidation
+- Reversal
 - Dizzy Punch
 
-Timburr @ Silk Scarf  
-Ability: Guts  
-Level: 16  
+Timburr @ Silk Scarf
+Ability: Guts
+Level: 16
 EVs: 16 HP / 38 Atk / 24 Def  /*Excess Attack EVs*/
-Adamant Nature  
-IVs: 15 HP / 18 Atk / 16 Def / 15 SpA / 15 SpD / 15 Spe  
-- Force Palm  
-- Smelling Salts  
-- Payback  
+Adamant Nature
+IVs: 15 HP / 18 Atk / 16 Def / 15 SpA / 15 SpD / 15 Spe
+- Force Palm
+- Smelling Salts
+- Payback
 - Helping Hand
 
 
@@ -8454,15 +8454,15 @@ Music: Intense
 Battle Type: Singles
 AI: Smart Trainer
 
-Farfetch’d-Galar @ Stick  
-Ability: Scrappy  
-Level: 15  
-EVs: 32 HP / 36 Atk / 32 Def  
-Impish Nature  
-IVs: 15 HP / 16 Def / 15 SpA / 15 SpD / 15 Spe  
-- Counter  
-- Feint  
-- Peck  
+Farfetch’d-Galar @ Stick
+Ability: Scrappy
+Level: 15
+EVs: 32 HP / 36 Atk / 32 Def
+Impish Nature
+IVs: 15 HP / 16 Def / 15 SpA / 15 SpD / 15 Spe
+- Counter
+- Feint
+- Peck
 - Leer
 
 === TRAINER_CYNDY_1 ===
@@ -9414,22 +9414,22 @@ Music: Twins
 Battle Type: Doubles
 AI: Smart Trainer
 
-Milcery @ Maranga Berry  
-Ability: Aroma Veil  
-Level: 10  
-IVs: 0 Atk  
-- Sweet Kiss  
-- Sweet Scent  
-- Draining Kiss  
-- Aromatic Mist 
+Milcery @ Maranga Berry
+Ability: Aroma Veil
+Level: 10
+IVs: 0 Atk
+- Sweet Kiss
+- Sweet Scent
+- Draining Kiss
+- Aromatic Mist
 
-Stunky @ Chesto Berry  
+Stunky @ Chesto Berry
 Ability: Stench
-Level: 10  
-- Corrosive Gas  
-- Poison Gas  
-- Fury Cutter  
-- Smog  
+Level: 10
+- Corrosive Gas
+- Poison Gas
+- Fury Cutter
+- Smog
 
 
 
@@ -9564,26 +9564,26 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Chatot @ Figy Berry  
-Ability: Tangled Feet  
-Level: 20  
-EVs: 24 HP / 24 Def / 8 SpA / 32 SpD / 84 Spe  
-Calm Nature  
-IVs: 22 HP / 0 Atk / 24 Def / 19 SpA / 23 SpD / 17 Spe  
-- Air Cutter  
-- Round  
-- Mirror Move  
+Chatot @ Figy Berry
+Ability: Tangled Feet
+Level: 20
+EVs: 24 HP / 24 Def / 8 SpA / 32 SpD / 84 Spe
+Calm Nature
+IVs: 22 HP / 0 Atk / 24 Def / 19 SpA / 23 SpD / 17 Spe
+- Air Cutter
+- Round
+- Mirror Move
 - Substitute
 
-Clauncher @ Hard Stone  
-Ability: Mega Launcher  
-Level: 21  
-EVs: 28 HP / 44 Atk / 32 Def / 24 SpA / 24 SpD / 20 Spe  
-Quirky Nature  
-IVs: 13 HP / 16 Def / 17 SpA / 11 SpD / 12 Spe  
-- Terrain Pulse  
-- Water Pulse  
-- Water Sport  
+Clauncher @ Hard Stone
+Ability: Mega Launcher
+Level: 21
+EVs: 28 HP / 44 Atk / 32 Def / 24 SpA / 24 SpD / 20 Spe
+Quirky Nature
+IVs: 13 HP / 16 Def / 17 SpA / 11 SpD / 12 Spe
+- Terrain Pulse
+- Water Pulse
+- Water Sport
 - Smack Down
 
 === TRAINER_EDMOND ===
@@ -9595,26 +9595,26 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Spinda @ Mental Herb  
-Ability: Own Tempo  
-Level: 20  
-EVs: 40 HP / 44 Atk / 44 SpD / 44 Spe  
-Careful Nature  
-IVs: 23 HP / 21 Atk / 24 Def / 16 SpA / 18 SpD / 20 Spe  
-- Teeter Dance  
-- Feint Attack  
-- Encore  
+Spinda @ Mental Herb
+Ability: Own Tempo
+Level: 20
+EVs: 40 HP / 44 Atk / 44 SpD / 44 Spe
+Careful Nature
+IVs: 23 HP / 21 Atk / 24 Def / 16 SpA / 18 SpD / 20 Spe
+- Teeter Dance
+- Feint Attack
+- Encore
 - Rapid Spin
 
-Frillish @ Destiny Knot  
-Ability: Cursed Body  
-Level: 21  
-EVs: 32 HP / 20 Def / 16 SpA / 72 SpD / 28 Spe  
-Hardy Nature  
-IVs: 16 HP / 12 Atk / 19 Def / 14 SpA / 22 SpD / 28 Spe  
-- Ominous Wind  
-- Bubble Beam  
-- Destiny Bond  
+Frillish @ Destiny Knot
+Ability: Cursed Body
+Level: 21
+EVs: 32 HP / 20 Def / 16 SpA / 72 SpD / 28 Spe
+Hardy Nature
+IVs: 16 HP / 12 Atk / 19 Def / 14 SpA / 22 SpD / 28 Spe
+- Ominous Wind
+- Bubble Beam
+- Destiny Bond
 - Night Shade
 
 === TRAINER_ERNEST_1 ===
@@ -9643,27 +9643,27 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Darumaka @ Micle Berry  
-Ability: Hustle  
-Level: 20  
-Tera Type: Fire  
-EVs: 52 HP / 36 Atk / 76 Def / 8 Spe  
-Relaxed Nature  
-IVs: 17 HP / 16 Atk / 11 Def / 10 SpA / 19 SpD / 2 Spe  
-- Fire Fang  
-- Headbutt  
-- Yawn  
+Darumaka @ Micle Berry
+Ability: Hustle
+Level: 20
+Tera Type: Fire
+EVs: 52 HP / 36 Atk / 76 Def / 8 Spe
+Relaxed Nature
+IVs: 17 HP / 16 Atk / 11 Def / 10 SpA / 19 SpD / 2 Spe
+- Fire Fang
+- Headbutt
+- Yawn
 - Snatch
 
-Vanillite @ White Herb  
-Ability: Weak Armor  
-Level: 21  
-EVs: 40 HP / 28 Atk / 24 Def / 32 SpA / 24 SpD / 20 Spe  
-Bold Nature  
-IVs: 14 HP / 8 Atk / 18 Def / 20 SpA / 27 SpD / 17 Spe  
-- Icicle Spear  
-- Chilling Water  
-- Mirror Coat  
+Vanillite @ White Herb
+Ability: Weak Armor
+Level: 21
+EVs: 40 HP / 28 Atk / 24 Def / 32 SpA / 24 SpD / 20 Spe
+Bold Nature
+IVs: 14 HP / 8 Atk / 18 Def / 20 SpA / 27 SpD / 17 Spe
+- Icicle Spear
+- Chilling Water
+- Mirror Coat
 - Attract
 
 
@@ -10178,9 +10178,9 @@ Treecko
 Ability: Overgrow
 Serious Nature
 Level: 5
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe  
-- Quick Attack  
-- Leer  
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- Quick Attack
+- Leer
 
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
 Name: BRENDAN
@@ -10233,13 +10233,13 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Torchic  
-Ability: Blaze  
+Torchic
+Ability: Blaze
 Serious Nature
-Level: 5  
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe  
-- Scratch  
-- Growl  
+Level: 5
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- Scratch
+- Growl
 
 
 
@@ -10358,9 +10358,9 @@ Treecko
 Ability: Overgrow
 Serious Nature
 Level: 5
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe  
-- Quick Attack  
-- Leer  
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- Quick Attack
+- Leer
 
 
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
@@ -10414,13 +10414,13 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Torchic  
-Ability: Blaze  
+Torchic
+Ability: Blaze
 Serious Nature
-Level: 5  
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe  
-- Scratch  
-- Growl  
+Level: 5
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- Scratch
+- Growl
 
 === TRAINER_MAY_ROUTE_110_TREECKO ===
 Name: MAY
@@ -11253,24 +11253,24 @@ Music: Hiker
 Battle Type: Singles
 AI: Smart Trainer
 
-Rolycoly @ Absorb Bulb  
-Ability: Steam Engine  
-Level: 11  
-EVs: 12 HP / 48 Spe  
-Hardy Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Incinerate  
-- Ancient Power  
-- Smokescreen  
+Rolycoly @ Absorb Bulb
+Ability: Steam Engine
+Level: 11
+EVs: 12 HP / 48 Spe
+Hardy Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Incinerate
+- Ancient Power
+- Smokescreen
 - Rapid Spin
 
-Rhyhorn  
-Ability: Rock Head  
-Level: 12  
-Careful Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 15 SpD / 10 Spe  
-- Take Down  
-- Tail Whip  
+Rhyhorn
+Ability: Rock Head
+Level: 12
+Careful Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 15 SpD / 10 Spe
+- Take Down
+- Tail Whip
 - Fire Fang
 
 
@@ -11283,15 +11283,15 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Croagunk @ Oran Berry  
-Ability: Anticipation  
-Level: 15  
-EVs: 40 Atk / 20 Def / 20 SpD  
-Hardy Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Mud-Slap  
-- Poison Sting  
-- Astonish  
+Croagunk @ Oran Berry
+Ability: Anticipation
+Level: 15
+EVs: 40 Atk / 20 Def / 20 SpD
+Hardy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Mud-Slap
+- Poison Sting
+- Astonish
 - Taunt
 
 === TRAINER_LILITH ===
@@ -11303,15 +11303,15 @@ Music: Intense
 Battle Type: Singles
 AI: Smart Trainer
 
-Riolu @ Micle Berry  
-Ability: Prankster  
-Level: 15  
-EVs: 20 HP / 20 Atk / 36 SpA / 20 Spe  
-Serious Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Me First  
-- Mind Reader  
-- Focus Blast  
+Riolu @ Micle Berry
+Ability: Prankster
+Level: 15
+EVs: 20 HP / 20 Atk / 36 SpA / 20 Spe
+Serious Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Me First
+- Mind Reader
+- Focus Blast
 - Iron Tail
 
 === TRAINER_CRISTIAN ===
@@ -11323,26 +11323,26 @@ Music: Intense
 Battle Type: Singles
 AI: Smart Trainer
 
-Sneasel-Hisui @ Payapa Berry  
-Ability: Pickpocket  
-Level: 16  
+Sneasel-Hisui @ Payapa Berry
+Ability: Pickpocket
+Level: 16
 EVs: 28 HP / 34 Atk / 36 Spe  /*Excess Atk EVs by 6 points*/
-Careful Nature  
-IVs: 15 HP / 16 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe  
-- Fake Out  
-- Coaching  
-- Trailblaze  
+Careful Nature
+IVs: 15 HP / 16 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe
+- Fake Out
+- Coaching
+- Trailblaze
 - Rock Smash
 
-Mankey @ Loaded Dice  
-Ability: Vital Spirit  
-Level: 16  
+Mankey @ Loaded Dice
+Ability: Vital Spirit
+Level: 16
 EVs: 20 HP / 36 Atk / 44 Spe  /*Excess Atk EVs by 12 points*/
-Jolly Nature  
-IVs: 15 HP / 16 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe  
-- Foresight  
-- Power-Up Punch  
-- Fury Swipes  
+Jolly Nature
+IVs: 15 HP / 16 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe
+- Foresight
+- Power-Up Punch
+- Fury Swipes
 - Swagger
 
 === TRAINER_SYLVIA ===
@@ -11589,38 +11589,38 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Wingull @ Berry Juice  
-Ability: Rain Dish  
+Wingull @ Berry Juice
+Ability: Rain Dish
 Level: 15
-EVs: 20 HP / 44 Def / 16 SpD  
-Calm Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Supersonic  
-- Water Pulse  
-- Rain Dance  
-- Aqua Ring  
+EVs: 20 HP / 44 Def / 16 SpD
+Calm Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Supersonic
+- Water Pulse
+- Rain Dance
+- Aqua Ring
 
-Poochyena @ Tanga Berry  
-Ability: Rattled  
-Level: 15  
-EVs: 32 HP / 32 Def / 32 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Yawn  
-- Bite  
-- Trailblaze  
-- Take Down  
+Poochyena @ Tanga Berry
+Ability: Rattled
+Level: 15
+EVs: 32 HP / 32 Def / 32 Spe
+Jolly Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Yawn
+- Bite
+- Trailblaze
+- Take Down
 
-Combusken @ Scope Lens  
-Ability: Blaze  
-Level: 17  
-EVs: 16 HP / 16 Atk / 16 Def / 16 SpD / 32 Spe  
-Quirky Nature  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
-- Focus Energy  
-- Double Kick  
-- Incinerate  
-- Quick Attack  
+Combusken @ Scope Lens
+Ability: Blaze
+Level: 17
+EVs: 16 HP / 16 Atk / 16 Def / 16 SpD / 32 Spe
+Quirky Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Focus Energy
+- Double Kick
+- Incinerate
+- Quick Attack
 
 === TRAINER_BRENDAN_RUSTBORO_MUDKIP ===
 Name: BRENDAN
@@ -11631,37 +11631,37 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Wingull @ Berry Juice  
-Ability: Rain Dish  
+Wingull @ Berry Juice
+Ability: Rain Dish
 Level: 15
-EVs: 20 HP / 44 Def / 16 SpD  
-Calm Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Supersonic  
-- Water Pulse  
-- Rain Dance  
+EVs: 20 HP / 44 Def / 16 SpD
+Calm Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Supersonic
+- Water Pulse
+- Rain Dance
 - Aqua Ring
 
-Poochyena @ Tanga Berry  
-Ability: Rattled  
-Level: 15  
-EVs: 32 HP / 32 Def / 32 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Yawn  
-- Bite  
-- Trailblaze  
-- Take Down  
+Poochyena @ Tanga Berry
+Ability: Rattled
+Level: 15
+EVs: 32 HP / 32 Def / 32 Spe
+Jolly Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Yawn
+- Bite
+- Trailblaze
+- Take Down
 
-Grovyle @ Bright Powder  
-Ability: Overgrow  
-Level: 17  
-EVs: 20 HP / 36 Def / 28 SpD / 12 Spe  
-Serious Nature  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
-- Aerial Ace  
-- Mega Drain  
-- Fury Cutter  
+Grovyle @ Bright Powder
+Ability: Overgrow
+Level: 17
+EVs: 20 HP / 36 Def / 28 SpD / 12 Spe
+Serious Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aerial Ace
+- Mega Drain
+- Fury Cutter
 - Substitute
 
 === TRAINER_PAXTON ===
@@ -11763,37 +11763,37 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Slugma @ Grip Claw  
-Ability: Flame Body  
-Level: 15 
-EVs: 20 HP / 20 Def / 12 SpA / 20 SpD  
-Bold Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Will-O-Wisp  
-- Recover  
-- Smog  
+Slugma @ Grip Claw
+Ability: Flame Body
+Level: 15
+EVs: 20 HP / 20 Def / 12 SpA / 20 SpD
+Bold Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Will-O-Wisp
+- Recover
+- Smog
 - Fire Spin
 
-Poochyena @ Tanga Berry  
-Ability: Rattled  
+Poochyena @ Tanga Berry
+Ability: Rattled
 Level: 15
-EVs: 32 HP / 32 Def / 32 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Yawn  
-- Bite  
-- Trailblaze  
-- Take Down  
+EVs: 32 HP / 32 Def / 32 Spe
+Jolly Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Yawn
+- Bite
+- Trailblaze
+- Take Down
 
-Marshtomp @ Iapapa Berry  
-Ability: Torrent  
+Marshtomp @ Iapapa Berry
+Ability: Torrent
 Level: 17
-EVs: 36 HP / 12 Def / 16 SpA / 36 SpD  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
+EVs: 36 HP / 12 Def / 16 SpA / 36 SpD
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Serious Nature
-- Rock Smash  
-- Supersonic  
-- Mud Bomb  
+- Rock Smash
+- Supersonic
+- Mud Bomb
 - Water Pulse
 
 === TRAINER_MAY_RUSTBORO_MUDKIP ===
@@ -11805,37 +11805,37 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Wingull @ Berry Juice  
-Ability: Rain Dish  
-Level: 15  
-EVs: 20 HP / 44 Def / 16 SpD  
-Calm Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Supersonic  
-- Water Pulse  
-- Rain Dance  
+Wingull @ Berry Juice
+Ability: Rain Dish
+Level: 15
+EVs: 20 HP / 44 Def / 16 SpD
+Calm Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Supersonic
+- Water Pulse
+- Rain Dance
 - Aqua Ring
 
-Poochyena @ Tanga Berry  
-Ability: Rattled  
-Level: 15  
-EVs: 32 HP / 32 Def / 32 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Yawn  
-- Bite  
-- Trailblaze  
-- Take Down  
+Poochyena @ Tanga Berry
+Ability: Rattled
+Level: 15
+EVs: 32 HP / 32 Def / 32 Spe
+Jolly Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Yawn
+- Bite
+- Trailblaze
+- Take Down
 
-Grovyle @ Bright Powder  
-Ability: Overgrow  
-Level: 17  
-EVs: 20 HP / 36 Def / 28 SpD / 12 Spe  
-Serious Nature  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
-- Aerial Ace  
-- Mega Drain  
-- Fury Cutter  
+Grovyle @ Bright Powder
+Ability: Overgrow
+Level: 17
+EVs: 20 HP / 36 Def / 28 SpD / 12 Spe
+Serious Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Aerial Ace
+- Mega Drain
+- Fury Cutter
 - Substitute
 
 === TRAINER_MAXIE_MAGMA_HIDEOUT ===
@@ -11892,27 +11892,27 @@ Battle Type: Singles
 AI: Smart Trainer
 
 Flabebe @ Occa Berry
-Ability: Flower Veil  
-Level: 7  
-EVs: 8 SpD / 16 Spe  
-Bold Nature  
-IVs: 14 HP / 14 Atk / 24 Def / 12 SpA / 21 SpD / 15 Spe  
-- Camouflage  
-- Magical Leaf  
-- Fairy Wind  
-- Chilling Water  
+Ability: Flower Veil
+Level: 7
+EVs: 8 SpD / 16 Spe
+Bold Nature
+IVs: 14 HP / 14 Atk / 24 Def / 12 SpA / 21 SpD / 15 Spe
+- Camouflage
+- Magical Leaf
+- Fairy Wind
+- Chilling Water
 
-Tangela @ Rocky Helmet  
-Ability: Regenerator  
-Level: 8  
-EVs: 20 HP / 20 Def / 20 Spe  
-Adamant Nature  
+Tangela @ Rocky Helmet
+Ability: Regenerator
+Level: 8
+EVs: 20 HP / 20 Def / 20 Spe
+Adamant Nature
 Tera Type: TYPE_DRAGON /*To avoid being too easy for Torchic*/
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe  
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 20 SpD / 15 Spe
 PP Ups: 3/0/3/0
-- Rage  
+- Rage
 - Absorb
-- Synthesis  
+- Synthesis
 - Amnesia
 
 
@@ -11925,28 +11925,28 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Marill @ Cell Battery  
-Ability: Sap Sipper  
-Level: 11  
-Tera Type: Water  
-EVs: 12 HP / 24 Atk / 28 Def / 8 SpD  
-Adamant Nature  
-IVs: 12 HP / 27 Atk / 12 Def / 10 SpA / 8 SpD / 13 Spe  
-- Aqua Jet  
-- Covet  
-- Fling  
+Marill @ Cell Battery
+Ability: Sap Sipper
+Level: 11
+Tera Type: Water
+EVs: 12 HP / 24 Atk / 28 Def / 8 SpD
+Adamant Nature
+IVs: 12 HP / 27 Atk / 12 Def / 10 SpA / 8 SpD / 13 Spe
+- Aqua Jet
+- Covet
+- Fling
 - Aqua Ring
 
-Vulpix-Alola @ Persim Berry  
-Ability: Snow Cloak  
-Level: 11  
-EVs: 8 HP / 12 SpA  
-Docile Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Disable  
-- Confuse Ray  
-- Powder Snow  
-- Tail Slap  
+Vulpix-Alola @ Persim Berry
+Ability: Snow Cloak
+Level: 11
+EVs: 8 HP / 12 SpA
+Docile Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Disable
+- Confuse Ray
+- Powder Snow
+- Tail Slap
 
 === TRAINER_JANICE ===
 Name: JANICE
@@ -12127,24 +12127,24 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Surskit (M) @ Aguav Berry  
-Ability: Swift Swim  
-Level: 6 
-Bashful Nature  
-IVs: 14 HP / 11 Atk / 12 Def / 13 SpA / 18 SpD / 20 Spe  
-- Soak  
-- Bubble  
-- Quick Attack  
-- Mist  
+Surskit (M) @ Aguav Berry
+Ability: Swift Swim
+Level: 6
+Bashful Nature
+IVs: 14 HP / 11 Atk / 12 Def / 13 SpA / 18 SpD / 20 Spe
+- Soak
+- Bubble
+- Quick Attack
+- Mist
 
-Venonat (M) @ Wide Lens  
-Ability: Tinted Lens  
-Level: 7  
-Careful Nature  
-IVs: 12 HP / 4 Atk / 18 Def / 8 SpA / 7 SpD / 16 Spe  
-- Stun Spore  
-- Pounce  
-- Poison Powder  
+Venonat (M) @ Wide Lens
+Ability: Tinted Lens
+Level: 7
+Careful Nature
+IVs: 12 HP / 4 Atk / 18 Def / 8 SpA / 7 SpD / 16 Spe
+- Stun Spore
+- Pounce
+- Poison Powder
 - Supersonic
 
 === TRAINER_LYLE ===
@@ -12156,36 +12156,36 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Cascoon @ Poison Barb  
-Ability: Shed Skin  
-Level: 7  
-EVs: 20 HP / 20 SpD  
-Adamant Nature  
-IVs: 8 HP / 8 Def / 8 SpA / 8 SpD / 8 Spe  
-- Tackle  
-- String Shot  
-- Harden  
-- Poison Sting  
+Cascoon @ Poison Barb
+Ability: Shed Skin
+Level: 7
+EVs: 20 HP / 20 SpD
+Adamant Nature
+IVs: 8 HP / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Tackle
+- String Shot
+- Harden
+- Poison Sting
 
-Joltik @ Miracle Seed  
-Ability: Compound Eyes  
+Joltik @ Miracle Seed
+Ability: Compound Eyes
 Level: 8
-EVs: 20 HP / 20 Def / 20 SpD  
-IVs: 8 HP / 8 Def / 8 SpA / 8 SpD / 8 Spe  
-- Electroweb  
-- Pounce  
-- Absorb  
+EVs: 20 HP / 20 Def / 20 SpD
+IVs: 8 HP / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Electroweb
+- Pounce
+- Absorb
 
-Cutiefly @ Fairy Gem  
-Ability: Honey Gather  
+Cutiefly @ Fairy Gem
+Ability: Honey Gather
 Level: 9
-EVs: 40 HP  
-Calm Nature  
-IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Powder  
-- Fairy Wind  
-- Absorb  
-- Covet  
+EVs: 40 HP
+Calm Nature
+IVs: 10 HP / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Powder
+- Fairy Wind
+- Absorb
+- Covet
 
 
 === TRAINER_JOSE ===
@@ -12197,25 +12197,25 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Beautifly (M) @ Apicot Berry  
-Ability: Swarm  
-Level: 10  
-Calm Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Gust  
-- Stun Spore  
-- Absorb  
-- Harden  
+Beautifly (M) @ Apicot Berry
+Ability: Swarm
+Level: 10
+Calm Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Gust
+- Stun Spore
+- Absorb
+- Harden
 
-Dustox (M) @ Mago Berry  
-Ability: Shield Dust  
-Level: 10  
-Docile Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Poison Powder  
-- Poison Sting  
-- Confusion  
-- Harden  
+Dustox (M) @ Mago Berry
+Ability: Shield Dust
+Level: 10
+Docile Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Poison Powder
+- Poison Sting
+- Confusion
+- Harden
 
 
 
@@ -12275,25 +12275,25 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer/ Force Setup First Turn
 
-Zigzagoon @ Ring Target  
-Ability: Quick Feet  
-Level: 9  
-EVs: 12 HP / 16 Spe  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Trick  
-- Headbutt  
-- Mud Shot  
-- Shock Wave  
+Zigzagoon @ Ring Target
+Ability: Quick Feet
+Level: 9
+EVs: 12 HP / 16 Spe
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Trick
+- Headbutt
+- Mud Shot
+- Shock Wave
 
-Impidimp @ Mirror Herb  
-Ability: Prankster  
-Level: 10  
-EVs: 32 Spe  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 12 Spe  
-- Flatter  
-- Punishment  
-- Confusion  
-- Round 
+Impidimp @ Mirror Herb
+Ability: Prankster
+Level: 10
+EVs: 32 Spe
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 12 Spe
+- Flatter
+- Punishment
+- Confusion
+- Round
 
 
 
@@ -12357,38 +12357,38 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Clefairy (F) @ Sticky Barb  
-Ability: Magic Guard  
-Level: 10  
-EVs: 32 HP / 8 Def / 32 SpA  
-Bold Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Trick  
-- Echoed Voice  
-- Charm  
-- Disarming Voice  
+Clefairy (F) @ Sticky Barb
+Ability: Magic Guard
+Level: 10
+EVs: 32 HP / 8 Def / 32 SpA
+Bold Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Trick
+- Echoed Voice
+- Charm
+- Disarming Voice
 
-Shroodle (M) @ Jaboca Berry  
-Ability: Pickpocket  
-Level: 11  
-EVs: 32 HP / 32 Spe  
-Serious Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
-- Poison Fang  
-- Mud Shot  
-- Leer  
-- Super Fang  
+Shroodle (M) @ Jaboca Berry
+Ability: Pickpocket
+Level: 11
+EVs: 32 HP / 32 Spe
+Serious Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Poison Fang
+- Mud Shot
+- Leer
+- Super Fang
 
-Applin (M) @ Rowap Berry  
-Ability: Ripen  
-Level: 12  
-EVs: 20 HP / 28 Def / 20 SpD  
-Impish Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Recycle  
-- Defense Curl  
-- Rollout  
-- Grassy Glide  
+Applin (M) @ Rowap Berry
+Ability: Ripen
+Level: 12
+EVs: 20 HP / 28 Def / 20 SpD
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Recycle
+- Defense Curl
+- Rollout
+- Grassy Glide
 
 
 
@@ -12496,15 +12496,15 @@ Music: Hiker
 Battle Type: Singles
 AI: Smart Trainer
 
-Nacli @ Oran Berry  
-Ability: Purifying Salt  
-Level: 11  
-EVs: 20 HP / 4 Def / 36 SpD  
-Impish Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Mud Shot  
-- Rock Throw  
-- Iron Defense  
+Nacli @ Oran Berry
+Ability: Purifying Salt
+Level: 11
+EVs: 20 HP / 4 Def / 36 SpD
+Impish Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Mud Shot
+- Rock Throw
+- Iron Defense
 - Tackle
 
 === TRAINER_ERIC ===
@@ -12809,26 +12809,26 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Volbeat @ Aguav Berry  
-Ability: Prankster  
-Level: 20  
-EVs: 52 HP / 36 Atk / 4 Def / 12 SpD / 68 Spe  
-Careful Nature  
-IVs: 12 HP / 15 Atk / 19 Def / 9 SpA / 22 SpD / 13 Spe  
-- Lucky Chant  
-- Lunge  
-- Skitter Smack  
+Volbeat @ Aguav Berry
+Ability: Prankster
+Level: 20
+EVs: 52 HP / 36 Atk / 4 Def / 12 SpD / 68 Spe
+Careful Nature
+IVs: 12 HP / 15 Atk / 19 Def / 9 SpA / 22 SpD / 13 Spe
+- Lucky Chant
+- Lunge
+- Skitter Smack
 - Moonlight
 
-Braixen @ Sitrus Berry  
-Ability: Magician  
-Level: 21  
-EVs: 4 HP / 36 Def / 20 SpA / 28 SpD / 84 Spe  
-Timid Nature  
-IVs: 15 HP / 0 Atk / 23 Def / 5 SpA / 15 SpD / 24 Spe  
-- Lucky Chant  
-- Mystical Fire  
-- Charm  
+Braixen @ Sitrus Berry
+Ability: Magician
+Level: 21
+EVs: 4 HP / 36 Def / 20 SpA / 28 SpD / 84 Spe
+Timid Nature
+IVs: 15 HP / 0 Atk / 23 Def / 5 SpA / 15 SpD / 24 Spe
+- Lucky Chant
+- Mystical Fire
+- Charm
 - Psybeam
 
 === TRAINER_GERALD ===
@@ -13913,27 +13913,27 @@ Music: Rich
 Battle Type: Singles
 AI: Smart Trainer
 
-Popplio @ Throat Spray  
-Ability: Liquid Voice  
-Level: 14  
-EVs: 28 HP / 24 Def / 12 SpA / 8 SpD  
-Calm Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Disarming Voice  
-- Draining Kiss  
-- Icy Wind  
-- Life Dew  
+Popplio @ Throat Spray
+Ability: Liquid Voice
+Level: 14
+EVs: 28 HP / 24 Def / 12 SpA / 8 SpD
+Calm Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Disarming Voice
+- Draining Kiss
+- Icy Wind
+- Life Dew
 
-Skwovet @ Sitrus Berry  
-Ability: Cheek Pouch  
-Level: 14  
-EVs: 40 HP / 16 Def / 32 SpD  
-Impish Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Assurance  
-- Bullet Seed  
-- Dig  
-- Tail Whip  
+Skwovet @ Sitrus Berry
+Ability: Cheek Pouch
+Level: 14
+EVs: 40 HP / 16 Def / 32 SpD
+Impish Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Assurance
+- Bullet Seed
+- Dig
+- Tail Whip
 
 === TRAINER_SARAH ===
 Name: SARAH
@@ -13945,27 +13945,27 @@ Items: Full Restore
 Battle Type: Singles
 AI: Smart Trainer
 
-Floette @ Misty Seed  
-Ability: Symbiosis  
-Level: 14  
-EVs: 24 HP / 24 Def / 16 SpD  
-Sassy Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 0 Spe  
-- Misty Terrain  
-- Disarming Voice  
-- Grass Knot  
-- Helping Hand  
+Floette @ Misty Seed
+Ability: Symbiosis
+Level: 14
+EVs: 24 HP / 24 Def / 16 SpD
+Sassy Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 0 Spe
+- Misty Terrain
+- Disarming Voice
+- Grass Knot
+- Helping Hand
 
-Pachirisu @ Sitrus Berry  
-Ability: Pickup  
-Level: 14  
-EVs: 4 HP / 40 Def / 20 SpD / 12 Spe  
-Careful Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Follow Me  
-- Helping Hand  
-- Nuzzle  
-- Super Fang  
+Pachirisu @ Sitrus Berry
+Ability: Pickup
+Level: 14
+EVs: 4 HP / 40 Def / 20 SpD / 12 Spe
+Careful Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Follow Me
+- Helping Hand
+- Nuzzle
+- Super Fang
 
 === TRAINER_DARIAN ===
 Name: DARIAN
@@ -13989,25 +13989,25 @@ Music: Girl
 Battle Type: Singles
 AI: Smart Trainer
 
-Buizel @ Lum Berry  
-Ability: Water Veil  
-Level: 20  
-EVs: 20 Atk / 80 SpA / 72 Spe  
-Careful Nature  
-IVs: 23 HP / 15 Atk / 19 Def / 20 SpA / 21 SpD / 17 Spe  
-- Taunt  
-- Growl  
-- Aqua Jet  
+Buizel @ Lum Berry
+Ability: Water Veil
+Level: 20
+EVs: 20 Atk / 80 SpA / 72 Spe
+Careful Nature
+IVs: 23 HP / 15 Atk / 19 Def / 20 SpA / 21 SpD / 17 Spe
+- Taunt
+- Growl
+- Aqua Jet
 - Swift
 
-Pincurchin @ Sitrus Berry  
-Ability: Lightning Rod  
-Level: 20  
-EVs: 80 HP / 20 SpA / 72 SpD  
-IVs: 19 HP / 14 Atk / 16 Def / 13 SpA / 12 SpD / 7 Spe  
-- Electroweb  
-- Charge  
-- Bubble Beam  
+Pincurchin @ Sitrus Berry
+Ability: Lightning Rod
+Level: 20
+EVs: 80 HP / 20 SpA / 72 SpD
+IVs: 19 HP / 14 Atk / 16 Def / 13 SpA / 12 SpD / 7 Spe
+- Electroweb
+- Charge
+- Bubble Beam
 - Peck
 
 === TRAINER_CHANDLER ===
@@ -14019,26 +14019,26 @@ Music: Girl
 Battle Type: Singles
 AI: Smart Trainer
 
-Qwilfish @ Black Sludge  
-Ability: Poison Point  
-Level: 20  
+Qwilfish @ Black Sludge
+Ability: Poison Point
+Level: 20
 Serious Nature
-EVs: 32 HP / 40 Atk / 24 Def / 4 SpA / 16 SpD / 48 Spe  
-IVs: 17 HP / 20 Atk / 14 Def / 19 SpA / 21 SpD / 13 Spe  
-- Stockpile  
-- Rest  
-- Snore  
+EVs: 32 HP / 40 Atk / 24 Def / 4 SpA / 16 SpD / 48 Spe
+IVs: 17 HP / 20 Atk / 14 Def / 19 SpA / 21 SpD / 13 Spe
+- Stockpile
+- Rest
+- Snore
 - Barb Barrage
 
-Voltorb @ Flame Orb  
-Ability: Aftermath  
-Level: 20  
-EVs: 40 HP / 16 Atk / 28 Def / 48 SpA / 16 SpD / 24 Spe  
-Careful Nature  
-IVs: 15 HP / 16 Atk / 18 Def / 23 SpA / 16 SpD / 19 Spe  
-- Switcheroo  
-- Metal Sound  
-- Shock Wave  
+Voltorb @ Flame Orb
+Ability: Aftermath
+Level: 20
+EVs: 40 HP / 16 Atk / 28 Def / 48 SpA / 16 SpD / 24 Spe
+Careful Nature
+IVs: 15 HP / 16 Atk / 18 Def / 23 SpA / 16 SpD / 19 Spe
+- Switcheroo
+- Metal Sound
+- Shock Wave
 - Sonic Boom
 
 === TRAINER_KALEB ===
@@ -14890,15 +14890,15 @@ Music: Hiker
 Battle Type: Singles
 AI: Smart Trainer
 
-Diglett @ Silk Scarf  
-Ability: Sand Veil  
-Level: 11  
+Diglett @ Silk Scarf
+Ability: Sand Veil
+Level: 11
 EVs: 16 Def
-Impish Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Scratch  
-- Bulldoze  
-- Screech  
+Impish Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Scratch
+- Bulldoze
+- Screech
 - Aerial Ace
 
 === TRAINER_JOHNSON ===
@@ -14910,24 +14910,24 @@ Music: Male
 Battle Type: Singles
 AI: Smart Trainer
 
-Seedot @ Jaboca Berry  
-Ability: Pickpocket  
-Level: 10  
-Hardy Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Bide  
-- Astonish  
-- Harden  
+Seedot @ Jaboca Berry
+Ability: Pickpocket
+Level: 10
+Hardy Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bide
+- Astonish
+- Harden
 - Absorb
 
-Lotad @ White Herb  
-Ability: Swift Swim  
-Level: 10  
-Docile Nature  
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe  
-- Mist  
-- Growl  
-- Water Gun  
+Lotad @ White Herb
+Ability: Swift Swim
+Level: 10
+Docile Nature
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Mist
+- Growl
+- Water Gun
 - Astonish
 
 
@@ -15175,38 +15175,38 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Wingull @ Berry Juice  
-Ability: Rain Dish  
+Wingull @ Berry Juice
+Ability: Rain Dish
 Level: 15
-EVs: 20 HP / 44 Def / 16 SpD  
-Calm Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Supersonic  
-- Water Pulse  
-- Rain Dance  
-- Aqua Ring  
+EVs: 20 HP / 44 Def / 16 SpD
+Calm Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Supersonic
+- Water Pulse
+- Rain Dance
+- Aqua Ring
 
-Poochyena @ Tanga Berry  
-Ability: Rattled  
-Level: 15  
-EVs: 32 HP / 32 Def / 32 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Yawn  
-- Bite  
-- Trailblaze  
-- Take Down  
+Poochyena @ Tanga Berry
+Ability: Rattled
+Level: 15
+EVs: 32 HP / 32 Def / 32 Spe
+Jolly Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Yawn
+- Bite
+- Trailblaze
+- Take Down
 
-Combusken @ Scope Lens  
-Ability: Blaze  
-Level: 17  
-EVs: 16 HP / 16 Atk / 16 Def / 16 SpD / 32 Spe  
-Quirky Nature  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
-- Focus Energy  
-- Double Kick  
-- Incinerate  
-- Quick Attack  
+Combusken @ Scope Lens
+Ability: Blaze
+Level: 17
+EVs: 16 HP / 16 Atk / 16 Def / 16 SpD / 32 Spe
+Quirky Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Focus Energy
+- Double Kick
+- Incinerate
+- Quick Attack
 
 === TRAINER_MAY_RUSTBORO_TORCHIC ===
 Name: MAY
@@ -15217,37 +15217,37 @@ Music: Female
 Battle Type: Singles
 AI: Smart Trainer
 
-Slugma @ Grip Claw  
-Ability: Flame Body  
+Slugma @ Grip Claw
+Ability: Flame Body
 Level: 15
-EVs: 20 HP / 20 Def / 12 SpA / 20 SpD  
-Bold Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Will-O-Wisp  
-- Recover  
-- Smog  
+EVs: 20 HP / 20 Def / 12 SpA / 20 SpD
+Bold Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Will-O-Wisp
+- Recover
+- Smog
 - Fire Spin
 
-Poochyena @ Tanga Berry  
-Ability: Rattled  
-Level: 15  
-EVs: 32 HP / 32 Def / 32 Spe  
-Jolly Nature  
-IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe  
-- Yawn  
-- Bite  
-- Trailblaze  
-- Take Down  
+Poochyena @ Tanga Berry
+Ability: Rattled
+Level: 15
+EVs: 32 HP / 32 Def / 32 Spe
+Jolly Nature
+IVs: 15 HP / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Yawn
+- Bite
+- Trailblaze
+- Take Down
 
-Marshtomp @ Iapapa Berry  
-Ability: Torrent  
-Level: 17  
-EVs: 36 HP / 12 Def / 16 SpA / 36 SpD  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
+Marshtomp @ Iapapa Berry
+Ability: Torrent
+Level: 17
+EVs: 36 HP / 12 Def / 16 SpA / 36 SpD
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Serious Nature
-- Rock Smash  
-- Supersonic  
-- Mud Bomb  
+- Rock Smash
+- Supersonic
+- Mud Bomb
 - Water Pulse
 
 === TRAINER_ROXANNE_2 ===
@@ -15352,12 +15352,12 @@ Battle Type: Singles
 AI: Smart Trainer / Force Setup First Turn
 
 Yamask-Galar (F) @ Covert Cloak
-Ability: Wandering Spirit  
-Level: 14  
-Tera Type: Rock  
-EVs: 16 HP / 8 Def / 32 SpD / 12 Spe  
-Careful Nature  
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe  
+Ability: Wandering Spirit
+Level: 14
+Tera Type: Rock
+EVs: 16 HP / 8 Def / 32 SpD / 12 Spe
+Careful Nature
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Tomb
 - Curse
 
@@ -17096,38 +17096,38 @@ AI: Smart Trainer
 
 
 Meditite @ Coba Berry
-Ability: Pure Power  
-Level: 17  
-EVs: 48 Atk / 32 Def / 16 Spe  
-Naive Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe  
-- Low Kick  
-- Psychic  
-- Light Screen  
-- Aerial Ace  
+Ability: Pure Power
+Level: 17
+EVs: 48 Atk / 32 Def / 16 Spe
+Naive Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe
+- Low Kick
+- Psychic
+- Light Screen
+- Aerial Ace
 
-Pawniard @ Protective Pads  
-Ability: Inner Focus  
-Level: 18  
-Tera Type: Fighting  
-EVs: 28 HP / 48 Atk / 28 Def  
+Pawniard @ Protective Pads
+Ability: Inner Focus
+Level: 18
+Tera Type: Fighting
+EVs: 28 HP / 48 Atk / 28 Def
 IVs: 15 HP / 15 Atk / 20 Def / 11 SpA / 15 SpD / 15 Spe
-Impish Nature  
-- Low Kick  
-- Metal Claw  
-- Taunt  
-- Assurance  
+Impish Nature
+- Low Kick
+- Metal Claw
+- Taunt
+- Assurance
 
-Makuhita @ Eviolite  
-Ability: Sheer Force  
-Level: 19  
-EVs: 4 HP / 48 Atk / 48 Def  
+Makuhita @ Eviolite
+Ability: Sheer Force
+Level: 19
+EVs: 4 HP / 48 Atk / 48 Def
 IVs: 15 HP / 15 Atk / 16 Def / 10 SpA / 20 SpD / 15 Spe
-Adamant Nature  
-- Bulk Up  
-- Low Kick  
+Adamant Nature
+- Bulk Up
+- Low Kick
 - Rock Tomb
-- Body Slam  
+- Body Slam
 
 === TRAINER_BRAWLY_1_DOUBLES ===
 Name: BRAWLY
@@ -17139,49 +17139,49 @@ Battle Type: Doubles
 AI: Smart Trainer
 
 Meditite @ Coba Berry
-Ability: Pure Power  
-Level: 17  
-EVs: 48 Atk / 32 Def / 16 Spe  
-Naive Nature  
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe  
-- Low Kick  
-- Psychic  
-- Light Screen  
+Ability: Pure Power
+Level: 17
+EVs: 48 Atk / 32 Def / 16 Spe
+Naive Nature
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Low Kick
+- Psychic
+- Light Screen
 - Signal Beam
 
-Combusken @ Expert Belt  
-Ability: Speed Boost  
-Level: 17  
-EVs: 8 HP / 48 Atk / 32 Def  
-Naughty Nature  
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe  
-- Aerial Ace  
-- Low Kick  
-- Incinerate 
+Combusken @ Expert Belt
+Ability: Speed Boost
+Level: 17
+EVs: 8 HP / 48 Atk / 32 Def
+Naughty Nature
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Aerial Ace
+- Low Kick
+- Incinerate
 - Helping Hand
 
-Pawniard @ Protective Pads  
-Ability: Inner Focus  
-Level: 18  
-Tera Type: Fighting  
-EVs: 28 HP / 48 Atk / 28 Def  
+Pawniard @ Protective Pads
+Ability: Inner Focus
+Level: 18
+Tera Type: Fighting
+EVs: 28 HP / 48 Atk / 28 Def
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-Impish Nature  
-- Low Kick  
-- Metal Claw  
-- Taunt  
-- Assurance  
-
-Makuhita @ Eviolite  
-Ability: Sheer Force  
-Level: 19  
-EVs: 4 HP / 48 Atk / 48 Def  
-IVs: 26 HP / 24 Atk / 26 Def / 24 SpA / 26 SpD / 24 Spe
-Adamant Nature  
-- Bulk Up  
+Impish Nature
 - Low Kick
-- Rock Tomb 
-- Body Slam  
+- Metal Claw
+- Taunt
+- Assurance
+
+Makuhita @ Eviolite
+Ability: Sheer Force
+Level: 19
+EVs: 4 HP / 48 Atk / 48 Def
+IVs: 26 HP / 24 Atk / 26 Def / 24 SpA / 26 SpD / 24 Spe
+Adamant Nature
+- Bulk Up
+- Low Kick
+- Rock Tomb
+- Body Slam
 
 === TRAINER_BRAWLY_1_3MON ===
 Name: BRAWLY
@@ -17193,38 +17193,38 @@ Battle Type: Singles
 AI: Smart Trainer / Force Setup First Turn
 
 Meditite @ Coba Berry
-Ability: Pure Power  
-Level: 17  
-EVs: 48 Atk / 32 Def / 16 Spe  
-Naive Nature  
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe  
-- Low Kick  
-- Psychic  
-- Light Screen  
-- Rock Tomb  
+Ability: Pure Power
+Level: 17
+EVs: 48 Atk / 32 Def / 16 Spe
+Naive Nature
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 18 Spe
+- Low Kick
+- Psychic
+- Light Screen
+- Rock Tomb
 
-Pawniard @ Protective Pads  
-Ability: Inner Focus  
-Level: 18  
-Tera Type: Fighting  
-EVs: 28 HP / 48 Atk / 28 Def  
+Pawniard @ Protective Pads
+Ability: Inner Focus
+Level: 18
+Tera Type: Fighting
+EVs: 28 HP / 48 Atk / 28 Def
 IVs: 15 HP / 15 Atk / 20 Def / 11 SpA / 15 SpD / 15 Spe
-Impish Nature  
-- Low Kick  
-- Metal Claw  
-- Taunt  
-- Assurance  
+Impish Nature
+- Low Kick
+- Metal Claw
+- Taunt
+- Assurance
 
-Makuhita @ Eviolite  
-Ability: Sheer Force  
-Level: 19  
-EVs: 36 HP / 48 Atk / 16 Def  
+Makuhita @ Eviolite
+Ability: Sheer Force
+Level: 19
+EVs: 36 HP / 48 Atk / 16 Def
 IVs: 15 HP / 15 Atk / 16 Def / 10 SpA / 20 SpD / 15 Spe
-Adamant Nature  
-- Bulk Up  
-- Low Kick  
+Adamant Nature
+- Bulk Up
+- Low Kick
 - Bulldoze /*Reworked this team to have Bulldoze instead of Rock Tomb to lower the pressure on Mono Rock Dwebble*/
-- Body Slam  
+- Body Slam
 
 === TRAINER_CORY_2 ===
 Name: CORY
@@ -17941,21 +17941,21 @@ AI: Smart Trainer
 
 /*Using this trainer as a misc testing trainer at the moment.*/
 
-Snorlax  
-Ability: Immunity  
-Level: 22 
-- Strength  
+Snorlax
+Ability: Immunity
+Level: 22
+- Strength
 - Bite
 
-Nidoking @ Assault Vest  
-Ability: Sheer Force  
-Level: 35  
-EVs: 144 HP / 76 Atk / 36 Def / 248 Spe  
-Adamant Nature  
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe  
-- Poison Jab  
-- Ice Punch  
-- Thunder Punch  
+Nidoking @ Assault Vest
+Ability: Sheer Force
+Level: 35
+EVs: 144 HP / 76 Atk / 36 Def / 248 Spe
+Adamant Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Poison Jab
+- Ice Punch
+- Thunder Punch
 - Throat Chop
 
 === TRAINER_ALVARO ===

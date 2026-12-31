@@ -7,6 +7,8 @@
 #include "test/test.h"
 
 extern const u8 RustboroCity_House1_EventScript_Trader[];
+extern const u8 RustboroCity_House1_EventScript_Hiker[];
+extern const u8 EventScript_DoInGameTrade[];
 extern const u8 DewfordTown_EventScript_GoodRod_Fisherman[];
 extern const u8 DewfordTown_OldManGifter[];
 extern const u8 Route104_EventScript_BattleMayTreecko[];
@@ -408,7 +410,7 @@ TEST("Elastic-tests: Cut retains its fallback to the custom Scyther interaction"
         EventScript_AskScytherToCut));
 }
 
-TEST("Elastic-tests: Rustboro trade retains its compiled monotype guard")
+TEST("Elastic-tests: Rustboro trader calls the shared guarded trade script")
 {
     const struct MapEvents *events = Overworld_GetMapHeaderByGroupAndId(
         MAP_GROUP(MAP_RUSTBORO_CITY_HOUSE1), MAP_NUM(MAP_RUSTBORO_CITY_HOUSE1))->events;
@@ -416,10 +418,10 @@ TEST("Elastic-tests: Rustboro trade retains its compiled monotype guard")
 
     EXPECT_NE(trader, NULL);
     EXPECT_EQ(trader->script, RustboroCity_House1_EventScript_Trader);
-    EXPECT(ScriptRangeContainsHalfword(
+    EXPECT(ScriptRangeContainsPointer(
         RustboroCity_House1_EventScript_Trader,
-        RustboroCity_House1_EventScript_Trader + 24,
-        VAR_MONOTYPE));
+        RustboroCity_House1_EventScript_Hiker,
+        EventScript_DoInGameTrade));
 }
 
 TEST("Elastic-tests: Dewford fisherman retains the Good Rod reward and completion flag")

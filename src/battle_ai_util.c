@@ -2957,6 +2957,36 @@ static u32 ActionsWithRecovery(enum BattlerId user, enum BattlerId foe, enum Hol
     return limit;
 }
 
+static bool32 HasSingleUseHealingItem(enum BattlerId user)
+{
+    enum HoldEffect effect = gAiLogicData->holdEffects[user];
+    return effect == HOLD_EFFECT_RESTORE_HP || effect == HOLD_EFFECT_RESTORE_PCT_HP || effect == HOLD_EFFECT_CONFUSE_FLAVOR;
+}
+
+static u32 SetupItemHealing(enum BattlerId user, enum BattlerId foe, u32 hp, u32 incoming);
+
+// Compare the first surviving activation on each path. A slower user takes
+// one unchanged hit first, which can consume the item on both paths.
+static bool32 SingleUseHealingFavorsDrop(enum BattlerId user, enum BattlerId foe, u32 before, u32 after, bool32 first)
+{
+    u32 hp = gBattleMons[user].hp;
+    if (!first)
+    {
+        if (before >= hp)
+            return FALSE;
+        hp -= before;
+    }
+
+    u32 directHeal = SetupItemHealing(user, foe, hp, before);
+    u32 reducedHeal = SetupItemHealing(user, foe, hp, after);
+    u32 directHits = GetNoOfHitsToKO(before, hp + directHeal);
+    u32 reducedHits = GetNoOfHitsToKO(after, hp + reducedHeal);
+    bool32 survivesLonger = after == 0 || reducedHits > directHits;
+    bool32 escapesEarlyKO = first ? directHits <= 2 : directHits == 1;
+    bool32 unlocksHealing = !directHeal && reducedHeal && reducedHits > GetNoOfHitsToKO(after, hp);
+    return survivesLonger && (escapesEarlyKO || unlocksHealing);
+}
+
 static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, enum Stat stat, s32 drop, enum Move move)
 {
     struct StatChangeDamage damage = PreviewStatChange(foe, user, foe, stat, -drop, MOVE_NONE);
@@ -2969,6 +2999,13 @@ static enum AIScore ScoreOffensiveDrop(enum BattlerId user, enum BattlerId foe, 
             return NO_INCREASE;
         if (move == MOVE_NONE)
             return DECENT_EFFECT;
+
+        if (HasSingleUseHealingItem(user))
+        {
+            enum Move predicted = GetPredictedMove(user, foe, gAiLogicData);
+            bool32 dropFirst = !AI_IsFaster(foe, user, predicted, move, CONSIDER_PRIORITY);
+            return SingleUseHealingFavorsDrop(user, foe, before, after, dropFirst) ? DECENT_EFFECT : WEAK_EFFECT;
+        }
 
         u32 hp = gBattleMons[user].hp;
         bool32 avoidsOHKO = before >= hp && after < hp;
@@ -3097,7 +3134,7 @@ static bool32 PreferEnticingDrop(enum BattlerId user, enum BattlerId foe, enum M
 static u32 SetupItemHealing(enum BattlerId user, enum BattlerId foe, u32 hp, u32 incoming)
 {
     enum HoldEffect effect = gAiLogicData->holdEffects[user];
-    if (effect != HOLD_EFFECT_RESTORE_HP && effect != HOLD_EFFECT_RESTORE_PCT_HP && effect != HOLD_EFFECT_CONFUSE_FLAVOR)
+    if (!HasSingleUseHealingItem(user))
         return 0;
     if (GetConfig(B_HEAL_BLOCKING) >= GEN_5 && gBattleMons[user].volatiles.healBlockTimer)
         return 0;
@@ -3119,6 +3156,8 @@ static u32 SetupItemHealing(enum BattlerId user, enum BattlerId foe, u32 hp, u32
 
     if (hp > threshold)
     {
+        if (!incoming)
+            return 0;
         u32 loss = GetNoOfHitsToKO(incoming, hp - threshold) * incoming;
         if (loss >= hp)
             return 0;

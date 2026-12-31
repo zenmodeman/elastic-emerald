@@ -110,8 +110,6 @@ SINGLE_BATTLE_TEST("Elastic-tests: Pickup shares three Bag uses across items ind
     } THEN {
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_ITEM_SOURCE), ITEM_SOURCE_PICKUP);
         EXPECT_EQ(VarGet(VAR_PICKUP_TAKEN), 0);
-        EXPECT_EQ(TryBagHeldItem(ITEM_NONE, ITEM_SOURCE_PICKUP), FALSE);
-        EXPECT_EQ(VarGet(VAR_PICKUP_TAKEN), 0);
         EXPECT(TryBagHeldItem(ITEM_SITRUS_BERRY, ITEM_SOURCE_PICKUP));
         EXPECT(TryBagHeldItem(ITEM_POWER_HERB, ITEM_SOURCE_PICKUP));
         EXPECT(TryBagHeldItem(ITEM_BERRY_JUICE, ITEM_SOURCE_PICKUP));

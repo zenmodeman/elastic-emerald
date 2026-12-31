@@ -1998,6 +1998,13 @@ static bool32 AI_CanRest(enum BattlerId user, enum Ability ability)
     return canRest;
 }
 
+// The prize multiplier is shared by both sides for the entire battle.
+static bool32 ShouldActivateHappyHour(enum BattlerId user, enum Move move)
+{
+    return IsTrainerBattle() && !gBattleStruct->moneyMultiplierMove
+        && !PartnerMoveIsSameNoTarget(GetPartnerBattler(user), move, gAiLogicData->partnerMove);
+}
+
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
@@ -3614,10 +3621,13 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         if ((gFieldStatuses & STATUS_FIELD_FAIRY_LOCK) || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
             ADJUST_SCORE(-10);
         break;
+    case EFFECT_HAPPY_HOUR:
+        if (ShouldActivateHappyHour(battlerAtk, move))
+            break;
+        [[fallthrough]];
     case EFFECT_DO_NOTHING:
     case EFFECT_HOLD_HANDS:
     case EFFECT_CELEBRATE:
-    case EFFECT_HAPPY_HOUR:
         if (IsConsideringZMove(battlerAtk, battlerDef, move))
             break;
         ADJUST_SCORE(-10);
@@ -5521,8 +5531,9 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         moveEffect = EFFECT_PROTECT;
     }
 
-    // check status move preference
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREFER_STATUS_MOVES && IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
+    // Happy Hour has its own preference below the KO bonus.
+    if (moveEffect != EFFECT_HAPPY_HOUR && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREFER_STATUS_MOVES)
+     && IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
         ADJUST_SCORE(10);
 
     // don't get baited into encore
@@ -5927,10 +5938,15 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_BIG_ROOT)
             ADJUST_SCORE(DECENT_EFFECT);
         break;
+    case EFFECT_HAPPY_HOUR:
+        if (IsConsideringZMove(battlerAtk, battlerDef, move))
+            ADJUST_SCORE(BEST_EFFECT);
+        else if (ShouldActivateHappyHour(battlerAtk, move))
+            ADJUST_SCORE(GOOD_EFFECT); // One point below the ordinary KO bonus.
+        break;
     case EFFECT_DO_NOTHING:
     case EFFECT_HOLD_HANDS:
     case EFFECT_CELEBRATE:
-    case EFFECT_HAPPY_HOUR:
     case EFFECT_LAST_RESORT:
         if (IsConsideringZMove(battlerAtk, battlerDef, move))
             ADJUST_SCORE(BEST_EFFECT);

@@ -1292,7 +1292,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Yawn switching checks the returning Protec
         PLAYER(SPECIES_ZIGZAGOON) { Speed(50); Moves(MOVE_PROTECT, MOVE_BATON_PASS, MOVE_SCRATCH); }
         PLAYER(SPECIES_ZIGZAGOON) { Speed(150); Item(ITEM_EJECT_BUTTON); Moves(MOVE_YAWN, MOVE_SCRATCH); }
         OPPONENT(SPECIES_ZIGZAGOON) { Speed(100); Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_ZIGZAGOON) { Moves(MOVE_HEADBUTT); }
+        OPPONENT(SPECIES_ZIGZAGOON) { Speed(90); Moves(MOVE_HEADBUTT); }
     } WHEN {
         TURN { MOVE(player, MOVE_PROTECT); }
         // Pass after Scratch so the incoming Pokémon keeps its Eject Button until Yawn.

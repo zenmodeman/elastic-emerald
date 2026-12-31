@@ -18,7 +18,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Skitty stays against Surskit when Attract 
             Gender(MON_FEMALE); Ability(ABILITY_CUTE_CHARM); Item(ITEM_ORAN_BERRY);
             Level(9); Speed(16); SpAttack(12); Moves(first, second, third, MOVE_WATER_PULSE);
         }
-        OPPONENT(SPECIES_STUFFUL) { Gender(MON_MALE); Ability(ABILITY_CUTE_CHARM); Level(9); Moves(MOVE_TACKLE); }
+        OPPONENT(SPECIES_STUFFUL) { Gender(MON_MALE); Ability(ABILITY_CUTE_CHARM); Level(9); Speed(15); Moves(MOVE_TACKLE); }
     } WHEN {
         TURN {
             MOVE(player, MOVE_SPLASH);

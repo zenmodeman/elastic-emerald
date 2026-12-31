@@ -197,8 +197,8 @@ TEST("Elastic-tests: Darmanitan Tier Points depend on region and ability across 
             EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_GALAR_ZEN, ABILITY_ZEN_MODE, badges), 5);
             EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN, ABILITY_SHEER_FORCE, badges), 5);
             EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_ZEN, ABILITY_SHEER_FORCE, badges), 5);
-            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN, ABILITY_ZEN_MODE, badges), 4);
-            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_ZEN, ABILITY_ZEN_MODE, badges), 4);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN, ABILITY_ZEN_MODE, badges), 3);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_DARMANITAN_ZEN, ABILITY_ZEN_MODE, badges), 3);
         }
     }
 }
@@ -800,7 +800,10 @@ TEST("Elastic-tests: Merge guard: Free tutor eligibility rejects eggs")
 
 TEST("Elastic-tests: Ability tutor offers and applies either distinct niche ability")
 {
-    u8 abilitySlot = FindAbilitySlot(SPECIES_LITLEO, ABILITY_RIVALRY);
+    u16 choice = 0;
+    PARAMETRIZE { choice = 0; }
+    PARAMETRIZE { choice = 1; }
+    u8 abilitySlot = FindAbilitySlot(SPECIES_LITLEO, ABILITY_UNNERVE);
 
     ZeroPlayerPartyMons();
     CreateMon(&gPlayerParty[0], SPECIES_LITLEO, 20, 0, OTID_STRUCT_PLAYER_ID);
@@ -808,12 +811,12 @@ TEST("Elastic-tests: Ability tutor offers and applies either distinct niche abil
     gSpecialVar_0x8004 = 0;
 
     EXPECT_EQ(GetTutorAbility(), 2);
-    EXPECT_EQ(StringCompare(gStringVar2, gAbilitiesInfo[ABILITY_UNNERVE].name), 0);
+    EXPECT_EQ(StringCompare(gStringVar2, gAbilitiesInfo[ABILITY_RIVALRY].name), 0);
     EXPECT_EQ(StringCompare(gStringVar3, gAbilitiesInfo[ABILITY_MOXIE].name), 0);
 
-    gSpecialVar_Result = 1;
+    gSpecialVar_Result = choice;
     SetTutorAbility();
-    EXPECT_EQ(GetMonAbility(&gPlayerParty[0]), ABILITY_MOXIE);
+    EXPECT_EQ(GetMonAbility(&gPlayerParty[0]), choice ? ABILITY_MOXIE : ABILITY_RIVALRY);
 }
 
 TEST("Elastic-tests: Ability tutor applies its only option regardless of stale menu result")

@@ -294,20 +294,24 @@ static void HandleSetEffectUproar(struct BattleCalcValues *cv, struct SetEffect 
 
 static void HandleSetEffectPayday(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (IsOnPlayerSide(cv->battlerAtk))
-    {
-        u16 payday = gPaydayMoney;
-        gPaydayMoney += (gBattleMons[cv->battlerAtk].level * 5);
-        if (payday > gPaydayMoney)
-            gPaydayMoney = 0xFFFF;
+    if (cv->onlyChecking)
+        return;
 
-        BattleScriptPush(se->script);
-        gBattlescriptCurrInstr = BattleScript_MoveEffectPayDay;
-    }
-    else
+    // Make It Rain and G-Max Gold Rush still pay only the player on victory.
+    bool32 payDay = cv->move == MOVE_PAY_DAY;
+    if (!payDay && !IsOnPlayerSide(cv->battlerAtk))
     {
         gBattlescriptCurrInstr = se->script;
+        return;
     }
+
+    u32 coins = gBattleMons[cv->battlerAtk].level * 5;
+    gPaydayMoney = min(0xFFFF, gPaydayMoney + coins);
+    if (payDay)
+        gBattleStruct->payDayLoss = min(0xFFFF, gBattleStruct->payDayLoss + coins);
+
+    BattleScriptPush(se->script);
+    gBattlescriptCurrInstr = BattleScript_MoveEffectPayDay;
 }
 
 static void SetWrapTurns(enum BattlerId battler, enum HoldEffect holdEffect)
@@ -569,7 +573,7 @@ static void HandleSetEffectHappyHour(struct BattleCalcValues *cv, struct SetEffe
 {
     if (cv->onlyChecking) return;
 
-    if (IsOnPlayerSide(se->effectBattler) && !gBattleStruct->moneyMultiplierMove)
+    if (!gBattleStruct->moneyMultiplierMove)
     {
         gBattleStruct->moneyMultiplier *= 2;
         gBattleStruct->moneyMultiplierMove = 1;

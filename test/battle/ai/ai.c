@@ -764,14 +764,75 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Fake Tears counts surviving Leftovers turn
     }
 }
 
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Stufful compares Berry Juice survival before and after an offensive drop")
+{
+    enum Move move = MOVE_CONFIDE, attack = MOVE_WATER_GUN;
+    enum Item item = ITEM_BERRY_JUICE;
+    u32 power = 100, speed = 100;
+    bool32 stronger = FALSE;
+    // At 17 damage, reaching exactly half restores Stufful to full.
+    PARAMETRIZE { item = ITEM_NONE; stronger = TRUE; }
+    PARAMETRIZE { item = ITEM_BERRY_JUICE; }
+    // With 34 HP + 20, two hits of 26 are survivable but two of 27 are lethal.
+    PARAMETRIZE { power = 155; }
+    PARAMETRIZE { power = 160; stronger = TRUE; }
+    // An unchanged 27 triggers Juice before slower Confide. At 34 damage
+    // only the priority drop can keep the holder alive.
+    PARAMETRIZE { power = 160; speed = 10; stronger = TRUE; }
+    PARAMETRIZE { power = 200; speed = 10; move = MOVE_BABY_DOLL_EYES; attack = MOVE_TACKLE; stronger = TRUE; }
+    PARAMETRIZE { power = 200; speed = 10; }
+    if (stronger)
+        PASSES_RANDOMLY(STAT_CHANGE_BONUS_CHANCE, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        ASSUME(GetMovePower(attack) == 40);
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_PIKACHU) {
+            Gender(MON_MALE); Level(50); Speed(50); MaxHP(180); HP(180); Attack(power); SpAttack(power); Moves(attack, MOVE_SPLASH);
+        }
+        OPPONENT(SPECIES_STUFFUL) {
+            Gender(MON_MALE); Ability(ABILITY_CUTE_CHARM); Speed(speed); MaxHP(34); HP(34);
+            Defense(100); SpDefense(100); Item(item); Moves(move, MOVE_TACKLE);
+        }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, move, AI_SCORE_DEFAULT + (stronger ? DECENT_EFFECT : WEAK_EFFECT));
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Elastic-tests: Confide can preserve a Figy Berry activation beyond the first two hits")
+{
+    enum Item item;
+    PARAMETRIZE { item = ITEM_NONE; }
+    PARAMETRIZE { item = ITEM_FIGY_BERRY; }
+    if (item == ITEM_FIGY_BERRY)
+        PASSES_RANDOMLY(STAT_CHANGE_BONUS_CHANCE, 100, RNG_AI_STAT_CHANGE);
+    GIVEN {
+        // 22 damage skips the quarter-HP threshold. At 15, hit three
+        // leaves exactly 15 HP and the Berry restores 24 HP.
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_PIKACHU) { Gender(MON_MALE); Level(50); Speed(50); MaxHP(180); HP(180); SpAttack(130); Moves(MOVE_WATER_GUN, MOVE_SPLASH); }
+        OPPONENT(SPECIES_STUFFUL) {
+            Gender(MON_MALE); Ability(ABILITY_CUTE_CHARM); Speed(100); MaxHP(60); HP(60);
+            SpDefense(100); Item(item); Moves(MOVE_CONFIDE, MOVE_TACKLE);
+        }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SPLASH);
+            SCORE_EQ_VAL(opponent, MOVE_CONFIDE, AI_SCORE_DEFAULT + (item == ITEM_FIGY_BERRY ? DECENT_EFFECT : WEAK_EFFECT));
+        }
+    }
+}
+
 AI_SINGLE_BATTLE_TEST("Elastic-tests: Recovery that already prevents a two-hit KO removes the stronger Growl incentive")
 {
     enum Item item;
     PARAMETRIZE { item = ITEM_LEFTOVERS; }
     PARAMETRIZE { item = ITEM_SHELL_BELL; }
     GIVEN {
-        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE);
-        PLAYER(SPECIES_RATTATA) { Level(50); Speed(50); Attack(100); MaxHP(180); HP(180); Moves(MOVE_TACKLE, MOVE_SPLASH); }
+        AI_FLAGS(AI_FLAG_CHECK_VIABILITY | AI_FLAG_MOVE_OMNISCIENCE | AI_FLAG_ABILITY_OMNISCIENCE);
+        PLAYER(SPECIES_RATTATA) { Ability(ABILITY_RUN_AWAY); Level(50); Speed(50); Attack(100); MaxHP(180); HP(180); Moves(MOVE_TACKLE, MOVE_SPLASH); }
         OPPONENT(SPECIES_WOBBUFFET) { Level(50); Speed(100); Defense(100); MaxHP(160); HP(48); Item(item); Moves(MOVE_GROWL, MOVE_SEISMIC_TOSS); }
     } WHEN {
         TURN {

@@ -336,7 +336,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Gem boosted Damage calculation")
     PARAMETRIZE { expectedDamage = 231; }
 #endif
     GIVEN {
-        PLAYER(SPECIES_MAKUHITA) { Item(ITEM_FIGHTING_GEM); }
+        PLAYER(SPECIES_MAKUHITA) { Attack(129); Item(ITEM_FIGHTING_GEM); }
         OPPONENT(SPECIES_MAKUHITA) { MaxHP(999); HP(999); Defense(67); }
     } WHEN {
         TURN {

@@ -6,15 +6,23 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
-- **Commit # pending** Gave singles setup a chance to benefit from one attack lost to infatuation or confusion.
+- **Commit # pending** Updated Elastic test fixtures for current tutor, trade and Tier Points rules and stabilized battle damage, AI and Speed scenarios.
+
+- **Commit # pending** Restored Pay Day coins from both sides to the winner and included them in whiteout losses before Happy Hour and the wallet cap.
+
+- **Commit # pending** Trainers favor Happy Hour below a KO. Either side can double prize money and whiteout losses once per battle.
+
+- **Commit # pending** Counted single-use healing when scoring offensive stat drops and fixed half-HP Berry Juice activation in switch-in estimates.
+
+- **Commit # 5a33c972e7** Gave singles setup a chance to benefit from one attack lost to infatuation or confusion.
 
 - **Commit # pending** Repaired malformed Elastic tutor JSON blocking learnset regeneration.
 
-- **Commit # pending** Accounted for Leftovers and Shell Bell timing when scoring setup and offensive stat drops.
+- **Commit # 5a33c972e7** Accounted for Leftovers and Shell Bell timing when scoring setup and offensive stat drops.
 
-- **Commit # pending** Matched Ayumu’s Skitty and Stufful to their documented IVs and held items.
+- **Commit # 5a33c972e7** Matched Ayumu’s Skitty and Stufful to their documented IVs and held items.
 
-- **Commit # pending** Prevented insufficient-damage switches when status utility or an effective setup move can justify staying in.
+- **Commit # 5a33c972e7** Prevented insufficient-damage switches when status utility or an effective setup move can justify staying in.
 
 - **Commit # pending** Shared AI Dmg across both battle menus and condensed ability columns when fewer than two options affect the ranges.
 

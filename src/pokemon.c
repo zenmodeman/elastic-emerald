@@ -82,6 +82,7 @@
 #if TESTING
 const u32 gTechTutorAlwaysCount = ARRAY_COUNT(gTechTutorAlways);
 const u32 gTechTutor1BadgeCount = ARRAY_COUNT(gTechTutor1Badge);
+const u32 gTechTutor3BadgeCount = ARRAY_COUNT(gTechTutor3Badge);
 #endif
 extern enum Item gSpecialVar_ItemId;
 

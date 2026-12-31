@@ -453,7 +453,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 501-600")
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
+AI_DOUBLE_BATTLE_TEST("Elastic-tests: AI values moves above Splash, 601-700")
 {
     enum Move moveStart = 600;
     enum Move moveCap = 700;
@@ -488,6 +488,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
         case EFFECT_AURORA_VEIL:
 
         // tests exist elsewhere
+        case EFFECT_HAPPY_HOUR: // Both partners carry the candidate here. Tested with coordinated choices.
         case EFFECT_STAT_CHANGE:
         case EFFECT_STUFF_CHEEKS:
         case EFFECT_GEOMANCY:
@@ -517,7 +518,6 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
         case EFFECT_DO_NOTHING:
         case EFFECT_HOLD_HANDS:
         case EFFECT_CELEBRATE:
-        case EFFECT_HAPPY_HOUR:
         case EFFECT_STAT_CHANGE_MAGNETIC:
             TURN { SCORE_LT_VAL(opponentLeft, move, AI_SCORE_DEFAULT, target: playerLeft); }
             break;

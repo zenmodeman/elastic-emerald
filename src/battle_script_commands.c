@@ -3632,6 +3632,13 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
                                       gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS);
 }
 
+u32 CalculateWhiteoutLoss(u32 baseLoss, u32 payDay, u32 wallet, bool32 happyHour)
+{
+    // The player's Amulet Coin increases winnings only.
+    u32 total = baseLoss + payDay;
+    return min(wallet, happyHour ? 2 * total : total);
+}
+
 static void Cmd_getmoneyreward(void)
 {
     CMD_ARGS();
@@ -3670,12 +3677,12 @@ static void Cmd_getmoneyreward(void)
             }
             money = sWhiteOutBadgeMoney[count] * sPartyLevel;
         }
-        if (!IsEnoughMoney(&gSaveBlock1Ptr->money, money))
-            money = GetMoney(&gSaveBlock1Ptr->money);
+        money = CalculateWhiteoutLoss(money, gBattleStruct->payDayLoss, GetMoney(&gSaveBlock1Ptr->money),
+                                      gBattleStruct->moneyMultiplierMove);
         RemoveMoney(&gSaveBlock1Ptr->money, money);
     }
 
-    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 5, money);
+    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, money);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -4839,7 +4846,7 @@ static void Cmd_givepaydaymoney(void)
         u32 bonusMoney = gPaydayMoney * gBattleStruct->moneyMultiplier;
         AddMoney(&gSaveBlock1Ptr->money, bonusMoney);
 
-        PREPARE_HWORD_NUMBER_BUFFER(gBattleTextBuff1, 5, bonusMoney)
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, bonusMoney);
 
         BattleScriptPush(cmd->nextInstr);
         gBattlescriptCurrInstr = BattleScript_PrintPayDayMoneyString;

@@ -5,6 +5,7 @@
 #include "event_scripts.h"
 #include "test/test.h"
 
+extern u32 CalculateWhiteoutLoss(u32 baseLoss, u32 payDay, u32 wallet, bool32 happyHour);
 extern u32 CalculateTrainerPartyMoney(const struct Trainer *trainer, u32 multiplier, bool32 isDoubleBattle, bool32 hasTwoOpponents);
 
 extern bool32 Test_ShouldContinueAfterTrainerLoss(void);
@@ -80,4 +81,20 @@ TEST("Elastic-tests: trainer prize money doubles for one double-battle opponent 
     EXPECT_EQ(CalculateTrainerPartyMoney(&trainer, 1, TRUE, FALSE), 2 * singlesMoney);
     EXPECT_EQ(CalculateTrainerPartyMoney(&trainer, 1, TRUE, TRUE), singlesMoney);
     EXPECT_EQ(CalculateTrainerPartyMoney(&trainer, 3, FALSE, FALSE), 3 * singlesMoney);
+}
+
+TEST("Elastic-tests: Happy Hour doubles the normal whiteout loss up to the available balance")
+{
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 0, 500, FALSE), 80);
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 0, 500, TRUE), 160);
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 0, 100, TRUE), 100);
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 0, 0, TRUE), 0);
+}
+
+TEST("Elastic-tests: Pay Day adds coins before Happy Hour doubles the whiteout loss and the wallet caps it")
+{
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 40, 500, FALSE), 120);
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 40, 500, TRUE), 240);
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 40, 190, TRUE), 190);
+    EXPECT_EQ(CalculateWhiteoutLoss(80, 65535, 500000, TRUE), 131230);
 }

@@ -1776,7 +1776,7 @@ static u32 GetSwitchinSingleUseItemHealing(enum BattlerId battler, enum BattlerI
     switch (GetItemHoldEffect(aiItem))
     {
     case HOLD_EFFECT_RESTORE_HP:
-        if (currentHP < maxHP / 2)
+        if (currentHP <= maxHP / 2)
             itemHeal = GetItemHoldEffectParam(aiItem);
         break;
     case HOLD_EFFECT_RESTORE_PCT_HP:

@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Elastic-tests: Cheer survives Court Change and switching, ex
 
     GIVEN {
         PLAYER(SPECIES_PLUSLE) { Speed(100); }
-        PLAYER(SPECIES_MINUN);
+        PLAYER(SPECIES_MINUN) { Speed(90); }
         OPPONENT(SPECIES_ZIGZAGOON) { MaxHP(1000); HP(1000); Speed(10); }
     } WHEN {
         TURN { MOVE(player, cheer ? MOVE_CHEER : MOVE_CELEBRATE); }
@@ -35,8 +35,8 @@ DOUBLE_BATTLE_TEST("Elastic-tests: Cheer cannot be replaced by a second setter")
     GIVEN {
         PLAYER(SPECIES_PLUSLE) { Speed(100); }
         PLAYER(SPECIES_MINUN) { Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_CHEER); MOVE(playerRight, MOVE_CHEER); }
     } SCENE {

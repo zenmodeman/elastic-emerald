@@ -2,11 +2,15 @@
 
 ## Documentation status
 
-- **Commit # pending (infatuation and confusion)** — Singles setup scoring can credit one missed attack when the foe is already infatuated or confused.
+- **Commit # pending (Happy Hour)** — In trainer battles ordinary Happy Hour earns +3 before activation, below either +4 KO bonus. It skips the generic status preference. Bad-move scoring penalizes repeats and a coordinated partner’s duplicate by 10. Z-Happy Hour retains its separate setup value. Either side activates the shared multiplier once. Only the move doubles whiteout losses, capped at the current balance.
 
-- **Commit # pending (recurring recovery)** — Setup and offensive-drop scoring compare Leftovers and Shell Bell healing on the direct and setup paths.
+- **Commit # pending (single-use healing)** — Offensive drops compare survival on both paths with one healing item activation. Switch-in estimates allow fixed healing at exactly half HP.
 
-- **Commit # pending (stalled switching)** — Useful status moves and setups that break the damage wall cancel insufficient-damage switches.
+- **Commit # 5a33c972e7 (infatuation and confusion)** — Singles setup scoring can credit one missed attack when the foe is already infatuated or confused.
+
+- **Commit # 5a33c972e7 (recurring recovery)** — Setup and offensive-drop scoring compare Leftovers and Shell Bell healing on the direct and setup paths.
+
+- **Commit # 5a33c972e7 (stalled switching)** — Useful status moves and setups that break the damage wall cancel insufficient-damage switches.
 
 - **Commit # c16ea6f08b (Fake Tears and Cute Charm)** — Setup accounts for single-use healing. First Fake Tears can earn credit for partial progress. Ayumu’s two movesets favor Attract and useful enhanced drops.
 
@@ -396,6 +400,8 @@ Key commits: `6e5f7576f7`, `08b7585ba5`, `7ee8501957`.
 Damage setup projects one use of a fixed, percentage or flavor healing item at the first surviving threshold crossing. Use the enabled hold effect, modeled berry blockers, Gluttony, Ripen, Heal Block, Honey’s threshold and missing HP. The baseline assumes repeated incoming hits.
 
 In singles, after at least two projected actions, pure damage setup that falls one action short of a faster KO can earn +1. A first Fake Tears can also earn credit if one more action makes its damage exceed direct attacks, or qualify for the usual stronger roll if it already improves progress and the extra action enables a win. Compare both paths with the extra action. Roll once for the foe’s current infatuation (50%) and visible confusion (configured 33% or 50%, without reading the hidden remaining duration), combining independent chances and rounding to the nearest percent. No self-hit damage or repeated missed turns are assumed.
+
+For Attack and Special Attack drops, compare hits to KO with and without the drop, applying single-use healing separately on each path. Use predicted priority and take one unchanged hit first when moving second. A stronger bonus applies when the drop extends survival against a one- or two-hit KO, or unlocks otherwise skipped healing that buys another hit. Berry Juice is medicine. It restores up to 20 HP at or below half HP and ignores berry-specific restrictions and multipliers.
 
 For Leftovers and Shell Bell, compare acting immediately with the setup sequence in Speed order. Leftovers heals after surviving the turn. Shell Bell uses the item divisor and damage capped at the target’s remaining HP, with no healing for a pure status turn. Respect Heal Block and maximum HP. Count through the projected finish plus one spare action. Attack and Special Attack drops use the same timing for the faster user’s two-hit survival check, including any damage on the drop itself.
 

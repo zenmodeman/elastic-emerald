@@ -85,6 +85,8 @@ Schoolkid Jimmy gains two levels after the Petalburg Woods grunt (cap 13) and tw
 
 ## Rewards and flags
 
+For trainer prize calculations, count five times the user's level for each successful Pay Day from either side. Happy Hour doubles the prize and coins once. On a whiteout, add Pay Day coins to the normal penalty before applying Happy Hour and the wallet cap. Amulet Coin only multiplies winnings. Make It Rain and G-Max Gold Rush share the coin handler but do not contribute to whiteout losses.
+
 - Each ordinary trainer ID reserves one defeat-flag bit in SaveBlock1. Emerald reserves 1,120 IDs through `MAX_TRAINERS_COUNT_EMERALD`. Increasing the reserve shifts system and daily flag IDs and the synthetic partner ID base. Version the save layout when changing it.
 
 - Do not allocate a permanent flag solely to remember a route-boss reward when the trainer-defeated flag already makes the battle and reward one-shot.

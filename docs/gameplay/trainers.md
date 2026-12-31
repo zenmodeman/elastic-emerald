@@ -284,13 +284,13 @@ Entrainment:
   - Water Pulse
   - Attract
 
-**Stufful** @ Shell Bell
+**Stufful** @ Berry Juice
 - **Gender:** Male
 - **Ability:** Cute Charm
 - **Level:** 9
 - **EVs:** 12 Def / 12 SpD / 12 Spe
 - **Nature:** Impish
-- **IVs:** 27 HP / 14 Atk / 21 Def / 17 SpA / 30 SpD / 11 Spe
+- **IVs:** 27 HP / 14 Atk / 21 Def / 17 SpA / 30 SpD / 13 Spe
 - **Moves:**
   - Attract
   - Baby-Doll Eyes

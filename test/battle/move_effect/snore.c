@@ -6,15 +6,20 @@ ASSUMPTIONS
     ASSUME(GetMoveEffect(MOVE_SNORE) == EFFECT_SNORE);
 }
 
-SINGLE_BATTLE_TEST("Elastic-tests: Snorlax deals one and a half times damage with Snore")
+SINGLE_BATTLE_TEST("Elastic-tests: Snorlax deals one and a half times damage with Snore", s16 damage)
 {
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_ZIGZAGOON; }
+    PARAMETRIZE { species = SPECIES_SNORLAX; }
     GIVEN {
-        PLAYER(SPECIES_SNORLAX) { Status1(STATUS1_SLEEP); Attack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(100); }
+        PLAYER(species) { Status1(STATUS1_SLEEP); Level(50); SpAttack(100); Ability(ABILITY_TELEPATHY); }
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); SpDefense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_SNORE); }
     } SCENE {
-        HP_BAR(opponent, damage: 90);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[1].damage);
     }
 }
 

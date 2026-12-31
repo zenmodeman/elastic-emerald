@@ -6,7 +6,7 @@ AI_SINGLE_BATTLE_TEST("Elastic-tests: Defensive Rage assumes contact until a thr
 {
     GIVEN {
         AI_FLAGS(AI_FLAG_BASIC_TRAINER | AI_FLAG_ASSUME_STAB);
-        PLAYER(SPECIES_SUDOWOODO) { Level(50); Attack(100); Speed(10); Moves(MOVE_ROCK_THROW); }
+        PLAYER(SPECIES_SUDOWOODO) { Level(50); Attack(100); Speed(10); MaxHP(900); HP(900); Moves(MOVE_ROCK_THROW); }
         PLAYER(SPECIES_WOBBUFFET) { Speed(20); }
         OPPONENT(SPECIES_TANGELA) {
             MaxHP(116); HP(116); Defense(100); Speed(100); Item(ITEM_ROCKY_HELMET);
