@@ -38,7 +38,7 @@ As listed below, some Pokemon can only Tera based on ability.
 - Tera Ice:
 	- Main: Ninjask, Wormadam-Trash
 - Tera Normal:
-	- Main: {Armaldo, Anorith} 
+	- Main: {Armaldo, Anorith}, Dustox
 - Tera Poison:
 	- Main: Accelgor, {Ariados, Spinarak}, {Galvantula, Joltik}
 	- Other: {Kakuna, Weedle}, Cascoon
@@ -652,7 +652,7 @@ As listed below, some Pokemon can only Tera based on ability.
 - Tera Ice
 	- Main: {Overqwil, Qwilfish-Hisui}
 - Tera Normal
-	- Main: Toxtricity
+	- Main: Toxtricity, Dustox
 - Tera Poison
 	- Main: {Ariados, Spinarak}, Qwilfish
 	- Other: {Kakuna, Weedle}, {Gloom, Oddish}, Salandit
