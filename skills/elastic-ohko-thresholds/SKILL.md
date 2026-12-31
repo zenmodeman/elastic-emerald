@@ -7,7 +7,11 @@ description: Build or run a programmatic, source-backed Pokémon damage and mini
 
 ## Repository tool
 
-Run `python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking` from the repository root. See the [helper guide](../../tools/elastic_emerald_helpers/README.md#ohko-thresholds) for filters, setup and limitations. Inspect JSON exclusions and ability choices before making claims. Use separate invocations for distinct move sets. Use the [matchup skill](../elastic-matchup-analysis/SKILL.md) for turn order, survival and sequence guarantees.
+Run `python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking` from the repository root. Default and filename-only output stems write to `tools/elastic_emerald_helpers/ohko_results/`; stems with an explicit directory use that location. See the [helper guide](../../tools/elastic_emerald_helpers/README.md#ohko-thresholds) for filters, setup and limitations. Inspect JSON exclusions and ability choices before making claims. Use separate invocations for distinct move sets. Use the [matchup skill](../elastic-matchup-analysis/SKILL.md) for turn order, survival and sequence guarantees.
+
+For an interactive subset, run `python3 tools/elastic_emerald_helpers/interactive_analyze_ohko.py`. Its nature selections filter existing per-stat report labels rather than modeling full nature builds; `all` abilities means the form's modeled abilities, excluding the optional no-ability benchmark.
+
+Body Press uses Impish (+Def) and Lonely (-Def) for its positive and negative Defense scenarios. Use `--nature-labels` to filter these labels in the regular CLI, or select them in the interactive helper.
 
 Use `--stats vanilla` for Expansion base stats on both sides. The default is `--stats elastic`. Keep other Elastic mechanics and the synthetic ladder fixed. Check `metadata.stats` when comparing results. Tag base stat changes with `ELASTIC_STAT(elastic, vanilla)` in the species headers and preserve Expansion generation predicates in the second argument. The game defaults to `P_ELASTIC_STATS TRUE` in `include/config/pokemon.h`.
 

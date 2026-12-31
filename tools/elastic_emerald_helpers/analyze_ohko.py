@@ -25,10 +25,12 @@ Reading a base stat comparison
   new minimum IVs. Use --moves to isolate one move. The --ivs filter
   selects gains while minimum requirements always use the full IV range.
 
-  --output fox writes fox.md and fox.json in the current directory.
+  --output fox writes fox.md and fox.json in the ohko_results directory.
+  Supply a path with a directory to write elsewhere.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -45,12 +47,14 @@ else:
     from analyze_stab_walls import ROOT, load_chart, preprocess, species_entries
 
 DATA = ROOT / "src/data"
+OUTPUT_DIR = Path(__file__).resolve().parent / "ohko_results"
 NATURE_PERCENT = {"positive": 110, "neutral": 100, "negative": 90}
 NATURE_NAMES = {
     "Attack": {"positive": "Adamant", "negative": "Modest"},
     "SpAttack": {"positive": "Modest", "negative": "Adamant"},
     "Defense": {"positive": "Impish", "negative": "Lonely"},
 }
+NATURE_LABELS = sorted({"Neutral"} | {name for names in NATURE_NAMES.values() for name in names.values()})
 PROFILES = {
     "evless": (0, 0, 0), "competitive": (252, 4, 0), "moderate": (252, 128, 0),
     "hp": (252, 252, 0), "full": (252, 252, 252),
@@ -97,6 +101,12 @@ INTIMIDATE STURDY PRESSURE INNER_FOCUS IMMUNITY THICK_FAT WATER_ABSORB
 
 def profile_label(profile):
     return "No bulk Investment" if profile == "competitive" else profile.title()
+
+
+def nature_effects(args, offense):
+    labels = getattr(args, "nature_labels", None)
+    return [effect for effect in args.natures
+            if labels is None or NATURE_NAMES[offense].get(effect, "Neutral") in labels]
 
 
 def label(key):
@@ -505,7 +515,7 @@ def scenarios(args, attacker, move, ability, items, defenders, mono, dual):
                     actual[name] = mon
             if factor == 1 and not (stab or args.neutral or actual or (args.moves and 2 not in mono.values())):
                 continue
-            for profile, nature, iv, item in product(args.profiles, args.natures, args.ivs, loadouts):
+            for profile, nature, iv, item in product(args.profiles, nature_effects(args, offense), args.ivs, loadouts):
                 if item == "belt" and factor < 2:
                     continue
                 ev, hp_ev, def_ev = PROFILES[profile]
@@ -725,6 +735,9 @@ def required_stat(hp, defense, level, factor, power, attack_mod, stab_mod, final
 
 def real_matchups(args, attacker, move, ability, items, cases):
     offense, defense, stab, loadouts = attack_setup(args, attacker, move, ability, items, cases)
+    natures = nature_effects(args, offense)
+    if not natures:
+        return
     if "belt" in loadouts:
         _, accurate = loadouts["belt"]
         if not any(factor >= 2 and (accurate is None or i in accurate)
@@ -779,7 +792,7 @@ def real_matchups(args, attacker, move, ability, items, cases):
             all_cases.sort()
             any_case.sort()
             results = []
-            for nature, iv in product(args.natures, args.ivs):
+            for nature, iv in product(natures, args.ivs):
                 attack = stat(attacker[offense], iv, ev, args.level, nature)
                 count = bisect_right(all_cases, attack, key=lambda entry: entry[0])
                 result = dict(nature=NATURE_NAMES[offense].get(nature, "Neutral"), nature_effect=nature,
@@ -911,7 +924,7 @@ def gain_report(args, prefix, meta, report, attacker, items, cases):
     tested = sorted(set(args.ivs))
     for (profile, ability, item), attacks in options.items():
         ev = PROFILES[profile][0]
-        for effect in args.natures:
+        for effect in nature_effects(args, offense):
             nature = NATURE_NAMES[offense].get(effect, "Neutral")
             baseline = [stat(before, iv, ev, args.level, effect) for iv in range(32)]
             boosted = [stat(after, iv, ev, args.level, effect) for iv in range(32)]
@@ -1238,6 +1251,16 @@ def target_bullet(subject, hit):
             f"({hit['minimum']}–{hit['maximum']} damage vs {hit['hp']} HP).")
 
 
+def output_prefix(output, default):
+    prefix = Path(output or default)
+    if prefix.suffix:
+        raise ValueError("--output must be a path stem without an extension")
+    if output is None or not os.path.dirname(str(output)):
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        prefix = OUTPUT_DIR / prefix
+    return prefix
+
+
 def run(args):
     config = preprocess("""#include "config/item.h"
 #if P_LVL_UP_LEARNSETS < GEN_9 || B_KNOCK_OFF_DMG < GEN_6 || B_BURN_FACADE_DMG < GEN_6 || I_TYPE_BOOST_POWER < GEN_4
@@ -1260,10 +1283,13 @@ snow
     abilities = attacker["abilities"]
     available = learnset(body, args.cutoff)
     selected = sorted({resolve(m, available) for m in args.moves} if args.moves else available)
-    if args.ability:
+    selected_abilities = getattr(args, "abilities", None)
+    if selected_abilities is not None:
+        abilities = list(dict.fromkeys(resolve(a, abilities + ["NONE"]) for a in selected_abilities))
+    elif args.ability:
         abilities = [resolve(args.ability, abilities + ["NONE"])]
     skipped = sorted(set(abilities) - ABILITIES)
-    if args.ability and skipped:
+    if (args.ability or selected_abilities is not None) and skipped:
         raise ValueError(f"Unsupported ability {skipped[0]}. Use --ability none for a benchmark.")
     abilities = sorted(set(abilities) & ABILITIES) or ["NONE"]
     defenders = {k: m for k, m in mons.items() if (args.pre_evos or not m["evolves"])
@@ -1321,6 +1347,8 @@ snow
     meta = dict(species=name, stats=args.stats, equivalent_forms=equivalent, minimum_speed=args.min_speed, bulk_rungs=BULK_RUNGS, revision=revision, command=sys.argv, assumptions=assumptions,
                 attacker={k: v for k, v in attacker.items() if k != "body"},
                 moves=moves, excluded=excluded, skipped_abilities=skipped, abilities=abilities)
+    if getattr(args, "nature_labels", None) is not None:
+        meta["nature_labels"] = args.nature_labels
     ai_note = "" if args.base_increase else " Hidden STAB can inform AI damage estimates before reveal."
     report = [f"# {label(name)} OHKO thresholds · Level {args.level} · {args.stats.title()} base stats\n",
               f"Minimum noncritical rolls against full-HP targets. {accuracy_note}{ai_note}\n"]
@@ -1345,9 +1373,7 @@ snow
     if args.no_pre_status:
         report.append("Pre-battle status is excluded.\n")
     count = 0
-    prefix = args.output or Path(name.lower() + "_ohko")
-    if prefix.suffix:
-        raise ValueError("--output must be a path stem without an extension")
+    prefix = output_prefix(args.output, name.lower() + "_ohko")
     if not args.rungs:
         meta.pop("bulk_rungs")
         return real_report(args, prefix, meta, report, attacker, defenders, items)
@@ -1390,7 +1416,7 @@ snow
     print(f"Wrote {count} scenarios to {prefix.with_suffix('.json')} and {prefix.with_suffix('.md')}")
 
 
-if __name__ == "__main__":
+def make_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("species", help="Attacking species or form, e.g. Slaking or DelphoxMega")
     parser.add_argument("--base-increase", nargs=2, metavar=("STAT", "POINTS"),
@@ -1405,6 +1431,8 @@ if __name__ == "__main__":
                         help="Restrict the attacking stat IVs (default: every IV from 0 to 31)")
     parser.add_argument("--natures", nargs="+", choices=NATURE_PERCENT, default=list(NATURE_PERCENT),
                         help="Nature effects on the stat used by each attack (default: all three)")
+    parser.add_argument("--nature-labels", nargs="+", type=str.title, choices=NATURE_LABELS,
+                        help="Filter report labels, including Impish (+Def) and Lonely (-Def) for Body Press")
     parser.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES),
                         help="EV profiles to test (competitive = No bulk Investment, 4 HP and 0 defensive EVs)")
     items = [kind for step in ITEM_STEPS for kind in step]
@@ -1415,7 +1443,12 @@ if __name__ == "__main__":
     parser.add_argument("--no-pre-status", action="store_true", help="Exclude variants requiring status before battle")
     parser.add_argument("--pre-evos", action="store_true", help="Include unevolved targets")
     parser.add_argument("--neutral", action="store_true", help="In --rungs mode, include neutral non-STAB")
-    parser.add_argument("--output", type=Path, help="Output path stem for JSON and Markdown")
+    parser.add_argument("--output", help="Output stem; filename-only stems use ohko_results")
+    return parser
+
+
+if __name__ == "__main__":
+    parser = make_parser()
     try:
         args = parser.parse_args()
         if args.base_increase:

@@ -6,8 +6,90 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from . import analyze_ohko as ohko
+from . import interactive_analyze_ohko as interactive
+
+
+class OutputPathTests(unittest.TestCase):
+    def test_output_paths(self):
+        """Elastic-tests: Default and named reports use the results directory unless a path is supplied."""
+        with tempfile.TemporaryDirectory() as directory:
+            results = Path(directory) / "ohko_results"
+            with patch.object(ohko, "OUTPUT_DIR", results):
+                self.assertEqual(ohko.output_prefix(None, "slaking_ohko"), results / "slaking_ohko")
+                self.assertTrue(results.is_dir())
+                self.assertEqual(ohko.output_prefix(Path("fox"), "unused"), results / "fox")
+                self.assertEqual(ohko.output_prefix("./report", "unused"), Path("report"))
+                custom = Path(directory) / "custom" / "report"
+                self.assertEqual(ohko.output_prefix(custom, "unused"), custom)
+                self.assertFalse(custom.parent.exists())
+                with self.assertRaises(ValueError):
+                    ohko.output_prefix(Path("report.json"), "unused")
+
+
+class InteractiveTests(unittest.TestCase):
+    def test_choices_retry_and_all(self):
+        """Elastic-tests: Invalid selections are retried and all uses the available configuration."""
+        choices = {key: ohko.profile_label(key) for key in ohko.PROFILES}
+        with patch("builtins.input", side_effect=["not a profile", "all"]):
+            self.assertEqual(interactive.choose_many("Profiles", choices), list(ohko.PROFILES))
+
+    def test_body_press_nature_choices(self):
+        """Elastic-tests: Body Press offers and accepts both Defense nature shortcuts."""
+        ability = next(iter(ohko.ABILITIES - {"NONE"}))
+        mons = {"ATTACKER": dict(body="attacker", abilities=[ability], evolves=False)}
+        move = dict(name="Body Press", category="PHYSICAL", effect="BODY_PRESS")
+        answers = ["", "attacker", "", "", "", "", "+Def, -Def", "", "31",
+                   "none", "real", "no", "yes", ""]
+        with (patch("builtins.input", side_effect=answers),
+              patch("builtins.print") as printed,
+              patch.object(ohko, "species_data", return_value=mons),
+              patch.object(ohko, "learnset", return_value={"BODY_PRESS"}),
+              patch.object(ohko, "records", return_value={}),
+              patch.object(ohko, "parse_move", return_value=move),
+              patch.object(ohko, "run") as run):
+            interactive.main()
+        self.assertEqual(run.call_args.args[0].nature_labels, ["Impish", "Lonely"])
+        lines = [str(call.args[0]) for call in printed.call_args_list if call.args]
+        self.assertTrue(any("Impish (+Def)" in line for line in lines))
+        self.assertTrue(any("Lonely (-Def)" in line for line in lines))
+
+    def test_interactive_selections(self):
+        """Elastic-tests: Multiple selected options reach the analyzer without adding unselected choices."""
+        abilities = sorted(ohko.ABILITIES - {"NONE"})[:3]
+        profiles = list(ohko.PROFILES)
+        items = [item for step in ohko.ITEM_STEPS for item in step]
+        nature = ohko.NATURE_NAMES["Attack"]["positive"]
+        moves = {
+            "FIRST_MOVE": dict(name="First Move", category="PHYSICAL", effect="HIT"),
+            "SECOND_MOVE": dict(name="Second Move", category="SPECIAL", effect="HIT"),
+        }
+        mons = {
+            "ATTACKER": dict(body="attacker", abilities=abilities, evolves=False),
+            "TARGET": dict(body="target", abilities=[], evolves=False),
+        }
+        answers = ["", "attacker", "", "", "First Move, Second Move",
+                   f"{abilities[0]}, {abilities[1]}", nature, f"{profiles[0]}, {profiles[-1]}",
+                   "0, 31", f"{items[0]}, {items[-1]}", "focused", "no", "target", "no", "report"]
+        with (patch("builtins.input", side_effect=answers),
+              patch.object(ohko, "species_data", return_value=mons),
+              patch.object(ohko, "learnset", return_value=set(moves)),
+              patch.object(ohko, "records", return_value={}),
+              patch.object(ohko, "parse_move", side_effect=lambda key, body: moves[key]),
+              patch.object(ohko, "run") as run):
+            interactive.main()
+        args = run.call_args.args[0]
+        self.assertEqual(args.moves, list(moves))
+        self.assertEqual(args.abilities, abilities[:2])
+        self.assertEqual(args.nature_labels, [nature])
+        self.assertEqual(args.profiles, [profiles[0], profiles[-1]])
+        self.assertEqual(args.ivs, [0, 31])
+        self.assertEqual(args.items, [items[0], items[-1]])
+        self.assertEqual(args.defenders, ["TARGET"])
+        self.assertTrue(args.no_pre_status)
+        self.assertEqual(args.output, "report")
 
 
 class ThresholdTests(unittest.TestCase):
@@ -141,6 +223,58 @@ class ThresholdTests(unittest.TestCase):
             for nature in expected:
                 heading = "Neutral Nature" if nature == "Neutral" else nature
                 self.assertIn(f"### {category.title()} attacks · {heading} ·", report)
+
+    def test_interactive_report_subset(self):
+        """Elastic-tests: Real and rung reports retain only the selected nature and abilities."""
+        abilities = [ability for ability in self.mons["SLAKING"]["abilities"] if ability in ohko.ABILITIES]
+        abilities.append("NONE")
+        nature = ohko.NATURE_NAMES["Attack"]["positive"]
+        with tempfile.TemporaryDirectory() as directory:
+            for mode in ("real", "rungs"):
+                with self.subTest(mode=mode):
+                    stem = Path(directory) / mode
+                    command = ["Slaking", "--moves", "Double-Edge", "--ivs", "31",
+                               "--profiles", "evless", "--items", "none", "--output", str(stem)]
+                    command += ["--rungs"] if mode == "rungs" else ["--defenders", "Slaking"]
+                    args = ohko.make_parser().parse_args(command)
+                    args.abilities = abilities
+                    args.nature_labels = [nature]
+                    ohko.run(args)
+                    data = json.loads(stem.with_suffix(".json").read_text())
+                    self.assertEqual(set(data["metadata"]["abilities"]), set(abilities))
+                    self.assertEqual(data["metadata"]["nature_labels"], [nature])
+                    self.assertTrue(data["scenarios"])
+                    for row in data["scenarios"]:
+                        self.assertIn(row["ability"], abilities)
+                        results = [row] if mode == "rungs" else row["results"]
+                        self.assertTrue(results)
+                        self.assertEqual({result["nature"] for result in results}, {nature})
+
+    def test_body_press_nature_labels(self):
+        """Elastic-tests: Named Defense labels filter Body Press in real and rung reports."""
+        base = self.mons["SLAKING"]["Defense"] + 20
+        expected = {"Impish": base * 110 // 100, "Lonely": base * 90 // 100}
+        with tempfile.TemporaryDirectory() as directory:
+            for mode in ("real", "rungs"):
+                with self.subTest(mode=mode):
+                    stem = Path(directory) / mode
+                    command = ["Slaking", "--moves", "Body Press", "Double-Edge", "--ivs", "31",
+                               "--profiles", "evless", "--items", "none", "--ability", "none",
+                               "--nature-labels", "impish", "lonely", "--output", str(stem)]
+                    command += ["--rungs"] if mode == "rungs" else ["--defenders", "Slaking"]
+                    args = ohko.make_parser().parse_args(command)
+                    ohko.run(args)
+                    data = json.loads(stem.with_suffix(".json").read_text())
+                    self.assertTrue(data["scenarios"])
+                    actual = {}
+                    for row in data["scenarios"]:
+                        self.assertEqual(row["move"], "BODY_PRESS")
+                        self.assertEqual(row["offense"], "Defense")
+                        for result in [row] if mode == "rungs" else row["results"]:
+                            actual[result["nature"]] = result["attack"]
+                    self.assertEqual(actual, expected)
+                    args.natures = ["negative"]
+                    self.assertEqual(ohko.nature_effects(args, "Defense"), ["negative"])
 
     def test_conditional_bullets(self):
         """Elastic-tests: ordinary attacks remain visible alongside distinct costs and prerequisites."""

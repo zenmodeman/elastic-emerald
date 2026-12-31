@@ -119,15 +119,31 @@ heading and JSON `metadata.stats` identify the selected mode.
 ```sh
 python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking
 python3 tools/elastic_emerald_helpers/analyze_ohko.py Slaking --moves "Hard Press" "Ice Punch" --ivs 31 --profiles evless --items none type --output /tmp/coverage
+python3 tools/elastic_emerald_helpers/interactive_analyze_ohko.py
 python3 -m unittest tools.elastic_emerald_helpers.test_analyze_ohko
 ```
 
-The first command writes `slaking_ohko.md` and `slaking_ohko.json` in the current
-directory. The Markdown lists physical and special attacks separately for each EV profile
+The interactive helper displays the selected form's supported moves and abilities,
+and prompts for nature labels, EV profiles, IVs, items and target scope. Enter
+comma-separated choices or `all` (the default). Unsupported moves and abilities
+are shown separately and cannot be selected. Nature choices filter the existing
+report labels per attacking stat; they are not complete Pokémon nature builds.
+For example, Body Press's neutral Defense is labeled Neutral, not Adamant.
+Choose `No ability modifier` explicitly for a no-ability benchmark; `all`
+selects the form's modeled abilities. Other analyzer assumptions remain unchanged.
+
+The first command writes `slaking_ohko.md` and `slaking_ohko.json` in
+`tools/elastic_emerald_helpers/ohko_results/`, creating it if needed. Filename-only
+`--output` stems also use this directory; stems with an explicit directory retain
+their specified location. The Markdown lists physical and special attacks separately for each EV profile
 and nature effect. By default it compares boosted, neutral and lowered stats.
 Use `--natures negative` for a lowered attacking stat in each category. For a
 Modest encounter, read negative Attack and positive Sp. Atk. Body Press uses
-Defense instead.
+Defense instead: its positive and negative labels are Impish (+Def) and Lonely
+(-Def). Use `--nature-labels Impish Lonely` to select those report labels.
+When both nature filters are supplied, a scenario must match both. The
+interactive helper shows these labels when Body Press is selected, and also
+accepts `+Def` and `-Def` as shortcuts.
 
 The helper checks every attacking IV from 0 through 31 by default. For
 example, if no item guarantees a KO at 30+ IVs and a booster lowers the
