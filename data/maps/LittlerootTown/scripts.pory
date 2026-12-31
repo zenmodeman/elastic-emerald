@@ -263,17 +263,22 @@ script(global) LittlerootTown_EventScript_SetRivalBirchPosForDexUpgradeFemale {
 script(global) LittlerootTown_EventScript_FatMan {
     lock
     faceplayer
-    msgbox(format("If you use a PC, you can store items and POKéMON."))
-    msgbox(format("What's more, the POKéDEX can give an assessment of how good each POKéMON is for each badge count."))
-    msgbox(format("It even has assessments for each ability."))
-    msgbox(format("Just press SELECT from the POKéDEX stats."))
     msgbox(format("The power of science is staggering!"))
+    msgbox(format("The Pokédex shows values for Pokémon known as Tier Points."))
+    msgbox(format("These points show how effective a Pokémon is for each badge."))
+    msgbox(format("Just press SELECT on the Pokédex's stats page and you get all this information!"))
+    msgbox(format("Try comparing Abilities, too. Two Pokémon of the same species can have different ratings!"))
     release
     end
 }
 
 script(global) LittlerootTown_EventScript_Boy {
-    msgbox(LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC)
+    lock
+    faceplayer
+    msgbox(format("Prof. Birch has been finding a lot of exotic Pokémon I've never seen before!"))
+
+    msgbox(format("More and more Pokémon are showing up in the Hoenn region. I can't wait to catch my own Pokémon!"))
+    release
     end
 }
 
@@ -1011,14 +1016,6 @@ text(local) LittlerootTown_Text_ComeHomeIfAnythingHappens {
     "Go on, go get them, honey!"
 }
 
-
-text(local) LittlerootTown_Text_BirchSpendsDaysInLab {
-    "PROF. BIRCH spends days in his LAB\n"
-    "studying, then he'll suddenly go out in\l"
-    "the wild to do more research…\p"
-    "When does PROF. BIRCH spend time\n"
-    "at home?"
-}
 
 text(local) LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut {
     "Um, um, um!\p"

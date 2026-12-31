@@ -4,6 +4,20 @@ Historical analyses skip the ROM hack's custom `elastic.json` dataset by
 default. Pass `--include-elastic` to include it. The option also applies to
 `make_standout_flourishes.py` when generating its learnset analysis.
 
+## Teachable compatibility
+
+`make_learnables.py` reads every PoryMoves JSON file and generates the combined
+learnables for all species. For a targeted compatibility change, generate to a
+temporary file and preserve unrelated differences when updating the tracked
+`src/data/pokemon/all_learnables.json`. Every input must be valid JSON.
+
+```sh
+python3 tools/learnset_helpers/make_learnables.py tools/learnset_helpers/porymoves_files /tmp/all_learnables.json
+make src/data/pokemon/teachable_learnsets.h
+```
+
+After updating the tracked learnables, regenerate the ignored teachable header.
+
 ## Unconvention first-stage level-1 moves
 
 `first_stage_level_one_moves.py` scans the selected PoryMoves datasets for level-1 moves on Pokémon that can evolve and have no pre-evolution. It uses the move’s usual learn level elsewhere as an explainable proxy for move calibre. Level-0 evolution moves are excluded, and the thresholds can be adjusted from the command line.

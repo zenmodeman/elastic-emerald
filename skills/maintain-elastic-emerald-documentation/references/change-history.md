@@ -6,6 +6,8 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
+- **Commit # pending** Repaired malformed Elastic tutor JSON blocking learnset regeneration.
+
 - **Commit # pending** Fixed the Chi Strike test's loop-variable collision that prevented the test build from compiling.
 
 - **Commit # pending** Credited Fake Tears for extra damage in losing matchups, counted single-use healing during setup and favored useful Cute Charm tactics on Ayumu’s sets.

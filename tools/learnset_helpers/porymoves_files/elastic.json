@@ -549,7 +549,7 @@
     "PreEvoMoves": [],
     "TMMoves": [],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": ["MOVE_BLAZE_KICK", "MOVE_TEMPER_FLARE"]
   },
   "SLOWPOKE": {
     "LevelMoves": [],
@@ -2072,7 +2072,7 @@
       "MOVE_HARD_PRESS",
       "MOVE_SUPERPOWER",
       "MOVE_OVERHEAT",
-      "MOVE_BLIZZARD",
+      "MOVE_BLIZZARD"
     ]
   },
   "NINCADA": {

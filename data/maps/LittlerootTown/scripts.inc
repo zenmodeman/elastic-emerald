@@ -394,856 +394,856 @@ LittlerootTown_EventScript_FatMan::
 
 LittlerootTown_EventScript_Boy::
 # 276 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
+	lock
+# 277 "data/maps/LittlerootTown/scripts.pory"
+	faceplayer
+# 278 "data/maps/LittlerootTown/scripts.pory"
+	msgbox LittlerootTown_EventScript_Boy_Text_0
+# 280 "data/maps/LittlerootTown/scripts.pory"
+	msgbox LittlerootTown_EventScript_Boy_Text_1
+# 281 "data/maps/LittlerootTown/scripts.pory"
+	release
 	end
 
 
 LittlerootTown_EventScript_Twin::
-# 281 "data/maps/LittlerootTown/scripts.pory"
+# 286 "data/maps/LittlerootTown/scripts.pory"
 	lock
-# 282 "data/maps/LittlerootTown/scripts.pory"
-	faceplayer
-# 283 "data/maps/LittlerootTown/scripts.pory"
-	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_Twin_2
 # 287 "data/maps/LittlerootTown/scripts.pory"
+	faceplayer
+# 288 "data/maps/LittlerootTown/scripts.pory"
+	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_Twin_2
+# 292 "data/maps/LittlerootTown/scripts.pory"
 	compare VAR_LITTLEROOT_TOWN_STATE, 2
 	goto_if_eq LittlerootTown_EventScript_Twin_3
-# 290 "data/maps/LittlerootTown/scripts.pory"
+# 295 "data/maps/LittlerootTown/scripts.pory"
 	compare VAR_LITTLEROOT_TOWN_STATE, 1
 	goto_if_eq LittlerootTown_EventScript_Twin_4
-# 295 "data/maps/LittlerootTown/scripts.pory"
+# 300 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_5
-# 296 "data/maps/LittlerootTown/scripts.pory"
+# 301 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_6
 LittlerootTown_EventScript_Twin_1:
-# 298 "data/maps/LittlerootTown/scripts.pory"
+# 303 "data/maps/LittlerootTown/scripts.pory"
 	release
 	end
 
 LittlerootTown_EventScript_Twin_2:
-# 284 "data/maps/LittlerootTown/scripts.pory"
+# 289 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_0
-# 285 "data/maps/LittlerootTown/scripts.pory"
+# 290 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_1
-# 286 "data/maps/LittlerootTown/scripts.pory"
+# 291 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_2
 	goto LittlerootTown_EventScript_Twin_1
 
 LittlerootTown_EventScript_Twin_3:
-# 288 "data/maps/LittlerootTown/scripts.pory"
+# 293 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_3
-# 289 "data/maps/LittlerootTown/scripts.pory"
+# 294 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_4
 	goto LittlerootTown_EventScript_Twin_1
 
 LittlerootTown_EventScript_Twin_4:
-# 291 "data/maps/LittlerootTown/scripts.pory"
+# 296 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_5
-# 292 "data/maps/LittlerootTown/scripts.pory"
+# 297 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_6
-# 293 "data/maps/LittlerootTown/scripts.pory"
+# 298 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_EventScript_Twin_Text_7
 	goto LittlerootTown_EventScript_Twin_1
 
 
 LittlerootTown_EventScript_NeedPokemonTriggerLeft::
-# 303 "data/maps/LittlerootTown/scripts.pory"
-	lockall
-# 304 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerLeft
-# 305 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 306 "data/maps/LittlerootTown/scripts.pory"
-	call LittlerootTown_EventScript_DangerousWithoutPokemon
-# 307 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinReturnLeft
 # 308 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	lockall
 # 309 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerLeft
+# 310 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 311 "data/maps/LittlerootTown/scripts.pory"
+	call LittlerootTown_EventScript_DangerousWithoutPokemon
+# 312 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinReturnLeft
+# 313 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 314 "data/maps/LittlerootTown/scripts.pory"
 	releaseall
 	end
 
 
 LittlerootTown_EventScript_DangerousWithoutPokemon::
-# 314 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut, MSGBOX_DEFAULT
-# 315 "data/maps/LittlerootTown/scripts.pory"
-	closemessage
-# 316 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinPushPlayerFromRoute
-# 317 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PushPlayerBackFromRoute
-# 318 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
 # 319 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_DangerousIfYouDontHavePokemon, MSGBOX_DEFAULT
+	msgbox LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut, MSGBOX_DEFAULT
 # 320 "data/maps/LittlerootTown/scripts.pory"
+	closemessage
+# 321 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinPushPlayerFromRoute
+# 322 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PushPlayerBackFromRoute
+# 323 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 324 "data/maps/LittlerootTown/scripts.pory"
+	msgbox LittlerootTown_Text_DangerousIfYouDontHavePokemon, MSGBOX_DEFAULT
+# 325 "data/maps/LittlerootTown/scripts.pory"
 	closemessage
 	return
 
 
-# 324 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_TwinApproachPlayerLeft:
-# 325 "data/maps/LittlerootTown/scripts.pory"
-	face_right
-# 326 "data/maps/LittlerootTown/scripts.pory"
-	delay_8
-# 327 "data/maps/LittlerootTown/scripts.pory"
-	disable_jump_landing_ground_effect
-# 328 "data/maps/LittlerootTown/scripts.pory"
-	jump_in_place_right
 # 329 "data/maps/LittlerootTown/scripts.pory"
-	delay_8
+LittlerootTown_Movement_TwinApproachPlayerLeft:
 # 330 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	face_right
 # 331 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	delay_8
 # 332 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	disable_jump_landing_ground_effect
 # 333 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	jump_in_place_right
 # 334 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_up
+	delay_8
 # 335 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_up
+	walk_fast_right
 # 336 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_left
+	walk_fast_right
 # 337 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_right
+# 338 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_right
+# 339 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_up
+# 340 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_up
+# 341 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_left
+# 342 "data/maps/LittlerootTown/scripts.pory"
 	face_down
 	step_end
 
-# 340 "data/maps/LittlerootTown/scripts.pory"
+# 345 "data/maps/LittlerootTown/scripts.pory"
 LittlerootTown_Movement_TwinPushPlayerFromRoute:
-# 341 "data/maps/LittlerootTown/scripts.pory"
+# 346 "data/maps/LittlerootTown/scripts.pory"
 	walk_down
 	step_end
 
-# 344 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_TwinReturnLeft:
-# 345 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 346 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 347 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 348 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
 # 349 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
+LittlerootTown_Movement_TwinReturnLeft:
 # 350 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
+	walk_right
 # 351 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
+	walk_down
 # 352 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
+	walk_down
 # 353 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 354 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 355 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 356 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 357 "data/maps/LittlerootTown/scripts.pory"
+	walk_up
+# 358 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_down
 	step_end
 
-# 356 "data/maps/LittlerootTown/scripts.pory"
+# 361 "data/maps/LittlerootTown/scripts.pory"
 LittlerootTown_Movement_PushPlayerBackFromRoute:
-# 357 "data/maps/LittlerootTown/scripts.pory"
+# 362 "data/maps/LittlerootTown/scripts.pory"
 	lock_facing_direction
-# 358 "data/maps/LittlerootTown/scripts.pory"
+# 363 "data/maps/LittlerootTown/scripts.pory"
 	walk_down
-# 359 "data/maps/LittlerootTown/scripts.pory"
+# 364 "data/maps/LittlerootTown/scripts.pory"
 	unlock_facing_direction
 	step_end
 
 LittlerootTown_EventScript_NeedPokemonTriggerRight::
-# 363 "data/maps/LittlerootTown/scripts.pory"
-	lockall
-# 364 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerRight
-# 365 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 366 "data/maps/LittlerootTown/scripts.pory"
-	call LittlerootTown_EventScript_DangerousWithoutPokemon
-# 367 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinReturnRight
 # 368 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	lockall
 # 369 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinApproachPlayerRight
+# 370 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 371 "data/maps/LittlerootTown/scripts.pory"
+	call LittlerootTown_EventScript_DangerousWithoutPokemon
+# 372 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_TWIN, LittlerootTown_Movement_TwinReturnRight
+# 373 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 374 "data/maps/LittlerootTown/scripts.pory"
 	releaseall
 	end
 
 
-# 373 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_TwinApproachPlayerRight:
-# 374 "data/maps/LittlerootTown/scripts.pory"
-	face_right
-# 375 "data/maps/LittlerootTown/scripts.pory"
-	delay_8
-# 376 "data/maps/LittlerootTown/scripts.pory"
-	disable_jump_landing_ground_effect
-# 377 "data/maps/LittlerootTown/scripts.pory"
-	jump_in_place_right
 # 378 "data/maps/LittlerootTown/scripts.pory"
-	delay_8
+LittlerootTown_Movement_TwinApproachPlayerRight:
 # 379 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	face_right
 # 380 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	delay_8
 # 381 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_right
+	disable_jump_landing_ground_effect
 # 382 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_up
+	jump_in_place_right
 # 383 "data/maps/LittlerootTown/scripts.pory"
-	walk_fast_up
+	delay_8
 # 384 "data/maps/LittlerootTown/scripts.pory"
 	walk_fast_right
 # 385 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_right
+# 386 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_right
+# 387 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_up
+# 388 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_up
+# 389 "data/maps/LittlerootTown/scripts.pory"
+	walk_fast_right
+# 390 "data/maps/LittlerootTown/scripts.pory"
 	face_down
 	step_end
 
-# 388 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_TwinReturnRight:
-# 389 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 390 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 391 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 392 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
 # 393 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
+LittlerootTown_Movement_TwinReturnRight:
 # 394 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 395 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
+# 396 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 397 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 398 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 399 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_down
 	step_end
 
 LittlerootTown_EventScript_TownSign::
-# 398 "data/maps/LittlerootTown/scripts.pory"
+# 403 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_TownSign, MSGBOX_SIGN
 	end
 
 
 LittlerootTown_EventScript_BirchsLabSign::
-# 403 "data/maps/LittlerootTown/scripts.pory"
+# 408 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_ProfBirchsLab, MSGBOX_SIGN
 	end
 
 
 LittlerootTown_EventScript_BrendansHouseSign::
-# 408 "data/maps/LittlerootTown/scripts.pory"
+# 413 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 409 "data/maps/LittlerootTown/scripts.pory"
+# 414 "data/maps/LittlerootTown/scripts.pory"
 	checkplayergender
-# 410 "data/maps/LittlerootTown/scripts.pory"
+# 415 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_PlayersHouseSignMale
-# 411 "data/maps/LittlerootTown/scripts.pory"
+# 416 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_BirchsHouseSignFemale
-# 412 "data/maps/LittlerootTown/scripts.pory"
+# 417 "data/maps/LittlerootTown/scripts.pory"
 	releaseall
 	end
 
 
 LittlerootTown_EventScript_PlayersHouseSignMale::
-# 417 "data/maps/LittlerootTown/scripts.pory"
+# 422 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_PlayersHouse, MSGBOX_DEFAULT
 	return
 
 
 LittlerootTown_EventScript_BirchsHouseSignFemale::
-# 422 "data/maps/LittlerootTown/scripts.pory"
+# 427 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_ProfBirchsHouse, MSGBOX_DEFAULT
 	return
 
 
 LittlerootTown_EventScript_MaysHouseSign::
-# 427 "data/maps/LittlerootTown/scripts.pory"
+# 432 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 428 "data/maps/LittlerootTown/scripts.pory"
+# 433 "data/maps/LittlerootTown/scripts.pory"
 	checkplayergender
-# 429 "data/maps/LittlerootTown/scripts.pory"
+# 434 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_BirchsHouseSignMale
-# 430 "data/maps/LittlerootTown/scripts.pory"
+# 435 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_PlayersHouseSignFemale
-# 431 "data/maps/LittlerootTown/scripts.pory"
+# 436 "data/maps/LittlerootTown/scripts.pory"
 	releaseall
 	end
 
 
 LittlerootTown_EventScript_BirchsHouseSignMale::
-# 436 "data/maps/LittlerootTown/scripts.pory"
+# 441 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_ProfBirchsHouse, MSGBOX_DEFAULT
 	return
 
 
 LittlerootTown_EventScript_PlayersHouseSignFemale::
-# 441 "data/maps/LittlerootTown/scripts.pory"
+# 446 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_PlayersHouse, MSGBOX_DEFAULT
 	return
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger0::
-# 446 "data/maps/LittlerootTown/scripts.pory"
+# 451 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 447 "data/maps/LittlerootTown/scripts.pory"
+# 452 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8008, 0
-# 448 "data/maps/LittlerootTown/scripts.pory"
+# 453 "data/maps/LittlerootTown/scripts.pory"
 	setobjectxy LOCALID_LITTLEROOT_MOM, 10, 9
-# 449 "data/maps/LittlerootTown/scripts.pory"
+# 454 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_GiveRunningShoesTrigger
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger1::
-# 454 "data/maps/LittlerootTown/scripts.pory"
+# 459 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 455 "data/maps/LittlerootTown/scripts.pory"
+# 460 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8008, 1
-# 456 "data/maps/LittlerootTown/scripts.pory"
+# 461 "data/maps/LittlerootTown/scripts.pory"
 	setobjectxy LOCALID_LITTLEROOT_MOM, 11, 9
-# 457 "data/maps/LittlerootTown/scripts.pory"
+# 462 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_GiveRunningShoesTrigger
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger2::
-# 462 "data/maps/LittlerootTown/scripts.pory"
+# 467 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 463 "data/maps/LittlerootTown/scripts.pory"
+# 468 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8008, 2
-# 464 "data/maps/LittlerootTown/scripts.pory"
+# 469 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_GiveRunningShoesTrigger
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger3::
-# 469 "data/maps/LittlerootTown/scripts.pory"
+# 474 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 470 "data/maps/LittlerootTown/scripts.pory"
+# 475 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8008, 3
-# 471 "data/maps/LittlerootTown/scripts.pory"
+# 476 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_GiveRunningShoesTrigger
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger4::
-# 476 "data/maps/LittlerootTown/scripts.pory"
+# 481 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 477 "data/maps/LittlerootTown/scripts.pory"
+# 482 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8008, 4
-# 478 "data/maps/LittlerootTown/scripts.pory"
+# 483 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_GiveRunningShoesTrigger
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger5::
-# 483 "data/maps/LittlerootTown/scripts.pory"
+# 488 "data/maps/LittlerootTown/scripts.pory"
 	lockall
-# 484 "data/maps/LittlerootTown/scripts.pory"
+# 489 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8008, 5
-# 485 "data/maps/LittlerootTown/scripts.pory"
+# 490 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_GiveRunningShoesTrigger
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoesTrigger::
-# 490 "data/maps/LittlerootTown/scripts.pory"
-	checkplayergender
-# 491 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomNoticePlayerMale
-# 492 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomNoticePlayerFemale
-# 493 "data/maps/LittlerootTown/scripts.pory"
-	checkplayergender
-# 494 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_SetHomeDoorCoordsMale
 # 495 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_SetHomeDoorCoordsFemale
+	checkplayergender
 # 496 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_WaitPlayer, MSGBOX_DEFAULT
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomNoticePlayerMale
 # 497 "data/maps/LittlerootTown/scripts.pory"
-	closemessage
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomNoticePlayerFemale
 # 498 "data/maps/LittlerootTown/scripts.pory"
 	checkplayergender
 # 499 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomApproachPlayerMale
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_SetHomeDoorCoordsMale
 # 500 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomApproachPlayerFemale
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_SetHomeDoorCoordsFemale
 # 501 "data/maps/LittlerootTown/scripts.pory"
-	call LittlerootTown_EventScript_GiveRunningShoes
+	msgbox LittlerootTown_Text_WaitPlayer, MSGBOX_DEFAULT
 # 502 "data/maps/LittlerootTown/scripts.pory"
-	checkplayergender
+	closemessage
 # 503 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomReturnHomeMale
+	checkplayergender
 # 504 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomReturnHomeFemale
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomApproachPlayerMale
 # 505 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomApproachPlayerFemale
+# 506 "data/maps/LittlerootTown/scripts.pory"
+	call LittlerootTown_EventScript_GiveRunningShoes
+# 507 "data/maps/LittlerootTown/scripts.pory"
+	checkplayergender
+# 508 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_MomReturnHomeMale
+# 509 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_MomReturnHomeFemale
+# 510 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_SetReceivedRunningShoes
 	end
 
 
 LittlerootTown_EventScript_SetHomeDoorCoordsMale::
-# 510 "data/maps/LittlerootTown/scripts.pory"
+# 515 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8009, 5
-# 511 "data/maps/LittlerootTown/scripts.pory"
+# 516 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x800A, 8
 	return
 
 
 LittlerootTown_EventScript_SetHomeDoorCoordsFemale::
-# 516 "data/maps/LittlerootTown/scripts.pory"
+# 521 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x8009, 14
-# 517 "data/maps/LittlerootTown/scripts.pory"
+# 522 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_0x800A, 8
 	return
 
 
 LittlerootTown_EventScript_MomNoticePlayerMale::
-# 522 "data/maps/LittlerootTown/scripts.pory"
+# 527 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterRight
-# 523 "data/maps/LittlerootTown/scripts.pory"
+# 528 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomNoticePlayerFemale::
-# 528 "data/maps/LittlerootTown/scripts.pory"
+# 533 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterLeft
-# 529 "data/maps/LittlerootTown/scripts.pory"
+# 534 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerMale::
-# 534 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomApproachPlayer0
-# 535 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomApproachPlayer1
-# 536 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomApproachPlayerMale2
-# 537 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomApproachPlayerMale3
-# 538 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomApproachPlayerMale4
 # 539 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomApproachPlayer0
+# 540 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomApproachPlayer1
+# 541 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomApproachPlayerMale2
+# 542 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomApproachPlayerMale3
+# 543 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomApproachPlayerMale4
+# 544 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_0x8008, 5, LittlerootTown_EventScript_MomApproachPlayerMale5
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerFemale::
-# 544 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomApproachPlayer0
-# 545 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomApproachPlayer1
-# 546 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomApproachPlayerFemale2
-# 547 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomApproachPlayerFemale3
-# 548 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomApproachPlayerFemale4
 # 549 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomApproachPlayer0
+# 550 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomApproachPlayer1
+# 551 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomApproachPlayerFemale2
+# 552 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomApproachPlayerFemale3
+# 553 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomApproachPlayerFemale4
+# 554 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_0x8008, 5, LittlerootTown_EventScript_MomApproachPlayerFemale5
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayer0::
-# 554 "data/maps/LittlerootTown/scripts.pory"
+# 559 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-# 555 "data/maps/LittlerootTown/scripts.pory"
+# 560 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 556 "data/maps/LittlerootTown/scripts.pory"
+# 561 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayer0
-# 557 "data/maps/LittlerootTown/scripts.pory"
+# 562 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayer1::
-# 562 "data/maps/LittlerootTown/scripts.pory"
+# 567 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-# 563 "data/maps/LittlerootTown/scripts.pory"
+# 568 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 564 "data/maps/LittlerootTown/scripts.pory"
+# 569 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayer1
-# 565 "data/maps/LittlerootTown/scripts.pory"
+# 570 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerMale2::
-# 570 "data/maps/LittlerootTown/scripts.pory"
+# 575 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-# 571 "data/maps/LittlerootTown/scripts.pory"
+# 576 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 572 "data/maps/LittlerootTown/scripts.pory"
+# 577 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale2
-# 573 "data/maps/LittlerootTown/scripts.pory"
+# 578 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerMale3::
-# 578 "data/maps/LittlerootTown/scripts.pory"
+# 583 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-# 579 "data/maps/LittlerootTown/scripts.pory"
+# 584 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 580 "data/maps/LittlerootTown/scripts.pory"
+# 585 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale3
-# 581 "data/maps/LittlerootTown/scripts.pory"
+# 586 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerMale4::
-# 586 "data/maps/LittlerootTown/scripts.pory"
+# 591 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-# 587 "data/maps/LittlerootTown/scripts.pory"
+# 592 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 588 "data/maps/LittlerootTown/scripts.pory"
+# 593 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale4
-# 589 "data/maps/LittlerootTown/scripts.pory"
+# 594 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerMale5::
-# 594 "data/maps/LittlerootTown/scripts.pory"
+# 599 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-# 595 "data/maps/LittlerootTown/scripts.pory"
+# 600 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 596 "data/maps/LittlerootTown/scripts.pory"
+# 601 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerMale5
-# 597 "data/maps/LittlerootTown/scripts.pory"
+# 602 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerFemale2::
-# 602 "data/maps/LittlerootTown/scripts.pory"
+# 607 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-# 603 "data/maps/LittlerootTown/scripts.pory"
+# 608 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 604 "data/maps/LittlerootTown/scripts.pory"
+# 609 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale2
-# 605 "data/maps/LittlerootTown/scripts.pory"
+# 610 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerFemale3::
-# 610 "data/maps/LittlerootTown/scripts.pory"
+# 615 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-# 611 "data/maps/LittlerootTown/scripts.pory"
+# 616 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 612 "data/maps/LittlerootTown/scripts.pory"
+# 617 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale3
-# 613 "data/maps/LittlerootTown/scripts.pory"
+# 618 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerFemale4::
-# 618 "data/maps/LittlerootTown/scripts.pory"
+# 623 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-# 619 "data/maps/LittlerootTown/scripts.pory"
+# 624 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 620 "data/maps/LittlerootTown/scripts.pory"
+# 625 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale4
-# 621 "data/maps/LittlerootTown/scripts.pory"
+# 626 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomApproachPlayerFemale5::
-# 626 "data/maps/LittlerootTown/scripts.pory"
+# 631 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-# 627 "data/maps/LittlerootTown/scripts.pory"
+# 632 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
-# 628 "data/maps/LittlerootTown/scripts.pory"
+# 633 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerFemale5
-# 629 "data/maps/LittlerootTown/scripts.pory"
+# 634 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeMale::
-# 634 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomReturnHome0
-# 635 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomReturnHome1
-# 636 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomReturnHomeMale2
-# 637 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomReturnHomeMale3
-# 638 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomReturnHomeMale4
 # 639 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomReturnHome0
+# 640 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomReturnHome1
+# 641 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomReturnHomeMale2
+# 642 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomReturnHomeMale3
+# 643 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomReturnHomeMale4
+# 644 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_0x8008, 5, LittlerootTown_EventScript_MomReturnHomeMale5
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeFemale::
-# 644 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomReturnHome0
-# 645 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomReturnHome1
-# 646 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomReturnHomeFemale2
-# 647 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomReturnHomeFemale3
-# 648 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomReturnHomeFemale4
 # 649 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 0, LittlerootTown_EventScript_MomReturnHome0
+# 650 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 1, LittlerootTown_EventScript_MomReturnHome1
+# 651 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 2, LittlerootTown_EventScript_MomReturnHomeFemale2
+# 652 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 3, LittlerootTown_EventScript_MomReturnHomeFemale3
+# 653 "data/maps/LittlerootTown/scripts.pory"
+	call_if_eq VAR_0x8008, 4, LittlerootTown_EventScript_MomReturnHomeFemale4
+# 654 "data/maps/LittlerootTown/scripts.pory"
 	call_if_eq VAR_0x8008, 5, LittlerootTown_EventScript_MomReturnHomeFemale5
 	return
 
 
 LittlerootTown_EventScript_MomReturnHome0::
-# 654 "data/maps/LittlerootTown/scripts.pory"
+# 659 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHome0
-# 655 "data/maps/LittlerootTown/scripts.pory"
+# 660 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomReturnHome1::
-# 660 "data/maps/LittlerootTown/scripts.pory"
+# 665 "data/maps/LittlerootTown/scripts.pory"
 	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHome1
-# 661 "data/maps/LittlerootTown/scripts.pory"
+# 666 "data/maps/LittlerootTown/scripts.pory"
 	waitmovement 0
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeMale2::
-# 666 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale2
-# 667 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 668 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 669 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 670 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 671 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale2
 # 672 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 673 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 674 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 675 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 676 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 677 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 678 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 679 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeMale3::
-# 679 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale3
-# 680 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 681 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 682 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 683 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 684 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale3
 # 685 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 686 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 687 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 688 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 689 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 690 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 691 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 692 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeMale4::
-# 692 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale4
-# 693 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 694 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 695 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 696 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 697 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale4
 # 698 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 699 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 700 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 701 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 702 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 703 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 704 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 705 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeMale5::
-# 705 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale5
-# 706 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 707 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 708 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 709 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 710 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeMale5
 # 711 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 712 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 713 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 714 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 715 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 716 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 717 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 718 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeFemale2::
-# 718 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale2
-# 719 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 720 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 721 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 722 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 723 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale2
 # 724 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 725 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 726 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 727 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 728 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 729 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 730 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 731 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeFemale3::
-# 731 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale3
-# 732 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 733 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 734 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 735 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 736 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale3
 # 737 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 738 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 739 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 740 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 741 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 742 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 743 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 744 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeFemale4::
-# 744 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale4
-# 745 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 746 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 747 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 748 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 749 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale4
 # 750 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 751 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 752 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 753 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 754 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 755 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 756 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 757 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
 LittlerootTown_EventScript_MomReturnHomeFemale5::
-# 757 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale5
-# 758 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
-# 759 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
-# 760 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
-# 761 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
 # 762 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomReturnHomeFemale5
 # 763 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 764 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 765 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 766 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 767 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 768 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 769 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 770 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 	return
 
 
-# 769 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayer0:
-# 770 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
-# 771 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
-# 772 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
-# 773 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
 # 774 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
+LittlerootTown_Movement_MomApproachPlayer0:
 # 775 "data/maps/LittlerootTown/scripts.pory"
 	walk_up
-	step_end
-
+# 776 "data/maps/LittlerootTown/scripts.pory"
+	walk_up
+# 777 "data/maps/LittlerootTown/scripts.pory"
+	walk_up
 # 778 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayer1:
+	walk_up
 # 779 "data/maps/LittlerootTown/scripts.pory"
 	walk_up
 # 780 "data/maps/LittlerootTown/scripts.pory"
 	walk_up
-# 781 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
-# 782 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
+	step_end
+
 # 783 "data/maps/LittlerootTown/scripts.pory"
-	walk_up
+LittlerootTown_Movement_MomApproachPlayer1:
 # 784 "data/maps/LittlerootTown/scripts.pory"
 	walk_up
-	step_end
-
+# 785 "data/maps/LittlerootTown/scripts.pory"
+	walk_up
+# 786 "data/maps/LittlerootTown/scripts.pory"
+	walk_up
 # 787 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerMale2:
+	walk_up
 # 788 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
+	walk_up
 # 789 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 790 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 791 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
+	walk_up
 	step_end
 
+# 792 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomApproachPlayerMale2:
+# 793 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
 # 794 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerMale3:
+	walk_right
 # 795 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 # 796 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
-# 797 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 798 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 799 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
 	step_end
 
+# 799 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomApproachPlayerMale3:
+# 800 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 801 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
 # 802 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerMale4:
+	walk_right
 # 803 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 # 804 "data/maps/LittlerootTown/scripts.pory"
@@ -1251,27 +1251,27 @@ LittlerootTown_Movement_MomApproachPlayerMale4:
 	step_end
 
 # 807 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerMale5:
+LittlerootTown_Movement_MomApproachPlayerMale4:
 # 808 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 # 809 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
-# 810 "data/maps/LittlerootTown/scripts.pory"
+	step_end
+
+# 812 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomApproachPlayerMale5:
+# 813 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 814 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 815 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 	step_end
 
-# 813 "data/maps/LittlerootTown/scripts.pory"
+# 818 "data/maps/LittlerootTown/scripts.pory"
 LittlerootTown_Movement_MomApproachPlayerFemale2:
-# 814 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 815 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 816 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-	step_end
-
 # 819 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerFemale3:
+	walk_left
 # 820 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
 # 821 "data/maps/LittlerootTown/scripts.pory"
@@ -1279,304 +1279,324 @@ LittlerootTown_Movement_MomApproachPlayerFemale3:
 	step_end
 
 # 824 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerFemale4:
+LittlerootTown_Movement_MomApproachPlayerFemale3:
 # 825 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
 # 826 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
-# 827 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 828 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 829 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
 	step_end
 
+# 829 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomApproachPlayerFemale4:
+# 830 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 831 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
 # 832 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomApproachPlayerFemale5:
+	walk_left
 # 833 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
 # 834 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
-# 835 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 836 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
 	step_end
 
+# 837 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomApproachPlayerFemale5:
+# 838 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
 # 839 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHome0:
+	walk_left
 # 840 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
+	walk_left
 # 841 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 842 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 843 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 844 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
+	walk_left
 	step_end
 
+# 844 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHome0:
+# 845 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
+# 846 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
 # 847 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHome1:
+	walk_down
 # 848 "data/maps/LittlerootTown/scripts.pory"
 	walk_down
 # 849 "data/maps/LittlerootTown/scripts.pory"
 	walk_down
-# 850 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
-# 851 "data/maps/LittlerootTown/scripts.pory"
-	walk_down
+	step_end
+
 # 852 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHome1:
+# 853 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
+# 854 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
+# 855 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
+# 856 "data/maps/LittlerootTown/scripts.pory"
+	walk_down
+# 857 "data/maps/LittlerootTown/scripts.pory"
 	walk_down
 	step_end
 
-# 855 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeMale2:
-# 856 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 857 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 858 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 859 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
 # 860 "data/maps/LittlerootTown/scripts.pory"
-	walk_in_place_faster_up
-	step_end
-
+LittlerootTown_Movement_MomReturnHomeMale2:
+# 861 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 862 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
 # 863 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeMale3:
+	walk_left
 # 864 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
 # 865 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 866 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 867 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 868 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 869 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 868 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeMale3:
+# 869 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 870 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
+# 871 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
 # 872 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeMale4:
+	walk_left
 # 873 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
 # 874 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 875 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 877 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeMale4:
 # 878 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeMale5:
+	walk_left
 # 879 "data/maps/LittlerootTown/scripts.pory"
 	walk_left
 # 880 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 881 "data/maps/LittlerootTown/scripts.pory"
-	walk_left
-# 882 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 883 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeMale5:
+# 884 "data/maps/LittlerootTown/scripts.pory"
+	walk_left
 # 885 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeFemale2:
+	walk_left
 # 886 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
+	walk_left
 # 887 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 888 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 889 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 890 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeFemale2:
+# 891 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
 # 892 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeFemale3:
+	walk_right
 # 893 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 # 894 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 895 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 897 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeFemale3:
 # 898 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeFemale4:
+	walk_right
 # 899 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 # 900 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 901 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 902 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 903 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 904 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 903 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeFemale4:
+# 904 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 905 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 906 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
 # 907 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomReturnHomeFemale5:
+	walk_right
 # 908 "data/maps/LittlerootTown/scripts.pory"
 	walk_right
 # 909 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 910 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 911 "data/maps/LittlerootTown/scripts.pory"
-	walk_right
-# 912 "data/maps/LittlerootTown/scripts.pory"
 	walk_in_place_faster_up
 	step_end
 
+# 912 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomReturnHomeFemale5:
+# 913 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 914 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
 # 915 "data/maps/LittlerootTown/scripts.pory"
-LittlerootTown_Movement_MomExitThroughDoor:
+	walk_right
 # 916 "data/maps/LittlerootTown/scripts.pory"
+	walk_right
+# 917 "data/maps/LittlerootTown/scripts.pory"
+	walk_in_place_faster_up
+	step_end
+
+# 920 "data/maps/LittlerootTown/scripts.pory"
+LittlerootTown_Movement_MomExitThroughDoor:
+# 921 "data/maps/LittlerootTown/scripts.pory"
 	walk_up
 	step_end
 
 LittlerootTown_EventScript_Mom::
-# 920 "data/maps/LittlerootTown/scripts.pory"
-	lock
-# 921 "data/maps/LittlerootTown/scripts.pory"
-	faceplayer
-# 922 "data/maps/LittlerootTown/scripts.pory"
-	checkplayergender
-# 923 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_SetHomeDoorCoordsMale
-# 924 "data/maps/LittlerootTown/scripts.pory"
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_SetHomeDoorCoordsFemale
 # 925 "data/maps/LittlerootTown/scripts.pory"
-	call LittlerootTown_EventScript_GiveRunningShoes
+	lock
 # 926 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterUp
+	faceplayer
 # 927 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	checkplayergender
 # 928 "data/maps/LittlerootTown/scripts.pory"
-	opendoor VAR_0x8009, VAR_0x800A
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_SetHomeDoorCoordsMale
 # 929 "data/maps/LittlerootTown/scripts.pory"
-	waitdooranim
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_SetHomeDoorCoordsFemale
 # 930 "data/maps/LittlerootTown/scripts.pory"
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+	call LittlerootTown_EventScript_GiveRunningShoes
 # 931 "data/maps/LittlerootTown/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_LITTLEROOT_MOM, Common_Movement_WalkInPlaceFasterUp
 # 932 "data/maps/LittlerootTown/scripts.pory"
-	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+	waitmovement 0
 # 933 "data/maps/LittlerootTown/scripts.pory"
-	closedoor VAR_0x8009, VAR_0x800A
+	opendoor VAR_0x8009, VAR_0x800A
 # 934 "data/maps/LittlerootTown/scripts.pory"
 	waitdooranim
 # 935 "data/maps/LittlerootTown/scripts.pory"
+	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitThroughDoor
+# 936 "data/maps/LittlerootTown/scripts.pory"
+	waitmovement 0
+# 937 "data/maps/LittlerootTown/scripts.pory"
+	hideobjectat LOCALID_LITTLEROOT_MOM, MAP_LITTLEROOT_TOWN
+# 938 "data/maps/LittlerootTown/scripts.pory"
+	closedoor VAR_0x8009, VAR_0x800A
+# 939 "data/maps/LittlerootTown/scripts.pory"
+	waitdooranim
+# 940 "data/maps/LittlerootTown/scripts.pory"
 	goto LittlerootTown_EventScript_SetReceivedRunningShoes
 	end
 
 
 LittlerootTown_EventScript_SetReceivedRunningShoes::
-# 940 "data/maps/LittlerootTown/scripts.pory"
+# 945 "data/maps/LittlerootTown/scripts.pory"
 	removeobject LOCALID_LITTLEROOT_MOM
-# 941 "data/maps/LittlerootTown/scripts.pory"
+# 946 "data/maps/LittlerootTown/scripts.pory"
 	setflag FLAG_SYS_B_DASH
-# 942 "data/maps/LittlerootTown/scripts.pory"
+# 947 "data/maps/LittlerootTown/scripts.pory"
 	setvar VAR_LITTLEROOT_TOWN_STATE, 4
-# 943 "data/maps/LittlerootTown/scripts.pory"
+# 948 "data/maps/LittlerootTown/scripts.pory"
 	release
 	end
 
 
 LittlerootTown_EventScript_GiveRunningShoes::
-# 948 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_WearTheseRunningShoes, MSGBOX_DEFAULT
-# 949 "data/maps/LittlerootTown/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
-# 950 "data/maps/LittlerootTown/scripts.pory"
-	message LittlerootTown_Text_SwitchShoesWithRunningShoes
-# 951 "data/maps/LittlerootTown/scripts.pory"
-	waitfanfare
-# 952 "data/maps/LittlerootTown/scripts.pory"
-	setflag FLAG_RECEIVED_RUNNING_SHOES
 # 953 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_ExplainRunningShoes, MSGBOX_DEFAULT
+	msgbox LittlerootTown_Text_WearTheseRunningShoes, MSGBOX_DEFAULT
 # 954 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_ComeHomeIfAnythingHappens, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
 # 955 "data/maps/LittlerootTown/scripts.pory"
-	closemessage
+	message LittlerootTown_Text_SwitchShoesWithRunningShoes
 # 956 "data/maps/LittlerootTown/scripts.pory"
+	waitfanfare
+# 957 "data/maps/LittlerootTown/scripts.pory"
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+# 958 "data/maps/LittlerootTown/scripts.pory"
+	msgbox LittlerootTown_Text_ExplainRunningShoes, MSGBOX_DEFAULT
+# 959 "data/maps/LittlerootTown/scripts.pory"
+	msgbox LittlerootTown_Text_ComeHomeIfAnythingHappens, MSGBOX_DEFAULT
+# 960 "data/maps/LittlerootTown/scripts.pory"
+	closemessage
+# 961 "data/maps/LittlerootTown/scripts.pory"
 	delay 30
 	return
 
 
 LittlerootTown_EventScript_FatMan_Text_0:
 # 266 "data/maps/LittlerootTown/scripts.pory"
-	.string "If you use a PC, you can store items and\n"
-	.string "POKéMON.$"
+	.string "The power of science is staggering!$"
 
 LittlerootTown_EventScript_FatMan_Text_1:
 # 267 "data/maps/LittlerootTown/scripts.pory"
-	.string "What's more, the POKéDEX can give an\n"
-	.string "assessment of how good each POKéMON is\l"
-	.string "for each badge count.$"
+	.string "The Pokédex shows values for Pokémon\n"
+	.string "known as Tier Points.$"
 
 LittlerootTown_EventScript_FatMan_Text_2:
 # 268 "data/maps/LittlerootTown/scripts.pory"
-	.string "It even has assessments for each\n"
-	.string "ability.$"
+	.string "These points show how effective a\n"
+	.string "Pokémon is for each badge.$"
 
 LittlerootTown_EventScript_FatMan_Text_3:
 # 269 "data/maps/LittlerootTown/scripts.pory"
-	.string "Just press SELECT from the POKéDEX\n"
-	.string "stats.$"
+	.string "Just press SELECT on the Pokédex's\n"
+	.string "stats page and you get all this\l"
+	.string "information!$"
 
 LittlerootTown_EventScript_FatMan_Text_4:
 # 270 "data/maps/LittlerootTown/scripts.pory"
-	.string "The power of science is staggering!$"
+	.string "Try comparing Abilities, too. Two\n"
+	.string "Pokémon of the same species can have\l"
+	.string "different ratings!$"
+
+LittlerootTown_EventScript_Boy_Text_0:
+# 278 "data/maps/LittlerootTown/scripts.pory"
+	.string "Prof. Birch has been finding a lot of\n"
+	.string "exotic Pokémon I've never seen before!$"
+
+LittlerootTown_EventScript_Boy_Text_1:
+# 280 "data/maps/LittlerootTown/scripts.pory"
+	.string "More and more Pokémon are showing up in\n"
+	.string "the Hoenn region. I can't wait to catch\l"
+	.string "my own Pokémon!$"
 
 LittlerootTown_EventScript_Twin_Text_0:
-# 284 "data/maps/LittlerootTown/scripts.pory"
+# 289 "data/maps/LittlerootTown/scripts.pory"
 	.string "Wow, you're going to catch POKéMON?\n"
 	.string "Good luck!$"
 
 LittlerootTown_EventScript_Twin_Text_1:
-# 285 "data/maps/LittlerootTown/scripts.pory"
+# 290 "data/maps/LittlerootTown/scripts.pory"
 	.string "I wish I could do it too... but my\n"
 	.string "parents say I'm too young.$"
 
 LittlerootTown_EventScript_Twin_Text_2:
-# 286 "data/maps/LittlerootTown/scripts.pory"
+# 291 "data/maps/LittlerootTown/scripts.pory"
 	.string "It's unfair! Other kids my age are on an\n"
 	.string "adventure.$"
 
 LittlerootTown_EventScript_Twin_Text_3:
-# 288 "data/maps/LittlerootTown/scripts.pory"
+# 293 "data/maps/LittlerootTown/scripts.pory"
 	.string "Wow! Is that your very own POKéMON?$"
 
 LittlerootTown_EventScript_Twin_Text_4:
-# 289 "data/maps/LittlerootTown/scripts.pory"
+# 294 "data/maps/LittlerootTown/scripts.pory"
 	.string "Lucky, now you can go see what's\n"
 	.string "rustling in the grass!$"
 
 LittlerootTown_EventScript_Twin_Text_5:
-# 291 "data/maps/LittlerootTown/scripts.pory"
+# 296 "data/maps/LittlerootTown/scripts.pory"
 	.string "Um, um, um!$"
 
 LittlerootTown_EventScript_Twin_Text_6:
-# 292 "data/maps/LittlerootTown/scripts.pory"
+# 297 "data/maps/LittlerootTown/scripts.pory"
 	.string "If you go into the tall grass, wild\n"
 	.string "POKéMON will jump out!$"
 
 LittlerootTown_EventScript_Twin_Text_7:
-# 293 "data/maps/LittlerootTown/scripts.pory"
+# 298 "data/maps/LittlerootTown/scripts.pory"
 	.string "I wish someone would give me a\n"
 	.string "POKéMON...$"
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
-# 960 "data/maps/LittlerootTown/scripts.pory"
+# 965 "data/maps/LittlerootTown/scripts.pory"
 	.string "MOM: {PLAYER}, we're here, honey!\p"
 	.string "It must be tiring riding with our things\n"
 	.string "in the moving truck.\p"
@@ -1589,11 +1609,11 @@ LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "Let's go inside.$"
 
 LittlerootTown_Text_WaitPlayer:
-# 973 "data/maps/LittlerootTown/scripts.pory"
+# 978 "data/maps/LittlerootTown/scripts.pory"
 	.string "MOM: Wait, {PLAYER}!$"
 
 LittlerootTown_Text_WearTheseRunningShoes:
-# 977 "data/maps/LittlerootTown/scripts.pory"
+# 982 "data/maps/LittlerootTown/scripts.pory"
 	.string "MOM: {PLAYER}! {PLAYER}! Did you\n"
 	.string "introduce yourself to PROF. BIRCH?\p"
 	.string "Oh! What an adorable POKéMON!\n"
@@ -1605,12 +1625,12 @@ LittlerootTown_Text_WearTheseRunningShoes:
 	.string "They'll put a zip in your step!$"
 
 LittlerootTown_Text_SwitchShoesWithRunningShoes:
-# 989 "data/maps/LittlerootTown/scripts.pory"
+# 994 "data/maps/LittlerootTown/scripts.pory"
 	.string "{PLAYER} switched shoes with the\n"
 	.string "RUNNING SHOES.$"
 
 LittlerootTown_Text_ExplainRunningShoes:
-# 994 "data/maps/LittlerootTown/scripts.pory"
+# 999 "data/maps/LittlerootTown/scripts.pory"
 	.string "MOM: {PLAYER}, those shoes came with\n"
 	.string "instructions.\p"
 	.string "“Press the B Button while wearing these\n"
@@ -1619,7 +1639,7 @@ LittlerootTown_Text_ExplainRunningShoes:
 	.string "in the great outdoors!”$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
-# 1003 "data/maps/LittlerootTown/scripts.pory"
+# 1008 "data/maps/LittlerootTown/scripts.pory"
 	.string "… … … … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "To think that you have your very own\n"
@@ -1629,44 +1649,36 @@ LittlerootTown_Text_ComeHomeIfAnythingHappens:
 	.string "If anything happens, you can come home.\p"
 	.string "Go on, go get them, honey!$"
 
-LittlerootTown_Text_BirchSpendsDaysInLab:
-# 1015 "data/maps/LittlerootTown/scripts.pory"
-	.string "PROF. BIRCH spends days in his LAB\n"
-	.string "studying, then he'll suddenly go out in\l"
-	.string "the wild to do more research…\p"
-	.string "When does PROF. BIRCH spend time\n"
-	.string "at home?$"
-
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
-# 1023 "data/maps/LittlerootTown/scripts.pory"
+# 1020 "data/maps/LittlerootTown/scripts.pory"
 	.string "Um, um, um!\p"
 	.string "If you go outside and go in the grass,\n"
 	.string "wild POKéMON will jump out!$"
 
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
-# 1029 "data/maps/LittlerootTown/scripts.pory"
+# 1026 "data/maps/LittlerootTown/scripts.pory"
 	.string "It's dangerous if you don't have\n"
 	.string "your own POKéMON.$"
 
 LittlerootTown_Text_TownSign:
-# 1034 "data/maps/LittlerootTown/scripts.pory"
+# 1031 "data/maps/LittlerootTown/scripts.pory"
 	.string "LITTLEROOT TOWN\n"
 	.string "“A town that can't be shaded any hue.”$"
 
 LittlerootTown_Text_ProfBirchsLab:
-# 1039 "data/maps/LittlerootTown/scripts.pory"
+# 1036 "data/maps/LittlerootTown/scripts.pory"
 	.string "PROF. BIRCH'S POKéMON LAB$"
 
 LittlerootTown_Text_PlayersHouse:
-# 1043 "data/maps/LittlerootTown/scripts.pory"
+# 1040 "data/maps/LittlerootTown/scripts.pory"
 	.string "{PLAYER}'s HOUSE$"
 
 LittlerootTown_Text_ProfBirchsHouse:
-# 1047 "data/maps/LittlerootTown/scripts.pory"
+# 1044 "data/maps/LittlerootTown/scripts.pory"
 	.string "PROF. BIRCH'S HOUSE$"
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
-# 1051 "data/maps/LittlerootTown/scripts.pory"
+# 1048 "data/maps/LittlerootTown/scripts.pory"
 	.string "PROF. BIRCH: Well, well, {PLAYER}{KUN}!\n"
 	.string "That was good work out there!\p"
 	.string "I knew there was something special\n"

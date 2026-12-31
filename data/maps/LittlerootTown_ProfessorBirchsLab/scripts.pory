@@ -302,7 +302,9 @@ script(global) LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet {
 }
 
 script(global) LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter {
-    msgbox(LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT)
+    msgbox(format("Prof. Birch studies where Pokémon live. You'd be surprised how often someone tells us a Pokémon is in the wrong region!"))
+    msgbox(format("But how would a Pokémon know where one region ends and another begins?"))
+    msgbox(format("Give it the right food, climate, and shelter, and it might make itself quite at home. I wonder how many we've overlooked right here in Hoenn!"))
     release
     end
 }
@@ -738,13 +740,6 @@ text(local) LittlerootTown_ProfessorBirchsLab_Text_YourFirstDay {
     "PROF. BIRCH is often doing fieldwork,\n"
     "but he stayed put for your first day!\n"
     "he can be awfully thoughtful that way."
-}
-
-text(local) LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo {
-    "PROF. BIRCH is studying the habitats\n"
-    "and distribution of POKéMON.\p"
-    "The PROF enjoys {RIVAL}'s help, too.\n"
-    "There's a lot of love there."
 }
 
 text(local) LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon {
