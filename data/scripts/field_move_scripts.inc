@@ -963,117 +963,143 @@ Text_CantRockClimb:
 # 482 "data/scripts/field_move_scripts.pory"
 @ Interact with a tree that can be shaken
 # 483 "data/scripts/field_move_scripts.pory"
-EventScript_Shake::
+RustboroCity_EventScript_Shake::
 # 484 "data/scripts/field_move_scripts.pory"
-	lockall
+	goto_if_set FLAG_BADGE01_GET, EventScript_Shake
 # 485 "data/scripts/field_move_scripts.pory"
-	setfieldeffectargument 0, VAR_RESULT
+	lockall
 # 486 "data/scripts/field_move_scripts.pory"
-	msgbox Text_WantToShake, MSGBOX_YESNO
+	msgbox RustboroCity_Text_TreeTooStrong, MSGBOX_DEFAULT
 # 487 "data/scripts/field_move_scripts.pory"
-	compare VAR_RESULT, NO
+	releaseall
 # 488 "data/scripts/field_move_scripts.pory"
-	goto_if_eq EventScript_CancelShake
+	end
 # 489 "data/scripts/field_move_scripts.pory"
-	goto EventScript_ShakeTree
+
 # 490 "data/scripts/field_move_scripts.pory"
-	end
+RustboroCity_Text_TreeTooStrong:
 # 491 "data/scripts/field_move_scripts.pory"
-
+	.string "You spot a Lv. 16 Pokémon\n"
 # 492 "data/scripts/field_move_scripts.pory"
-EventScript_CancelShake::
+	.string "in the branches!\p"
 # 493 "data/scripts/field_move_scripts.pory"
-	closemessage
+	.string "Come back after you beat Roxanne\n"
 # 494 "data/scripts/field_move_scripts.pory"
-	releaseall
+	.string "at the Rustboro Gym.$"
 # 495 "data/scripts/field_move_scripts.pory"
-	end
+
 # 496 "data/scripts/field_move_scripts.pory"
-
+EventScript_Shake::
 # 497 "data/scripts/field_move_scripts.pory"
-EventScript_ShakeTree::
+	lockall
 # 498 "data/scripts/field_move_scripts.pory"
-	setvar VAR_0x8004, 1  @ vertical pan
+	setfieldeffectargument 0, VAR_RESULT
 # 499 "data/scripts/field_move_scripts.pory"
-	setvar VAR_0x8005, 1  @ horizontal pan
+	msgbox Text_WantToShake, MSGBOX_YESNO
 # 500 "data/scripts/field_move_scripts.pory"
-	setvar VAR_0x8006, 8  @ num shakes
+	compare VAR_RESULT, NO
 # 501 "data/scripts/field_move_scripts.pory"
-	setvar VAR_0x8007, 5  @ shake delay
+	goto_if_eq EventScript_CancelShake
 # 502 "data/scripts/field_move_scripts.pory"
-	special ShakeCamera
+	goto EventScript_ShakeTree
 # 503 "data/scripts/field_move_scripts.pory"
-	waitstate
-# 504 "data/scripts/field_move_scripts.pory"
-	special ShakeWildEncounter
-# 505 "data/scripts/field_move_scripts.pory"
-	compare VAR_RESULT, FALSE
-# 506 "data/scripts/field_move_scripts.pory"
-	goto_if_eq EventScript_EndShake
-# 507 "data/scripts/field_move_scripts.pory"
-	waitstate
-# 508 "data/scripts/field_move_scripts.pory"
-
-# 509 "data/scripts/field_move_scripts.pory"
-EventScript_EndShake::
-# 510 "data/scripts/field_move_scripts.pory"
-	releaseall
-# 511 "data/scripts/field_move_scripts.pory"
 	end
+# 504 "data/scripts/field_move_scripts.pory"
+
+# 505 "data/scripts/field_move_scripts.pory"
+EventScript_CancelShake::
+# 506 "data/scripts/field_move_scripts.pory"
+	closemessage
+# 507 "data/scripts/field_move_scripts.pory"
+	releaseall
+# 508 "data/scripts/field_move_scripts.pory"
+	end
+# 509 "data/scripts/field_move_scripts.pory"
+
+# 510 "data/scripts/field_move_scripts.pory"
+EventScript_ShakeTree::
+# 511 "data/scripts/field_move_scripts.pory"
+	setvar VAR_0x8004, 1  @ vertical pan
 # 512 "data/scripts/field_move_scripts.pory"
-
+	setvar VAR_0x8005, 1  @ horizontal pan
 # 513 "data/scripts/field_move_scripts.pory"
-Text_NoPokemonToShake:
+	setvar VAR_0x8006, 8  @ num shakes
 # 514 "data/scripts/field_move_scripts.pory"
-	.string "It's a moderate sized tree.\n"
+	setvar VAR_0x8007, 5  @ shake delay
 # 515 "data/scripts/field_move_scripts.pory"
-
+	special ShakeCamera
 # 516 "data/scripts/field_move_scripts.pory"
-Text_WantToShake:
+	waitstate
 # 517 "data/scripts/field_move_scripts.pory"
-	.string "It's a moderate sized tree.\n"
+	special ShakeWildEncounter
 # 518 "data/scripts/field_move_scripts.pory"
+	compare VAR_RESULT, FALSE
+# 519 "data/scripts/field_move_scripts.pory"
+	goto_if_eq EventScript_EndShake
+# 520 "data/scripts/field_move_scripts.pory"
+	waitstate
+# 521 "data/scripts/field_move_scripts.pory"
+
+# 522 "data/scripts/field_move_scripts.pory"
+EventScript_EndShake::
+# 523 "data/scripts/field_move_scripts.pory"
+	releaseall
+# 524 "data/scripts/field_move_scripts.pory"
+	end
+# 525 "data/scripts/field_move_scripts.pory"
+
+# 526 "data/scripts/field_move_scripts.pory"
+Text_NoPokemonToShake:
+# 527 "data/scripts/field_move_scripts.pory"
+	.string "It's a moderate sized tree.\n"
+# 528 "data/scripts/field_move_scripts.pory"
+
+# 529 "data/scripts/field_move_scripts.pory"
+Text_WantToShake:
+# 530 "data/scripts/field_move_scripts.pory"
+	.string "It's a moderate sized tree.\n"
+# 531 "data/scripts/field_move_scripts.pory"
 	.string "Would you like to shake it?$"
 
 EventScript_AskScytherToCut::
-# 522 "data/scripts/field_move_scripts.pory"
+# 535 "data/scripts/field_move_scripts.pory"
 	setvar VAR_0x8009, 1
-# 523 "data/scripts/field_move_scripts.pory"
+# 536 "data/scripts/field_move_scripts.pory"
 	bufferspeciesname 0, SPECIES_SCYTHER
-# 524 "data/scripts/field_move_scripts.pory"
+# 537 "data/scripts/field_move_scripts.pory"
 	buffermovename 1, MOVE_CUT
-# 525 "data/scripts/field_move_scripts.pory"
+# 538 "data/scripts/field_move_scripts.pory"
 	msgbox EventScript_AskScytherToCut_Text_0
-# 526 "data/scripts/field_move_scripts.pory"
+# 539 "data/scripts/field_move_scripts.pory"
 	msgbox EventScript_AskScytherToCut_Text_1, MSGBOX_YESNO
-# 527 "data/scripts/field_move_scripts.pory"
+# 540 "data/scripts/field_move_scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq EventScript_AskScytherToCut_2
 EventScript_AskScytherToCut_1:
-# 530 "data/scripts/field_move_scripts.pory"
+# 543 "data/scripts/field_move_scripts.pory"
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
-# 531 "data/scripts/field_move_scripts.pory"
+# 544 "data/scripts/field_move_scripts.pory"
 	closemessage
-# 532 "data/scripts/field_move_scripts.pory"
+# 545 "data/scripts/field_move_scripts.pory"
 	setvar VAR_0x8008, MOVE_CUT
-# 533 "data/scripts/field_move_scripts.pory"
+# 546 "data/scripts/field_move_scripts.pory"
 	dofieldeffect FLDEFF_USE_CUT_ON_TREE
-# 534 "data/scripts/field_move_scripts.pory"
+# 547 "data/scripts/field_move_scripts.pory"
 	waitstate
-# 535 "data/scripts/field_move_scripts.pory"
+# 548 "data/scripts/field_move_scripts.pory"
 	goto EventScript_CutTreeDown
 	end
 
 EventScript_AskScytherToCut_2:
-# 528 "data/scripts/field_move_scripts.pory"
+# 541 "data/scripts/field_move_scripts.pory"
 	goto EventScript_CancelCut
 	goto EventScript_AskScytherToCut_1
 
 
 EventScript_AskScytherToCut_Text_0:
-# 525 "data/scripts/field_move_scripts.pory"
+# 538 "data/scripts/field_move_scripts.pory"
 	.string "This tree looks like it can be cut down!$"
 
 EventScript_AskScytherToCut_Text_1:
-# 526 "data/scripts/field_move_scripts.pory"
+# 539 "data/scripts/field_move_scripts.pory"
 	.string "Call Cutter's Scyther to Cut it?$"

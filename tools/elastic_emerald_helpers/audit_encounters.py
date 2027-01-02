@@ -72,7 +72,7 @@ CAVE_MAPS = frozenset({
     "MAP_GRANITE_CAVE_B1F", "MAP_GRANITE_CAVE_B2F", "MAP_GRANITE_CAVE_STEVENS_ROOM",
 })
 MONOTYPE_AREA_GIFTS = {
-    "Rustboro City": {
+    "Trainer School": {
         "NORMAL": "IGGLYBUFF", "FAIRY": "IGGLYBUFF", "ELECTRIC": "TOXEL", "POISON": "TOXEL",
         "ICE": "SMOOCHUM", "PSYCHIC": "SMOOCHUM", "ROCK": "BONSLY", "FLYING": "GLIGAR",
     },
@@ -81,7 +81,8 @@ MONOTYPE_AREA_GIFTS = {
         "ELECTRIC": "PACHIRISU", "NORMAL": "AUDINO",
     },
 }
-GYM_GIFT_LEVELS = {"Rustboro City": 1, "Dewford Town": 15}
+GYM_GIFT_LEVELS = {"Trainer School": 1, "Dewford Town": 15}
+GIFT_FIRST_SPLIT = {"Trainer School": 1, "Dewford Town": 2}
 
 # Record confirmed first-access splits as progression is audited. A missing
 # entry does not establish availability. Stone access after Gym 2 is uncharted.
@@ -232,7 +233,8 @@ def split_encounter_pools(
                     label = "cave" if map_name in CAVE_MAPS else "grass/sand"
                     yield split, location, label, entries if monotype else entries[:source.regular_land_slots]
                 else:
-                    yield split, location, "tree", entries
+                    tree_split = 2 if map_name == "MAP_RUSTBORO_CITY" else split
+                    yield tree_split, location, "tree", entries
 
 
 def _print_split_slots(source: EncounterSource) -> None:
@@ -431,9 +433,9 @@ def _print_nuzlocke_maxima(source: EncounterSource, evolution_overrides: dict[tu
                         if species != NONE_SPECIES:
                             level = entry["min_level"]
                             pool[species] = min(level, pool.get(species, level))
-            areas["Littleroot Town"] = {starter: 5}
+            areas["Birch Lab"] = {starter: 5}
             for area, gifts in MONOTYPE_AREA_GIFTS.items():
-                if area in areas and type_name in gifts:
+                if GIFT_FIRST_SPLIT[area] <= cutoff and type_name in gifts:
                     areas[area][f"SPECIES_{gifts[type_name]}"] = GYM_GIFT_LEVELS[area]
             active = maximum_area_encounters({
                 area: {family_ids[mon] for mon, level in species.items() if is_active(mon, level, monotype, cutoff)}

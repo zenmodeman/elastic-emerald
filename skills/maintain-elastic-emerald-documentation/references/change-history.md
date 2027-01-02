@@ -138,6 +138,7 @@ Use **Commit # pending** until the implementation commit ID is verified, then re
 
 | Change | Commit or status | Description |
 | --- | --- | --- |
+| Nuzlocke encounter audit | **Commit # pending** | Counts Birch’s Lab and the Trainer School separately from Littleroot Town and Rustboro City. |
 | Torchic Tier Points | **Commit # pending** | Blaze starts at 3 points and reaches 1 at four badges. Speed Boost starts at 5 and reaches 1 at seven badges. |
 | Exp. Candy prices | **Commit # pending** | Base prices give 1 through 5 EXP per Pokédollar from XS through XL. |
 | Pokédex exit | **Commit # pending** | Skips the final sprite update after the close task frees the Pokédex view. |

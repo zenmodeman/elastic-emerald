@@ -1,22 +1,22 @@
 # Encounter splits
 
-Remainder Tree Pokemon: Pineco, Bounsweet, Murkrow, Rookidee, Skwovet, Ditto, Wattrel
+Remainder Tree Pokemon: Bounsweet, Murkrow, Rookidee, Skwovet, Ditto, Wattrel
 
 ## Current non-Monotype wild slots
 
 Counts are the number of slots in which each Pokémon appears across the pools first available in that split. Repeated slots and separate cave floors count individually. Land uses the first eight slots in each active table. The two rods are counted separately, so the Gym 2 Good Rod row includes new slots opened by revisiting earlier waters.
 
-Gym 1 covers the Roxanne split, including Route 115’s tree and fishing pools but excluding its land pool. Gym 2 adds the Cut-accessible Petalburg Grove, Dewford and its nearby waters, and the open floors of Granite Cave. Gym 3 includes Steven’s Room and Route 109. Brawly’s badge clears the way to Steven’s letter delivery, which unlocks Briney’s trip to Slateport. The Gym 3 rows cover only those two areas.
+Gym 1 covers the Roxanne split, including Route 115’s tree and fishing pools but excluding its land pool. Gym 2 adds Rustboro City’s trees, the Cut-accessible Petalburg Grove, Dewford and its nearby waters, and the open floors of Granite Cave. Gym 3 includes Steven’s Room and Route 109. Brawly’s badge clears the way to Steven’s letter delivery, which unlocks Briney’s trip to Slateport. Rustboro City’s trees unlock after Roxanne.
 
 | Split | Pool | Slots | Pokémon |
 | --- | --- | ---: | --- |
 | Gym 1 | grass/sand | 56 | Bellsprout (2), Bidoof (2), Binacle (2), Cacnea (2), Chikorita (1), Cyndaquil (1), Dwebble (1), Geodude-Alola (1), Helioptile (2), Inkay (2), Joltik (1), Lotad (2), Mareep (2), Marill (2), Milcery (1), Morelull (2), Nincada (2), Pancham (1), Pichu (1), Poochyena (2), Ralts (1), Rockruff (2), Scorbunny (2), Seedot (2), Shinx (2), Shroomish (2), Skitty (1), Smoliv (2), Stunky (1), Surskit (1), Teddiursa (1), Vulpix-Alola (1), Wingull (3), Wooper (2), Zigzagoon (1) |
 | Gym 1 | cave | 16 | Geodude (1), Machop (1), Numel (1), Rellor (2), Roggenrola (2), Spoink (1), Stunky (1), Swinub (2), Whismur (5) |
-| Gym 1 | tree | 55 | Aipom (1), Cascoon (1), Caterpie (2), Chespin (1), Chimchar (1), Crabrawler (1), Grookey (1), Hoothoot (1), Hoppip (1), Kricketot (1), Mankey (1), Pansage (1), Pansear (1), Pikipek (9), Rowlet (1), Scatterbug (1), Sentret (7), Shroodle (1), Silcoon (1), Slakoth (1), Starly (3), Taillow (2), Tarountula (1), Weedle (1), Wurmple (13) |
+| Gym 1 | tree | 50 | Aipom (1), Cascoon (1), Caterpie (2), Chespin (1), Chimchar (1), Crabrawler (1), Grookey (1), Hoothoot (1), Hoppip (1), Kricketot (1), Mankey (1), Pansage (1), Pansear (1), Pikipek (7), Rowlet (1), Scatterbug (1), Sentret (6), Shroodle (1), Silcoon (1), Slakoth (1), Starly (3), Taillow (2), Tarountula (1), Weedle (1), Wurmple (11) |
 | Gym 1 | Old Rod | 16 | Goldeen (3), Magikarp (9), Spheal (1), Wishiwashi (3) |
 | Gym 2 | grass/sand | 16 | Bounsweet (2), Bulbasaur (2), Chikorita (2), Dewpider (2), Flabébé (1), Gossifleur (1), Lechonk (2), Milcery (1), Nickit (1), Pawmi (1), Vulpix (1) |
 | Gym 2 | cave | 24 | Abra (1), Aron (4), Dwebble (1), Geodude (1), Impidimp (1), Makuhita (3), Mawile (2), Onix (1), Sableye (2), Woobat (2), Zubat (6) |
-| Gym 2 | tree | 10 | Blipbug (1), Fletchling (1), Ledyba (1), Panpour (1), Pansear (1), Pidgey (2), Shroodle (1), Sobble (1), Weedle (1) |
+| Gym 2 | tree | 15 | Blipbug (1), Burmy Plant (2), Fletchling (1), Hoppip (1), Ledyba (1), Panpour (1), Pansear (1), Pidgey (2), Pineco (1), Shroodle (1), Sobble (1), Toedscool (1), Weedle (1) |
 | Gym 2 | Old Rod | 6 | Magikarp (3), Wishiwashi (3) |
 | Gym 2 | Good Rod | 33 | Chewtle (1), Clamperl (1), Clauncher (1), Clobbopus (1), Corphish (2), Goldeen (4), Inkay (1), Luvdisc (1), Magikarp (10), Qwilfish (1), Qwilfish-Hisui (1), Spheal (1), Tentacool (3), Wailmer (2), Wishiwashi (3) |
 | Gym 3 | cave | 8 | Aron (2), Dwebble (1), Geodude (1), Impidimp (1), Makuhita (1), Mawile (1), Zubat (1) |
@@ -70,7 +70,7 @@ Gym 1 and Gym 2 below list the first split with an eligible wild slot, starter, 
 
 ### Maximum cumulative Nuzlocke encounters
 
-Each area can contribute one Pokémon across all its encounter methods and floors, and each evolutionary family can count once, including regional forms. The starter uses Littleroot Town’s encounter. The Trainer School and Dewford gifts are options for Rustboro City and Dewford Town respectively. The totals maximize the number of distinct families across areas at each cutoff. They assume favorable encounter rolls and can depend on which areas are saved for later methods. 
+Each area can contribute one Pokémon across all its encounter methods and floors, and each evolutionary family can count once, including regional forms. Birch’s Lab and the Trainer School have their own map sections, so the starter and egg leave the Littleroot Town and Rustboro City encounters available. The Dewford gift shares Dewford Town’s encounter. The totals maximize the number of distinct families across areas at each cutoff. They assume favorable encounter rolls and can depend on which areas are saved for later methods.
 
 Counts are of the scheme `(active, total)`. Active includes Pokemon capable of accessing the monotype within that split. Total includes Pokemon that would need to wait until a later split to access the monotype. (e.g. Grubbin in Mono Electric until it can evolve.) 
 
@@ -78,23 +78,23 @@ Counts are of the scheme `(active, total)`. Active includes Pokemon capable of a
 
 | Monotype | Through Gym 1 | Through Gym 2 |
 | --- | ---: | ---: |
-| Bug | (7, 7) | (10, 10) |
+| Bug | (7, 7) | (11, 11) |
 | Dark | (7, 8) | (12, 14) |
 | Dragon | (5, 5) | (8, 8) |
 | Electric | (9, 9) | (13, 13) |
 | Fairy | (6, 6) | (8, 8) |
 | Fighting | (8, 11) | (10, 14) |
 | Fire | (8, 8) | (11, 11) |
-| Flying | (11, 12) | (15, 16) |
+| Flying | (11, 12) | (16, 17) |
 | Ghost | (6, 9) | (9, 12) |
-| Grass | (10, 10) | (13, 13) |
-| Ground | (8, 10) | (10, 13) |
+| Grass | (10, 10) | (14, 14) |
+| Ground | (8, 10) | (11, 14) |
 | Ice | (9, 10) | (13, 14) |
 | Normal | (13, 13) | (17, 17) |
 | Poison | (8, 8) | (13, 13) |
 | Psychic | (7, 8) | (10, 11) |
 | Rock | (8, 8) | (10, 11) |
-| Steel | (6, 7) | (8, 9) |
+| Steel | (6, 7) | (8, 10) |
 | Water | (11, 11) | (16, 16) |
 
 (Some future refinement of audit_encounters.py is needed for expectations of evolutionary stones as well as restricted mode contraints.)
@@ -218,12 +218,12 @@ Gym 8 Split: Dracozolt, Arctozolt
 
 Gym 1 Split: Treecko (starter), Applin, Bellsprout, Cacnea, Chespin, Chikorita, Ferroseed, Grookey, Hoppip, Lotad, Morelull, Pansage, Phantump, Poltchageist, Rowlet, Seedot, Shroomish, Smoliv, Snover, Turtwig, Voltorb-Hisui
 
-Gym 2 Split: Cherubi (Dewford gift), Bounsweet, Bulbasaur, Gossifleur, Toedscool
+Gym 2 Split: Cherubi (Dewford gift), Bounsweet, Bulbasaur, Gossifleur, Burmy, Toedscool
 
 Gym 3 Split: Budew, Cottonee, Petilil, Paras, Morelull, Oddish, Bellsprout, Capsakid, Sewaddle, Sprigatito, Chespin,
-Pansage, Skiddo, Burmy
+Pansage, Skiddo
 
-Gym 4 Split: Sunkern, Fomantis, Ferroseed, Voltorb-Hisui, Toedscool, Tangela, Carnivine, Tropius, Deerling
+Gym 4 Split: Sunkern, Fomantis, Ferroseed, Voltorb-Hisui, Tangela, Carnivine, Tropius, Deerling
 
 Gym 5 Split: Exeggcute, Cacnea, Lileep, Maractus,  Eevee (gets Leaf Stone in same split)
 
@@ -274,11 +274,11 @@ Gym 8 Split: \[]
 
 Gym 1 Split: Sandshrew (starter), Bunnelby, Diglett, Diglett-Alola, Geodude, Nidoran-F, Nidoran-M, Nincada, Numel, Phanpy, Sandygast, Silicobra, Swinub, Teddiursa, Turtwig, Tympole, Wooper, Wooper-Paldea, Yamask-Galar
 
-Gym 2 Split: Onix, Toedscool
+Gym 2 Split: Onix, Burmy, Toedscool
 
-Gym 3 Split: Diglett, Diglett-alola, Gible, Phanpy, Tympole (evolves to Palpitoed in same split), Bunnelby (evolves to ground in same split), Burmy, Gligar
+Gym 3 Split: Diglett, Diglett-alola, Gible, Phanpy, Tympole (evolves to Palpitoed in same split), Bunnelby (evolves to ground in same split), Gligar
 
-Gym 4 Split: Barboach, Larvitar, Toedscool, Mudbray, Stunfisk, Shellos, Teddiursa (not yet ground)
+Gym 4 Split: Barboach, Larvitar, Mudbray, Stunfisk, Shellos, Teddiursa (not yet ground)
 
 Gym 5 Split: Trapinch, Sandile, Baltoy, Yamask-Galar, Golett, Silicobra, Cubone, Sandyghast, Hippopotas
 
@@ -293,7 +293,7 @@ Gym 8 Split: \[]
 
 Gym 1 Split: Fletchling (starter), Gligar (Trainer School egg), Caterpie, Drifloon, Ducklett, Hoothoot, Hoppip, Magikarp, Natu, Nincada, Noibat, Pikipek, Rookidee, Rowlet, Scatterbug, Silcoon, Starly, Surskit, Taillow, Wingull, Woobat, Wurmple
 
-Gym 2 Split: Delibird (Dewford gift), Bagon, Charmander, Dratini, Ledyba, Pidgey, Zubat
+Gym 2 Split: Delibird (Dewford gift), Bagon, Charmander, Dratini, Burmy, Ledyba, Pidgey, Zubat
 
 Gym 3 Split: Combee, Spearow, Hoothoot, Pidove, Natu, Woobat, Farfetch'd, Togepi, Murkrow, Emolga, Charmander
 
@@ -330,11 +330,11 @@ Gym 8 Split: \[]
 
 Gym 1 Split: Sewaddle (starter), Cascoon, Caterpie, Dwebble, Joltik, Kricketot, Nincada, Nymble, Rellor, Scatterbug, Shelmet, Silcoon, Sizzlipede, Surskit, Tarountula, Venonat, Weedle, Wurmple
 
-Gym 2 Split: Blipbug, Cutiefly, Dewpider, Grubbin, Ledyba, Snom
+Gym 2 Split: Blipbug, Burmy, Pineco, Cutiefly, Dewpider, Grubbin, Ledyba, Snom
 
-Gym 3 Split: Nymble, Burmy, Combee, Spinarak, Venipede, Paras, Grubbin, Skorupi (does not evolve in this monotype), Volbeat, Illumise
+Gym 3 Split: Nymble, Combee, Spinarak, Venipede, Paras, Grubbin, Skorupi (does not evolve in this monotype), Volbeat, Illumise
 
-Gym 4 Split: Wimpod, Rellor, Pineco, Venonat, Yanma, Scyther, Pinsir, Heracross, Sizzlipede
+Gym 4 Split: Wimpod, Rellor, Venonat, Yanma, Scyther, Pinsir, Heracross, Sizzlipede
 
 Gym 5 Split: Joltik, Anorith
 
@@ -396,10 +396,10 @@ E4 Split: Mirage Spot — \[Kubfoo, Guzzlord, Brute Bonnet, Iron Jugulis, Wo-Chi
 
 Gym 1 Split: Sandshrew-Alola (starter), Aron, Beldum, Diglett-Alola, Ferroseed, Klink, Magnemite, Meowth-Galar, Rookidee
 
-Gym 2 Split: Mawile, Onix, Shieldon
+Gym 2 Split: Mawile, Onix, Shieldon, Burmy, Pineco
 
-Gym 3 Split: Diglett-Alola, Tinkatink, Magnemite, Burmy (evolves to Steel in same split), Piplup (not yet Steel)
-Gym 4 Split: Beldum, Ferroseed, Togedemaru, Skarmory, Pineco (evolves to Steel in same split), Scyther (not yet Steel), Nosepass (can evolve to Steel in same split), Riolu (evolves to Steel in same split)
+Gym 3 Split: Diglett-Alola, Tinkatink, Magnemite, Piplup (not yet Steel)
+Gym 4 Split: Beldum, Ferroseed, Togedemaru, Skarmory, Scyther (not yet Steel), Nosepass (can evolve to Steel in same split), Riolu (evolves to Steel in same split)
 Gym 5 Split: Varoom, Klink, Shieldon, Klefki
 Gym 6 Split: Orthworm, Durant, Karrablast, Drilbur, Duraludon
 Gym 7 Split: Pawniard

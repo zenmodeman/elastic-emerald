@@ -72,7 +72,13 @@ python -m py_compile tools/elastic_emerald_helpers/audit_encounters.py tools/ela
 
 Compare the direct and module audit outputs when import behavior changes. Inspect the proposed encounter text for the affected rows. Do not run a project build unless the user explicitly requests it.
 
-Only run the spreadsheet updater without `--dry-run` when spreadsheet writes are within the request. Report the worksheet and number of cells updated.
+When implementing encounter changes that affect spreadsheet content, update the live `EncountersUnreleased` worksheet as part of the same task unless the user asks to skip it. Never write to the release worksheet `Encounters`. Keep suggestion and audit tasks read-only.
+
+Run `python -m tools.elastic_emerald_helpers.update_encounters_spreadsheet --check` before writing. It reports only a count. Compare each pending live Column C description with the proposed text and the source changes, using Columns A and B to identify the row. Exclude Additional Details (Column D) and other manually maintained fields from mismatch checks and writes.
+
+Treat unrelated or unexplained differences as possible manual edits, including differences within an otherwise affected cell. Show the user the location, method, live text and proposed replacement, and ask before overwriting those edits. Leave those cells untouched pending approval and apply independently verified changes separately.
+
+The updater without flags writes all pending differences. Use it only when every pending change is in scope or explicitly approved. Otherwise limit the write and row fitting to the reviewed subset. Repeat `--check` and verify any remaining differences are the ones preserved. Report the worksheet, number of descriptions updated and any remaining differences.
 
 Fit changed descriptions after the value batch with `spreadsheet_layout.fit_rows`. Preserve the row height needed by authored notes.
 
@@ -102,9 +108,9 @@ The runtime uses the first matching encounter header for a map. Rates and fishin
 
 Use `python -m tools.elastic_emerald_helpers.audit_encounters --split-slots` for the non-Monotype totals in the [split notes](../../docs/gameplay/split-partition.md). This report counts raw slots by their first accessible split, including repeated species and separate cave floors. The Good Rod adds its slot group at Dewford, including when the player returns to earlier waters.
 
-Steven’s Room and Route 109 belong to Gym 3. Ryuji blocks the room entrance until after Brawly, and delivering Steven’s letter unlocks Briney’s trip to Slateport. The other audited Granite Cave floors belong to Gym 2.
+Rustboro City’s trees unlock after Roxanne with FLAG_BADGE01_GET. Keep the Gym 2 assignment specific to shaking in split_encounter_pools. The Lv. 16 sighting is dialogue only. Steven’s Room and Route 109 belong to Gym 3. Ryuji blocks the room entrance until after Brawly, and delivering Steven’s letter unlocks Briney’s trip to Slateport. The other audited Granite Cave floors belong to Gym 2.
 
-Use `python -m tools.elastic_emerald_helpers.audit_encounters --nuzlocke` for the cumulative Monotype maximums in the split notes. Match each encounter area to at most one distinct evolutionary family across the available pools. Combine floors and methods under the same area, and treat regional forms as the same family for dupes. The Birch starter uses Littleroot Town’s encounter. The Trainer School egg and Dewford gift share the encounter allowance of their respective towns. Each cutoff is optimized independently, so reaching the second cutoff’s maximum may depend on saving an area for a later method. Update `MONOTYPE_AREA_GIFTS` when either gift’s type mapping changes.
+Use `python -m tools.elastic_emerald_helpers.audit_encounters --nuzlocke` for the cumulative Monotype maximums in the split notes. Match each encounter area to at most one distinct evolutionary family across the available pools. Combine floors and methods under the same area, and treat regional forms as the same family for dupes. Check each gift map’s region_map_section in map.json before grouping it with outdoor encounters. Birch’s Lab (MAPSEC_BIRCH_LAB) and the Trainer School (MAPSEC_TRAINER_SCHOOL) each have their own allowance. The starter leaves Littleroot Town’s trees available and the egg leaves Rustboro City’s trees available. The Dewford gift shares Dewford Town’s allowance. Use GIFT_FIRST_SPLIT for gift availability independently of wild pools. Each cutoff is optimized independently, so reaching the second cutoff’s maximum may depend on saving an area for a later method. Update `MONOTYPE_AREA_GIFTS` when either gift’s type mapping changes.
 
 Report each cutoff as `(active, total)`. For the active maximum, match Pokémon that have the selected type at acquisition or can gain it within the split under Restricted Mode with level caps enabled. Read the pre-badge caps from `src/caps.c` and apply Restricted minimums and Monotype or region requirements along the evolution chain. For the total maximum, also allow dormant Pokémon whose evolutions gain the type. Run the matching separately because the best choices can differ.
 

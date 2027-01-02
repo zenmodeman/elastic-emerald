@@ -480,6 +480,19 @@ Text_CantRockClimb:
 	.string "A POKéMON may be able to climb it.$"
 
 @ Interact with a tree that can be shaken
+RustboroCity_EventScript_Shake::
+	goto_if_set FLAG_BADGE01_GET, EventScript_Shake
+	lockall
+	msgbox RustboroCity_Text_TreeTooStrong, MSGBOX_DEFAULT
+	releaseall
+	end
+
+RustboroCity_Text_TreeTooStrong:
+	.string "You spot a Lv. 16 Pokémon\n"
+	.string "in the branches!\p"
+	.string "Come back after you beat Roxanne\n"
+	.string "at the Rustboro Gym.$"
+
 EventScript_Shake::
 	lockall
 	setfieldeffectargument 0, VAR_RESULT

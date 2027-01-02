@@ -25967,29 +25967,29 @@
             "encounter_rate": 150,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_WURMPLE"
+                "min_level": 15,
+                "max_level": 17,
+                "species": "SPECIES_BURMY_PLANT"
               },
               {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_WURMPLE"
+                "min_level": 15,
+                "max_level": 17,
+                "species": "SPECIES_BURMY_PLANT"
               },
               {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_PIKIPEK"
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_HOPPIP"
               },
               {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_PIKIPEK"
+                "min_level": 15,
+                "max_level": 17,
+                "species": "SPECIES_PINECO"
               },
               {
-                "min_level": 5,
-                "max_level": 7,
-                "species": "SPECIES_SENTRET"
+                "min_level": 15,
+                "max_level": 17,
+                "species": "SPECIES_TOEDSCOOL"
               }
             ]
           }
