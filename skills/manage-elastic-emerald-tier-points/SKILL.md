@@ -19,7 +19,7 @@ Only when explicitly requested, update developer-owned `docs/gameplay/tier-point
 
 ## Source map
 
-- `src/elastic_emerald_pokemon.c`: `GetMonTierPoints`, `GetSpeciesAbilityTierPoints`, species/form normalization, ability branches, badge flags, default cost, eggs; MaxTierPoints terminal-evolution/Mega traversal and teaching predicates; party totals and excess checks.
+- `src/elastic_emerald_tier_points.c`: `GetMonTierPoints`, `GetSpeciesAbilityTierPoints`, species/form normalization, ability branches, badge flags, default cost, eggs; MaxTierPoints terminal-evolution/Mega traversal and teaching predicates; party totals and excess checks.
 - `include/pokemon.h`: cap and separate teaching thresholds.
 - `src/data/pokemon/species_info/`, `src/data/pokemon/evolution.h`, and `src/data/pokemon/form_change_tables.h`: follow actual species accessors and tables as needed to establish ability slots, evolution endpoints, and distinct forms. Locate moved tables with `rg` rather than trusting a stale path.
 - `src/party_menu.c`, `src/move_center_tutor.c`, `src/move_relearner.c`, `src/chooseboxmon.c`, and `src/pokemon.c`: teaching callers, resource depletion/reimbursement, boxed compatibility, and ability-change restrictions.
@@ -62,7 +62,7 @@ Synchronizing prose to source and changing gameplay to match an intended rule ar
 
 | Source | Role |
 | --- | --- |
-| `src/elastic_emerald_pokemon.c` | `GetMonTierPoints`, `GetSpeciesAbilityTierPoints`, form normalization, badge/ability branches, eggs/default cost, MaxTierPoints traversal, teaching predicates, party totals and projections |
+| `src/elastic_emerald_tier_points.c` | `GetMonTierPoints`, `GetSpeciesAbilityTierPoints`, form normalization, badge/ability branches, eggs/default cost, MaxTierPoints traversal, teaching predicates, party totals and projections |
 | `include/pokemon.h` | Party cap and separate teaching thresholds |
 | `src/data/pokemon/species_info/`, evolution and form-change tables | Ability slots, evolution endpoints, and distinct forms; exact table locations can change upstream |
 | `src/party_menu.c`, `src/move_center_tutor.c`, `src/move_relearner.c`, `src/chooseboxmon.c`, `src/pokemon.c` | Teaching callers, resource costs/refunds, boxed compatibility, and ability changes |

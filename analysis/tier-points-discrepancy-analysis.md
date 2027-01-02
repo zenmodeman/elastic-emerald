@@ -7,7 +7,7 @@ Reviewed 2026-09-06 against working-tree `docs/gameplay/tier-points.md` and sour
 Rechecked against the working tree based on `9d5923946b` on 2026-12-20. This check covers the six former exceptions and includes uncommitted changes.
 
 - [Tier Points](../docs/gameplay/tier-points.md#L4) still describes exceptions. [Restricted Tera](../src/battle_terastal.c#L58) now uses only the current party Pokémon's Tier Points. The [curated Tera list](../docs/gameplay/curated-tera-type-distribution.md) still lists the former exceptions at lines 222, 259, 269, 412, 498, 590, 701, 764, and 845.
-- [Tier Points](../docs/gameplay/tier-points.md#L91) lists Blaziken at a flat 5 and Gigalith at a flat 4 (line 117). [The calculator](../src/elastic_emerald_pokemon.c#L188) assigns 5 to Speed Boost Blaziken and Sand Stream Gigalith and 4 to their other abilities. Both Polteageist forms cost 4 and are absent from the Galar list at line 123.
+- [Tier Points](../docs/gameplay/tier-points.md#L91) lists Blaziken at a flat 5 and Gigalith at a flat 4 (line 117). [The calculator](../src/elastic_emerald_tier_points.c#L140) assigns 5 to Speed Boost Blaziken and Sand Stream Gigalith and 4 to their other abilities. Both Polteageist forms cost 4 and are absent from the Galar list at line 123.
 
 ## Unspecified or needing separate evidence
 
