@@ -6,6 +6,12 @@ Entries briefly describe additions, changes, and repairs and retain their commit
 
 ## Newest changes
 
+- **Commit # pending** Corrected Z-A learnsets for Eevee and eight families with separate forms, restoring missing teachables and removing misassigned form compatibility.
+
+- **Commit # pending** Made learnable move generation track PoryMoves inputs and generator changes with stable output ordering.
+
+- **Commit # pending** Restored historical U-turn teachable compatibility for Sirfetch’d and Golisopod.
+
 - **Commit # pending** Stopped ordinary AI attack estimates from assuming five variable hits and increased safe Sand Veil setup incentives.
 
 - **Commit # pending** Prevented battle debug Pokémon portraits from overwriting icon palettes.

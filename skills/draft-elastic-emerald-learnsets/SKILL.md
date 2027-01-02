@@ -15,6 +15,12 @@ description: Draft or revise Elastic Emerald level-up learnsets across an evolut
 - Cover each stage’s combined historical level-up moves, including evolution moves and older names such as Hi Jump Kick. Resolve aliases against `include/constants/moves.h`. Check evolution-relative differences before carrying moves forward. Preserve intentional additions. Egg, teachable and standout lists provide ideas, not automatic inclusions. Historical average levels describe past games and can be skewed by level-zero and level-one entries.
 - Mark moves absent from the stage’s entire historical pool with `// New move`. For other additions, use `// Level-up addition (egg move)` or the corresponding highest source only. Rank pre-evolution above egg move, then teachable move. Group TMs and tutors as teachable moves.
 
+For family Egg Move additions, check the first stage’s `.eggMoveLearnset` in species data. The Egg Move relearner follows pre-evolutions to that stage. Add the move before `MOVE_UNAVAILABLE` in `src/data/pokemon/egg_moves.h` with `// Egg move addition`. Audit comments by comparing active moves per array against the merged Expansion baseline, ignoring disabled entries.
+
+Make regenerates `all_learnables.json` when the generator, a PoryMoves JSON file, or the input directory changes. Keep persistent compatibility edits in the inputs. When historical TM access is missing from the generated teachable header, compare the tracked `all_learnables.json` with a temporary `make_learnables.py` output before adding Elastic overrides. Preserve unrelated differences and regenerate the teachable header after syncing the affected moves.
+
+When refreshing `za.json`, preserve separate form records. Some upstream datasets put regional or alternate moves under a base key. Verify both gained and lost moves by form, including Meowstic’s sexes and Hoopa’s forms. Compare the generated teachable arrays as well as the combined JSON because unused generic keys can conceal lost compatibility.
+
 ## Plan the progression
 
 - Mark a level-zero entry with `// New evo move` when no bundled vanilla dataset records that move at level zero for the same species or form. Resolve move aliases, exclude `elastic.json`, and retain source notes alongside the marker. A regular level-up appearance or another stage's evolution move does not count.

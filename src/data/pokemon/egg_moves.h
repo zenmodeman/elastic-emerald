@@ -748,8 +748,8 @@ static const u16 sSlowpokeGalarEggMoveLearnset[] = {
 
 #if P_FAMILY_MAGNEMITE
 static const u16 sMagnemiteEggMoveLearnset[] = {
-    MOVE_ELECTROWEB,
-    MOVE_EXPLOSION,
+    MOVE_ELECTROWEB, // Egg move addition
+    MOVE_EXPLOSION, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_MAGNEMITE
@@ -939,7 +939,7 @@ static const u16 sDrowzeeEggMoveLearnset[] = {
     MOVE_SKILL_SWAP,
     MOVE_POWER_SPLIT,
     MOVE_PSYCHIC_TERRAIN,
-    MOVE_YAWN,
+    MOVE_YAWN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_DROWZEE
@@ -964,15 +964,15 @@ static const u16 sKrabbyEggMoveLearnset[] = {
 
 #if P_FAMILY_VOLTORB
 static const u16 sVoltorbEggMoveLearnset[] = {
-    MOVE_METAL_SOUND,
-    MOVE_RECYCLE,
+    MOVE_METAL_SOUND, // Egg move addition
+    MOVE_RECYCLE, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 
 static const u16 sVoltorbHisuiEggMoveLearnset[] = {
-    MOVE_LEECH_SEED,
-    MOVE_RECYCLE,
-    MOVE_WORRY_SEED,
+    MOVE_LEECH_SEED, // Egg move addition
+    MOVE_RECYCLE, // Egg move addition
+    MOVE_WORRY_SEED, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_VOLTORB
@@ -1261,6 +1261,7 @@ static const u16 sScytherEggMoveLearnset[] = {
     MOVE_DEFOG,
     MOVE_STEEL_WING,
     MOVE_QUICK_GUARD,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SCYTHER
@@ -1582,6 +1583,7 @@ static const u16 sSentretEggMoveLearnset[] = {
     MOVE_IRON_TAIL,
     MOVE_CAPTIVATE,
     MOVE_BABY_DOLL_EYES,
+    MOVE_U_TURN, // Egg move addition
     //MOVE_TIDY_UP
     MOVE_UNAVAILABLE,
 };
@@ -1621,7 +1623,7 @@ static const u16 sLedybaEggMoveLearnset[] = {
     MOVE_TAILWIND,
     MOVE_ENDURE,
     MOVE_COUNTER,
-    MOVE_WISH,
+    MOVE_WISH, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_LEDYBA
@@ -1696,6 +1698,7 @@ static const u16 sNatuEggMoveLearnset[] = {
     MOVE_SKILL_SWAP,
     MOVE_SIMPLE_BEAM,
     MOVE_ALLY_SWITCH,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_NATU
@@ -1818,6 +1821,7 @@ static const u16 sAipomEggMoveLearnset[] = {
     MOVE_SWITCHEROO,
     MOVE_QUICK_GUARD,
     MOVE_TAIL_SLAP,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_AIPOM
@@ -3786,7 +3790,7 @@ static const u16 sStunkyEggMoveLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_FLAME_BURST,
     MOVE_PLAY_ROUGH,
-    MOVE_CLEAR_SMOG,
+    MOVE_CLEAR_SMOG, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_STUNKY
@@ -4572,6 +4576,7 @@ static const u16 sMinccinoEggMoveLearnset[] = {
     MOVE_SLEEP_TALK,
     MOVE_ENDURE,
     MOVE_FLAIL,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_MINCCINO
@@ -5009,7 +5014,7 @@ static const u16 sChespinEggMoveLearnset[] = {
 
 #if P_FAMILY_FENNEKIN
 static const u16 sFennekinEggMoveLearnset[] = {
-    MOVE_COPYCAT,
+    MOVE_COPYCAT, // Egg move addition
     MOVE_WISH,
     MOVE_HYPNOSIS,
     MOVE_HEAT_WAVE,
@@ -5376,6 +5381,7 @@ static const u16 sYungoosEggMoveLearnset[] = {
     MOVE_FIRE_FANG,
     MOVE_ICE_FANG,
     MOVE_THUNDER_FANG,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_YUNGOOS
@@ -5562,6 +5568,7 @@ static const u16 sPassimianEggMoveLearnset[] = {
     MOVE_IRON_HEAD,
     MOVE_QUICK_ATTACK,
     MOVE_FEINT,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_PASSIMIAN
@@ -5880,7 +5887,7 @@ static const u16 sClobbopusEggMoveLearnset[] = {
 
 #if P_FAMILY_SINISTEA
 static const u16 sSinisteaEggMoveLearnset[] = {
-    MOVE_ALLY_SWITCH,
+    MOVE_ALLY_SWITCH, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SINISTEA
@@ -5897,8 +5904,8 @@ static const u16 sHatennaEggMoveLearnset[] = {
 
 #if P_FAMILY_IMPIDIMP
 static const u16 sImpidimpEggMoveLearnset[] = {
-    MOVE_PARTING_SHOT,
-    MOVE_CONFUSION,
+    MOVE_PARTING_SHOT, // Egg move addition
+    MOVE_CONFUSION, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_IMPIDIMP
@@ -6071,6 +6078,7 @@ static const u16 sTarountulaEggMoveLearnset[] = {
 static const u16 sNymbleEggMoveLearnset[] = {
     MOVE_COUNTER,
     MOVE_SKITTER_SMACK,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_NYMBLE
@@ -6093,6 +6101,7 @@ static const u16 sTandemausEggMoveLearnset[] = {
     MOVE_FEINT,
     MOVE_SWITCHEROO,
     MOVE_TICKLE,
+    MOVE_U_TURN, // Egg move addition
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_TANDEMAUS
