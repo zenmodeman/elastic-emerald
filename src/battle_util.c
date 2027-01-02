@@ -9209,19 +9209,16 @@ bool32 CanUltraBurst(enum BattlerId battler)
 void ActivateMegaEvolution(enum BattlerId battler)
 {
     enum Ability ability = GetBattlerAbility(battler);
+    bool32 wishMega = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE, ability);
+
+    // A rejected form change must not spend the trainer's Mega Evolution.
+    if (!wishMega && !TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability))
+        return;
+
     gLastUsedItem = gBattleMons[battler].item;
     SetActiveGimmick(battler, GIMMICK_MEGA);
     SetGimmickAsActivated(battler, GIMMICK_MEGA);
-
-    if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE, ability))
-    {
-        BattleScriptPushCursorAndCallback(BattleScript_WishMegaEvolution);
-    }
-    else
-    {
-        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability);
-        BattleScriptPushCursorAndCallback(BattleScript_MegaEvolution);
-    }
+    BattleScriptPushCursorAndCallback(wishMega ? BattleScript_WishMegaEvolution : BattleScript_MegaEvolution);
 }
 
 void ActivateUltraBurst(enum BattlerId battler)
@@ -9291,7 +9288,17 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
         ctx.moves[i] = gBattleMons[battler].moves[i];
 
-    return GetFormChangeTargetSpecies_Internal(ctx);
+    // Selection and execution must agree on the actual Mega form for this stone or move.
+    enum Species target = GetFormChangeTargetSpecies_Internal(ctx);
+    if (target != species
+        && (method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM || method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE)
+        && IsOnPlayerSide(battler) && !BattlerIsPartner(battler))
+    {
+        enum Type monotype = GetMonoType();
+        if (monotype != TYPE_NONE && !IsSpeciesOfType(target, monotype))
+            return species;
+    }
+    return target;
 }
 
 static bool32 CanBattlerFormChange(enum BattlerId battler, enum FormChanges method)

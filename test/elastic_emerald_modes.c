@@ -139,6 +139,148 @@ TEST("Elastic-tests: Merge guard: Tier Points account for a weather-setting abil
     EXPECT_EQ(GetMonTierPoints(&mon), 6);
 }
 
+TEST("Elastic-tests: Tyranitar costs six with Sand Stream and four otherwise at every badge count")
+{
+    struct Pokemon mon;
+
+    CreateMon(&mon, SPECIES_TYRANITAR, 55, 0, OTID_STRUCT_PLAYER_ID);
+    for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+    {
+        enum Ability ability = GetSpeciesAbility(SPECIES_TYRANITAR, slot);
+        if (ability == ABILITY_NONE)
+            continue;
+        u8 expected = ability == ABILITY_SAND_STREAM ? 6 : 4;
+        SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+        EXPECT_EQ(GetMonTierPoints(&mon), expected);
+        EXPECT_EQ(GetMonMaxTierPoints(&mon), 6);
+        for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_TYRANITAR, ability, badges), expected);
+    }
+}
+
+TEST("Elastic-tests: Klawf discounts Anger Shell before Shell Armor and keeps Regenerator highest")
+{
+    static const u8 angerShell[] = {4, 4, 4, 4, 4, 3, 3, 3, 3};
+    static const u8 shellArmor[] = {4, 4, 4, 4, 4, 4, 4, 3, 3};
+    static const u8 regenerator[] = {5, 5, 5, 5, 5, 5, 4, 4, 4};
+    struct Pokemon mon;
+
+    CreateMon(&mon, SPECIES_KLAWF, 30, 0, OTID_STRUCT_PLAYER_ID);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_KLAWF, ABILITY_ANGER_SHELL, badges), angerShell[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_KLAWF, ABILITY_SHELL_ARMOR, badges), shellArmor[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_KLAWF, ABILITY_REGENERATOR, badges), regenerator[badges]);
+        EXPECT_EQ(GetMonMaxTierPoints(&mon), regenerator[badges]);
+    }
+}
+
+TEST("Elastic-tests: Corsola, Reuniclus and Gossifleur use distinct Regenerator discounts")
+{
+    static const u8 corsola[] = {5, 5, 5, 4, 4, 4, 3, 3, 3};
+    static const u8 reuniclus[] = {5, 5, 5, 5, 5, 5, 5, 4, 4};
+    static const u8 gossifleur[] = {6, 6, 6, 6, 6, 5, 5, 5, 4};
+
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_CORSOLA, ABILITY_REGENERATOR, badges), corsola[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_REUNICLUS, ABILITY_REGENERATOR, badges), reuniclus[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_REUNICLUS, ABILITY_MAGIC_GUARD, badges), 4);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_GOSSIFLEUR, ABILITY_REGENERATOR, badges), gossifleur[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_GOSSIFLEUR, ABILITY_COTTON_DOWN, badges), gossifleur[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_GOSSIFLEUR, ABILITY_EFFECT_SPORE, badges), badges < 4 ? 3 : 2);
+    }
+}
+
+TEST("Elastic-tests: Eldegoss values Cotton Down and Regenerator equally")
+{
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_ELDEGOSS, ABILITY_COTTON_DOWN, badges), 4);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_ELDEGOSS, ABILITY_REGENERATOR, badges), 4);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_ELDEGOSS, ABILITY_EFFECT_SPORE, badges), 3);
+    }
+}
+
+static void CheckTierPointSchedules(enum Ability premiumAbility)
+{
+    for (enum Species species = SPECIES_NONE + 1; species < NUM_SPECIES; species++)
+    {
+        if (!IsSpeciesEnabled(species) || FindAbilitySlot(species, premiumAbility) == NUM_ABILITY_SLOTS)
+            continue;
+
+        for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            enum Ability ability = GetSpeciesAbility(species, slot);
+            if (ability == ABILITY_NONE)
+                continue;
+
+            u8 previous = 6;
+            for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+            {
+                u8 points = GetTierPointsAtBadgeCount(species, ability, badges);
+                EXPECT(points > 0 && points <= previous);
+                EXPECT(points <= GetTierPointsAtBadgeCount(species, premiumAbility, badges));
+                if (premiumAbility == ABILITY_SPEED_BOOST)
+                {
+                    if (species == SPECIES_NINJASK)
+                        EXPECT_EQ(points, 3);
+                    else if (badges == 0 && ability != premiumAbility)
+                        EXPECT(points < GetTierPointsAtBadgeCount(species, premiumAbility, badges));
+                }
+                previous = points;
+            }
+        }
+    }
+}
+
+TEST("Elastic-tests: Regenerator schedules never increase or cost less than another available ability")
+{
+    CheckTierPointSchedules(ABILITY_REGENERATOR);
+}
+
+TEST("Elastic-tests: Speed Boost raises initial costs except on Ninjask and never increases with badges")
+{
+    CheckTierPointSchedules(ABILITY_SPEED_BOOST);
+}
+
+TEST("Elastic-tests: Mareanie and Toxapex costs follow Regenerator and badge progression")
+{
+    static const u8 mareanieRegen[] = {6, 6, 6, 6, 6, 6, 5, 5, 4};
+    static const u8 mareanieOther[] = {3, 3, 3, 3, 3, 3, 2, 2, 2};
+    enum Species species;
+    struct Pokemon mon;
+
+    PARAMETRIZE { species = SPECIES_MAREANIE; }
+    PARAMETRIZE { species = SPECIES_TOXAPEX; }
+
+    EXPECT_EQ(GetSpeciesAbility(species, 2), ABILITY_REGENERATOR);
+    CreateMon(&mon, species, 40, 0, OTID_STRUCT_PLAYER_ID);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+        for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            enum Ability ability = GetSpeciesAbility(species, slot);
+            u8 expected;
+            if (ability == ABILITY_NONE)
+                continue;
+            if (species == SPECIES_MAREANIE)
+                expected = ability == ABILITY_REGENERATOR ? mareanieRegen[badges] : mareanieOther[badges];
+            else
+                expected = ability == ABILITY_REGENERATOR ? 6 : 4;
+
+            SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+            EXPECT_EQ(GetMonTierPoints(&mon), expected);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(species, ability, badges), expected);
+            EXPECT_EQ(GetMonMaxTierPoints(&mon), 6);
+        }
+    }
+}
+
 TEST("Elastic-tests: Merge guard: Tier Points account for badge progression")
 {
     struct Pokemon mon;
@@ -166,15 +308,66 @@ TEST("Elastic-tests: Torchic Tier Points follow distinct Blaze and Speed Boost s
     }
 }
 
-TEST("Elastic-tests: Tier Points preview keeps badge flags intact across ability schedules")
+TEST("Elastic-tests: Lake guardians follow their badge schedules in gameplay and the Pokedex")
 {
+    static const u8 mespritPoints[] = {6, 6, 6, 6, 5, 5, 4, 4, 3};
+    static const u8 azelfPoints[] = {6, 6, 6, 6, 6, 6, 5, 5, 4};
+    struct Pokemon mesprit, azelf;
+
+    CreateMon(&mesprit, SPECIES_MESPRIT, 50, 0, OTID_STRUCT_PLAYER_ID);
+    CreateMon(&azelf, SPECIES_AZELF, 50, 0, OTID_STRUCT_PLAYER_ID);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_UXIE, ABILITY_LEVITATE, badges), mespritPoints[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_MESPRIT, ABILITY_LEVITATE, badges), mespritPoints[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_AZELF, ABILITY_LEVITATE, badges), azelfPoints[badges]);
+        EXPECT_EQ(GetMonTierPoints(&mesprit), mespritPoints[badges]);
+        EXPECT_EQ(GetMonTierPoints(&azelf), azelfPoints[badges]);
+        EXPECT_EQ(GetMonMaxTierPoints(&mesprit), mespritPoints[badges]);
+        EXPECT_EQ(GetMonMaxTierPoints(&azelf), azelfPoints[badges]);
+    }
+}
+
+TEST("Elastic-tests: Post-game Mewtwo and Arceus keep six points through the eighth badge")
+{
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_MEWTWO, ABILITY_PRESSURE, badges), 6);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_ARCEUS, ABILITY_MULTITYPE, badges), 6);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_ARCEUS_FAIRY, ABILITY_MULTITYPE, badges), 6);
+    }
+}
+
+TEST("Elastic-tests: Standalone regional forms do not raise the cost of their evolving counterparts")
+{
+    struct Pokemon mon;
+
+    CreateMon(&mon, SPECIES_QWILFISH_HISUI, 30, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetMonTierPoints(&mon), 3);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 3);
+    EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_QWILFISH, ABILITY_POISON_POINT, 0), 4);
+    EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_QWILFISH, ABILITY_POISON_POINT, 5), 1);
+}
+
+TEST("Elastic-tests: Vulpix and Ninetales preview weather schedules without changing badge flags")
+{
+    static const u8 vulpix[] = {3, 3, 3, 2, 1, 1, 1, 1, 1};
+    static const u8 ninetales[] = {6, 6, 5, 4, 3, 3, 3, 3, 3};
+
     FlagSet(FLAG_BADGE04_GET);
     for (u32 badges = 0; badges <= NUM_BADGES; badges++)
     {
-        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX, ABILITY_FLASH_FIRE, badges),
-                  badges < 3 ? 3 : badges == 3 ? 2 : 1);
-        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX, ABILITY_DROUGHT, badges),
-                  badges < 8 ? 6 : 5);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX, ABILITY_FLASH_FIRE, badges), vulpix[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX_ALOLA, ABILITY_SNOW_CLOAK, badges), vulpix[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX_ALOLA, ABILITY_SNOW_WARNING, badges), badges < 8 ? 6 : 5);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_VULPIX, ABILITY_DROUGHT, badges), badges < 8 ? 6 : 5);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_NINETALES, ABILITY_FLASH_FIRE, badges), ninetales[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_NINETALES, ABILITY_DROUGHT, badges), 6);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_NINETALES_ALOLA, ABILITY_SNOW_CLOAK, badges), ninetales[badges]);
+        EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_NINETALES_ALOLA, ABILITY_SNOW_WARNING, badges), badges < 8 ? 6 : 5);
     }
     for (u32 i = 0; i < NUM_BADGES; i++)
         EXPECT_EQ(FlagGet(gBadgeFlags[i]), gBadgeFlags[i] == FLAG_BADGE04_GET);
@@ -654,26 +847,72 @@ TEST("Elastic-tests: Merge guard: Florges colors share Tier Points")
     EXPECT_EQ(GetMonTierPoints(&base), GetMonTierPoints(&form));
 }
 
-TEST("Elastic-tests: Merge guard: Politoed without Drizzle keeps its base Tier Points")
+TEST("Elastic-tests: Snow Warning costs for the Snover and Amaura lines and Vanilluxe at every badge")
 {
+    static const u8 firstStage[] = {5, 5, 4, 3, 3, 3, 3, 3, 3};
+    static const u8 evolved[] = {5, 5, 5, 5, 5, 5, 5, 5, 4};
+    enum Species species;
+    const u8 *snow;
+    u32 discountBadge;
     struct Pokemon mon;
-    u8 abilitySlot = FindAbilitySlot(SPECIES_POLITOED, ABILITY_DAMP);
 
-    EXPECT_NE(abilitySlot, NUM_ABILITY_SLOTS);
-    CreateMon(&mon, SPECIES_POLITOED, 50, 0, OTID_STRUCT_PLAYER_ID);
-    SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilitySlot);
-    EXPECT_EQ(GetMonTierPoints(&mon), 3);
+    PARAMETRIZE { species = SPECIES_SNOVER;    snow = firstStage; discountBadge = 4; }
+    PARAMETRIZE { species = SPECIES_ABOMASNOW; snow = evolved;    discountBadge = 5; }
+    PARAMETRIZE { species = SPECIES_VANILLUXE; snow = evolved;    discountBadge = 5; }
+    PARAMETRIZE { species = SPECIES_AMAURA;    snow = firstStage; discountBadge = 5; }
+    PARAMETRIZE { species = SPECIES_AURORUS;   snow = evolved;    discountBadge = 6; }
+
+    CreateMon(&mon, species, 50, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_NE(FindAbilitySlot(species, ABILITY_SNOW_WARNING), NUM_ABILITY_SLOTS);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+        for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            enum Ability ability = GetSpeciesAbility(species, slot);
+            if (ability == ABILITY_NONE)
+                continue;
+            u8 expected = ability == ABILITY_SNOW_WARNING ? snow[badges] : (badges < discountBadge ? 3 : 2);
+            SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(species, ability, badges), expected);
+            EXPECT_EQ(GetMonTierPoints(&mon), expected);
+            EXPECT_EQ(GetMonMaxTierPoints(&mon), evolved[badges]);
+        }
+    }
 }
 
-TEST("Elastic-tests: Merge guard: Pelipper with Drizzle costs six Tier Points")
+TEST("Elastic-tests: Weather setters keep six points while their other abilities follow species schedules")
 {
+    static const u8 politoed[] = {3, 3, 3, 3, 3, 3, 3, 3, 3};
+    static const u8 pelipper[] = {3, 3, 3, 3, 3, 2, 2, 2, 2};
+    static const u8 torkoal[] = {5, 5, 5, 4, 4, 4, 3, 3, 3};
+    enum Species species;
+    enum Ability weather;
+    const u8 *other;
     struct Pokemon mon;
-    u8 abilitySlot = FindAbilitySlot(SPECIES_PELIPPER, ABILITY_DRIZZLE);
 
-    EXPECT_NE(abilitySlot, NUM_ABILITY_SLOTS);
-    CreateMon(&mon, SPECIES_PELIPPER, 50, 0, OTID_STRUCT_PLAYER_ID);
-    SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilitySlot);
-    EXPECT_EQ(GetMonTierPoints(&mon), 6);
+    PARAMETRIZE { species = SPECIES_POLITOED; weather = ABILITY_DRIZZLE; other = politoed; }
+    PARAMETRIZE { species = SPECIES_PELIPPER; weather = ABILITY_DRIZZLE; other = pelipper; }
+    PARAMETRIZE { species = SPECIES_TORKOAL; weather = ABILITY_DROUGHT; other = torkoal; }
+
+    CreateMon(&mon, species, 50, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_NE(FindAbilitySlot(species, weather), NUM_ABILITY_SLOTS);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+        for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            enum Ability ability = GetSpeciesAbility(species, slot);
+            if (ability == ABILITY_NONE)
+                continue;
+            u8 expected = ability == weather ? 6 : other[badges];
+            SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(species, ability, badges), expected);
+            EXPECT_EQ(GetMonTierPoints(&mon), expected);
+        }
+    }
 }
 
 TEST("Elastic-tests: Merge guard: Vulpix with Drought drops after badge eight")
@@ -880,16 +1119,6 @@ TEST("Elastic-tests: Resource free tutors inspect stronger future evolutions")
     EXPECT(!IsMonWithinMaxTierPoints(&mon, 1));
 }
 
-TEST("Elastic-tests: MaxTierPoints excludes Shedinja only from Nincada evolution potential")
-{
-    struct Pokemon mon;
-
-    CreateMon(&mon, SPECIES_NINCADA, 5, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT_EQ(GetMonMaxTierPoints(&mon), 3);
-    CreateMon(&mon, SPECIES_SHEDINJA, 20, 0, OTID_STRUCT_PLAYER_ID);
-    EXPECT_EQ(GetMonMaxTierPoints(&mon), 6);
-}
-
 TEST("Elastic-tests: MaxTierPoints checks hidden abilities without changing the Pokemon")
 {
     struct Pokemon mon;
@@ -898,6 +1127,8 @@ TEST("Elastic-tests: MaxTierPoints checks hidden abilities without changing the 
 
     CreateMon(&mon, SPECIES_VULPIX, 5, 0, OTID_STRUCT_PLAYER_ID);
     SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilitySlot);
+    FlagSet(FLAG_BADGE04_GET);
+    EXPECT_EQ(GetMonTierPoints(&mon), 1);
     original = mon;
     EXPECT_EQ(GetMonMaxTierPoints(&mon), 6);
     EXPECT_EQ(memcmp(&mon, &original, sizeof(mon)), 0);

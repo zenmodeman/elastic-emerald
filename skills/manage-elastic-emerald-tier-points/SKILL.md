@@ -30,7 +30,7 @@ Only when explicitly requested, update developer-owned `docs/gameplay/tier-point
 
 Read executable branches rather than inferring behavior from comments or section labels. For each requested entry, identify the exact species/form, applicable ability, mode, and badge transitions. Check before and at each threshold; the code tests individual badge flags, which correspond to counts only under normal ordered progression.
 
-Distinguish ordinary cost from MaxTierPoints: current-mon floor, terminal evolutions, terminal Megas, nonempty ability slots, current progression, and the excluded Nincada-to-Shedinja branch all matter. Evolution requirements do not gate that search. Check the callers before generalizing teaching benefits or restrictions.
+Distinguish ordinary cost from MaxTierPoints: current-mon floor, mode-compatible terminal evolutions and Megas, nonempty ability slots and current progression all matter. Check the callers before generalizing teaching benefits or restrictions.
 
 Search all document occurrences before updating a conditional entry. An ability subsection and an unqualified “Always” list can contradict each other. Resolve names manually where needed (Mega Charizard Y, punctuation, regional forms, or collective names such as Sinistcha); do not treat spelling differences as missing species. A base-species case does not automatically cover other forms unless the code normalizes or aliases them.
 
@@ -47,6 +47,16 @@ Use static verification only unless a build is explicitly requested. Re-read cha
 ## Current implementation and maintenance notes
 
 Keep badge thresholds in `GetTierPointsAtBadgeCount` behind `HasTierBadge`. Gameplay passes `TIER_BADGES_CURRENT` to check individual flags. The Pokédex and any schedule extraction should use ordered counts from zero through `NUM_BADGES` for each nonempty `GetSpeciesAbility` slot. Darmanitan costs depend only on region and ability in both modes; Unovan Zen Mode costs 3. Check both standard and Zen form IDs for each region because both list the same ability slots. The highlighted column counts earned badges and assumes normal badge order.
+
+Keep ability-dependent costs together in their ability section. Check the flat and badge-based lists for duplicate entries, including qualified names such as “Pelipper (without Drizzle)”.
+
+For overlapping ability categories, document the whole species once under its highest-cost ability. Keep Klawf under Regenerator when reviewing Shell Armor. Cotton Down and Regenerator share a schedule within each stage of the Gossifleur line. Magic Guard and Regenerator match on Solosis and Duosion but differ on Reuniclus before badge seven. Scan all ability slots, including Mega and regional forms, when auditing a category. Keep Ninjask at 3 points across abilities and badge counts when reviewing Speed Boost or Nincada’s evolution costs. Check each ability’s badge threshold separately for Espathra. Its other abilities drop a badge before Speed Boost.
+
+List standalone Pokémon under the matching “Ends at” heading using the existing bold schedule sentences. Merge identical schedules, preserving fully evolved and not fully evolved subgroups where applicable.
+
+For early costs on standalone Pokémon, check both incoming and outgoing evolution links for the specific form. Kantonian Farfetch’d, Johtonian Qwilfish and Johtonian Corsola have evolving regional counterparts. Preserve the eight-badge cost unless explicitly rebalancing it. Check the default cost for unlisted forms, including Unown B through ?, separately from the base form. Mega costs remain independent inputs to MaxTierPoints.
+
+Compare peers at every badge count, including alternate forms. Check the level caps in `src/caps.c`, level-up moves and ability thresholds before scheduling discounts. Azelf must never cost less than Mesprit or Uxie. Keep the fixed six-point post-game Restricted list separate from badge schedules.
 
 For Triumph Points, trace direct KO attribution through `TryMoveDamageUpdate` in `src/battle_move_resolution.c` and the victory award through `AwardBattleTriumphs` in `src/battle_main.c`. `TRIUMPH_CATCH_UP_THRESHOLDS` in `include/constants/pokemon.h` supplies the exclusive threshold pairs. See the [feature reference](../maintain-elastic-emerald-documentation/references/feature-reference.md#maps-trainers-and-story) for the award rules.
 
@@ -75,7 +85,7 @@ Runtime item/ability handling supplies mode-specific details. The [battle AI not
 
 For each entry, identify the species/form, ability, mode, and badge transitions in the executable branches. The implementation tests individual badge flags; interpreting them as a badge count assumes normal ordered progression. Values immediately before and at a threshold are useful distinctions.
 
-Ordinary Tier Points and MaxTierPoints answer different questions. MaxTierPoints considers the current-mon floor, terminal evolutions, terminal Megas, nonempty ability slots, and current progression, with the Nincada-to-Shedinja branch excluded. Evolution requirements do not gate that search. Teaching implications also depend on the callers.
+Ordinary Tier Points and MaxTierPoints answer different questions. Trace `IsEvolutionRouteAvailable` in `src/pokemon.c` for Nincada. Mono Ghost includes direct Shedinja even in Restricted Mode. Other runs include the split only outside Restricted Mode and when both Ninjask and Shedinja are compatible. Trade availability does not contribute. Check Monotype at the endpoint and on each Mega, allowing intermediate stages to gain the type later. A compatible species with no remaining branch is terminal. Current level, items and party space do not limit potential. Teaching implications also depend on the callers.
 
 A conditional entry may appear in both an ability section and an unqualified “Always” list. Compare those occurrences together. Names such as Mega Charizard Y, regional forms, punctuation variants, and collective names such as Sinistcha sometimes need manual interpretation. A base-species case covers other forms only where the code normalizes or aliases them.
 

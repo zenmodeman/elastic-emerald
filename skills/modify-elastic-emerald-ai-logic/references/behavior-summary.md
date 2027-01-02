@@ -455,7 +455,7 @@ The following move and custom-mechanic families received explicit AI treatment. 
 
 ### Player gimmick prediction
 
-In singles, item or full omniscience supplies the player's Tera type. Mega prediction needs a known matching Mega Stone. Both use the available gimmick without reading the selected action. The current cache excludes unactivated player Tera and Mega. A preview models active typing, form stats, effective ability, weather and Speed. Hidden STAB includes the active or projected Tera type and Normal attacks that the Mega ability converts to STAB. Existing recharge and charge restrictions still apply. Inferred moves remain damage-only.
+In singles, item or full omniscience supplies the player's Tera type. Mega prediction needs a known matching Mega Stone. Both the preview and hidden STAB inference use `CanMegaEvolve`, which excludes player Mega forms that lack the selected Monotype. Opponents and partner trainers are exempt. Both use the available gimmick without reading the selected action. The current cache excludes unactivated player Tera and Mega. A preview models active typing, form stats, effective ability, weather and Speed. Hidden STAB includes the active or projected Tera type and Normal attacks that the Mega ability converts to STAB. Existing recharge and charge restrictions still apply. Inferred moves remain damage-only.
 
 After ordinary viability scoring, a predicted switch takes precedence. Otherwise the AI compares each tied best attack against itself and rolls once at the highest applicable chance. A new immunity from neutral or better gets 85%, a new resistance gets 60%, and a worse KO turn count alone gets 35%. Success reruns scoring in the projected state.
 

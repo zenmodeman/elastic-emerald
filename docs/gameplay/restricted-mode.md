@@ -60,7 +60,7 @@ Until certain Progression points, certain abilities are restricted from Ability 
     - For symmetry, Ninetales-Alola has the same restriction as Kanto Ninetales.
 - Rillaboom's line is restricted until beating badge 8.
 - Pinchurchin and the two Indeedees are restricted until beating badge 7.
-
+- Toxapex's line is restricted until beating badge 8.
 ### Toxic Spikes Change
 In Restricted Mode, Toxic Spikes behavior used against enemies is modified such that every successful trigger of Toxic Spikes (including triggers that immediately get healed, e.g. by a Lum Berry), one layer of Toxic Spikes is removed. 
 

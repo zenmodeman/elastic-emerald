@@ -1,5 +1,76 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_gimmick.h"
+#include "battle_util.h"
+#include "event_data.h"
+
+SINGLE_BATTLE_TEST("Elastic-tests: Mono Flying blocks Mega Gyarados only for the player and preserves the Mega use")
+{
+    GIVEN {
+        VarSet(VAR_MONOTYPE, TYPE_FLYING);
+        PLAYER(SPECIES_GYARADOS) { Item(ITEM_GYARADOSITE); }
+        OPPONENT(SPECIES_GYARADOS) { Item(ITEM_GYARADOSITE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
+    } THEN {
+        enum BattlerId playerId = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        EXPECT(!CanMegaEvolve(playerId));
+        EXPECT(CanMegaEvolve(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)));
+        ActivateMegaEvolution(playerId);
+        EXPECT_EQ(player->species, SPECIES_GYARADOS);
+        EXPECT_EQ(GetActiveGimmick(playerId), GIMMICK_NONE);
+        EXPECT(!HasTrainerUsedGimmick(playerId, GIMMICK_MEGA));
+        VarSet(VAR_MONOTYPE, TYPE_WATER - 1);
+        EXPECT(CanMegaEvolve(playerId));
+        VarSet(VAR_MONOTYPE, TYPE_NONE);
+        EXPECT(CanMegaEvolve(playerId));
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Mono Flying allows Charizardite Y")
+{
+    GIVEN {
+        VarSet(VAR_MONOTYPE, TYPE_FLYING);
+        PLAYER(SPECIES_CHARIZARD) { Item(ITEM_CHARIZARDITE_Y); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_CHARIZARD_MEGA_Y);
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Charizardite X is blocked in Mono Flying and allowed in Mono Fire")
+{
+    GIVEN {
+        PLAYER(SPECIES_CHARIZARD) { Item(ITEM_CHARIZARDITE_X); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } THEN {
+        enum BattlerId playerId = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        VarSet(VAR_MONOTYPE, TYPE_FLYING);
+        EXPECT(!CanMegaEvolve(playerId));
+        VarSet(VAR_MONOTYPE, TYPE_FIRE - 1);
+        EXPECT(CanMegaEvolve(playerId));
+    }
+}
+
+SINGLE_BATTLE_TEST("Elastic-tests: Monotype checks Wish Mega Evolution from Dragon Ascent")
+{
+    GIVEN {
+        PLAYER(SPECIES_RAYQUAZA) { Moves(MOVE_DRAGON_ASCENT, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE); }
+    } THEN {
+        enum BattlerId playerId = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        VarSet(VAR_MONOTYPE, TYPE_WATER - 1);
+        EXPECT(!CanMegaEvolve(playerId));
+        VarSet(VAR_MONOTYPE, TYPE_FLYING);
+        EXPECT(CanMegaEvolve(playerId));
+    }
+}
 
 SINGLE_BATTLE_TEST("Venusaur can Mega Evolve holding Venusaurite")
 {

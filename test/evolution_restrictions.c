@@ -97,6 +97,82 @@ TEST("Elastic-tests: Mono Ghost Nincada evolves only into Shedinja at the mode's
     EXPECT_EQ(routes, 1);
 }
 
+TEST("Elastic-tests: Nincada MaxTierPoints includes direct and split Shedinja only in eligible modes")
+{
+    struct Pokemon mon;
+    enum Type type;
+    bool32 restricted;
+    u8 expected;
+
+    PARAMETRIZE { type = TYPE_NONE;   restricted = FALSE; expected = 6; }
+    PARAMETRIZE { type = TYPE_NONE;   restricted = TRUE;  expected = 3; }
+    PARAMETRIZE { type = TYPE_GHOST;  restricted = FALSE; expected = 6; }
+    PARAMETRIZE { type = TYPE_GHOST;  restricted = TRUE;  expected = 6; }
+    PARAMETRIZE { type = TYPE_BUG;    restricted = FALSE; expected = 6; }
+    PARAMETRIZE { type = TYPE_BUG;    restricted = TRUE;  expected = 3; }
+    PARAMETRIZE { type = TYPE_FLYING; restricted = FALSE; expected = 3; }
+    PARAMETRIZE { type = TYPE_GROUND; restricted = FALSE; expected = 1; }
+
+    SetMonotype(type);
+    if (restricted)
+        FlagSet(FLAG_RESTRICTED_MODE);
+    FlagSet(FLAG_BADGE03_GET);
+    CreateMon(&mon, SPECIES_NINCADA, 5, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetMonTierPoints(&mon), 1);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), expected);
+
+    CreateMon(&mon, SPECIES_SHEDINJA, 20, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 6);
+}
+
+TEST("Elastic-tests: Mono Normal Fletchling qualifies for free teaching once its own cost drops")
+{
+    struct Pokemon mon;
+
+    CreateMon(&mon, SPECIES_FLETCHLING, 5, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonotype(TYPE_NORMAL);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 3);
+    FlagSet(FLAG_BADGE02_GET);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 2);
+    EXPECT(IsMonWithinMaxTierPoints(&mon, CENTER_TUTOR_MAX_TIER_POINTS));
+    SetMonotype(TYPE_FIRE);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 4);
+    SetMonotype(TYPE_FLYING);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 4);
+    SetMonotype(TYPE_NONE);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 4);
+    EXPECT_EQ(GetMonTierPoints(&mon), 2);
+}
+
+TEST("Elastic-tests: MaxTierPoints follows compatible branches through off-type intermediate stages")
+{
+    struct Pokemon mon;
+
+    FlagSet(FLAG_BADGE04_GET);
+    CreateMon(&mon, SPECIES_EEVEE, 5, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonotype(TYPE_NORMAL);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 1);
+    SetMonotype(TYPE_ELECTRIC);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 3);
+    SetMonotype(TYPE_WATER);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 4);
+
+    CreateMon(&mon, SPECIES_RALTS, 5, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonotype(TYPE_FIGHTING);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 5);
+}
+
+TEST("Elastic-tests: MaxTierPoints excludes Mega forms that lose the chosen type")
+{
+    struct Pokemon mon;
+
+    CreateMon(&mon, SPECIES_MAGIKARP, 5, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonotype(TYPE_FLYING);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 4);
+    SetMonotype(TYPE_WATER);
+    EXPECT_EQ(GetMonMaxTierPoints(&mon), 5);
+}
+
 TEST("Elastic-tests: Restricted Ninjask evolution creates no Shedinja and spends no Poke Ball")
 {
     bool32 restricted;

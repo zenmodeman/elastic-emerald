@@ -5247,6 +5247,9 @@ bool32 IsAbilityPatchRestricted(enum Species species, u8 newAbilityNum)
     case SPECIES_TORKOAL:
     case SPECIES_VULPIX_ALOLA:
     case SPECIES_NINETALES_ALOLA:
+    // Regenerator on the Mareanie line
+    case SPECIES_MAREANIE:
+    case SPECIES_TOXAPEX:
     // Keep Grassy Surge locked through Juan.
     case SPECIES_GROOKEY:
     case SPECIES_THWACKEY:

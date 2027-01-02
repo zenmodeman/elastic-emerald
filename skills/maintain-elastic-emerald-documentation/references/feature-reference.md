@@ -12,13 +12,15 @@ Level caps follow progression, including rival and Champion milestones. The Pok�
 
 Wild encounters, gifts, evolutions, and Tera eligibility support the chosen type. Exceptions allow Pokemon that can evolve into a compatible type, with suitable genders for split evolutions. Mono Ghost Nincada evolves directly into Shedinja at level 20, or level 40 in Restricted Mode. Other teams get Ninjask at level 20. Restricted Mode prevents the extra Shedinja and preserves the Poké Ball. The Pokédex shows only routes available in the current mode. Flying and Poison teams receive the appropriate Wurmple evolution.
 
-Starting PC storage includes 12 of each resist berry covering a weakness of the selected type. Terastallization must preserve the chosen type or use Stellar.
+Starting PC storage includes 12 of each resist berry covering a weakness of the selected type. Terastallization must preserve the chosen type or use Stellar. The player can Mega Evolve only into a form with the chosen type. Opponents and partner trainers are exempt.
 
 See [encounter notes](../../manage-elastic-emerald-encounters/SKILL.md) and the [gameplay reference](../../../docs/gameplay/README.md).
 
 ## Tier Points
 
-Tiered Mode assigns species- and ability-dependent costs and limits the party's total. Captures, gifts, hatches, evolutions, PC transfers, and ability changes respect that budget; excess Pokemon are boxed or the change is blocked as appropriate. The Summary Screen displays Tier Points. Select on the Pokédex Stats screen shows ordinary Tier Points by ability slot and badge count for the displayed form, highlighting the current badge count.
+Tiered Mode limits the party's total cost. Costs depend on species, ability and current badges. Standalone Pokémon can cost more early in the game regardless of when they were acquired. Captures, gifts, hatches, evolutions, PC transfers, and ability changes respect that budget; excess Pokemon are boxed or the change is blocked as appropriate. The Summary Screen displays Tier Points. Select on the Pokédex Stats screen shows ordinary Tier Points by ability slot and badge count for the displayed form, highlighting the current badge count.
+
+MaxTierPoints uses the current cost as a floor and checks all abilities of terminal evolutions and their Megas compatible with the selected mode. Mono Normal Fletchling is terminal. Nincada counts Shedinja only when the mode permits its direct or split evolution.
 
 See [Tier Points](../../../docs/gameplay/tier-points.md) for costs and eligibility rules.
 
@@ -28,7 +30,7 @@ Restricted Mode limits battle items, evolution and ability changes, stat-boostin
 
 The player cannot use the Bag in trainer battles. Salamencite and Pinsirite cannot trigger Mega Evolution for a player's Pokémon with active Moxie and positive Attack stages.
 
-Restricted Mode gates only Ability Patches that grant Hidden Abilities. Pincurchin and both Indeedee forms require badge seven. The Wingull, Vulpix (both regions), and Grookey lines, Poliwag, Poliwhirl, Politoed, and Torkoal require badge eight. Reverse patches remain subject to the usual Tier Point check.
+Restricted Mode gates only Ability Patches that grant Hidden Abilities. Pincurchin and both Indeedee forms require badge seven. The Wingull, Vulpix (both regions), Grookey, and Mareanie lines, Poliwag, Poliwhirl, Politoed, and Torkoal require badge eight. Reverse patches remain subject to the usual Tier Point check.
 
 With active Battle Armor or Shell Armor, the player cannot select Reflect, Light Screen, Acupressure, or moves that guarantee a Defense or Special Defense boost for the user. Chance-based boosts on attacks remain legal.
 

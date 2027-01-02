@@ -35,7 +35,8 @@ TEST("Elastic-tests: Restricted Ability Patches gate only Hidden Abilities at ba
         bool32 badgeSeven = hidden == ABILITY_ELECTRIC_SURGE || hidden == ABILITY_PSYCHIC_SURGE;
         bool32 badgeEight = hidden == ABILITY_DRIZZLE || hidden == ABILITY_DROUGHT || hidden == ABILITY_GRASSY_SURGE
             || species == SPECIES_WINGULL || species == SPECIES_POLIWAG || species == SPECIES_POLIWHIRL
-            || species == SPECIES_VULPIX_ALOLA || species == SPECIES_NINETALES_ALOLA;
+            || species == SPECIES_VULPIX_ALOLA || species == SPECIES_NINETALES_ALOLA
+            || species == SPECIES_MAREANIE || species == SPECIES_TOXAPEX;
 
         FlagClear(FLAG_BADGE07_GET);
         FlagClear(FLAG_BADGE08_GET);

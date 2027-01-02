@@ -46,6 +46,8 @@ Offer fewer reasons to delay in the first split after evolution. A small shift a
 
 ## Verify the draft
 
+When delaying a move to a specific split, check both stages for earlier lessons and verify Center tutor access separately. For example, Toxic Spikes can be a postgame level-up move while remaining teachable earlier outside Restricted Mode.
+
 For moves intended to be known on acquisition, check every relevant wild level in `src/data/wild_encounters.json` and the scripted gift level. Follow `GiveBoxMonInitialMoveset` in `src/pokemon.c`. It skips level zero and currently known moves, then drops the oldest move when a fifth is added. Order within a level matters.
 
 Check per-stage historical coverage, valid move constants, ascending levels allowing ties, spacing between distinct learn levels, evolution and relearner entries, and adjacent-stage timing. Review the diff for unrelated edits. Explain consequential cap crossings and intentional exceptions. Preserve existing completion markers and leave new drafts unmarked pending review unless asked to mark them complete.

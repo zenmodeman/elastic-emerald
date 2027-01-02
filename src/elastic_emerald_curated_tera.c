@@ -264,9 +264,9 @@ List of Tera Types: Normal Fire Water Electric Grass Ice Fighting Poison Ground 
         case SPECIES_WYNAUT: case SPECIES_WOBBUFFET:
             return TYPE_NORMAL;
         case SPECIES_SPOINK: case SPECIES_GRUMPIG:
-            return TYPE_GROUND;
+            return TYPE_GROUND; //Earth Power
         case SPECIES_CHINGLING: case SPECIES_CHIMECHO:
-            return TYPE_STEEL; //Levitate synergy
+            return TYPE_STEEL; //Levitate synergy; mega evolution association
         case SPECIES_DEOXYS_DEFENSE:
             return TYPE_DRAGON;
         case SPECIES_UXIE:

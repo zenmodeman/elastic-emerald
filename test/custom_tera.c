@@ -91,11 +91,76 @@ TEST("Elastic-tests: Restricted Tera uses the current Tier Points at the three t
     EXPECT(IsRestrictedModeTeraBanned(&mon));
 }
 
+TEST("Elastic-tests: Gigalith without Sand Stream clears the Restricted Tera cutoff after badge six")
+{
+    static const u8 sandStream[] = {6, 6, 6, 6, 6, 6, 5, 5, 4};
+    static const u8 other[] = {4, 4, 4, 4, 4, 4, 3, 3, 3};
+    struct Pokemon mon;
+
+    CreateMonWithIVsPersonality(&mon, SPECIES_GIGALITH, 50, 0, 1);
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+        for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+        {
+            enum Ability ability = GetSpeciesAbility(SPECIES_GIGALITH, slot);
+            if (ability == ABILITY_NONE)
+                continue;
+
+            u8 expected = ability == ABILITY_SAND_STREAM ? sandStream[badges] : other[badges];
+            SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+            EXPECT_EQ(GetMonTierPoints(&mon), expected);
+            EXPECT_EQ(GetTierPointsAtBadgeCount(SPECIES_GIGALITH, ability, badges), expected);
+            EXPECT_EQ(GetMonMaxTierPoints(&mon), sandStream[badges]);
+            EXPECT_EQ(IsRestrictedModeTeraBanned(&mon), ability == ABILITY_SAND_STREAM || badges < 6);
+        }
+    }
+}
+
+TEST("Elastic-tests: Speed Boost evolution costs and Restricted Tera follow each ability's badge schedule")
+{
+    static const struct {
+        enum Species species;
+        u8 speedBoost[NUM_BADGES + 1];
+        u8 other[NUM_BADGES + 1];
+    } cases[] = {
+        {SPECIES_BLAZIKEN,  {6, 6, 6, 6, 6, 5, 5, 5, 5}, {4, 4, 4, 4, 4, 3, 3, 3, 3}},
+        {SPECIES_SHARPEDO,  {4, 4, 4, 4, 4, 4, 4, 4, 4}, {3, 3, 3, 3, 3, 3, 3, 3, 3}},
+        {SPECIES_SCOLIPEDE, {5, 5, 5, 5, 5, 4, 4, 4, 4}, {4, 4, 4, 4, 4, 3, 3, 3, 3}},
+        {SPECIES_YANMEGA,   {5, 5, 5, 5, 5, 5, 4, 4, 4}, {4, 4, 4, 4, 4, 4, 3, 3, 3}},
+        {SPECIES_ESPATHRA,  {5, 5, 5, 5, 5, 5, 4, 4, 4}, {4, 4, 4, 4, 4, 3, 3, 3, 3}},
+    };
+    struct Pokemon mon;
+
+    for (u32 badges = 0; badges <= NUM_BADGES; badges++)
+    {
+        if (badges > 0)
+            FlagSet(gBadgeFlags[badges - 1]);
+        for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
+        {
+            enum Species species = cases[i].species;
+            CreateMonWithIVsPersonality(&mon, species, 50, 0, 1);
+            for (u8 slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+            {
+                enum Ability ability = GetSpeciesAbility(species, slot);
+                if (ability == ABILITY_NONE)
+                    continue;
+
+                u8 expected = ability == ABILITY_SPEED_BOOST ? cases[i].speedBoost[badges] : cases[i].other[badges];
+                SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
+                EXPECT_EQ(GetTierPointsAtBadgeCount(species, ability, badges), expected);
+                EXPECT_EQ(GetMonTierPoints(&mon), expected);
+                EXPECT_EQ(IsRestrictedModeTeraBanned(&mon), expected >= 4);
+            }
+        }
+    }
+}
+
 TEST("Elastic-tests: Former Restricted Tera exceptions use the same costs as the Tier Points preview")
 {
     static const enum Species species[] = {
         SPECIES_AZUMARILL, SPECIES_DIGGERSBY, SPECIES_MEDICHAM,
-        SPECIES_BLAZIKEN, SPECIES_GIGALITH,
         SPECIES_POLTEAGEIST_PHONY, SPECIES_POLTEAGEIST_ANTIQUE,
     };
     struct Pokemon mon;
@@ -109,7 +174,7 @@ TEST("Elastic-tests: Former Restricted Tera exceptions use the same costs as the
             if (ability == ABILITY_NONE)
                 continue;
 
-            u8 expected = (ability == ABILITY_SPEED_BOOST || ability == ABILITY_SAND_STREAM) ? 5 : 4;
+            u8 expected = 4;
             SetMonData(&mon, MON_DATA_ABILITY_NUM, &slot);
             EXPECT_EQ(GetMonTierPoints(&mon), expected);
             EXPECT(IsRestrictedModeTeraBanned(&mon));
